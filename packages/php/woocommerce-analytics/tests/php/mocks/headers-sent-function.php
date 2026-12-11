@@ -2,7 +2,7 @@
 /**
  * Lets a test choose whether output has started, which PHPUnit's own output would otherwise decide. Load it only in a separate process.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;

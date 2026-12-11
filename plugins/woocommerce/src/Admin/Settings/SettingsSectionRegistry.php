@@ -5,17 +5,17 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Admin\Settings;
+namespace Automattic\PooCommerce\Admin\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registry for sections that extensions add to existing WooCommerce settings pages.
+ * Registry for sections that extensions add to existing PooCommerce settings pages.
  *
  * Registered sections still appear on the classic settings pages until the registry is removed.
  *
  * @since 10.9.0
- * @deprecated 11.5.0 Add sections with the `woocommerce_get_sections_{$page_id}` and `woocommerce_get_settings_{$page_id}` filters.
+ * @deprecated 11.5.0 Add sections with the `poocommerce_get_sections_{$page_id}` and `poocommerce_get_settings_{$page_id}` filters.
  */
 final class SettingsSectionRegistry {
 
@@ -62,10 +62,10 @@ final class SettingsSectionRegistry {
 	 * @return bool True when registered.
 	 *
 	 * @since 10.9.0
-	 * @deprecated 11.5.0 Add sections with the `woocommerce_get_sections_{$page_id}` filter.
+	 * @deprecated 11.5.0 Add sections with the `poocommerce_get_sections_{$page_id}` filter.
 	 */
 	public function register( SettingsSectionInterface $section ): bool {
-		wc_deprecated_function( __METHOD__, '11.5.0', 'the woocommerce_get_sections_{$page_id} filter' );
+		wc_deprecated_function( __METHOD__, '11.5.0', 'the poocommerce_get_sections_{$page_id} filter' );
 
 		$parent_page_id = $this->normalize_id( $section->get_parent_page_id() );
 		$section_id     = $this->normalize_id( $section->get_id() );
@@ -177,13 +177,13 @@ final class SettingsSectionRegistry {
 			 * @param SettingsSectionRegistry $registry Settings section registry.
 			 *
 			 * @since 10.9.0
-			 * @deprecated 11.5.0 Use the `woocommerce_get_sections_{$page_id}` filter.
+			 * @deprecated 11.5.0 Use the `poocommerce_get_sections_{$page_id}` filter.
 			 */
 			wc_do_deprecated_action(
-				'woocommerce_settings_sections_registration',
+				'poocommerce_settings_sections_registration',
 				array( $this ),
 				'11.5.0',
-				'woocommerce_get_sections_{$page_id}'
+				'poocommerce_get_sections_{$page_id}'
 			);
 		} catch ( \Throwable $e ) {
 			wc_get_logger()->error(

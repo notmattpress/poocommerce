@@ -1,10 +1,10 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability;
 
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\PredictableValues;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\Model;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\PredictableValues;
 
 /**
  * The checks and the answer apply the same entries: for every entry of the model, a third-party callback or
@@ -22,7 +22,7 @@ class ModelCoverageTest extends \WC_Unit_Test_Case {
 		'{attribute}'   => 'size',
 		'{block}'       => 'core/paragraph',
 		'{field_type}'  => 'fancy_dropdown',
-		'{hook_prefix}' => 'woocommerce_product_variation_get_',
+		'{hook_prefix}' => 'poocommerce_product_variation_get_',
 	);
 
 	/**
@@ -100,7 +100,7 @@ class ModelCoverageTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox A pluggable function the site replaces takes out exactly its entry's values, and WooCommerce's own definition, in the file its entry names, takes out none, even when the entry lists every value.
+	 * @testdox A pluggable function the site replaces takes out exactly its entry's values, and PooCommerce's own definition, in the file its entry names, takes out none, even when the entry lists every value.
 	 */
 	public function test_replaced_pluggable_functions_take_out_their_values(): void {
 		foreach ( $this->model['pluggable'] as $name => $entry ) {
@@ -109,10 +109,10 @@ class ModelCoverageTest extends \WC_Unit_Test_Case {
 				$model['pluggable'][ $name ] = $tested;
 
 				$kept                                = $this->removed( $this->answer( $model ) );
-				$model['pluggable'][ $name ]['file'] = 'woocommerce.php';
+				$model['pluggable'][ $name ]['file'] = 'poocommerce.php';
 				$replaced                            = $this->removed( $this->answer( $model ) );
 
-				$this->assertSame( array(), $kept, "WooCommerce's own $name, with the values " . wp_json_encode( $tested['values'] ?? null ) . '.' );
+				$this->assertSame( array(), $kept, "PooCommerce's own $name, with the values " . wp_json_encode( $tested['values'] ?? null ) . '.' );
 				$this->assertSame( $this->per_kind( $tested ), $replaced, "Replacing $name, with the values " . wp_json_encode( $tested['values'] ?? null ) . '.' );
 			}
 		}

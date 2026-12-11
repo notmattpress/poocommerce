@@ -1,16 +1,16 @@
 <?php declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\Features\Fulfillments\Importer;
+namespace Automattic\PooCommerce\Tests\Admin\Features\Fulfillments\Importer;
 
 require_once __DIR__ . '/FulfillmentsCsvReadTracker.php';
 
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Fulfillment;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\FulfillmentException;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\FulfillmentOrderLock;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsCsvImporter;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Importer\ImportSession;
-use Automattic\WooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
-use Automattic\WooCommerce\Tests\Admin\Features\Fulfillments\Helpers\FulfillmentsHelper;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Fulfillment;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\FulfillmentException;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\FulfillmentOrderLock;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsCsvImporter;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Importer\ImportSession;
+use Automattic\PooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
+use Automattic\PooCommerce\Tests\Admin\Features\Fulfillments\Helpers\FulfillmentsHelper;
 use WC_Data_Store;
 use WC_Order;
 
@@ -131,7 +131,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			}
 		);
 		add_filter(
-			'woocommerce_logging_class',
+			'poocommerce_logging_class',
 			function () use ( $logger ) {
 				return $logger;
 			}
@@ -236,14 +236,14 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			$aliases['warehouse_bay'] = array( 'bay' );
 			return $aliases;
 		};
-		add_filter( 'woocommerce_fulfillments_csv_importer_column_aliases', $filter );
+		add_filter( 'poocommerce_fulfillments_csv_importer_column_aliases', $filter );
 
 		try {
 			$csv    = "order_number,tracking_number,shipment_provider,bay\n1,UNKNOWN-KEY,ups,A1\n";
 			$sut    = new FulfillmentsCsvImporter( $this->make_csv( $csv ) );
 			$parsed = $sut->parse_headers();
 		} finally {
-			remove_filter( 'woocommerce_fulfillments_csv_importer_column_aliases', $filter );
+			remove_filter( 'poocommerce_fulfillments_csv_importer_column_aliases', $filter );
 		}
 
 		// An unknown key would be auto-detected here even though the importer can never import it.
@@ -261,13 +261,13 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			$aliases[0] = array( 'zero' );
 			return $aliases;
 		};
-		add_filter( 'woocommerce_fulfillments_csv_importer_column_aliases', $filter );
+		add_filter( 'poocommerce_fulfillments_csv_importer_column_aliases', $filter );
 
 		try {
 			$csv    = "order_number,tracking_number,shipment_provider,items\n1,ALIAS-BAD,ups,\n";
 			$parsed = ( new FulfillmentsCsvImporter( $this->make_csv( $csv ) ) )->parse_headers();
 		} finally {
-			remove_filter( 'woocommerce_fulfillments_csv_importer_column_aliases', $filter );
+			remove_filter( 'poocommerce_fulfillments_csv_importer_column_aliases', $filter );
 		}
 
 		$this->assertArrayNotHasKey( 'error', $parsed );
@@ -576,13 +576,13 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			$aliases[ FulfillmentsCsvImporter::COL_ORDER_NUMBER ][] = 'PO Number';
 			return $aliases;
 		};
-		add_filter( 'woocommerce_fulfillments_csv_importer_column_aliases', $filter );
+		add_filter( 'poocommerce_fulfillments_csv_importer_column_aliases', $filter );
 
 		try {
 			$file   = $this->make_csv( "po_number,tracking_number,shipment_provider\n1,PO-1,ups\n" );
 			$parsed = ( new FulfillmentsCsvImporter( $file ) )->parse_headers();
 		} finally {
-			remove_filter( 'woocommerce_fulfillments_csv_importer_column_aliases', $filter );
+			remove_filter( 'poocommerce_fulfillments_csv_importer_column_aliases', $filter );
 		}
 
 		$this->assertSame( FulfillmentsCsvImporter::COL_ORDER_NUMBER, $parsed['detected_mapping'][0] );
@@ -595,13 +595,13 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$filter = function () {
 			return array( FulfillmentsCsvImporter::COL_ORDER_NUMBER => array( 42, '', '  ' ) );
 		};
-		add_filter( 'woocommerce_fulfillments_csv_importer_column_aliases', $filter );
+		add_filter( 'poocommerce_fulfillments_csv_importer_column_aliases', $filter );
 
 		try {
 			$file   = $this->make_csv( "order_number,tracking_number,shipment_provider\n1,DEF-1,ups\n" );
 			$parsed = ( new FulfillmentsCsvImporter( $file ) )->parse_headers();
 		} finally {
-			remove_filter( 'woocommerce_fulfillments_csv_importer_column_aliases', $filter );
+			remove_filter( 'poocommerce_fulfillments_csv_importer_column_aliases', $filter );
 		}
 
 		$this->assertSame(
@@ -1096,7 +1096,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 	public function test_resolve_chunk_size_clamps_the_filtered_value( $filtered, bool $notify, int $expected ): void {
 		$received = array();
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_chunk_size',
+			'poocommerce_fulfillments_csv_importer_chunk_size',
 			function ( $size, $notify_customer ) use ( $filtered, &$received ) {
 				$received = array( $size, $notify_customer );
 				return $filtered ?? $size;
@@ -1155,7 +1155,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$draft->set_status( 'checkout-draft' );
 		$draft->save();
 		add_filter(
-			'woocommerce_fulfillment_before_create',
+			'poocommerce_fulfillment_before_create',
 			function ( $fulfillment ) {
 				if ( 'TRK-BLOCKED' === $fulfillment->get_tracking_number() ) {
 					throw new FulfillmentException( 'Blocked by an extension.' );
@@ -1262,8 +1262,8 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox A listener that changes the fulfillment and throws after the write leaves the row imported and notified, keeps a later row from duplicating it and does not block later order updates.
-	 * @testWith ["woocommerce_fulfillment_after_create", "created"]
-	 *           ["woocommerce_fulfillment_after_update", "updated"]
+	 * @testWith ["poocommerce_fulfillment_after_create", "created"]
+	 *           ["poocommerce_fulfillment_after_update", "updated"]
 	 *
 	 * @param string $hook   Action whose listener throws once.
 	 * @param string $status Expected status of the first row.
@@ -1296,8 +1296,8 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 				$notified[] = $fulfillment->get_status() . '|' . $fulfillment->get_tracking_url();
 			}
 		};
-		add_action( 'woocommerce_fulfillment_created_notification', $collect, 10, 2 );
-		add_action( 'woocommerce_fulfillment_updated_notification', $collect, 10, 2 );
+		add_action( 'poocommerce_fulfillment_created_notification', $collect, 10, 2 );
+		add_action( 'poocommerce_fulfillment_updated_notification', $collect, 10, 2 );
 
 		$result = $this->import_csv( "order_number,tracking_number,shipment_provider\n{$id},TRK-1,ups\n{$id},TRK-1,dhl\n{$other->get_id()},TRK-2,ups\n{$id},TRK-3,ups\n", array( 'notify_customer' => true ) );
 
@@ -1312,8 +1312,8 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox A save that fails before the write is failed even when a listener saved another fulfillment first.
-	 * @testWith ["woocommerce_fulfillment_before_create", "created"]
-	 *           ["woocommerce_fulfillment_before_update", "updated"]
+	 * @testWith ["poocommerce_fulfillment_before_create", "created"]
+	 *           ["poocommerce_fulfillment_before_update", "updated"]
 	 *
 	 * @param string $hook   Filter whose callback saves another fulfillment and then throws once.
 	 * @param string $status Expected status of the retried row.
@@ -1359,7 +1359,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$this->import_csv( "order_number,tracking_number,shipment_provider,tracking_url\n{$id},TRK-1,ups,https://example.com/1\n" );
 		$blocks = 1;
 		add_filter(
-			'woocommerce_fulfillment_before_update',
+			'poocommerce_fulfillment_before_update',
 			function ( $fulfillment ) use ( &$blocks ) {
 				if ( $blocks-- > 0 ) {
 					throw new FulfillmentException( 'Blocked once.' );
@@ -1386,7 +1386,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$this->import_csv( "order_number,tracking_number,shipment_provider,tracking_url,items\n{$id},TRK-1,ups,,{$item}:1\n" );
 		$throws = 1;
 		add_filter(
-			'woocommerce_fulfillment_shipping_providers',
+			'poocommerce_fulfillment_shipping_providers',
 			function ( $providers ) use ( &$throws ) {
 				if ( $throws-- > 0 ) {
 					throw new \RuntimeException( 'Provider service down.' );
@@ -1410,7 +1410,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$second = OrderHelper::create_order();
 		$throws = 1;
 		add_filter(
-			'woocommerce_fulfillment_shipping_providers',
+			'poocommerce_fulfillment_shipping_providers',
 			function ( $providers ) use ( &$throws ) {
 				if ( $throws-- > 0 ) {
 					throw new \RuntimeException( 'Provider service down.' );
@@ -1435,7 +1435,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$id     = $order->get_id();
 		$blocks = 1;
 		add_filter(
-			'woocommerce_fulfillment_before_create',
+			'poocommerce_fulfillment_before_create',
 			function ( $fulfillment ) use ( &$blocks ) {
 				if ( $blocks-- > 0 ) {
 					throw new FulfillmentException( 'Blocked once.' );
@@ -1466,7 +1466,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$id    = $order->get_id();
 		$this->import_csv( "order_number,tracking_number,shipment_provider,tracking_url\n{$id},TRK-1,ups,https://example.com/1\n" );
 		add_filter(
-			'woocommerce_fulfillment_fulfillment_statuses',
+			'poocommerce_fulfillment_fulfillment_statuses',
 			fn( $statuses ) => $statuses + array(
 				'delivered' => array(
 					'label'        => 'Delivered',
@@ -1504,16 +1504,16 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			'update_existing' => true,
 		);
 		$this->import_csv( $csv, $options );
-		$updates = did_action( 'woocommerce_fulfillment_after_update' );
-		$emails  = did_action( 'woocommerce_fulfillment_updated_notification' );
+		$updates = did_action( 'poocommerce_fulfillment_after_update' );
+		$emails  = did_action( 'poocommerce_fulfillment_updated_notification' );
 
 		$result = $this->import_csv( $csv, $options );
 
 		$this->assertSame( array( FulfillmentsCsvImporter::STATUS_SKIPPED, FulfillmentsCsvImporter::STATUS_SKIPPED ), array_column( $result['rows'], 'status' ) );
 		$this->assertSame( 'Fulfillment unchanged.', $result['rows'][0]['message'] );
 		$this->assertSame( 0, $result['counts']['notified'] );
-		$this->assertSame( $updates, did_action( 'woocommerce_fulfillment_after_update' ), 'An unchanged row is not saved' );
-		$this->assertSame( $emails, did_action( 'woocommerce_fulfillment_updated_notification' ) );
+		$this->assertSame( $updates, did_action( 'poocommerce_fulfillment_after_update' ), 'An unchanged row is not saved' );
+		$this->assertSame( $emails, did_action( 'poocommerce_fulfillment_updated_notification' ) );
 	}
 
 	/**
@@ -1565,7 +1565,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$other = OrderHelper::create_order();
 		$calls = array();
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_resolve_order',
+			'poocommerce_fulfillments_csv_importer_resolve_order',
 			function ( $resolved, $order_number ) use ( $order, $other, &$calls ) {
 				$calls[] = $order_number;
 				if ( 'INV-7' === $order_number ) {
@@ -1594,7 +1594,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$first  = OrderHelper::create_order();
 		$second = OrderHelper::create_order();
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_resolve_order',
+			'poocommerce_fulfillments_csv_importer_resolve_order',
 			function ( $order, $order_number ) {
 				if ( 'BOOM' === $order_number ) {
 					throw new \RuntimeException( 'Lookup service down.' );
@@ -1610,7 +1610,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$this->assertSame( array( FulfillmentsCsvImporter::STATUS_CREATED, FulfillmentsCsvImporter::STATUS_FAILED, FulfillmentsCsvImporter::STATUS_CREATED ), array_column( $result['rows'], 'status' ) );
 		$this->assertSame( FulfillmentsCsvImporter::CODE_ROW_FAILED, $result['rows'][1]['code'] );
 		$this->assertSame( 'BOOM', $result['rows'][1]['order_number'] );
-		$this->assertFalse( doing_filter( 'woocommerce_fulfillments_csv_importer_resolve_order' ) );
+		$this->assertFalse( doing_filter( 'poocommerce_fulfillments_csv_importer_resolve_order' ) );
 	}
 
 	/**
@@ -1623,7 +1623,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$queries = array();
 		$primed  = array();
 		add_filter(
-			'woocommerce_order_query_args',
+			'poocommerce_order_query_args',
 			function ( $args ) use ( &$queries ) {
 				if ( isset( $args['post__in'] ) ) {
 					$queries[] = array( $args['post__in'], $args['limit'] );
@@ -1632,7 +1632,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			}
 		);
 		add_filter(
-			'woocommerce_order_query',
+			'poocommerce_order_query',
 			function ( $orders, $args ) use ( &$queries ) {
 				if ( ! isset( $args['post__in'] ) ) {
 					return $orders;
@@ -1651,7 +1651,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			2
 		);
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_resolve_order',
+			'poocommerce_fulfillments_csv_importer_resolve_order',
 			function ( $order ) use ( &$primed ) {
 				$primed[] = $order ? $order->get_meta( '_test_primed' ) : null;
 				return $order;
@@ -1761,7 +1761,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 	 * @param int $consumed Expected rows consumed.
 	 */
 	public function test_chunk_limit_is_capped_by_the_resolved_chunk_size( int $limit, int $consumed ): void {
-		add_filter( 'woocommerce_fulfillments_csv_importer_chunk_size', fn() => 2 );
+		add_filter( 'poocommerce_fulfillments_csv_importer_chunk_size', fn() => 2 );
 		$id  = OrderHelper::create_order()->get_id();
 		$sut = new FulfillmentsCsvImporter( $this->make_csv( "order_number,tracking_number,shipment_provider\n{$id},T-1,ups\n{$id},T-2,ups\n{$id},T-3,ups\n" ) );
 
@@ -2005,7 +2005,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		);
 		$fired = array();
 		add_action(
-			'woocommerce_fulfillment_created_notification',
+			'poocommerce_fulfillment_created_notification',
 			function ( $order_id, $fulfillment, $notified_order ) use ( &$fired ) {
 				$fired[] = array( 'created', $order_id, $fulfillment->get_tracking_number(), $notified_order->get_id() );
 			},
@@ -2013,7 +2013,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			3
 		);
 		add_action(
-			'woocommerce_fulfillment_updated_notification',
+			'poocommerce_fulfillment_updated_notification',
 			function ( $order_id, $fulfillment, $notified_order, $note ) use ( &$fired ) {
 				$fired[] = array( 'updated', $order_id, $fulfillment->get_tracking_number(), $notified_order->get_id(), $note );
 			},
@@ -2045,19 +2045,19 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 	public function test_no_notification_for_a_fulfillment_saved_as_not_fulfilled(): void {
 		$order = OrderHelper::create_order();
 		add_filter(
-			'woocommerce_fulfillment_before_create',
+			'poocommerce_fulfillment_before_create',
 			function ( $fulfillment ) {
 				$fulfillment->set_status( 'unfulfilled' );
 				return $fulfillment;
 			}
 		);
-		$fired = did_action( 'woocommerce_fulfillment_created_notification' );
+		$fired = did_action( 'poocommerce_fulfillment_created_notification' );
 
 		$result = $this->import_csv( "order_number,tracking_number,shipment_provider\n{$order->get_id()},TRK-1,ups\n", array( 'notify_customer' => true ) );
 
 		$this->assertSame( FulfillmentsCsvImporter::STATUS_CREATED, $result['rows'][0]['status'] );
 		$this->assertFalse( $result['rows'][0]['notified'] );
-		$this->assertSame( $fired, did_action( 'woocommerce_fulfillment_created_notification' ) );
+		$this->assertSame( $fired, did_action( 'poocommerce_fulfillment_created_notification' ) );
 	}
 
 	/**
@@ -2069,7 +2069,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$item   = current( $order->get_items() )->get_id();
 		$throws = 1;
 		add_action(
-			'woocommerce_fulfillment_created_notification',
+			'poocommerce_fulfillment_created_notification',
 			function ( $order_id, $fulfillment ) use ( &$throws ) {
 				if ( $throws-- > 0 ) {
 					$fulfillment->set_tracking_number( 'TRK-2' );
@@ -2094,7 +2094,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$other  = OrderHelper::create_order();
 		$throws = 1;
 		add_action(
-			'woocommerce_fulfillment_created_notification',
+			'poocommerce_fulfillment_created_notification',
 			function () use ( &$throws ) {
 				if ( $throws-- > 0 ) {
 					throw new \Exception( 'Mail server down' );
@@ -2106,7 +2106,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 
 		$this->assertSame( 2, $result['counts'][ FulfillmentsCsvImporter::STATUS_CREATED ] );
 		$this->assertSame( array( false, true ), array_column( $result['rows'], 'notified' ), 'A later row is notified normally' );
-		$this->assertFalse( doing_action( 'woocommerce_fulfillment_created_notification' ), 'The interrupted action is taken off the filter stack' );
+		$this->assertFalse( doing_action( 'poocommerce_fulfillment_created_notification' ), 'The interrupted action is taken off the filter stack' );
 		$this->assertCount( 1, $this->fulfillments_of( $order ) );
 	}
 
@@ -2163,7 +2163,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 	private function order_lock_value( int $order_id ): ?string {
 		global $wpdb;
 		return $wpdb->get_var(
-			$wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", 'woocommerce_fulfillment_order_lock_' . $order_id )
+			$wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", 'poocommerce_fulfillment_order_lock_' . $order_id )
 		);
 	}
 
@@ -2178,7 +2178,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$wpdb->query(
 			$wpdb->prepare(
 				"INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no') ON DUPLICATE KEY UPDATE option_value = VALUES(option_value)",
-				'woocommerce_fulfillment_order_lock_' . $order_id,
+				'poocommerce_fulfillment_order_lock_' . $order_id,
 				$value
 			)
 		);
@@ -2271,7 +2271,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 
 		$throws = 1;
 		add_filter(
-			'woocommerce_fulfillment_shipping_providers',
+			'poocommerce_fulfillment_shipping_providers',
 			function ( $providers ) use ( &$throws ) {
 				if ( $throws-- > 0 ) {
 					throw new \RuntimeException( 'Provider service down.' );
@@ -2287,7 +2287,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$this->assertNull( $this->order_lock_value( $id ), 'Released after a row that threw under the lock' );
 
 		add_action(
-			'woocommerce_fulfillment_after_create',
+			'poocommerce_fulfillment_after_create',
 			function () {
 				throw new \RuntimeException( 'Listener failed.' );
 			},
@@ -2316,7 +2316,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		// first row read the fulfillments of the order. The callback saves a fulfillment the way a
 		// second import of the same order would, between that earlier read and the second row.
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_resolve_order',
+			'poocommerce_fulfillments_csv_importer_resolve_order',
 			function ( $resolved, $order_number ) use ( $id, $item ) {
 				if ( "0{$id}" === $order_number ) {
 					$competing = new Fulfillment();
@@ -2363,15 +2363,15 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 
 	/**
 	 * @testdox A row whose order lock is taken over before the write fails as busy and writes nothing.
-	 * @testWith ["woocommerce_fulfillment_before_create"]
-	 *           ["woocommerce_fulfillment_before_update"]
+	 * @testWith ["poocommerce_fulfillment_before_create"]
+	 *           ["poocommerce_fulfillment_before_update"]
 	 *
 	 * @param string $hook Filter that runs inside the lock, before the write.
 	 */
 	public function test_row_that_loses_the_order_lock_before_the_write_fails_as_busy( string $hook ): void {
 		$order = OrderHelper::create_order();
 		$id    = $order->get_id();
-		if ( 'woocommerce_fulfillment_before_update' === $hook ) {
+		if ( 'poocommerce_fulfillment_before_update' === $hook ) {
 			$this->import_csv( "order_number,tracking_number,shipment_provider\n{$id},TRK-1,ups\n" );
 		}
 		$other = ( time() + 60 ) . ':00000000-0000-4000-8000-000000000000';
@@ -2387,8 +2387,8 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 
 		$this->assertSame( 'order_busy', $result['rows'][0]['code'] ?? null );
 		$fulfillments = $this->fulfillments_of( $order );
-		$this->assertCount( 'woocommerce_fulfillment_before_update' === $hook ? 1 : 0, $fulfillments, 'Nothing is written' );
-		if ( 'woocommerce_fulfillment_before_update' === $hook ) {
+		$this->assertCount( 'poocommerce_fulfillment_before_update' === $hook ? 1 : 0, $fulfillments, 'Nothing is written' );
+		if ( 'poocommerce_fulfillment_before_update' === $hook ) {
 			$this->assertSame( 'ups', $fulfillments[0]->get_shipment_provider(), 'The stored fulfillment is not updated' );
 		}
 		$this->assertSame( $other, $this->order_lock_value( $id ), 'The lock of the import that took it over is left alone' );
@@ -2408,7 +2408,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$expire_soon = function ( $fulfillment ) use ( $id, $held ) {
 			$locks = $held->getValue();
 			foreach ( $locks as $key => $lock ) {
-				if ( 'woocommerce_fulfillment_order_lock_' . $id === $lock['name'] ) {
+				if ( 'poocommerce_fulfillment_order_lock_' . $id === $lock['name'] ) {
 					$value                  = ( time() + 5 ) . substr( $lock['value'], (int) strpos( $lock['value'], ':' ) );
 					$locks[ $key ]['value'] = $value;
 					$this->set_order_lock( $id, $value );
@@ -2417,12 +2417,12 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 			$held->setValue( null, $locks );
 			return $fulfillment;
 		};
-		add_filter( 'woocommerce_fulfillment_before_create', $expire_soon );
+		add_filter( 'poocommerce_fulfillment_before_create', $expire_soon );
 
 		try {
 			$result = $this->import_csv( "order_number,tracking_number,shipment_provider\n{$id},TRK-1,ups\n" );
 		} finally {
-			remove_filter( 'woocommerce_fulfillment_before_create', $expire_soon );
+			remove_filter( 'poocommerce_fulfillment_before_create', $expire_soon );
 			// release() removes the row but drops the tracked entry under its new value, not its old key.
 			$held->setValue( null, $snapshot );
 		}
@@ -2442,7 +2442,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		add_filter(
 			'query',
 			function ( $query ) {
-				return false !== strpos( $query, 'woocommerce_fulfillment_order_lock_' ) ? 'SELECT 1 FROM wc_no_such_table' : $query;
+				return false !== strpos( $query, 'poocommerce_fulfillment_order_lock_' ) ? 'SELECT 1 FROM wc_no_such_table' : $query;
 			}
 		);
 
@@ -2465,13 +2465,13 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$locks   = array();
 		$at_save = array();
 		add_action(
-			'woocommerce_fulfillment_after_create',
+			'poocommerce_fulfillment_after_create',
 			function () use ( &$at_save, $id ) {
 				$at_save[] = $this->order_lock_value( $id );
 			}
 		);
 		add_action(
-			'woocommerce_fulfillment_created_notification',
+			'poocommerce_fulfillment_created_notification',
 			function () use ( &$locks, $id ) {
 				$locks[] = $this->order_lock_value( $id );
 			}
@@ -2492,7 +2492,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$order = OrderHelper::create_order();
 		// Taking a free lock needs no read, so the first read of the lock row is the check before the write.
 		$fail_lock_read = function ( $query ) {
-			$is_lock_read = 0 === strpos( $query, 'SELECT' ) && false !== strpos( $query, 'woocommerce_fulfillment_order_lock_' );
+			$is_lock_read = 0 === strpos( $query, 'SELECT' ) && false !== strpos( $query, 'poocommerce_fulfillment_order_lock_' );
 			return $is_lock_read ? 'SELECT 1 FROM wc_no_such_table' : $query;
 		};
 		add_filter( 'query', $fail_lock_read );
@@ -2514,7 +2514,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$unrelated = OrderHelper::create_order();
 		$runs      = 0;
 		add_action(
-			'woocommerce_fulfillment_after_create',
+			'poocommerce_fulfillment_after_create',
 			function () use ( $id, $unrelated, &$runs ) {
 				if ( $runs++ > 0 ) {
 					return;
@@ -2542,7 +2542,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$unrelated = OrderHelper::create_order();
 		$runs      = 0;
 		add_filter(
-			'woocommerce_fulfillment_before_create',
+			'poocommerce_fulfillment_before_create',
 			function ( $fulfillment ) use ( $id, $unrelated, &$runs ) {
 				if ( 0 === $runs++ ) {
 					$this->set_order_lock( $id, ( time() + 60 ) . ':00000000-0000-4000-8000-000000000000' );
@@ -2577,7 +2577,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		add_filter(
 			'query',
 			function ( $query ) use ( $id, &$inserts ) {
-				if ( 0 === strpos( $query, 'INSERT IGNORE' ) && false !== strpos( $query, "woocommerce_fulfillment_order_lock_{$id}'" ) ) {
+				if ( 0 === strpos( $query, 'INSERT IGNORE' ) && false !== strpos( $query, "poocommerce_fulfillment_order_lock_{$id}'" ) ) {
 					++$inserts;
 				}
 				return $query;
@@ -2585,7 +2585,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		);
 		// Runs inside the first import's locked section, before its write.
 		add_filter(
-			'woocommerce_fulfillment_before_create',
+			'poocommerce_fulfillment_before_create',
 			function ( $fulfillment ) use ( $inner, $options, &$second, &$started, &$inserts ) {
 				// Set before the inner import runs, so a broken lock fails this test instead of starting imports without end.
 				if ( ! $started ) {
@@ -2622,7 +2622,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$order = OrderHelper::create_order();
 		$id    = $order->get_id();
 		add_filter(
-			'woocommerce_fulfillment_before_create',
+			'poocommerce_fulfillment_before_create',
 			function ( $fulfillment ) use ( $held, $id ) {
 				if ( ! $held ) {
 					$this->set_order_lock( $id, ( time() + 60 ) . ':00000000-0000-4000-8000-000000000000' );
@@ -2649,7 +2649,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$order = OrderHelper::create_order();
 		$id    = $order->get_id();
 		add_filter(
-			'woocommerce_fulfillment_before_fulfill',
+			'poocommerce_fulfillment_before_fulfill',
 			function ( $fulfillment ) use ( $id ) {
 				$this->set_order_lock( $id, ( time() + 60 ) . ':00000000-0000-4000-8000-000000000000' );
 				return $fulfillment;
@@ -2670,7 +2670,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$id    = $order->get_id();
 		$log   = $this->record_log();
 		add_action(
-			'woocommerce_fulfillment_after_create',
+			'poocommerce_fulfillment_after_create',
 			function () use ( $id ) {
 				$this->set_order_lock( $id, ( time() + 60 ) . ':00000000-0000-4000-8000-000000000000' );
 			}
@@ -2691,7 +2691,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$second = OrderHelper::create_order();
 		$blocks = 1;
 		add_filter(
-			'woocommerce_fulfillment_before_create',
+			'poocommerce_fulfillment_before_create',
 			function ( $fulfillment ) use ( &$blocks ) {
 				if ( $blocks-- > 0 ) {
 					throw new FulfillmentException( 'Blocked once.' );
@@ -2714,7 +2714,7 @@ class FulfillmentsCsvImporterTest extends \WC_Unit_Test_Case {
 		$id    = $order->get_id();
 		$this->import_csv( "order_number,tracking_number,shipment_provider\n{$id},TRK-1,ups\n" );
 		add_action(
-			'woocommerce_fulfillment_updated_notification',
+			'poocommerce_fulfillment_updated_notification',
 			function ( $order_id, $fulfillment ) {
 				unset( $order_id );
 				$fulfillment->set_tracking_url( 'https://example.com/listener' );

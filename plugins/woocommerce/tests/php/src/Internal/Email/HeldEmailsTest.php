@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Email;
+namespace Automattic\PooCommerce\Tests\Internal\Email;
 
-use Automattic\WooCommerce\Internal\Email\HeldEmails;
+use Automattic\PooCommerce\Internal\Email\HeldEmails;
 use WC_Unit_Test_Case;
 
 /**
@@ -119,7 +119,7 @@ class HeldEmailsTest extends WC_Unit_Test_Case {
 		$logger->expects( $this->once() )
 			->method( 'critical' )
 			->with( $this->stringContains( 'Template exploded' ), array( 'source' => 'transactional-emails' ) );
-		add_filter( 'woocommerce_logging_class', fn() => $logger );
+		add_filter( 'poocommerce_logging_class', fn() => $logger );
 
 		$this->sut->start();
 		$this->sut->hold(
@@ -139,7 +139,7 @@ class HeldEmailsTest extends WC_Unit_Test_Case {
 	public function test_sends_every_email_before_logging_failures(): void {
 		$logger = $this->createMock( \WC_Logger_Interface::class );
 		$logger->method( 'critical' )->willThrowException( new \RuntimeException( 'Logger exploded' ) );
-		add_filter( 'woocommerce_logging_class', fn() => $logger );
+		add_filter( 'poocommerce_logging_class', fn() => $logger );
 
 		$this->sut->start();
 		$this->sut->hold(

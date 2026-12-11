@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\Features\Fulfillments;
+namespace Automattic\PooCommerce\Tests\Admin\Features\Fulfillments;
 
-use Automattic\WooCommerce\Admin\Features\Fulfillments\FulfillmentOrderLock;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\FulfillmentOrderLock;
 use WC_Unit_Test_Case;
 
 /**
@@ -19,7 +19,7 @@ class FulfillmentOrderLockTest extends WC_Unit_Test_Case {
 	/**
 	 * Option name of the lock of the test order.
 	 */
-	private const LOCK_NAME = 'woocommerce_fulfillment_order_lock_4242';
+	private const LOCK_NAME = 'poocommerce_fulfillment_order_lock_4242';
 
 	/**
 	 * A token for lock values that another import holds.
@@ -441,7 +441,7 @@ class FulfillmentOrderLockTest extends WC_Unit_Test_Case {
 			->method( 'warning' )
 			->with( $this->stringContains( self::LOCK_NAME ), $this->arrayHasKey( 'source' ) );
 		add_filter(
-			'woocommerce_logging_class',
+			'poocommerce_logging_class',
 			function () use ( $logger ) {
 				return $logger;
 			}

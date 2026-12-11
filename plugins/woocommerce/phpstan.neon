@@ -8,7 +8,7 @@ parameters:
 	level: 8
 	phpVersion: 70400
 	paths:
-		- woocommerce.php
+		- poocommerce.php
 		- src/
 		- includes/
 	excludePaths:
@@ -22,7 +22,7 @@ parameters:
 	scanDirectories:
 		- vendor/wordpress/abilities-api
 		- packages/action-scheduler
-		- ../../packages/php/woocommerce-analytics/src
+		- ../../packages/php/poocommerce-analytics/src
 	scanFiles:
 		- php-stubs/wc-admin-feature-config.php
 		- php-stubs/wc-constants.php
@@ -38,15 +38,15 @@ parameters:
 		# ShopperListItemSchema uses ProductItemTrait only for format_variation_data();
 		# the trait's unused prepare_product_price_response() assumes a ProductSchema parent.
 		-
-			message: '#Call to an undefined method Automattic\\WooCommerce\\StoreApi\\Schemas\\V1\\ShopperListItemSchema::get_tax_display_mode\(\)#'
+			message: '#Call to an undefined method Automattic\\PooCommerce\\StoreApi\\Schemas\\V1\\ShopperListItemSchema::get_tax_display_mode\(\)#'
 			path: src/StoreApi/Utilities/ProductItemTrait.php
 		-
-			message: '#Call to an undefined method Automattic\\WooCommerce\\StoreApi\\Schemas\\V1\\ShopperListItemSchema::get_price_function_from_tax_display_mode\(\)#'
+			message: '#Call to an undefined method Automattic\\PooCommerce\\StoreApi\\Schemas\\V1\\ShopperListItemSchema::get_price_function_from_tax_display_mode\(\)#'
 			path: src/StoreApi/Utilities/ProductItemTrait.php
 		-
-			message: '#Call to an undefined static method Automattic\\WooCommerce\\StoreApi\\Schemas\\V1\\AbstractSchema::prepare_product_price_response\(\)#'
+			message: '#Call to an undefined static method Automattic\\PooCommerce\\StoreApi\\Schemas\\V1\\AbstractSchema::prepare_product_price_response\(\)#'
 			path: src/StoreApi/Utilities/ProductItemTrait.php
-		# WP_Ability::prepare_input() and sanitize_input() exist from WordPress 7.2, and Ability calls them only when they exist. Remove when WooCommerce requires WordPress 7.2.
+		# WP_Ability::prepare_input() and sanitize_input() exist from WordPress 7.2, and Ability calls them only when they exist. Remove when PooCommerce requires WordPress 7.2.
 		-
 			identifier: staticMethod.notFound
 			message: '#^Call to an undefined static method WP_Ability::(prepare|sanitize)_input\(\)\.$#'
@@ -63,10 +63,10 @@ parameters:
 
 services:
 	-
-		class: Automattic\WooCommerce\Testing\Tools\phpstan\AbilityClassRule
+		class: Automattic\PooCommerce\Testing\Tools\phpstan\AbilityClassRule
 		tags:
 			- phpstan.rules.rule
 	-
-		class: Automattic\WooCommerce\Testing\Tools\phpstan\AbilityRegistrationRule
+		class: Automattic\PooCommerce\Testing\Tools\phpstan\AbilityRegistrationRule
 		tags:
 			- phpstan.rules.rule

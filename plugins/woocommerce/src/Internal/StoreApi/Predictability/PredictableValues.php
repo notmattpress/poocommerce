@@ -1,16 +1,16 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\StoreApi\Predictability;
+namespace Automattic\PooCommerce\Internal\StoreApi\Predictability;
 
-use Automattic\WooCommerce\Enums\ProductStatus;
+use Automattic\PooCommerce\Enums\ProductStatus;
 
 /**
  * Tells which line values of a Store API cart response a client could compute exactly after each kind of change.
  *
  * It starts from the values the client formulas compute for each kind, and takes out the values that anything on the
  * store can change: callbacks on the hooks and settings the model knows, unless they are reviewed callbacks reviewed
- * for those values; replaced pluggable functions; lines and product types of classes that are not WooCommerce's
+ * for those values; replaced pluggable functions; lines and product types of classes that are not PooCommerce's
  * own; and lines whose product is not published, which the cart drops when the shopper cannot edit that product.
  * The values such lines take out are the model's line rules. It reads the callbacks registered when it is called
  * and keeps nothing between calls.
@@ -42,9 +42,9 @@ class PredictableValues {
 	 * The answer has three keys:
 	 * - "properties": for an update or a removal of a line that "lines" does not list, each value with the kinds in
 	 *   which it is predictable;
-	 * - "lines": for each line whose product's class is not WooCommerce's own, or whose product or the product it
+	 * - "lines": for each line whose product's class is not PooCommerce's own, or whose product or the product it
 	 *   belongs to is not published, by cart item key, its values and kinds for an update or a removal of that line;
-	 * - "productTypes": for each product type whose class is WooCommerce's own, the values and add kinds of an add of
+	 * - "productTypes": for each product type whose class is PooCommerce's own, the values and add kinds of an add of
 	 *   a product of that type.
 	 *
 	 * An add reads the entry of the added product's type in "productTypes" and nothing else: a type it does not list
@@ -138,7 +138,7 @@ class PredictableValues {
 
 	/**
 	 * The values a hook's callbacks could change in each kind, from every entry that names the hook: its own, the
-	 * hook WooCommerce's deprecated-hook handlers run a deprecated name in place of, and the setting it is named after.
+	 * hook PooCommerce's deprecated-hook handlers run a deprecated name in place of, and the setting it is named after.
 	 *
 	 * @param array  $model     The model.
 	 * @param string $hook_name Hook name.
@@ -197,7 +197,7 @@ class PredictableValues {
 	}
 
 	/**
-	 * The values taken out by pluggable functions whose definition in effect is not WooCommerce's.
+	 * The values taken out by pluggable functions whose definition in effect is not PooCommerce's.
 	 *
 	 * @param array $model The model.
 	 * @return array<string, string[]> Kind => values.
@@ -235,7 +235,7 @@ class PredictableValues {
 
 	/**
 	 * The lines that take values out of the answer for the other lines, each with the values its line rule gives: a
-	 * line whose product's class is not exactly one of WooCommerce's own, and a line whose product, or the product it
+	 * line whose product's class is not exactly one of PooCommerce's own, and a line whose product, or the product it
 	 * belongs to, is not published. It reads the cart's lines and their products' stored status, without running
 	 * filters.
 	 *

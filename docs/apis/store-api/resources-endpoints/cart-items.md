@@ -196,7 +196,7 @@ curl --header "Cart-Token: $CART_TOKEN" "https://example-store.com/wp-json/wc/st
 
 ## Item data
 
-Each cart item carries display metadata in `item_data`, a list of entries built by callbacks on the `woocommerce_get_item_data` filter:
+Each cart item carries display metadata in `item_data`, a list of entries built by callbacks on the `poocommerce_get_item_data` filter:
 
 | Property | Type | Description |
 | --- | --- | --- |
@@ -205,7 +205,7 @@ Each cart item carries display metadata in `item_data`, a list of entries built 
 | `value` | string | Value of the metadata. |
 | `display` | string | Optionally, how the value should be displayed. |
 
-`raw_key` was added in WooCommerce 11.2.0. Entries that omit it are unchanged.
+`raw_key` was added in PooCommerce 11.2.0. Entries that omit it are unchanged.
 
 Most stores return an empty list. Entries appear when an extension adds them, as Product Add-Ons, Bookings, Deposits and Gift Cards do.
 
@@ -365,7 +365,7 @@ PUT /cart/items/:key
 curl --header "Cart-Token: $CART_TOKEN" --request PUT "https://example-store.com/wp-json/wc/store/v1/cart/items/e369853df766fa44e1ed0ff613f563bd?quantity=10"
 ```
 
-Starting in WooCommerce 11.2.2, a nonnumeric `quantity` returns a `400` error and leaves the cart unchanged. WooCommerce normalizes numeric values with `wc_stock_amount()` and validates them against the product's quantity limits. By default, stock amounts are converted to integers; extensions can change this behavior.
+Starting in PooCommerce 11.2.2, a nonnumeric `quantity` returns a `400` error and leaves the cart unchanged. PooCommerce normalizes numeric values with `wc_stock_amount()` and validates them against the product's quantity limits. By default, stock amounts are converted to integers; extensions can change this behavior.
 
 If an update returns `401` or `403`, check that the Cart Token or nonce is valid for the current cart session. For a `409` response, check that the item key belongs to that cart. For a `400` response, check that the quantity is numeric and meets the product's quantity limits.
 

@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import type { CartResponse } from '@woocommerce/types';
+import type { CartResponse } from '@poocommerce/types';
 
 /**
  * Load the preview cart with prices shown with or without tax. The fixture reads this setting when it loads.
@@ -10,8 +10,8 @@ const loadPreviewCart = ( displayWithTax: boolean ): CartResponse => {
 	let previewCart: CartResponse | undefined;
 
 	jest.isolateModules( () => {
-		jest.doMock( '@woocommerce/settings', () => {
-			const actual = jest.requireActual( '@woocommerce/settings' );
+		jest.doMock( '@poocommerce/settings', () => {
+			const actual = jest.requireActual( '@poocommerce/settings' );
 			return {
 				...actual,
 				getSetting: ( key: string, defaultValue?: unknown ) =>

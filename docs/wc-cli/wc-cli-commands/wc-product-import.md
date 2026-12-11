@@ -4,7 +4,7 @@ sidebar_label: wc product import
 ---
 
 Import products from a CSV file using the same underlying engine as the admin product importer
-(**WooCommerce > Products > Import**).
+(**PooCommerce > Products > Import**).
 
 ## wc product import `<file>`
 
@@ -46,7 +46,7 @@ against a staging site or a database snapshot first.
 Cleanup of placeholder products at the end of an import is site-wide, so this command takes a lock
 for the duration of the run. If an admin CSV import (or another `wp wc product import`) holds it,
 this command refuses to start until that import has been inactive for 10 minutes, then takes the lock over.
-Do not run this command at the same time as an import in **WooCommerce > Products > Import**.
+Do not run this command at the same time as an import in **PooCommerce > Products > Import**.
 
 Importing requires a user with the `edit_products`, `import`, and `manage_product_terms` capabilities,
 so pass `--user=<admin>`. Without `manage_product_terms` the importer silently drops categories. Rows with downloadable files outside an approved

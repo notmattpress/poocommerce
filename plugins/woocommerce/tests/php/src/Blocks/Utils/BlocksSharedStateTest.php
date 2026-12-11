@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\Utils;
+namespace Automattic\PooCommerce\Tests\Blocks\Utils;
 
-use Automattic\WooCommerce\Blocks\Utils\BlocksSharedState;
+use Automattic\PooCommerce\Blocks\Utils\BlocksSharedState;
 
 /**
  * Tests for the BlocksSharedState class.
@@ -15,7 +15,7 @@ class BlocksSharedStateTest extends \WC_Unit_Test_Case {
 	 *
 	 * @var string
 	 */
-	private string $consent = 'I acknowledge that using private APIs means my theme or plugin will inevitably break in the next version of WooCommerce';
+	private string $consent = 'I acknowledge that using private APIs means my theme or plugin will inevitably break in the next version of PooCommerce';
 
 	/**
 	 * Set up each test.
@@ -54,13 +54,13 @@ class BlocksSharedStateTest extends \WC_Unit_Test_Case {
 
 		$config_data->setAccessible( true );
 		$data = $config_data->getValue( $interactivity );
-		unset( $data['woocommerce'] );
+		unset( $data['poocommerce'] );
 		$config_data->setValue( $interactivity, $data );
 
 		$state_data = $interactivity_ref->getProperty( 'state_data' );
 		$state_data->setAccessible( true );
 		$state = $state_data->getValue( $interactivity );
-		unset( $state['woocommerce/store-notices'] );
+		unset( $state['poocommerce/store-notices'] );
 		$state_data->setValue( $interactivity, $state );
 	}
 
@@ -96,7 +96,7 @@ class BlocksSharedStateTest extends \WC_Unit_Test_Case {
 		);
 
 		$notices = BlocksSharedState::load_cart_error_notices( $this->consent );
-		$state   = wp_interactivity_state( 'woocommerce/store-notices' );
+		$state   = wp_interactivity_state( 'poocommerce/store-notices' );
 
 		$this->assertCount( 2, $notices );
 		foreach ( $notices as $notice ) {
@@ -146,15 +146,15 @@ class BlocksSharedStateTest extends \WC_Unit_Test_Case {
 		$this->set_cart_state( array( 'errors' => array() ) );
 
 		$this->assertSame( array(), BlocksSharedState::load_cart_error_notices( $this->consent ) );
-		$this->assertArrayNotHasKey( 'noticesHtml', wp_interactivity_state( 'woocommerce/store-notices' ) );
+		$this->assertArrayNotHasKey( 'noticesHtml', wp_interactivity_state( 'poocommerce/store-notices' ) );
 	}
 
 	/**
 	 * @testdox Currency data decodes HTML entities in the price separators.
 	 */
 	public function test_currency_data_decodes_separator_entities(): void {
-		update_option( 'woocommerce_price_thousand_sep', '&nbsp;' );
-		update_option( 'woocommerce_price_decimal_sep', '&#44;' );
+		update_option( 'poocommerce_price_thousand_sep', '&nbsp;' );
+		update_option( 'poocommerce_price_decimal_sep', '&#44;' );
 
 		$method = new \ReflectionMethod( BlocksSharedState::class, 'get_currency_data' );
 		$method->setAccessible( true );
@@ -168,9 +168,9 @@ class BlocksSharedStateTest extends \WC_Unit_Test_Case {
 	 * @testdox Currency symbol position follows the filtered price format.
 	 */
 	public function test_currency_data_symbol_position_uses_filtered_price_format(): void {
-		update_option( 'woocommerce_currency_pos', 'left' );
+		update_option( 'poocommerce_currency_pos', 'left' );
 		add_filter(
-			'woocommerce_price_format',
+			'poocommerce_price_format',
 			function () {
 				return '%2$s&nbsp;%1$s';
 			}
@@ -189,7 +189,7 @@ class BlocksSharedStateTest extends \WC_Unit_Test_Case {
 	public function test_no_filter_returns_empty_non_optimistic_properties(): void {
 		BlocksSharedState::load_cart_state( $this->consent );
 
-		$config = wp_interactivity_config( 'woocommerce' );
+		$config = wp_interactivity_config( 'poocommerce' );
 
 		$this->assertArrayHasKey( 'nonOptimisticProperties', $config );
 		$this->assertSame( array(), $config['nonOptimisticProperties'] );
@@ -199,11 +199,11 @@ class BlocksSharedStateTest extends \WC_Unit_Test_Case {
 	 * @testdox nonOptimisticProperties contains items_count when a third-party filter is registered.
 	 */
 	public function test_third_party_filter_detected(): void {
-		add_filter( 'woocommerce_cart_contents_count', fn( $count ) => $count + 1 );
+		add_filter( 'poocommerce_cart_contents_count', fn( $count ) => $count + 1 );
 
 		BlocksSharedState::load_cart_state( $this->consent );
 
-		$config = wp_interactivity_config( 'woocommerce' );
+		$config = wp_interactivity_config( 'poocommerce' );
 
 		$this->assertArrayHasKey( 'nonOptimisticProperties', $config );
 		$this->assertContains( 'cart.items_count', $config['nonOptimisticProperties'] );
@@ -215,12 +215,12 @@ class BlocksSharedStateTest extends \WC_Unit_Test_Case {
 	public function test_filter_added_then_removed_returns_empty(): void {
 		$callback = fn( $count ) => $count + 1;
 
-		add_filter( 'woocommerce_cart_contents_count', $callback );
-		remove_filter( 'woocommerce_cart_contents_count', $callback );
+		add_filter( 'poocommerce_cart_contents_count', $callback );
+		remove_filter( 'poocommerce_cart_contents_count', $callback );
 
 		BlocksSharedState::load_cart_state( $this->consent );
 
-		$config = wp_interactivity_config( 'woocommerce' );
+		$config = wp_interactivity_config( 'poocommerce' );
 
 		$this->assertArrayHasKey( 'nonOptimisticProperties', $config );
 		$this->assertSame( array(), $config['nonOptimisticProperties'] );

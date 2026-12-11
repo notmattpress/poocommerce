@@ -23,10 +23,10 @@ interface Props {
 }
 
 const STATUS_LABEL: Record< ImporterRowResult[ 'status' ], string > = {
-	created: __( 'Created', 'woocommerce' ),
-	updated: __( 'Updated', 'woocommerce' ),
-	skipped: __( 'Skipped', 'woocommerce' ),
-	failed: __( 'Failed', 'woocommerce' ),
+	created: __( 'Created', 'poocommerce' ),
+	updated: __( 'Updated', 'poocommerce' ),
+	skipped: __( 'Skipped', 'poocommerce' ),
+	failed: __( 'Failed', 'poocommerce' ),
 };
 
 const STATUS_INTENT: Record<
@@ -108,23 +108,23 @@ const ImporterSummaryPanel: React.FC< Props > = ( { summary } ) => {
 			<Stack
 				direction="column"
 				gap="md"
-				className="woocommerce-fulfillment-importer-summary__rows"
+				className="poocommerce-fulfillment-importer-summary__rows"
 			>
-				<table className="woocommerce-fulfillment-importer-summary__table">
+				<table className="poocommerce-fulfillment-importer-summary__table">
 					<caption className="screen-reader-text">
-						{ __( 'Import results', 'woocommerce' ) }
+						{ __( 'Import results', 'poocommerce' ) }
 					</caption>
 					<thead>
 						<tr>
-							<th scope="col">{ __( 'Row', 'woocommerce' ) }</th>
+							<th scope="col">{ __( 'Row', 'poocommerce' ) }</th>
 							<th scope="col">
-								{ __( 'Status', 'woocommerce' ) }
+								{ __( 'Status', 'poocommerce' ) }
 							</th>
 							<th scope="col">
-								{ __( 'Order', 'woocommerce' ) }
+								{ __( 'Order', 'poocommerce' ) }
 							</th>
 							<th scope="col">
-								{ __( 'Message', 'woocommerce' ) }
+								{ __( 'Message', 'poocommerce' ) }
 							</th>
 						</tr>
 					</thead>
@@ -162,7 +162,7 @@ const ImporterSummaryPanel: React.FC< Props > = ( { summary } ) => {
 								/* translators: 1: rows currently shown, 2: total rows */
 								__(
 									'Show more (showing %1$s of %2$s)',
-									'woocommerce'
+									'poocommerce'
 								),
 								visibleRows.length.toLocaleString(),
 								rows.length.toLocaleString()
@@ -178,7 +178,7 @@ const ImporterSummaryPanel: React.FC< Props > = ( { summary } ) => {
 		<Stack
 			direction="column"
 			gap="lg"
-			className="woocommerce-fulfillment-importer-summary"
+			className="poocommerce-fulfillment-importer-summary"
 		>
 			<ImporterCounters
 				counts={ { created, updated, skipped, failed, notified } }

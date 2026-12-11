@@ -2,7 +2,7 @@
 /**
  * Tests for the fallback session id on server-side events.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -30,18 +30,18 @@ class WC_Analytics_Tracking_Session_Fallback_Test extends BaseTestCase {
 		$this->reset_visitor_cache();
 		$this->set_pixel_batch_queue( array() );
 		$_COOKIE['tk_ai'] = self::VISITOR;
-		unset( $_COOKIE['woocommerceanalytics_session'] );
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		unset( $_COOKIE['poocommerceanalytics_session'] );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 	}
 
 	/**
 	 * Clean up cookies, filters and the cached visitor id.
 	 */
 	public function tear_down(): void {
-		unset( $_COOKIE['tk_ai'], $_COOKIE['woocommerceanalytics_session'] );
-		remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
-		remove_all_filters( 'woocommerce_analytics_experimental_proxy_tracking_enabled' );
-		remove_all_filters( 'jetpack_woocommerce_analytics_event_props' );
+		unset( $_COOKIE['tk_ai'], $_COOKIE['poocommerceanalytics_session'] );
+		remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
+		remove_all_filters( 'poocommerce_analytics_experimental_proxy_tracking_enabled' );
+		remove_all_filters( 'jetpack_poocommerce_analytics_event_props' );
 		$this->reset_visitor_cache();
 		$this->set_pixel_batch_queue( array() );
 		parent::tear_down();
@@ -79,7 +79,7 @@ class WC_Analytics_Tracking_Session_Fallback_Test extends BaseTestCase {
 	 * @param string $session_id Session id to store.
 	 */
 	private function set_session_cookie( string $session_id ): void {
-		$_COOKIE['woocommerceanalytics_session'] = rawurlencode( wp_json_encode( array( 'session_id' => $session_id ) ) );
+		$_COOKIE['poocommerceanalytics_session'] = rawurlencode( wp_json_encode( array( 'session_id' => $session_id ) ) );
 	}
 
 	/**
@@ -149,7 +149,7 @@ class WC_Analytics_Tracking_Session_Fallback_Test extends BaseTestCase {
 	 */
 	private function filter_session_id( string $session_id ): void {
 		add_filter(
-			'jetpack_woocommerce_analytics_event_props',
+			'jetpack_poocommerce_analytics_event_props',
 			static function ( $props ) use ( $session_id ) {
 				$props['session_id'] = $session_id;
 				return $props;
@@ -197,7 +197,7 @@ class WC_Analytics_Tracking_Session_Fallback_Test extends BaseTestCase {
 	 * Tracks-only stores send no ClickHouse pixel, and their Tracks pixel stays as it was.
 	 */
 	public function test_no_fallback_when_clickhouse_is_disabled(): void {
-		remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+		remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 
 		$this->assertNull( $this->record_purchase( Pixel_Builder::CH_PIXEL_URL ) );
 		$this->assertArrayNotHasKey( 'session_id', $this->queued_pixel( Pixel_Builder::TRACKS_PIXEL_URL ) );
@@ -237,9 +237,9 @@ class WC_Analytics_Tracking_Session_Fallback_Test extends BaseTestCase {
 	 * An event a filter opts into ClickHouse on a store with ClickHouse off still gets a session id there.
 	 */
 	public function test_per_event_clickhouse_opt_in_gets_fallback_session_id(): void {
-		remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+		remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 		add_filter(
-			'jetpack_woocommerce_analytics_event_props',
+			'jetpack_poocommerce_analytics_event_props',
 			static function ( $props ) {
 				$props['ch'] = 1;
 				return $props;

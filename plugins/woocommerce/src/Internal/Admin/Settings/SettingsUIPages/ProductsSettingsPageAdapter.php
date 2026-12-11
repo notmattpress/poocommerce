@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Admin\Settings\SettingsUIPages;
+namespace Automattic\PooCommerce\Internal\Admin\Settings\SettingsUIPages;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Adapted the WooCommerce Products settings page for the settings UI renderer.
+ * Adapted the PooCommerce Products settings page for the settings UI renderer.
  *
  * Kept as an empty class so a cached class map from an older release still finds the file during an update.
  *

@@ -2,7 +2,7 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\Email;
+namespace Automattic\PooCommerce\Internal\Email;
 
 /**
  * Transactional emails held until the ability call that triggered them saves its change, and dropped if it rolls back.

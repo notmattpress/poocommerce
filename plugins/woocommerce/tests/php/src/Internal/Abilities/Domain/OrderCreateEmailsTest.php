@@ -1,17 +1,17 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Internal\Abilities\Domain\OrderCreate;
-use Automattic\WooCommerce\Internal\Email\DeferredEmailQueue;
-use Automattic\WooCommerce\RestApi\UnitTests\HPOSToggleTrait;
-use Automattic\WooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\Abilities\Domain\OrderCreate;
+use Automattic\PooCommerce\Internal\Email\DeferredEmailQueue;
+use Automattic\PooCommerce\RestApi\UnitTests\HPOSToggleTrait;
+use Automattic\PooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
 
@@ -77,7 +77,7 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 			10,
 			2
 		);
-		add_filter( 'woocommerce_queue_class', fn() => \WC_Admin_Test_Action_Queue::class );
+		add_filter( 'poocommerce_queue_class', fn() => \WC_Admin_Test_Action_Queue::class );
 		$this->reset_queue_singleton();
 	}
 
@@ -141,13 +141,13 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 		$this->arrange( $deferred, $hpos, $enabled );
 		$before = $this->get_order_ids();
 		add_action(
-			'woocommerce_order_status_changed',
+			'poocommerce_order_status_changed',
 			static function (): void {
 				global $wpdb;
 				$wpdb->last_error = 'Lock wait timeout exceeded; try restarting transaction';
 			}
 		);
-		$notified = did_action( 'woocommerce_order_status_pending_to_processing_notification' );
+		$notified = did_action( 'poocommerce_order_status_pending_to_processing_notification' );
 
 		$result = wp_get_ability( OrderCreate::ABILITY_NAME )->execute( $this->get_input() );
 
@@ -155,7 +155,7 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 		$this->assertEqualsCanonicalizing( $before, $this->get_order_ids(), 'The order should be rolled back.' );
 		$this->assertSame( array(), $this->mails, 'No email should be sent.' );
 		$this->assertSame( array(), $this->get_queued_emails(), 'No email job should be queued.' );
-		$this->assertSame( $notified, did_action( 'woocommerce_order_status_pending_to_processing_notification' ) );
+		$this->assertSame( $notified, did_action( 'poocommerce_order_status_pending_to_processing_notification' ) );
 	}
 
 	/**
@@ -173,7 +173,7 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 		$this->assertIsArray( $result, is_wp_error( $result ) ? $result->get_error_message() : '' );
 		if ( $deferred ) {
 			$this->assertSame( array(), $this->mails, 'A deferred email should not be sent in the request.' );
-			$this->assertSame( array( 'woocommerce_order_status_pending_to_processing' ), $this->get_queued_emails() );
+			$this->assertSame( array( 'poocommerce_order_status_pending_to_processing' ), $this->get_queued_emails() );
 		} else {
 			$this->assertSame( 1, count( array_keys( $this->mails, self::CUSTOMER_EMAIL, true ) ), 'The customer should get one email.' );
 			$this->assertSame( array(), $this->get_queued_emails() );
@@ -186,10 +186,10 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 	public function test_sends_the_email_when_the_response_fails_after_the_save(): void {
 		$this->arrange( false, OrderUtil::custom_orders_table_usage_is_enabled(), false );
 		add_filter(
-			'woocommerce_get_order_address',
+			'poocommerce_get_order_address',
 			static function ( $address ) {
-				$status_changed = did_action( 'woocommerce_order_status_pending_to_processing' );
-				if ( $status_changed && ! doing_action( 'woocommerce_order_status_pending_to_processing_notification' ) ) {
+				$status_changed = did_action( 'poocommerce_order_status_pending_to_processing' );
+				if ( $status_changed && ! doing_action( 'poocommerce_order_status_pending_to_processing_notification' ) ) {
 					throw new \RuntimeException( 'Forced failure while formatting the response' );
 				}
 				return $address;
@@ -215,7 +215,7 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 		Constants::set_constant( 'WC_USE_TRANSACTIONS', false );
 		$this->arrange( false, OrderUtil::custom_orders_table_usage_is_enabled(), false );
 		add_action(
-			'woocommerce_order_status_changed',
+			'poocommerce_order_status_changed',
 			static function (): void {
 				throw new \Error( 'Forced failure after the status hooks' );
 			}
@@ -249,10 +249,10 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 		if ( $enabled ) {
 			$this->enable_extensible_abilities();
 		} else {
-			update_option( 'woocommerce_feature_' . ExtensibleAbilities::FEATURE_ID . '_enabled', 'no' );
+			update_option( 'poocommerce_feature_' . ExtensibleAbilities::FEATURE_ID . '_enabled', 'no' );
 		}
 
-		add_filter( 'woocommerce_defer_transactional_emails', $deferred ? '__return_true' : '__return_false' );
+		add_filter( 'poocommerce_defer_transactional_emails', $deferred ? '__return_true' : '__return_false' );
 		$this->enable_transactional_emails();
 	}
 
@@ -281,7 +281,7 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 
 		$hooks = array();
 		foreach ( $queue->actions as $action ) {
-			if ( 'woocommerce_send_queued_transactional_email' === $action['hook'] ) {
+			if ( 'poocommerce_send_queued_transactional_email' === $action['hook'] ) {
 				$hooks[] = $action['args'][0];
 			}
 		}
@@ -304,7 +304,7 @@ class OrderCreateEmailsTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Make the next use of WC()->queue() build the queue the woocommerce_queue_class filter names.
+	 * Make the next use of WC()->queue() build the queue the poocommerce_queue_class filter names.
 	 */
 	private function reset_queue_singleton(): void {
 		$instance = new \ReflectionProperty( \WC_Queue::class, 'instance' );

@@ -1,5 +1,5 @@
 services:
 	-
-		class: Automattic\WooCommerce\Testing\Tools\phpstan\DataStoreHasCallableExtension
+		class: Automattic\PooCommerce\Testing\Tools\phpstan\DataStoreHasCallableExtension
 		tags:
 			- phpstan.typeSpecifier.methodTypeSpecifyingExtension

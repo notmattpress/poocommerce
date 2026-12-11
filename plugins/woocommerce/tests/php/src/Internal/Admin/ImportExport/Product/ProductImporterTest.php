@@ -1,14 +1,14 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Admin\ImportExport\Product;
+namespace Automattic\PooCommerce\Tests\Internal\Admin\ImportExport\Product;
 
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\ProductImportLock;
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\ImportPlaceholders;
-use Automattic\WooCommerce\Internal\Admin\ImportExport\ImportLockedException;
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\ProductImporter;
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\MappingResolver;
-use Automattic\WooCommerce\Internal\ProductFeed\Utils\MemoryManager;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\ProductImportLock;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\ImportPlaceholders;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\ImportLockedException;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\ProductImporter;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\MappingResolver;
+use Automattic\PooCommerce\Internal\ProductFeed\Utils\MemoryManager;
 use WC_Unit_Test_Case;
 use WC_Unit_Tests_Bootstrap;
 
@@ -153,7 +153,7 @@ class ProductImporterTest extends WC_Unit_Test_Case {
 	 * @testdox Should remove its lock refresh callback when a batch throws.
 	 */
 	public function test_run_removes_the_lock_refresh_callback_when_a_batch_throws(): void {
-		$hook  = 'woocommerce_product_import_before_import';
+		$hook  = 'poocommerce_product_import_before_import';
 		$count = static function () use ( $hook ): int {
 			global $wp_filter;
 			return count( $wp_filter[ $hook ]->callbacks[10] ?? array() );
@@ -322,7 +322,7 @@ class ProductImporterTest extends WC_Unit_Test_Case {
 				$this->assertTrue( $other_run->acquire( ProductImportLock::HOLDER_ADMIN ) );
 			}
 		};
-		add_action( 'woocommerce_product_import_before_import', $take_over, 5 );
+		add_action( 'poocommerce_product_import_before_import', $take_over, 5 );
 
 		try {
 			$this->sut->run(
@@ -377,7 +377,7 @@ class ProductImporterTest extends WC_Unit_Test_Case {
 				$cached = false !== wp_cache_get( 'alloptions', 'options' );
 			}
 		};
-		add_action( 'woocommerce_product_import_before_import', $check );
+		add_action( 'poocommerce_product_import_before_import', $check );
 
 		$this->sut->run(
 			$this->write_csv( "Type,SKU,Name\nsimple,IMPORT-RUNNER-OPTS-1,One\nsimple,IMPORT-RUNNER-OPTS-2,Two\n" ),
@@ -403,7 +403,7 @@ class ProductImporterTest extends WC_Unit_Test_Case {
 				$count = (int) get_term_by( 'name', 'Batch Count Category', 'product_cat' )->count;
 			}
 		};
-		add_action( 'woocommerce_product_import_before_import', $check );
+		add_action( 'poocommerce_product_import_before_import', $check );
 
 		$this->sut->run(
 			$this->write_csv( "Type,SKU,Name,Categories\nsimple,IMPORT-RUNNER-TERMS-1,One,Batch Count Category\nsimple,IMPORT-RUNNER-TERMS-2,Two,\n" ),
@@ -656,7 +656,7 @@ class ProductImporterTest extends WC_Unit_Test_Case {
 	 * @return int The lock's age in seconds, as seen while the row is being imported.
 	 */
 	private function get_lock_age_seen_by_first_row( int $lock_age ): int {
-		$hook = 'woocommerce_product_import_before_import';
+		$hook = 'poocommerce_product_import_before_import';
 		$age  = -1;
 
 		$arrange = function () use ( $lock_age ): void {

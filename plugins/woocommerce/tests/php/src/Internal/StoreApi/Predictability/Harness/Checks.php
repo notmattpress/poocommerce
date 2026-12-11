@@ -1,10 +1,10 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\CallbackMatcher;
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\CallbackMatcher;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\Model;
 
 /**
  * The checks that keep the model complete. Each returns every unknown it finds as a message that says what the model
@@ -17,7 +17,7 @@ class Checks {
 	 *
 	 * @var string
 	 */
-	const MODEL_FILE = 'plugins/woocommerce/src/Internal/StoreApi/Predictability/model-data.php';
+	const MODEL_FILE = 'plugins/poocommerce/src/Internal/StoreApi/Predictability/model-data.php';
 
 	/**
 	 * The extension registry's endpoints that cart responses run.
@@ -139,7 +139,7 @@ class Checks {
 			$first = array_filter( array_keys( $request['ran'] ), fn( $index ) => $index >= 0 );
 			if ( $first && empty( $request['loaded'][ min( $first ) ] ) ) {
 				$messages[] = sprintf(
-					"The request \"%s\" (%s) for the cart \"%s\" ran its route handler without loading the cart from storage: woocommerce_load_cart_from_session did not fire.\n  The trace would miss the hooks of the cart load. Update tests/php/src/Internal/StoreApi/Predictability/Harness/RequestHarness.php to the way WooCommerce now loads the session and the cart.",
+					"The request \"%s\" (%s) for the cart \"%s\" ran its route handler without loading the cart from storage: poocommerce_load_cart_from_session did not fire.\n  The trace would miss the hooks of the cart load. Update tests/php/src/Internal/StoreApi/Predictability/Harness/RequestHarness.php to the way PooCommerce now loads the session and the cart.",
 					$request['label'],
 					$request['route'],
 					$request['cart']
@@ -200,20 +200,20 @@ class Checks {
 	 */
 	private function reaches_operation( bool $dispatched, $body ): bool {
 		$code = is_array( $body ) ? ( $body['code'] ?? null ) : null;
-		return $dispatched && ! in_array( $code, array( 'woocommerce_rest_missing_nonce', 'woocommerce_rest_invalid_nonce' ), true );
+		return $dispatched && ! in_array( $code, array( 'poocommerce_rest_missing_nonce', 'poocommerce_rest_invalid_nonce' ), true );
 	}
 
 	/**
 	 * The static check: every hook and setting whose name the source gives, as a literal or a class constant, in a
-	 * WooCommerce function that the traced requests ran, at a call site no traced request reached, is known in every
+	 * PooCommerce function that the traced requests ran, at a call site no traced request reached, is known in every
 	 * route and kind in which the function ran. A name built at run time needs a built-name entry, matched by the
 	 * function and the name expression, whose names and families are known there; when the name has literal parts,
 	 * each must be a family that fits them. A deprecated name such a function runs in place of a hook the model knows
 	 * is listed with that hook in "deprecated_calls", and its own entry takes out at least that hook's values there.
-	 * Every pluggable function WooCommerce defines that such a function calls is known there too.
+	 * Every pluggable function PooCommerce defines that such a function calls is known there too.
 	 *
 	 * @param TraceRecorder $recorder  Recorder holding the trace.
-	 * @param array         $pluggable The pluggable functions WooCommerce defines: name => "file:line".
+	 * @param array         $pluggable The pluggable functions PooCommerce defines: name => "file:line".
 	 * @return string[]
 	 */
 	public function source( TraceRecorder $recorder, array $pluggable ): array {
@@ -345,7 +345,7 @@ class Checks {
 			if ( 'deprecated' === $group ) {
 				$replacement = current( $functions )['replacement'];
 				$messages[]  = sprintf(
-					"WooCommerce runs the deprecated name \"%s\" in place of \"%s\", a hook the model knows, in %s, and the model does not list it with that hook.\n  Add it to \"deprecated_calls\" in %s:\n    '%s' => '%s',\n  The name takes values out through its own entry in \"hooks\", which must take out at least what \"%s\"'s entry does wherever its call runs.",
+					"PooCommerce runs the deprecated name \"%s\" in place of \"%s\", a hook the model knows, in %s, and the model does not list it with that hook.\n  Add it to \"deprecated_calls\" in %s:\n    '%s' => '%s',\n  The name takes values out through its own entry in \"hooks\", which must take out at least what \"%s\"'s entry does wherever its call runs.",
 					$name,
 					$replacement,
 					implode( '; ', $seen ),
@@ -363,7 +363,7 @@ class Checks {
 					$missing = array_merge( $missing, $sighting['missing'] );
 				}
 				$messages[] = sprintf(
-					"WooCommerce runs the deprecated name \"%s\" in place of \"%s\" in %s, and the name's entry takes out less than \"%s\"'s entry there: it misses %s.\n  Give \"%s\" in \"hooks\" in %s at least those values in these routes and kinds:\n    '%s' => array( 'in' => %s ),",
+					"PooCommerce runs the deprecated name \"%s\" in place of \"%s\" in %s, and the name's entry takes out less than \"%s\"'s entry there: it misses %s.\n  Give \"%s\" in \"hooks\" in %s at least those values in these routes and kinds:\n    '%s' => array( 'in' => %s ),",
 					$name,
 					$replacement,
 					implode( '; ', $seen ),
@@ -428,8 +428,8 @@ class Checks {
 
 	/**
 	 * The callback check, on the callbacks registered now. On a known hook that can change a line value, every
-	 * WooCommerce and WordPress callback matches, by identity, a reviewed callback reviewed for every value that hook
-	 * can change. On a known hook that changes no value, every WooCommerce callback matches a reviewed callback or a
+	 * PooCommerce and WordPress callback matches, by identity, a reviewed callback reviewed for every value that hook
+	 * can change. On a known hook that changes no value, every PooCommerce callback matches a reviewed callback or a
 	 * registration entry. Callbacks the test environment defines are left out.
 	 *
 	 * @param string $seen Where the callbacks are registered, for messages, such as the request just served.
@@ -448,7 +448,7 @@ class Checks {
 			foreach ( $hook->callbacks as $priority => $callbacks ) {
 				foreach ( $callbacks as $callback ) {
 					list( $origin, $description, $definition ) = $this->describe_callback( $callback['function'] );
-					if ( 'woocommerce' !== $origin && ( 'wp' !== $origin || ! $values ) ) {
+					if ( 'poocommerce' !== $origin && ( 'wp' !== $origin || ! $values ) ) {
 						continue;
 					}
 					$unchanged = $matcher->unchanged( $hook_name, $priority, $callback['function'] );
@@ -459,7 +459,7 @@ class Checks {
 					if ( ! $values ) {
 						if ( ! $this->registered( $hook_name, (int) $priority, $callback['function'] ) ) {
 							$messages[ $hook_name . '|' . $priority . '|' . $description ] = sprintf(
-								"WooCommerce callback %s (defined at %s) on \"%s\" at priority %d matches no entry; it was registered when %s.\n  Add it to \"callbacks\" in %s:\n    array( 'hook' => '%s', 'priority' => %d, %s ),\n  The model says this hook changes no line value, so the entry only records that WooCommerce registers this callback there. If the callback can change a line value, list those values in the hook's entry under \"hooks\" instead; its callbacks then need reviewed entries.",
+								"PooCommerce callback %s (defined at %s) on \"%s\" at priority %d matches no entry; it was registered when %s.\n  Add it to \"callbacks\" in %s:\n    array( 'hook' => '%s', 'priority' => %d, %s ),\n  The model says this hook changes no line value, so the entry only records that PooCommerce registers this callback there. If the callback can change a line value, list those values in the hook's entry under \"hooks\" instead; its callbacks then need reviewed entries.",
 								$description,
 								$definition,
 								$hook_name,
@@ -474,8 +474,8 @@ class Checks {
 						continue;
 					}
 					$messages[ $hook_name . '|' . $priority . '|' . $description ] = sprintf(
-						"%s callback %s (defined at %s) on \"%s\" at priority %d %s; it was registered when %s.\n  Review it, and add it to \"callbacks\" in %s with the values it leaves unchanged:\n    array( 'hook' => '%s', 'priority' => %d, %s, 'unchanged' => %s ),\n  A method of an object is named by an \"object\" accessor where WooCommerce holds the object, such as 'WC()->cart' or 'wc_get_container()->get(Class)', and its \"method\". A closure is named by the \"closure\" accessor of the object it is bound to and the \"class\" whose method creates it. Leave out of \"unchanged\" any value the callback can change: then the hook's values are taken out on every store, as for a third-party callback.",
-						'woocommerce' === $origin ? 'WooCommerce' : 'WordPress',
+						"%s callback %s (defined at %s) on \"%s\" at priority %d %s; it was registered when %s.\n  Review it, and add it to \"callbacks\" in %s with the values it leaves unchanged:\n    array( 'hook' => '%s', 'priority' => %d, %s, 'unchanged' => %s ),\n  A method of an object is named by an \"object\" accessor where PooCommerce holds the object, such as 'WC()->cart' or 'wc_get_container()->get(Class)', and its \"method\". A closure is named by the \"closure\" accessor of the object it is bound to and the \"class\" whose method creates it. Leave out of \"unchanged\" any value the callback can change: then the hook's values are taken out on every store, as for a third-party callback.",
+						'poocommerce' === $origin ? 'PooCommerce' : 'WordPress',
 						$description,
 						$definition,
 						$hook_name,
@@ -521,7 +521,7 @@ class Checks {
 					}
 				}
 				$messages[] = sprintf(
-					"WooCommerce registers data for the \"%s\" endpoint of the Store API's extension registry under the namespace \"%s\", and the model does not list it.\n  Add it to \"registry\" \"registrations\" in %s:\n    array( 'endpoint' => '%s', 'namespace' => '%s' ),\n  Its callbacks feed only the \"extensions\" field, which no list holds.",
+					"PooCommerce registers data for the \"%s\" endpoint of the Store API's extension registry under the namespace \"%s\", and the model does not list it.\n  Add it to \"registry\" \"registrations\" in %s:\n    array( 'endpoint' => '%s', 'namespace' => '%s' ),\n  Its callbacks feed only the \"extensions\" field, which no list holds.",
 					$endpoint,
 					$namespace,
 					self::MODEL_FILE,
@@ -534,7 +534,7 @@ class Checks {
 	}
 
 	/**
-	 * The deprecated-names check: every name WooCommerce's deprecated-hook handlers run in place of a hook the model
+	 * The deprecated-names check: every name PooCommerce's deprecated-hook handlers run in place of a hook the model
 	 * knows is in the model with that hook.
 	 *
 	 * @param array $maps Handler name => array of new hook => old name or names, as the handlers hold them.
@@ -552,7 +552,7 @@ class Checks {
 						continue;
 					}
 					$messages[] = sprintf(
-						"WooCommerce's %s handler runs the deprecated name \"%s\" in place of \"%s\", a hook the model knows, and the model does not list it with that hook.\n  Add it to \"deprecated\" in %s:\n    '%s' => '%s',\n  A callback on the deprecated name then takes out what a callback on \"%s\" would.",
+						"PooCommerce's %s handler runs the deprecated name \"%s\" in place of \"%s\", a hook the model knows, and the model does not list it with that hook.\n  Add it to \"deprecated\" in %s:\n    '%s' => '%s',\n  A callback on the deprecated name then takes out what a callback on \"%s\" would.",
 						$handler,
 						$old,
 						$new,
@@ -568,7 +568,7 @@ class Checks {
 	}
 
 	/**
-	 * The product-class check: the classes WooCommerce's files declare that extend WC_Product, directly or not, are
+	 * The product-class check: the classes PooCommerce's files declare that extend WC_Product, directly or not, are
 	 * exactly the model's product classes, and each reports the type the model gives it. An abstract class is left out:
 	 * no product is an instance of it alone.
 	 *
@@ -599,7 +599,7 @@ class Checks {
 			}
 			$type       = $this->product_type( $class ) ?? '<type>';
 			$messages[] = sprintf(
-				"WooCommerce declares the product class %s (%s), and the model does not list it.\n  Add it to \"product_classes\" in %s:\n    '%s' => '%s',\n  Lines and adds of products of this class are then predicted as WooCommerce's own: check that the client formulas hold for them.",
+				"PooCommerce declares the product class %s (%s), and the model does not list it.\n  Add it to \"product_classes\" in %s:\n    '%s' => '%s',\n  Lines and adds of products of this class are then predicted as PooCommerce's own: check that the client formulas hold for them.",
 				$class,
 				$where,
 				self::MODEL_FILE,
@@ -609,7 +609,7 @@ class Checks {
 		}
 		foreach ( $this->model['product_classes'] as $class => $type ) {
 			if ( ! isset( $products[ $class ] ) ) {
-				$messages[] = sprintf( "The model lists the product class %s, which WooCommerce no longer declares.\n  Remove it from \"product_classes\" in %s.", $class, self::MODEL_FILE );
+				$messages[] = sprintf( "The model lists the product class %s, which PooCommerce no longer declares.\n  Remove it from \"product_classes\" in %s.", $class, self::MODEL_FILE );
 				continue;
 			}
 			$reported = $this->product_type( (string) $class );
@@ -641,8 +641,8 @@ class Checks {
 
 	/**
 	 * The model check: every entry names only values, kinds, routes and placeholders of the vocabulary, every pluggable
-	 * function's entry names the file WooCommerce defines it in, every reviewed callback uses one identity form, every registration entry names one callback on a hook that changes no value,
-	 * every deprecated name points to a hook in the model and every deprecated name WooCommerce fires itself also has an
+	 * function's entry names the file PooCommerce defines it in, every reviewed callback uses one identity form, every registration entry names one callback on a hook that changes no value,
+	 * every deprecated name points to a hook in the model and every deprecated name PooCommerce fires itself also has an
 	 * entry of its own, every built-name entry lists names or families the model knows, and the line rules are the two
 	 * the answer applies.
 	 *
@@ -711,7 +711,7 @@ class Checks {
 					// The answer counts the function as replaced wherever it is not defined in that file.
 					$defined = function_exists( $name ) ? (string) ( new \ReflectionFunction( $name ) )->getFileName() : '';
 					if ( ! isset( $entry['file'] ) || '' === $defined || realpath( WC_ABSPATH . $entry['file'] ) !== realpath( $defined ) ) {
-						$bad( $section, $name, sprintf( 'does not name the file of WooCommerce\'s definition%s', '' === $defined ? '' : sprintf( '; WooCommerce defines it in %s', $this->scanner->relative( $defined ) ) ) );
+						$bad( $section, $name, sprintf( 'does not name the file of PooCommerce\'s definition%s', '' === $defined ? '' : sprintf( '; PooCommerce defines it in %s', $this->scanner->relative( $defined ) ) ) );
 					}
 				}
 			}
@@ -945,7 +945,7 @@ class Checks {
 	 * Who defines a callback, how to name it, and where it is defined.
 	 *
 	 * @param mixed $callback Callback.
-	 * @return string[] Origin ("woocommerce", "wp" for WordPress, "test" or "other"), description, definition.
+	 * @return string[] Origin ("poocommerce", "wp" for WordPress, "test" or "other"), description, definition.
 	 */
 	private function describe_callback( $callback ): array {
 		$reflection = null;
@@ -971,12 +971,12 @@ class Checks {
 		}
 		$file = (string) $reflection->getFileName();
 		if ( '' === $file ) {
-			return array( 'woocommerce', $description, 'PHP' );
+			return array( 'poocommerce', $description, 'PHP' );
 		}
 		$definition = $this->scanner->relative( $file ) . ':' . $reflection->getStartLine();
 		$root       = trailingslashit( WC_ABSPATH );
 		if ( 0 === strpos( $file, $root ) ) {
-			return array( 0 === strpos( $file, $root . 'tests/' ) ? 'test' : 'woocommerce', $description, $definition );
+			return array( 0 === strpos( $file, $root . 'tests/' ) ? 'test' : 'poocommerce', $description, $definition );
 		}
 		if ( 0 === strpos( $file, ABSPATH . WPINC ) || 0 === strpos( $file, ABSPATH . 'wp-admin' ) ) {
 			return array( 'wp', $description, $definition );

@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Orders;
+namespace Automattic\PooCommerce\Tests\Internal\Orders;
 
-use Automattic\WooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Enums\OrderStatus;
 use WC_Helper_Product;
 use WC_Order;
 use WC_Order_Item_Product;
@@ -58,7 +58,7 @@ class ProductSalesTest extends WC_Unit_Test_Case {
 		$filter = static function ( $order_id ) {
 			return (string) $order_id;
 		};
-		add_filter( 'woocommerce_order_item_get_order_id', $filter );
+		add_filter( 'poocommerce_order_item_get_order_id', $filter );
 
 		try {
 			$item = new WC_Order_Item_Product( $item_id );
@@ -79,7 +79,7 @@ class ProductSalesTest extends WC_Unit_Test_Case {
 			$item->save();
 			$this->assertSame( 5, wc_get_product( $product->get_id() )->get_total_sales(), 'Moving back should record the item sales again.' );
 		} finally {
-			remove_filter( 'woocommerce_order_item_get_order_id', $filter );
+			remove_filter( 'poocommerce_order_item_get_order_id', $filter );
 		}
 	}
 
@@ -95,13 +95,13 @@ class ProductSalesTest extends WC_Unit_Test_Case {
 		$filter = static function ( $order_id ) {
 			return (string) $order_id;
 		};
-		add_filter( 'woocommerce_order_item_get_order_id', $filter );
+		add_filter( 'poocommerce_order_item_get_order_id', $filter );
 
 		try {
 			wc_delete_order_item( $item_id );
 			$this->assertSame( 0, wc_get_product( $product->get_id() )->get_total_sales(), 'Deleting an item should reverse its sales with a filtered order ID.' );
 		} finally {
-			remove_filter( 'woocommerce_order_item_get_order_id', $filter );
+			remove_filter( 'poocommerce_order_item_get_order_id', $filter );
 		}
 	}
 

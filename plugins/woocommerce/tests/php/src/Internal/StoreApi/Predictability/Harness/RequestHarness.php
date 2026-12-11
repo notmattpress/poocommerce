@@ -1,10 +1,10 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\Model;
 
 /**
  * Serves Store API requests in-process the way a real HTTP request runs them.
@@ -12,7 +12,7 @@ use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
  * Each request starts from the site's state after bootstrap: the callbacks the site registered, no cart, session or
  * customer loaded, and an empty object cache. The REST server is created again, so callbacks that plugins register
  * when REST requests start are registered again. The request then goes through the REST server's whole serving path,
- * loads the session and cart from storage, and saves them at its end, as WooCommerce does on shutdown.
+ * loads the session and cart from storage, and saves them at its end, as PooCommerce does on shutdown.
  *
  * In a PHP process of its own, the harness also defines REST_REQUEST, so code that reads the constant, such as
  * wp_is_serving_rest_request(), sees a REST request. Elsewhere it sets the constant only through Constants, because a
@@ -319,8 +319,8 @@ class RequestHarness {
 	}
 
 	/**
-	 * Captures a cookie WooCommerce sets. Hooked to woocommerce_set_cookie_enabled. Where no output was sent yet, as
-	 * in a process of its own, WooCommerce goes on to set it as in a request; elsewhere it stops there, since PHPUnit
+	 * Captures a cookie PooCommerce sets. Hooked to poocommerce_set_cookie_enabled. Where no output was sent yet, as
+	 * in a process of its own, PooCommerce goes on to set it as in a request; elsewhere it stops there, since PHPUnit
 	 * has sent output.
 	 *
 	 * @param bool   $enabled Whether to set the cookie.
@@ -337,12 +337,12 @@ class RequestHarness {
 	/**
 	 * Sets the cart cookies when an item is added, as WC_Cart_Session::maybe_set_cart_cookies() does while a real
 	 * response's headers are not sent yet. Where PHPUnit has sent output, that method returns early. Hooked to "all",
-	 * so that no callback on the hook itself stands for WooCommerce's.
+	 * so that no callback on the hook itself stands for PooCommerce's.
 	 *
 	 * @param string $hook Hook being fired.
 	 */
 	public function set_cart_cookies( $hook ): void {
-		if ( 'woocommerce_add_to_cart' !== $hook || ! headers_sent() || ! WC()->cart instanceof \WC_Cart || WC()->cart->is_empty() || ! \WC_Cart_Session::are_updates_enabled_for_cart( WC()->cart ) ) {
+		if ( 'poocommerce_add_to_cart' !== $hook || ! headers_sent() || ! WC()->cart instanceof \WC_Cart || WC()->cart->is_empty() || ! \WC_Cart_Session::are_updates_enabled_for_cart( WC()->cart ) ) {
 			return;
 		}
 		$method = new \ReflectionMethod( \WC_Cart_Session::class, 'set_cart_cookies' );
@@ -382,11 +382,11 @@ class RequestHarness {
 		wp_load_alloptions();
 
 		$this->cookies = array();
-		add_filter( 'woocommerce_set_cookie_enabled', array( $this, 'capture_cookie' ), 10, 4 );
+		add_filter( 'poocommerce_set_cookie_enabled', array( $this, 'capture_cookie' ), 10, 4 );
 	}
 
 	/**
-	 * Ends the request as WooCommerce does on shutdown: it saves the customer and the session, and sets the cart
+	 * Ends the request as PooCommerce does on shutdown: it saves the customer and the session, and sets the cart
 	 * cookies.
 	 */
 	private function finish_request(): void {
@@ -564,7 +564,7 @@ class RequestHarness {
 
 	/**
 	 * Removes the callbacks the test environment registered on hooks the model knows, such as WC_Unit_Test_Case's mock
-	 * session handler, so requests run with WordPress's and WooCommerce's callbacks alone.
+	 * session handler, so requests run with WordPress's and PooCommerce's callbacks alone.
 	 */
 	private function remove_test_callbacks(): void {
 		global $wp_filter;
@@ -617,16 +617,16 @@ class RequestHarness {
 	}
 
 	/**
-	 * Makes wc_get_container() return the services WooCommerce hooked while it loaded, as it does in production.
+	 * Makes wc_get_container() return the services PooCommerce hooked while it loaded, as it does in production.
 	 *
-	 * The test bootstrap replaces WooCommerce's container with a TestingContainer after WooCommerce has loaded, so the
+	 * The test bootstrap replaces PooCommerce's container with a TestingContainer after PooCommerce has loaded, so the
 	 * container would otherwise create new instances of the services whose callbacks are hooked. For each class under
-	 * WooCommerce's namespace that has exactly one hooked object, that object is set as the container's instance.
+	 * PooCommerce's namespace that has exactly one hooked object, that object is set as the container's instance.
 	 */
 	private function restore_container_instances(): void {
 		global $wp_filter;
 		$container = $GLOBALS['wc_container'] ?? null;
-		if ( ! $container instanceof \Automattic\WooCommerce\Testing\Tools\TestingContainer ) {
+		if ( ! $container instanceof \Automattic\PooCommerce\Testing\Tools\TestingContainer ) {
 			return;
 		}
 		$objects = array();
@@ -649,7 +649,7 @@ class RequestHarness {
 		} )->call( $container );
 		$this->replaced = array();
 		foreach ( $objects as $class => $instances ) {
-			if ( 0 !== strpos( $class, 'Automattic\\WooCommerce\\' ) || 0 === strpos( $class, 'Automattic\\WooCommerce\\Blocks\\' ) || 0 === strpos( $class, 'Automattic\\WooCommerce\\StoreApi\\' ) ) {
+			if ( 0 !== strpos( $class, 'Automattic\\PooCommerce\\' ) || 0 === strpos( $class, 'Automattic\\PooCommerce\\Blocks\\' ) || 0 === strpos( $class, 'Automattic\\PooCommerce\\StoreApi\\' ) ) {
 				continue;
 			}
 			if ( count( $instances ) > 1 && isset( $resolved[ $class ] ) && in_array( $resolved[ $class ], $instances, true ) ) {

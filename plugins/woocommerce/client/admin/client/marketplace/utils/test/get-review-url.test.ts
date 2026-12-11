@@ -15,7 +15,7 @@ jest.mock( '~/utils/admin-settings', () => ( {
 
 jest.mock( '@wordpress/api-fetch', () =>
 	jest.fn( () =>
-		Promise.resolve( { url: 'https://woocommerce.com/products/test/' } )
+		Promise.resolve( { url: 'https://poocommerce.com/products/test/' } )
 	)
 );
 
@@ -25,7 +25,7 @@ describe( 'getReviewUrl', () => {
 			product_key: 'test-key',
 		} as Subscription );
 
-		expect( url ).toBe( 'https://woocommerce.com/products/test/' );
+		expect( url ).toBe( 'https://poocommerce.com/products/test/' );
 		expect( apiFetch ).toHaveBeenCalledWith(
 			expect.objectContaining( {
 				path: '/wc/v3/marketplace/subscriptions/review-url',

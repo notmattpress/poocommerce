@@ -153,7 +153,7 @@ const SummaryStep: React.FC< StepComponentProps > = ( {
 			failedRows?.every( ( row ) => row.code === 'order_not_found' )
 		);
 
-	let heading: string = __( 'Import complete', 'woocommerce' );
+	let heading: string = __( 'Import complete', 'poocommerce' );
 	let footerButtons: React.ReactNode;
 	if ( failed === 0 ) {
 		footerButtons = (
@@ -162,47 +162,47 @@ const SummaryStep: React.FC< StepComponentProps > = ( {
 					variant="secondary"
 					onClick={ () => dispatch( { type: 'RESET' } ) }
 				>
-					{ __( 'Import another file', 'woocommerce' ) }
+					{ __( 'Import another file', 'poocommerce' ) }
 				</Button>
 				<Button variant="primary" onClick={ onClose }>
-					{ __( 'Done', 'woocommerce' ) }
+					{ __( 'Done', 'poocommerce' ) }
 				</Button>
 			</>
 		);
 	} else if ( imported > 0 ) {
-		heading = __( 'Import finished with errors', 'woocommerce' );
+		heading = __( 'Import finished with errors', 'poocommerce' );
 		footerButtons = (
 			<>
 				<Button
 					variant="secondary"
 					onClick={ () => dispatch( { type: 'RESET' } ) }
 				>
-					{ __( 'Import another file', 'woocommerce' ) }
+					{ __( 'Import another file', 'poocommerce' ) }
 				</Button>
 				<Button
 					variant="primary"
 					onClick={ onDownloadFailedRows }
 					disabled={ ! canDownloadFailedRows }
 				>
-					{ __( 'Download failed rows', 'woocommerce' ) }
+					{ __( 'Download failed rows', 'poocommerce' ) }
 				</Button>
 			</>
 		);
 	} else {
-		heading = __( 'Nothing was imported', 'woocommerce' );
+		heading = __( 'Nothing was imported', 'poocommerce' );
 		// Nothing imported is usually a mapping mistake rather than bad
 		// data, so going back to mapping is the most useful action.
 		footerButtons = (
 			<>
 				<Button variant="tertiary" onClick={ onClose }>
-					{ __( 'Done', 'woocommerce' ) }
+					{ __( 'Done', 'poocommerce' ) }
 				</Button>
 				<Button
 					variant="secondary"
 					onClick={ onDownloadFailedRows }
 					disabled={ ! canDownloadFailedRows }
 				>
-					{ __( 'Download failed rows', 'woocommerce' ) }
+					{ __( 'Download failed rows', 'poocommerce' ) }
 				</Button>
 				<Button
 					variant="primary"
@@ -212,20 +212,20 @@ const SummaryStep: React.FC< StepComponentProps > = ( {
 					// Keeps focus on the button while the file is staged again.
 					accessibleWhenDisabled
 				>
-					{ __( 'Back to mapping', 'woocommerce' ) }
+					{ __( 'Back to mapping', 'poocommerce' ) }
 				</Button>
 			</>
 		);
 	}
 
 	return (
-		<div className="woocommerce-fulfillment-importer-step woocommerce-fulfillment-importer-step--summary">
-			<Card.Root className="woocommerce-fulfillment-importer-step__card">
+		<div className="poocommerce-fulfillment-importer-step poocommerce-fulfillment-importer-step--summary">
+			<Card.Root className="poocommerce-fulfillment-importer-step__card">
 				<Card.Content>
 					<Stack
 						direction="column"
 						gap="lg"
-						className="woocommerce-fulfillment-importer-step__card-body"
+						className="poocommerce-fulfillment-importer-step__card-body"
 					>
 						<Text
 							variant="heading-md"
@@ -253,11 +253,11 @@ const SummaryStep: React.FC< StepComponentProps > = ( {
 								{ allOrderNotFound
 									? __(
 											'No matching order was found for the failed rows. A column may be mapped to the wrong field.',
-											'woocommerce'
+											'poocommerce'
 										)
 									: __(
 											'Check the messages below, then fix the file or the mapping and try again.',
-											'woocommerce'
+											'poocommerce'
 										) }
 							</Notice>
 						) : null }

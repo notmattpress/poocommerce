@@ -1,17 +1,17 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability;
 
-use Automattic\WooCommerce\Enums\ProductStatus;
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\PredictableValues;
-use Automattic\WooCommerce\StoreApi\Schemas\ExtendSchema;
-use Automattic\WooCommerce\StoreApi\Schemas\V1\CartItemSchema;
-use Automattic\WooCommerce\StoreApi\StoreApi;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\CustomProduct;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\RequestHarness;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\TracedCarts;
+use Automattic\PooCommerce\Enums\ProductStatus;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\Model;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\PredictableValues;
+use Automattic\PooCommerce\StoreApi\Schemas\ExtendSchema;
+use Automattic\PooCommerce\StoreApi\Schemas\V1\CartItemSchema;
+use Automattic\PooCommerce\StoreApi\StoreApi;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\CustomProduct;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\RequestHarness;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\TracedCarts;
 
 /**
  * The answer: which line values of a Store API cart response a client could compute exactly after each kind of change.
@@ -58,9 +58,9 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox With WordPress and WooCommerce alone, the answer lists exactly the values the client formulas compute, for every line and every WooCommerce product type.
+	 * @testdox With WordPress and PooCommerce alone, the answer lists exactly the values the client formulas compute, for every line and every PooCommerce product type.
 	 */
-	public function test_lists_the_formula_values_on_a_store_with_woocommerce_alone(): void {
+	public function test_lists_the_formula_values_on_a_store_with_poocommerce_alone(): void {
 		$store = new TracedCarts();
 		$store->create_store();
 		$this->add( $store->products['simple']->get_id(), 2 );
@@ -90,26 +90,26 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 			return $value;
 		};
 		return array(
-			'a count filter that returns its input'        => array( 'woocommerce_cart_contents_count', $unchanged, array( 'items_count' ), self::ALL_KINDS ),
-			'an action that records adds'                  => array( 'woocommerce_add_to_cart', $unchanged, $all, array( 'add_new' ) ),
-			'an action on quantity updates'                => array( 'woocommerce_after_cart_item_quantity_update', $unchanged, $all, array( 'add_existing', 'update' ) ),
-			'an action on removals'                        => array( 'woocommerce_cart_item_removed', $unchanged, $all, array( 'remove' ) ),
-			'a filter of the added quantity'               => array( 'woocommerce_add_to_cart_quantity', $unchanged, $quantity, self::ADD_KINDS ),
-			'a validation of adds, as one-product-cart snippets use' => array( 'woocommerce_add_to_cart_validation', $unchanged, $all, self::ADD_KINDS ),
-			'a Store API add validation'                   => array( 'woocommerce_store_api_validate_add_to_cart', $unchanged, $all, self::ADD_KINDS ),
+			'a count filter that returns its input'        => array( 'poocommerce_cart_contents_count', $unchanged, array( 'items_count' ), self::ALL_KINDS ),
+			'an action that records adds'                  => array( 'poocommerce_add_to_cart', $unchanged, $all, array( 'add_new' ) ),
+			'an action on quantity updates'                => array( 'poocommerce_after_cart_item_quantity_update', $unchanged, $all, array( 'add_existing', 'update' ) ),
+			'an action on removals'                        => array( 'poocommerce_cart_item_removed', $unchanged, $all, array( 'remove' ) ),
+			'a filter of the added quantity'               => array( 'poocommerce_add_to_cart_quantity', $unchanged, $quantity, self::ADD_KINDS ),
+			'a validation of adds, as one-product-cart snippets use' => array( 'poocommerce_add_to_cart_validation', $unchanged, $all, self::ADD_KINDS ),
+			'a Store API add validation'                   => array( 'poocommerce_store_api_validate_add_to_cart', $unchanged, $all, self::ADD_KINDS ),
 			'the same validation on its misspelled deprecated name' => array( 'wooocommerce_store_api_validate_add_to_cart', $unchanged, $all, self::ADD_KINDS ),
-			'the deprecated action WooCommerce fires when a quantity goes to 0' => array( 'woocommerce_before_cart_item_quantity_zero', $unchanged, $all, array( 'add_existing', 'update' ) ),
+			'the deprecated action PooCommerce fires when a quantity goes to 0' => array( 'poocommerce_before_cart_item_quantity_zero', $unchanged, $all, array( 'add_existing', 'update' ) ),
 			'a callback on every hook, as debugging tools add' => array( 'all', $unchanged, $all, self::ALL_KINDS ),
-			'a filter of whether a variation is visible'   => array( 'woocommerce_variation_is_visible', $unchanged, array( 'items', 'items_count' ), self::ALL_KINDS ),
-			'an action before totals are calculated'       => array( 'woocommerce_before_calculate_totals', $unchanged, $all, self::ALL_KINDS ),
-			'a filter of the parent line'                  => array( 'woocommerce_store_api_cart_item_parent_item_key', $unchanged, array( 'items.*.parent_item_key' ), self::ALL_KINDS ),
-			'a price filter, as currency plugins add'      => array( 'woocommerce_product_get_price', $unchanged, array( 'items', 'items_count' ), self::ALL_KINDS ),
-			'a filter on the deprecated stock name'        => array( 'woocommerce_get_stock_quantity', $unchanged, $quantity, self::ALL_KINDS ),
-			'a filter of the manage-stock setting'         => array( 'option_woocommerce_manage_stock', $unchanged, $quantity, self::ALL_KINDS ),
+			'a filter of whether a variation is visible'   => array( 'poocommerce_variation_is_visible', $unchanged, array( 'items', 'items_count' ), self::ALL_KINDS ),
+			'an action before totals are calculated'       => array( 'poocommerce_before_calculate_totals', $unchanged, $all, self::ALL_KINDS ),
+			'a filter of the parent line'                  => array( 'poocommerce_store_api_cart_item_parent_item_key', $unchanged, array( 'items.*.parent_item_key' ), self::ALL_KINDS ),
+			'a price filter, as currency plugins add'      => array( 'poocommerce_product_get_price', $unchanged, array( 'items', 'items_count' ), self::ALL_KINDS ),
+			'a filter on the deprecated stock name'        => array( 'poocommerce_get_stock_quantity', $unchanged, $quantity, self::ALL_KINDS ),
+			'a filter of the manage-stock setting'         => array( 'option_poocommerce_manage_stock', $unchanged, $quantity, self::ALL_KINDS ),
 			'a filter of every setting read'               => array( 'pre_option', $unchanged, array( 'items', 'items.*.quantity', 'items_count' ), self::ALL_KINDS ),
 			'a response filter that acts on other routes'  => array( 'rest_post_dispatch', $unchanged, $all, self::ALL_KINDS ),
 			'a filter of which source of the posted parameters a route reads first' => array( 'rest_request_parameter_order', $unchanged, $all, self::ALL_KINDS ),
-			'floatval in place of intval on stock amounts' => array( 'woocommerce_stock_amount', 'floatval', $quantity, self::ALL_KINDS ),
+			'floatval in place of intval on stock amounts' => array( 'poocommerce_stock_amount', 'floatval', $quantity, self::ALL_KINDS ),
 			'a capability filter, as membership plugins add' => array( 'map_meta_cap', $unchanged, array(), self::ALL_KINDS ),
 		);
 	}
@@ -125,13 +125,13 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_a_third_party_callback_takes_out_the_values_of_its_hook( string $hook, $callback, array $values, array $kinds ): void {
 		if ( isset( ( new Model() )->get()['deprecated'][ $hook ] ) ) {
-			// In REST requests WooCommerce logs a deprecated hook instead of raising a notice; keep it out of the output.
+			// In REST requests PooCommerce logs a deprecated hook instead of raising a notice; keep it out of the output.
 			$error_log = ini_set( 'error_log', '/dev/null' ); // phpcs:ignore WordPress.PHP.IniSet.Risky -- Restored below.
 		}
-		if ( 'woocommerce_stock_amount' === $hook ) {
+		if ( 'poocommerce_stock_amount' === $hook ) {
 			$this->harness->add_site_code(
 				function () {
-					remove_filter( 'woocommerce_stock_amount', 'intval' );
+					remove_filter( 'poocommerce_stock_amount', 'intval' );
 				}
 			);
 		}
@@ -160,7 +160,7 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	 * @testdox A deprecated name with no callback takes nothing out of the answer.
 	 */
 	public function test_a_deprecated_name_without_callbacks_takes_nothing_out(): void {
-		$this->assertFalse( has_filter( 'woocommerce_get_stock_quantity' ) );
+		$this->assertFalse( has_filter( 'poocommerce_get_stock_quantity' ) );
 
 		$this->assertSame( $this->formula_values(), $this->simple_product_lists( $this->answer() ) );
 	}
@@ -175,7 +175,7 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 					'rest_api_init',
 					function () {
 						add_filter(
-							'woocommerce_cart_contents_count',
+							'poocommerce_cart_contents_count',
 							function ( $count ) {
 								return $count;
 							}
@@ -215,7 +215,7 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 		$this->harness->add_site_code(
 			function () {
 				$other_session = ( new \ReflectionClass( \WC_Cart_Session::class ) )->newInstanceWithoutConstructor();
-				add_action( 'woocommerce_add_to_cart', array( $other_session, 'persistent_cart_update' ) );
+				add_action( 'poocommerce_add_to_cart', array( $other_session, 'persistent_cart_update' ) );
 			}
 		);
 
@@ -247,13 +247,13 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 		);
 		$model   = new class() extends Model {
 			/**
-			 * The model, with WooCommerce's definition of wc_tax_enabled in another file, as on a site that defines its own.
+			 * The model, with PooCommerce's definition of wc_tax_enabled in another file, as on a site that defines its own.
 			 *
 			 * @return array
 			 */
 			public function get(): array {
 				$model                                        = parent::get();
-				$model['pluggable']['wc_tax_enabled']['file'] = 'woocommerce.php';
+				$model['pluggable']['wc_tax_enabled']['file'] = 'poocommerce.php';
 				return $model;
 			}
 		};
@@ -274,7 +274,7 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox An add of a product type whose class is not WooCommerce's own lists nothing, while adds of WooCommerce's types keep their values.
+	 * @testdox An add of a product type whose class is not PooCommerce's own lists nothing, while adds of PooCommerce's types keep their values.
 	 */
 	public function test_adds_of_other_product_classes_list_nothing(): void {
 		CustomProduct::register();
@@ -287,7 +287,7 @@ class PredictableValuesTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox A line of a class that extends a WooCommerce class takes items and quantities out of every change except its own removal.
+	 * @testdox A line of a class that extends a PooCommerce class takes items and quantities out of every change except its own removal.
 	 */
 	public function test_a_line_of_another_class_lists_only_its_own_removal(): void {
 		CustomProduct::register();

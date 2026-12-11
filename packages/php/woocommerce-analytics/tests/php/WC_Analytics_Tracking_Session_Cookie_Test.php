@@ -2,7 +2,7 @@
 /**
  * Tests for the session cookie a server-side event writes when the request had none.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -38,7 +38,7 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 		$_SERVER['HTTPS']                      = 'on';
 		$_SERVER['HTTP_SEC_FETCH_SITE']        = 'same-origin';
 		$_COOKIE['tk_ai']                      = self::VISITOR;
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 	}
 
 	/**
@@ -67,7 +67,7 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 	 * @param array $data Cookie data, as the client writes it.
 	 */
 	private function set_session_cookie( array $data ): void {
-		$_COOKIE['woocommerceanalytics_session'] = wp_slash( wp_json_encode( $data ) );
+		$_COOKIE['poocommerceanalytics_session'] = wp_slash( wp_json_encode( $data ) );
 	}
 
 	/**
@@ -167,7 +167,7 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 	 */
 	private function filter_session_id( string $session_id ): void {
 		add_filter(
-			'jetpack_woocommerce_analytics_event_props',
+			'jetpack_poocommerce_analytics_event_props',
 			static function ( $props ) use ( $session_id ) {
 				$props['session_id'] = $session_id;
 				return $props;
@@ -185,7 +185,7 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 		$this->assertMatchesRegularExpression( self::UUID_V4, (string) $purchase );
 		$this->assertCount( 1, $this->sent_cookies() );
 		$cookie = $this->sent_cookies()[0];
-		$this->assertSame( 'woocommerceanalytics_session', $cookie['name'] );
+		$this->assertSame( 'poocommerceanalytics_session', $cookie['name'] );
 		// The client reads it with decodeURIComponent() and JSON.parse().
 		$this->assertSame( array( 'session_id' => $purchase ), json_decode( rawurldecode( $cookie['value'] ), true ) );
 		$this->assertSame( '/', $cookie['options']['path'] );
@@ -209,7 +209,7 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 	public function test_clickhouse_filter_is_read_once_per_event(): void {
 		$reads = 0;
 		add_filter(
-			'woocommerce_analytics_clickhouse_enabled',
+			'poocommerce_analytics_clickhouse_enabled',
 			static function ( $enabled ) use ( &$reads ) {
 				++$reads;
 				return $enabled;
@@ -409,9 +409,9 @@ class WC_Analytics_Tracking_Session_Cookie_Test extends BaseTestCase {
 	 * Without store-wide ClickHouse the client tracks no sessions, so a per-event opt-in writes no cookie.
 	 */
 	public function test_per_event_clickhouse_opt_in_keeps_the_daily_fallback(): void {
-		remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+		remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 		add_filter(
-			'jetpack_woocommerce_analytics_event_props',
+			'jetpack_poocommerce_analytics_event_props',
 			static function ( $props ) {
 				$props['ch'] = 1;
 				return $props;

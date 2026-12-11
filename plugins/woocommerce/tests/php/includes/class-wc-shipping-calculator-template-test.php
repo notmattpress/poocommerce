@@ -4,7 +4,7 @@ declare( strict_types = 1 );
 /**
  * Tests for the shipping calculator template.
  *
- * @package WooCommerce\Tests\Templates
+ * @package PooCommerce\Tests\Templates
  */
 
 /**
@@ -72,9 +72,9 @@ class WC_Shipping_Calculator_Template_Test extends WC_Unit_Test_Case {
 		$this->set_shipping_countries( $countries );
 		WC()->customer->set_shipping_country( 'US' );
 		add_action(
-			'woocommerce_before_shipping_calculator',
+			'poocommerce_before_shipping_calculator',
 			static function () {
-				add_filter( 'woocommerce_shipping_calculator_enable_country', '__return_false' );
+				add_filter( 'poocommerce_shipping_calculator_enable_country', '__return_false' );
 			}
 		);
 
@@ -101,8 +101,8 @@ class WC_Shipping_Calculator_Template_Test extends WC_Unit_Test_Case {
 	 * @param string[] $countries Country codes.
 	 */
 	private function set_shipping_countries( array $countries ): void {
-		update_option( 'woocommerce_allowed_countries', 'specific' );
-		update_option( 'woocommerce_specific_allowed_countries', $countries );
-		update_option( 'woocommerce_ship_to_countries', '' );
+		update_option( 'poocommerce_allowed_countries', 'specific' );
+		update_option( 'poocommerce_specific_allowed_countries', $countries );
+		update_option( 'poocommerce_ship_to_countries', '' );
 	}
 }

@@ -1,10 +1,10 @@
 <?php
 
-namespace Automattic\WooCommerce\Blocks\BlockTypes\OrderConfirmation;
+namespace Automattic\PooCommerce\Blocks\BlockTypes\OrderConfirmation;
 
-use Automattic\WooCommerce\Blocks\BlockTypes\AbstractBlock;
-use Automattic\WooCommerce\Blocks\Utils\StyleAttributesUtils;
-use Automattic\WooCommerce\Internal\Orders\OrderReceivedAccess;
+use Automattic\PooCommerce\Blocks\BlockTypes\AbstractBlock;
+use Automattic\PooCommerce\Blocks\Utils\StyleAttributesUtils;
+use Automattic\PooCommerce\Internal\Orders\OrderReceivedAccess;
 
 /**
  * AbstractOrderConfirmationBlock class.
@@ -19,7 +19,7 @@ abstract class AbstractOrderConfirmationBlock extends AbstractBlock {
 	 */
 	protected function get_hook_content( $hook, $args ) {
 		ob_start();
-		// phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment
+		// phpcs:ignore PooCommerce.Commenting.CommentHooks.MissingHookComment
 		do_action_ref_array( $hook, $args );
 		return ob_get_clean();
 	}
@@ -115,7 +115,7 @@ abstract class AbstractOrderConfirmationBlock extends AbstractBlock {
 	 * @return boolean
 	 */
 	protected function allow_guest_checkout() {
-		return 'yes' === get_option( 'woocommerce_enable_guest_checkout' );
+		return 'yes' === get_option( 'poocommerce_enable_guest_checkout' );
 	}
 
 	/**

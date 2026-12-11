@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes\OrderConfirmation;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes\OrderConfirmation;
 
-use Automattic\WooCommerce\Blocks\BlockTypes\OrderConfirmation\AbstractOrderConfirmationBlock;
+use Automattic\PooCommerce\Blocks\BlockTypes\OrderConfirmation\AbstractOrderConfirmationBlock;
 use WC_Order;
 use WC_Unit_Test_Case;
 
@@ -74,13 +74,13 @@ final class AbstractOrderConfirmationBlockTest extends WC_Unit_Test_Case {
 		$_POST['_wpnonce'] = wp_create_nonce( 'wc_verify_email' );
 		$_POST['email']    = strtoupper( $order->get_billing_email() );
 
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
 		$with_guest_checkout = $this->sut->get_view_order_permissions_proxy( $order );
-		update_option( 'woocommerce_enable_guest_checkout', 'no' );
+		update_option( 'poocommerce_enable_guest_checkout', 'no' );
 		$without_guest_checkout = $this->sut->get_view_order_permissions_proxy( $order );
 
 		unset( $_GET['key'], $_POST['_wpnonce'], $_POST['email'] );
-		delete_option( 'woocommerce_enable_guest_checkout' );
+		delete_option( 'poocommerce_enable_guest_checkout' );
 
 		$this->assertSame( 'full', $with_guest_checkout );
 		$this->assertFalse( $without_guest_checkout );
@@ -133,12 +133,12 @@ final class AbstractOrderConfirmationBlockTest extends WC_Unit_Test_Case {
 		$_GET['key']       = $order->get_order_key();
 		$_POST['_wpnonce'] = wp_create_nonce( 'wc_verify_email' );
 		$_POST['email']    = $order->get_billing_email();
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
 
 		$permission = $sut->get_view_order_permissions_proxy( $order );
 
 		unset( $_GET['key'], $_POST['_wpnonce'], $_POST['email'] );
-		delete_option( 'woocommerce_enable_guest_checkout' );
+		delete_option( 'poocommerce_enable_guest_checkout' );
 
 		$this->assertFalse( $permission );
 	}

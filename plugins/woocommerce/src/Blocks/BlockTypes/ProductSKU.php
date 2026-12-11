@@ -1,8 +1,8 @@
 <?php
-namespace Automattic\WooCommerce\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Blocks\BlockTypes;
 
-use Automattic\WooCommerce\Blocks\Utils\StyleAttributesUtils;
-use Automattic\WooCommerce\Enums\ProductType;
+use Automattic\PooCommerce\Blocks\Utils\StyleAttributesUtils;
+use Automattic\PooCommerce\Enums\ProductType;
 use WP_Block;
 
 /**
@@ -75,23 +75,23 @@ class ProductSKU extends AbstractBlock {
 
 		$styles_and_classes     = StyleAttributesUtils::get_classes_and_styles_by_attributes( $attributes );
 		$interactive_attributes = '';
-		$fallback_text          = $show_when_undefined ? __( 'N/A', 'woocommerce' ) : '';
+		$fallback_text          = $show_when_undefined ? __( 'N/A', 'poocommerce' ) : '';
 		$sku_text               = '' === $product_sku ? $fallback_text : $product_sku;
 		if ( $is_interactive ) {
 			if ( ! $show_when_undefined ) {
 				$styles_and_classes['classes'] .= ' wc-block-components-product-sku--hide-when-unavailable';
 			}
 
-			wp_enqueue_script_module( 'woocommerce/product-sku' );
+			wp_enqueue_script_module( 'poocommerce/product-sku' );
 			wp_interactivity_state(
-				'woocommerce/product-sku',
+				'poocommerce/product-sku',
 				array(
 					'skuText' => static function () {
 						return wp_interactivity_get_context()['initialSkuText'] ?? '';
 					},
 				)
 			);
-			$interactive_attributes = 'data-wp-interactive="woocommerce/product-sku" data-wp-text="state.skuText" ' . wp_interactivity_data_wp_context(
+			$interactive_attributes = 'data-wp-interactive="poocommerce/product-sku" data-wp-text="state.skuText" ' . wp_interactivity_data_wp_context(
 				array(
 					'initialSkuText' => $sku_text,
 					'fallbackText'   => $fallback_text,
@@ -99,7 +99,7 @@ class ProductSKU extends AbstractBlock {
 			);
 		}
 
-		$prefix = isset( $attributes['prefix'] ) ? wp_kses_post( ( $attributes['prefix'] ) ) : __( 'SKU: ', 'woocommerce' );
+		$prefix = isset( $attributes['prefix'] ) ? wp_kses_post( ( $attributes['prefix'] ) ) : __( 'SKU: ', 'poocommerce' );
 		if ( ! empty( $prefix ) ) {
 			$prefix = sprintf( '<span class="wp-block-post-terms__prefix">%s</span>', $prefix );
 		}
@@ -110,7 +110,7 @@ class ProductSKU extends AbstractBlock {
 		}
 
 		return sprintf(
-			'<div class="wc-block-components-product-sku wc-block-grid__product-sku wp-block-woocommerce-product-sku product_meta wp-block-post-terms %1$s" style="%2$s">
+			'<div class="wc-block-components-product-sku wc-block-grid__product-sku wp-block-poocommerce-product-sku product_meta wp-block-post-terms %1$s" style="%2$s">
 				%3$s
 				<span class="sku" %4$s>%5$s</span>
 				%6$s

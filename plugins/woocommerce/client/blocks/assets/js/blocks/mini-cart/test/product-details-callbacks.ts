@@ -35,7 +35,7 @@ jest.mock(
 	() => ( {
 		store: mockStore,
 		getContext: jest.fn( ( namespace?: string ) =>
-			namespace === 'woocommerce' ? mockWooContext : mockContext
+			namespace === 'poocommerce' ? mockWooContext : mockContext
 		),
 		getConfig: jest.fn( () => ( {} ) ),
 		getElement: jest.fn( () => ( { ref: mockRef } ) ),
@@ -46,25 +46,25 @@ jest.mock(
 	{ virtual: true }
 );
 
-jest.mock( '@woocommerce/stores/woocommerce', () => ( {} ) );
-jest.mock( '@woocommerce/stores/store-notices', () => ( {} ) );
-jest.mock( '@woocommerce/price-format/utils/currency', () => ( {
+jest.mock( '@poocommerce/stores/poocommerce', () => ( {} ) );
+jest.mock( '@poocommerce/stores/store-notices', () => ( {} ) );
+jest.mock( '@poocommerce/price-format/utils/currency', () => ( {
 	formatPriceWithCurrency: jest.fn(),
 	normalizeCurrencyResponse: jest.fn(),
 } ) );
-jest.mock( '../../../base/stores/woocommerce/cart/legacy-events', () => ( {
+jest.mock( '../../../base/stores/poocommerce/cart/legacy-events', () => ( {
 	translateJQueryEventToNative: jest.fn(),
 } ) );
 
 const callbacks = () =>
-	mockStores[ 'woocommerce/mini-cart-products-table-block' ].callbacks;
+	mockStores[ 'poocommerce/mini-cart-products-table-block' ].callbacks;
 
 describe( 'Mini-Cart product details callbacks', () => {
 	beforeEach( () => {
 		jest.clearAllMocks();
 		mockCartItems = [];
 		mockStores = {
-			woocommerce: {
+			poocommerce: {
 				state: {
 					cart: { items: mockCartItems, totals: {} },
 					findItemInCart: ( { id }: { id: number } ) =>
@@ -144,7 +144,7 @@ describe( 'Mini-Cart product details callbacks', () => {
 		};
 
 		const { cartItemDataAttr } = mockStores[
-			'woocommerce/mini-cart-products-table-block'
+			'poocommerce/mini-cart-products-table-block'
 		].state as { cartItemDataAttr: { name: string; value: string } };
 
 		expect( cartItemDataAttr ).toMatchObject( {

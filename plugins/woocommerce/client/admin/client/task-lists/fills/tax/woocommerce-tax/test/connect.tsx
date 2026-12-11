@@ -16,7 +16,7 @@ jest.mock( '~/dashboard/components/connect', () => ( {
 } ) );
 
 describe( 'Connect', () => {
-	it( 'asks WordPress.com for the WooCommerce Tax connection flow', () => {
+	it( 'asks WordPress.com for the PooCommerce Tax connection flow', () => {
 		render(
 			<Connect
 				{ ...( {
@@ -27,7 +27,7 @@ describe( 'Connect', () => {
 		);
 
 		expect( ( ConnectForm as jest.Mock ).mock.calls[ 0 ][ 0 ].from ).toBe(
-			'woocommerce-services'
+			'poocommerce-services'
 		);
 	} );
 } );

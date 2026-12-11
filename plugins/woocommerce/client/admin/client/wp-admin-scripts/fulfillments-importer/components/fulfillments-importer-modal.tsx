@@ -95,7 +95,7 @@ const FulfillmentsImporterModal: React.FC< Props > = ( { onClose } ) => {
 		shownStepRef.current = state.step;
 		bodyRef.current
 			?.querySelector< HTMLElement >(
-				'.woocommerce-fulfillment-importer-step h2'
+				'.poocommerce-fulfillment-importer-step h2'
 			)
 			?.focus();
 	}, [ state.step ] );
@@ -104,9 +104,9 @@ const FulfillmentsImporterModal: React.FC< Props > = ( { onClose } ) => {
 
 	return (
 		<Modal
-			className="woocommerce-fulfillment-importer-modal"
-			overlayClassName="woocommerce-fulfillment-importer-overlay"
-			title={ __( 'Import fulfillments', 'woocommerce' ) }
+			className="poocommerce-fulfillment-importer-modal"
+			overlayClassName="poocommerce-fulfillment-importer-overlay"
+			title={ __( 'Import fulfillments', 'poocommerce' ) }
 			onRequestClose={ handleRequestClose }
 			// The window fills its overlay, so there is no outside to click.
 			shouldCloseOnClickOutside={ false }

@@ -9,7 +9,7 @@ import {
 	act,
 } from '@testing-library/react';
 import { useSelect, useDispatch, useRegistry } from '@wordpress/data';
-import { recordEvent } from '@woocommerce/tracks';
+import { recordEvent } from '@poocommerce/tracks';
 
 /**
  * Internal dependencies
@@ -28,15 +28,15 @@ import { RegisteredChannel, RecommendedPlugin } from '~/marketing/types';
 
 jest.mock( '~/marketing/data', () => ( {} ) );
 jest.mock( '~/marketing/data-multichannel', () => ( {} ) );
-jest.mock( '@woocommerce/tracks', () => ( { recordEvent: jest.fn() } ) );
+jest.mock( '@poocommerce/tracks', () => ( { recordEvent: jest.fn() } ) );
 jest.mock( '@wordpress/data', () => ( {
 	...jest.requireActual( '@wordpress/data' ),
 	useSelect: jest.fn(),
 	useDispatch: jest.fn(),
 	useRegistry: jest.fn(),
 } ) );
-jest.mock( '@woocommerce/data', () => ( {
-	...jest.requireActual( '@woocommerce/data' ),
+jest.mock( '@poocommerce/data', () => ( {
+	...jest.requireActual( '@poocommerce/data' ),
 	useUser: () => ( { currentUserCan: () => true } ),
 } ) );
 jest.mock( '~/utils/admin-settings', () => ( {
@@ -83,7 +83,7 @@ const recommendation: RecommendedPlugin = {
 	section: 'cross-channels',
 	title: 'Example cross-channel tool',
 	description: 'Understand your advertising',
-	url: 'https://woocommerce.com/products/example-tool/',
+	url: 'https://poocommerce.com/products/example-tool/',
 	direct_install: false,
 	icon: 'https://example.com/icon.svg',
 	product: 'example-tool',
@@ -660,7 +660,7 @@ it.each( [
 			'marketing_recommended_extension',
 			{
 				name: recommendation.title,
-				source: 'woocommerce.com',
+				source: 'poocommerce.com',
 				channel: recommendation.product,
 				action,
 			}

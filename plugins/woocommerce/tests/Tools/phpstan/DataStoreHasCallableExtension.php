@@ -2,12 +2,12 @@
 /**
  * DataStoreHasCallableExtension class file.
  *
- * @package WooCommerce\Tests
+ * @package PooCommerce\Tests
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Testing\Tools\phpstan;
+namespace Automattic\PooCommerce\Testing\Tools\phpstan;
 
 use PhpParser\Node\Expr\MethodCall;
 use PHPStan\Analyser\Scope;

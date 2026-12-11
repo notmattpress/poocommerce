@@ -1,18 +1,18 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\StoreApi\Predictability;
+namespace Automattic\PooCommerce\Internal\StoreApi\Predictability;
 
-use Automattic\WooCommerce\Blocks\Package;
-use Automattic\WooCommerce\StoreApi\Routes\V1\AbstractRoute;
-use Automattic\WooCommerce\StoreApi\StoreApi;
+use Automattic\PooCommerce\Blocks\Package;
+use Automattic\PooCommerce\StoreApi\Routes\V1\AbstractRoute;
+use Automattic\PooCommerce\StoreApi\StoreApi;
 
 /**
  * Matches the callbacks WordPress holds against the model's reviewed callbacks, by identity.
  *
  * A reviewed callback is a function or static method, matched by its name; a method of an object, matched by the
  * method and the very object; or a closure, matched by the object it is bound to and the class that created it.
- * Objects are found where WooCommerce or WordPress holds them, named by an accessor. A callback whose object
+ * Objects are found where PooCommerce or WordPress holds them, named by an accessor. A callback whose object
  * cannot be found matches nothing.
  *
  * @internal Just for internal use.

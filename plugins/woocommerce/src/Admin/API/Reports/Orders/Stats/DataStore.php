@@ -3,29 +3,29 @@
  * API\Reports\Orders\Stats\DataStore class file.
  */
 
-namespace Automattic\WooCommerce\Admin\API\Reports\Orders\Stats;
+namespace Automattic\PooCommerce\Admin\API\Reports\Orders\Stats;
 
 defined( 'ABSPATH' ) || exit;
 
-use Automattic\WooCommerce\Admin\API\Reports\DataStore as ReportsDataStore;
-use Automattic\WooCommerce\Admin\API\Reports\DataStoreInterface;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\FulfillmentUtils;
-use Automattic\WooCommerce\Admin\API\Reports\TimeInterval;
-use Automattic\WooCommerce\Admin\API\Reports\SqlQuery;
-use Automattic\WooCommerce\Admin\API\Reports\Cache as ReportsCache;
-use Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
-use Automattic\WooCommerce\Enums\OrderItemType;
-use Automattic\WooCommerce\Internal\Admin\Schedulers\OrdersScheduler;
-use Automattic\WooCommerce\Utilities\OrderUtil;
-use Automattic\WooCommerce\Admin\API\Reports\StatsDataStoreTrait;
-use Automattic\WooCommerce\Utilities\FeaturesUtil;
+use Automattic\PooCommerce\Admin\API\Reports\DataStore as ReportsDataStore;
+use Automattic\PooCommerce\Admin\API\Reports\DataStoreInterface;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\FulfillmentUtils;
+use Automattic\PooCommerce\Admin\API\Reports\TimeInterval;
+use Automattic\PooCommerce\Admin\API\Reports\SqlQuery;
+use Automattic\PooCommerce\Admin\API\Reports\Cache as ReportsCache;
+use Automattic\PooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
+use Automattic\PooCommerce\Enums\OrderItemType;
+use Automattic\PooCommerce\Internal\Admin\Schedulers\OrdersScheduler;
+use Automattic\PooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Admin\API\Reports\StatsDataStoreTrait;
+use Automattic\PooCommerce\Utilities\FeaturesUtil;
 use stdClass;
 use WC_Abstract_Order;
 use WC_DateTime;
 use WC_Order;
 use WC_Order_Refund;
-use Automattic\WooCommerce\Admin\Overrides\Order;
-use Automattic\WooCommerce\Admin\Overrides\OrderRefund;
+use Automattic\PooCommerce\Admin\Overrides\Order;
+use Automattic\PooCommerce\Admin\Overrides\OrderRefund;
 
 /**
  * API\Reports\Orders\Stats\DataStore.
@@ -38,7 +38,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 *
 	 * @var string
 	 */
-	const OPTION_ORDER_STATS_TABLE_HAS_COLUMN_ORDER_FULFILLMENT_STATUS = 'woocommerce_order_stats_has_fulfillment_column';
+	const OPTION_ORDER_STATS_TABLE_HAS_COLUMN_ORDER_FULFILLMENT_STATUS = 'poocommerce_order_stats_has_fulfillment_column';
 
 	/**
 	 * Table used to get the data.
@@ -103,7 +103,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * @override ReportsDataStore::__construct()
 	 */
 	public function __construct() {
-		$this->date_column_name = $this->sanitize_date_column_name( get_option( 'woocommerce_date_type' ), 'date_paid' );
+		$this->date_column_name = $this->sanitize_date_column_name( get_option( 'poocommerce_date_type' ), 'date_paid' );
 		parent::__construct();
 	}
 
@@ -146,9 +146,9 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 * Set up all the hooks for maintaining and populating table data.
 	 */
 	public static function init() {
-		add_action( 'woocommerce_before_delete_order', array( __CLASS__, 'delete_order' ) );
+		add_action( 'poocommerce_before_delete_order', array( __CLASS__, 'delete_order' ) );
 		add_action( 'delete_post', array( __CLASS__, 'delete_order' ) );
-		add_action( 'woocommerce_delete_order_refund', array( __CLASS__, 'delete_refund' ) );
+		add_action( 'poocommerce_delete_order_refund', array( __CLASS__, 'delete_refund' ) );
 	}
 
 	/**
@@ -382,7 +382,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 			ARRAY_A
 		);
 		if ( null === $totals ) {
-			return new \WP_Error( 'woocommerce_analytics_revenue_result_failed', __( 'Sorry, fetching revenue data failed.', 'woocommerce' ) );
+			return new \WP_Error( 'poocommerce_analytics_revenue_result_failed', __( 'Sorry, fetching revenue data failed.', 'poocommerce' ) );
 		}
 
 		// phpcs:ignore Generic.Commenting.Todo.TaskFound
@@ -432,7 +432,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 		);
 
 		if ( null === $intervals ) {
-			return new \WP_Error( 'woocommerce_analytics_revenue_result_failed', __( 'Sorry, fetching revenue data failed.', 'woocommerce' ) );
+			return new \WP_Error( 'poocommerce_analytics_revenue_result_failed', __( 'Sorry, fetching revenue data failed.', 'poocommerce' ) );
 		}
 
 		if ( isset( $intervals[0] ) ) {
@@ -565,7 +565,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 		 *
 		 * @since 4.0.0.
 		 */
-		do_action( 'woocommerce_analytics_update_order_stats', $order->get_id() );
+		do_action( 'poocommerce_analytics_update_order_stats', $order->get_id() );
 
 		// Check the rows affected for success. Using REPLACE can affect 2 rows if the row already exists.
 		return ( 1 === $result || 2 === $result );
@@ -574,7 +574,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	/**
 	 * Get the wc_order_stats row for an order or refund, as update() writes it.
 	 *
-	 * Includes the `woocommerce_analytics_update_order_stats_data` filter and the refund adjustments.
+	 * Includes the `poocommerce_analytics_update_order_stats_data` filter and the refund adjustments.
 	 * Like update(), it adds the order's customer to the customer lookup table if missing, except for a guest
 	 * order without a billing email, whose `customer_id` stays empty until the order is imported. It leaves
 	 * the stats rows of the customer's other orders unchanged. Customer fields use the saved order. Dates are
@@ -691,7 +691,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 		 *
 		 * @since 4.0.0
 		 */
-		$data = apply_filters( 'woocommerce_analytics_update_order_stats_data', $data, $order );
+		$data = apply_filters( 'poocommerce_analytics_update_order_stats_data', $data, $order );
 
 		// The read path returns false rather than a malformed row. update() keeps passing the result through.
 		if ( ! $for_update && ! is_array( $data ) ) {
@@ -839,7 +839,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 		 *
 		 * @since 4.0.0
 		 */
-		do_action( 'woocommerce_analytics_delete_order_stats', $order_id, $customer_id );
+		do_action( 'poocommerce_analytics_delete_order_stats', $order_id, $customer_id );
 
 		ReportsCache::invalidate();
 	}
@@ -887,7 +887,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 		 *
 		 * @since 4.0.0
 		 */
-		do_action( 'woocommerce_analytics_delete_order_stats', $refund_id, absint( $customer_id ) );
+		do_action( 'poocommerce_analytics_delete_order_stats', $refund_id, absint( $customer_id ) );
 
 		ReportsCache::invalidate();
 	}
@@ -963,7 +963,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	/**
 	 * Forget whether the payment_method column exists, so the next check asks the schema again.
 	 *
-	 * @internal For exclusive usage of WooCommerce core, backwards compatibility not guaranteed.
+	 * @internal For exclusive usage of PooCommerce core, backwards compatibility not guaranteed.
 	 * @since 11.3.0
 	 *
 	 * @return void
@@ -1051,7 +1051,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 	 */
 	public static function is_returning_customer( $order, $customer_id = null ) {
 		if ( is_null( $customer_id ) ) {
-			$customer_id = \Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore::get_existing_customer_id_from_order( $order );
+			$customer_id = \Automattic\PooCommerce\Admin\API\Reports\Customers\DataStore::get_existing_customer_id_from_order( $order );
 		}
 
 		$status = self::get_returning_customer_status( $order, $customer_id );
@@ -1080,7 +1080,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 		}
 		$customer_id = (int) $customer_id;
 
-		$oldest_orders = \Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore::get_oldest_orders( $customer_id );
+		$oldest_orders = \Automattic\PooCommerce\Admin\API\Reports\Customers\DataStore::get_oldest_orders( $customer_id );
 
 		if ( empty( $oldest_orders ) ) {
 			return $not_returning;
@@ -1175,7 +1175,7 @@ class DataStore extends ReportsDataStore implements DataStoreInterface {
 		);
 
 		if ( false === $result ) {
-			return $wpdb->last_error ? $wpdb->last_error : __( 'Unknown database error occurred while adding fulfillment_status column.', 'woocommerce' );
+			return $wpdb->last_error ? $wpdb->last_error : __( 'Unknown database error occurred while adding fulfillment_status column.', 'poocommerce' );
 		}
 
 		// Update the option to indicate that the column has been added.

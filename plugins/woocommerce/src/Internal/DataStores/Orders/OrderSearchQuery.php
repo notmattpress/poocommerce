@@ -2,12 +2,12 @@
 /**
  * Order search on posts storage.
  *
- * @package WooCommerce
+ * @package PooCommerce
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\DataStores\Orders;
+namespace Automattic\PooCommerce\Internal\DataStores\Orders;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -64,7 +64,7 @@ class OrderSearchQuery {
 		 * @param string[] $fields Order meta keys.
 		 */
 		$fields       = apply_filters(
-			'woocommerce_shop_order_search_fields',
+			'poocommerce_shop_order_search_fields',
 			array( '_billing_address_index', '_shipping_address_index', '_billing_last_name', '_billing_email', '_billing_phone' )
 		);
 		$this->fields = array_map( 'sanitize_text_field', $fields );
@@ -82,7 +82,7 @@ class OrderSearchQuery {
 				array_merge( array( $like ), array_values( $this->fields ) )
 			),
 			$wpdb->prepare(
-				"SELECT order_id FROM {$wpdb->prefix}woocommerce_order_items WHERE order_item_name LIKE %s",
+				"SELECT order_id FROM {$wpdb->prefix}poocommerce_order_items WHERE order_item_name LIKE %s",
 				$like
 			),
 			$wpdb->prepare(
@@ -137,7 +137,7 @@ class OrderSearchQuery {
 		 * @param array $search_fields The search fields.
 		 * @return array
 		 */
-		$order_ids = apply_filters( 'woocommerce_shop_order_search_results', $order_ids, $this->term, $this->fields );
+		$order_ids = apply_filters( 'poocommerce_shop_order_search_results', $order_ids, $this->term, $this->fields );
 
 		return array_map( 'absint', $order_ids );
 	}

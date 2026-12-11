@@ -1,15 +1,15 @@
 <?php
 /**
- * WooCommerce fulfillments CSV importer admin controller.
+ * PooCommerce fulfillments CSV importer admin controller.
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Admin\Features\Fulfillments\Importer;
+namespace Automattic\PooCommerce\Admin\Features\Fulfillments\Importer;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Internal\Admin\WCAdminAssets;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Internal\Admin\WCAdminAssets;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ class FulfillmentsCsvImporterController {
 	/**
 	 * Importer ID listed under Tools > Import.
 	 */
-	private const WP_IMPORTER_ID = 'woocommerce_fulfillment_csv';
+	private const WP_IMPORTER_ID = 'poocommerce_fulfillment_csv';
 
 	/**
 	 * Query argument that opens the wizard when the orders list loads.
@@ -116,7 +116,7 @@ class FulfillmentsCsvImporterController {
 	 * @internal
 	 */
 	public function handle_admin_init(): void {
-		if ( ! Constants::is_defined( 'WP_LOAD_IMPORTERS' ) || ! current_user_can( 'manage_woocommerce' ) ) {
+		if ( ! Constants::is_defined( 'WP_LOAD_IMPORTERS' ) || ! current_user_can( 'manage_poocommerce' ) ) {
 			return;
 		}
 
@@ -127,8 +127,8 @@ class FulfillmentsCsvImporterController {
 
 		register_importer(
 			self::WP_IMPORTER_ID,
-			__( 'WooCommerce fulfillments (CSV)', 'woocommerce' ),
-			__( 'Import <strong>order fulfillments</strong> to your store via a CSV file.', 'woocommerce' ),
+			__( 'PooCommerce fulfillments (CSV)', 'poocommerce' ),
+			__( 'Import <strong>order fulfillments</strong> to your store via a CSV file.', 'poocommerce' ),
 			array( $this, 'render_importer_link' )
 		);
 	}
@@ -154,7 +154,7 @@ class FulfillmentsCsvImporterController {
 		printf(
 			'<div class="wrap"><p><a href="%s">%s</a></p></div>',
 			esc_url( $this->get_importer_url() ),
-			esc_html__( 'Open the fulfillments importer on the orders screen.', 'woocommerce' )
+			esc_html__( 'Open the fulfillments importer on the orders screen.', 'poocommerce' )
 		);
 	}
 
@@ -206,6 +206,6 @@ class FulfillmentsCsvImporterController {
 	 * @return bool
 	 */
 	private function is_orders_list(): bool {
-		return current_user_can( 'manage_woocommerce' ) && OrderUtil::is_order_list_table_screen();
+		return current_user_can( 'manage_poocommerce' ) && OrderUtil::is_order_list_table_screen();
 	}
 }

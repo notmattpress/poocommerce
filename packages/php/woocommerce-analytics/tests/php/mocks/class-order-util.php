@@ -2,10 +2,10 @@
 /**
  * Mock OrderUtil class for testing.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
-namespace Automattic\WooCommerce\Utilities;
+namespace Automattic\PooCommerce\Utilities;
 
 if ( ! class_exists( OrderUtil::class ) ) {
 	/**

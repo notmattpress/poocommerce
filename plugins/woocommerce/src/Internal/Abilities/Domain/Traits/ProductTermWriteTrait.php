@@ -5,7 +5,7 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -51,15 +51,15 @@ trait ProductTermWriteTrait {
 	 * @return null|\WP_Error
 	 */
 	protected function save( $subject ) {
-		$code = $subject->term_id > 0 ? 'woocommerce_ability_product_term_update_failed' : 'woocommerce_ability_product_term_create_failed';
+		$code = $subject->term_id > 0 ? 'poocommerce_ability_product_term_update_failed' : 'poocommerce_ability_product_term_create_failed';
 		$args = $this->term_args;
 		if ( 0 === $subject->term_id ) {
 			$name = $args['name'] ?? '';
 			unset( $args['name'] );
 			$marker                             = wp_generate_uuid4();
-			$args['woocommerce_ability_insert'] = $marker;
+			$args['poocommerce_ability_insert'] = $marker;
 			$track                              = static function ( $term_id, $tt_id, $taxonomy, $insert_args ) use ( $subject, $marker, &$track ) {
-				if ( ( $insert_args['woocommerce_ability_insert'] ?? null ) === $marker ) {
+				if ( ( $insert_args['poocommerce_ability_insert'] ?? null ) === $marker ) {
 					$subject->term_id = (int) $term_id;
 					remove_action( 'create_term', $track, PHP_INT_MIN );
 				}
@@ -83,7 +83,7 @@ trait ProductTermWriteTrait {
 		$subject->term_id = (int) $result['term_id'];
 		$stored           = get_term( $subject->term_id, $subject->taxonomy );
 		if ( ! $stored instanceof \WP_Term ) {
-			return new \WP_Error( $code, __( 'The term was saved but could not be read back.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( $code, __( 'The term was saved but could not be read back.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 		foreach ( get_object_vars( $stored ) as $field => $value ) {
 			$subject->$field = $value;

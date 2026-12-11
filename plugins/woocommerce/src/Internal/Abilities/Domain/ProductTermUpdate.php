@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductTermAbilityTrait;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductTermWriteTrait;
+use Automattic\PooCommerce\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductTermAbilityTrait;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductTermWriteTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ class ProductTermUpdate extends ActionableAbility {
 	use DomainAbilityHelpers;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/product-term-update';
+	public const ABILITY_NAME = 'poocommerce/product-term-update';
 
 	/**
 	 * Get the ability registration arguments.
@@ -34,9 +34,9 @@ class ProductTermUpdate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Update product term', 'woocommerce' ),
-			'description'         => __( 'Change the name, slug, parent or description of a product category, tag, brand or global attribute term. Fields left out keep their value.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Update product term', 'poocommerce' ),
+			'description'         => __( 'Change the name, slug, parent or description of a product category, tag, brand or global attribute term. Fields left out keep their value.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => self::build_input_schema(),
 			'output_schema'       => self::get_entity_output_schema( 'term', self::get_written_term_output_schema() ),
 			'permission_callback' => array( __CLASS__, 'can_update_term' ),
@@ -82,9 +82,9 @@ class ProductTermUpdate extends ActionableAbility {
 		$term = get_term( $input['id'], $taxonomy );
 		if ( ! $term instanceof \WP_Term ) {
 			return new \WP_Error(
-				'woocommerce_ability_product_term_not_found',
+				'poocommerce_ability_product_term_not_found',
 				/* translators: 1: term ID, 2: taxonomy name. */
-				sprintf( __( 'There is no term %1$d in "%2$s".', 'woocommerce' ), $input['id'], $taxonomy ),
+				sprintf( __( 'There is no term %1$d in "%2$s".', 'poocommerce' ), $input['id'], $taxonomy ),
 				array( 'status' => 404 )
 			);
 		}
@@ -101,8 +101,8 @@ class ProductTermUpdate extends ActionableAbility {
 	protected function change( $subject, array $input ) {
 		if ( ! array_intersect_key( $input, self::get_term_write_properties() + array( 'extensions' => true ) ) ) {
 			return new \WP_Error(
-				'woocommerce_ability_product_term_no_fields',
-				__( 'No change was sent. Send at least one term field to change, in addition to the id.', 'woocommerce' ),
+				'poocommerce_ability_product_term_no_fields',
+				__( 'No change was sent. Send at least one term field to change, in addition to the id.', 'poocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -144,7 +144,7 @@ class ProductTermUpdate extends ActionableAbility {
 			'type'                 => 'object',
 			'properties'           => array_merge(
 				array(
-					'taxonomy' => self::get_taxonomy_input_schema( __( 'Product taxonomy of the term: product_cat, product_tag, product_brand, or the slug of a global attribute.', 'woocommerce' ) ),
+					'taxonomy' => self::get_taxonomy_input_schema( __( 'Product taxonomy of the term: product_cat, product_tag, product_brand, or the slug of a global attribute.', 'poocommerce' ) ),
 					'id'       => array(
 						'type'    => 'integer',
 						'minimum' => 1,

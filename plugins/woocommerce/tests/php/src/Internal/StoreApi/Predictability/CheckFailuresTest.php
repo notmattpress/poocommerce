@@ -1,19 +1,19 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability;
 
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
-use Automattic\WooCommerce\Testing\Tools\CodeHacking\CodeHacker;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\BuiltNames;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\Checks;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\ImportedProduct;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\Products\BaseProduct;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\RequestHarness;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\RequiredIdProduct;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\SourceScanner;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\TraceRecorder;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\TracedCarts;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\Model;
+use Automattic\PooCommerce\Testing\Tools\CodeHacking\CodeHacker;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\BuiltNames;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\Checks;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\ImportedProduct;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\Products\BaseProduct;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\RequestHarness;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\RequiredIdProduct;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\SourceScanner;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\TraceRecorder;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\TracedCarts;
 
 /**
  * Each check fails on each kind of unknown it covers, and its message says what is unknown, where it was seen, and
@@ -29,20 +29,20 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 		$recorder = $this->trace(
 			function () {
 				add_action(
-					'woocommerce_cart_item_set_quantity',
+					'poocommerce_cart_item_set_quantity',
 					function () {
-						apply_filters( 'woocommerce_traced_new_filter', 1 );
+						apply_filters( 'poocommerce_traced_new_filter', 1 );
 					}
 				);
 			},
 			array( 'add', 'update' )
 		);
 
-		$message = $this->message_about( $this->checks()->trace( $recorder ), 'Hook "woocommerce_traced_new_filter"' );
+		$message = $this->message_about( $this->checks()->trace( $recorder ), 'Hook "poocommerce_traced_new_filter"' );
 
 		$this->assertStringContainsString( 'cart/update-item (update) for the cart "probe"', $message );
-		$this->assertTellsHowToFix( $message, "'woocommerce_traced_new_filter' => array( 'in' => array( 'update' ) )" );
-		$this->assertPassesWithTheProposedEntry( 'hooks', 'woocommerce_traced_new_filter', $message, fn( $model ) => $this->checks( $model )->trace( $recorder ) );
+		$this->assertTellsHowToFix( $message, "'poocommerce_traced_new_filter' => array( 'in' => array( 'update' ) )" );
+		$this->assertPassesWithTheProposedEntry( 'hooks', 'poocommerce_traced_new_filter', $message, fn( $model ) => $this->checks( $model )->trace( $recorder ) );
 	}
 
 	/**
@@ -52,20 +52,20 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 		$recorder = $this->trace(
 			function () {
 				add_action(
-					'woocommerce_add_to_cart',
+					'poocommerce_add_to_cart',
 					function () {
-						get_option( 'woocommerce_traced_new_setting' );
+						get_option( 'poocommerce_traced_new_setting' );
 					}
 				);
 			},
 			array( 'add' )
 		);
 
-		$message = $this->message_about( $this->checks()->trace( $recorder ), 'Setting "woocommerce_traced_new_setting"' );
+		$message = $this->message_about( $this->checks()->trace( $recorder ), 'Setting "poocommerce_traced_new_setting"' );
 
 		$this->assertStringContainsString( 'cart/add-item (add_new)', $message );
-		$this->assertTellsHowToFix( $message, "'woocommerce_traced_new_setting' => array( 'in' => array( 'add_new' ) )" );
-		$this->assertPassesWithTheProposedEntry( 'settings', 'woocommerce_traced_new_setting', $message, fn( $model ) => $this->checks( $model )->trace( $recorder ) );
+		$this->assertTellsHowToFix( $message, "'poocommerce_traced_new_setting' => array( 'in' => array( 'add_new' ) )" );
+		$this->assertPassesWithTheProposedEntry( 'settings', 'poocommerce_traced_new_setting', $message, fn( $model ) => $this->checks( $model )->trace( $recorder ) );
 	}
 
 	/**
@@ -75,20 +75,20 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 		$recorder = $this->trace(
 			function () {
 				add_action(
-					'woocommerce_applied_coupon',
+					'poocommerce_applied_coupon',
 					function () {
-						apply_filters( 'woocommerce_traced_coupon_filter', 1 );
+						apply_filters( 'poocommerce_traced_coupon_filter', 1 );
 					}
 				);
 			},
 			array( 'add', 'coupon' )
 		);
 
-		$message = $this->message_about( $this->checks()->trace( $recorder ), 'Hook "woocommerce_traced_coupon_filter"' );
+		$message = $this->message_about( $this->checks()->trace( $recorder ), 'Hook "poocommerce_traced_coupon_filter"' );
 
 		$this->assertStringContainsString( 'fired in cart/apply-coupon for the cart "probe"', $message );
-		$this->assertTellsHowToFix( $message, "'woocommerce_traced_coupon_filter' => array( 'in' => array( 'cart/apply-coupon' ) )" );
-		$this->assertPassesWithTheProposedEntry( 'hooks', 'woocommerce_traced_coupon_filter', $message, fn( $model ) => $this->checks( $model )->trace( $recorder ) );
+		$this->assertTellsHowToFix( $message, "'poocommerce_traced_coupon_filter' => array( 'in' => array( 'cart/apply-coupon' ) )" );
+		$this->assertPassesWithTheProposedEntry( 'hooks', 'poocommerce_traced_coupon_filter', $message, fn( $model ) => $this->checks( $model )->trace( $recorder ) );
 	}
 
 	/**
@@ -96,13 +96,13 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_trace_check_names_a_hook_that_fires_in_another_kind(): void {
 		$model = ( new Model() )->get();
-		$model['hooks']['woocommerce_add_cart_item']['in'] = array( 'update' );
+		$model['hooks']['poocommerce_add_cart_item']['in'] = array( 'update' );
 		$recorder = $this->trace( null, array( 'add' ) );
 
-		$message = $this->message_about( $this->checks( $model )->trace( $recorder ), 'Hook "woocommerce_add_cart_item"' );
+		$message = $this->message_about( $this->checks( $model )->trace( $recorder ), 'Hook "poocommerce_add_cart_item"' );
 
 		$this->assertStringContainsString( 'cart/add-item (add_new)', $message );
-		$this->assertPassesWithTheProposedEntry( 'hooks', 'woocommerce_add_cart_item', $message, fn( $proposed ) => $this->checks( $proposed )->trace( $recorder ), $model );
+		$this->assertPassesWithTheProposedEntry( 'hooks', 'poocommerce_add_cart_item', $message, fn( $proposed ) => $this->checks( $proposed )->trace( $recorder ), $model );
 	}
 
 	/**
@@ -110,14 +110,14 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_trace_check_names_a_hook_that_fires_in_one_cart(): void {
 		$model = ( new Model() )->get();
-		unset( $model['hooks']['woocommerce_remove_cart_item_from_session'] );
+		unset( $model['hooks']['poocommerce_remove_cart_item_from_session'] );
 		$recorder = $this->trace_carts( array( 'guest, taxes off', 'guest, a line whose product is unpublished' ) );
 
-		$message = $this->message_about( $this->checks( $model )->trace( $recorder ), 'Hook "woocommerce_remove_cart_item_from_session"' );
+		$message = $this->message_about( $this->checks( $model )->trace( $recorder ), 'Hook "poocommerce_remove_cart_item_from_session"' );
 
 		$this->assertStringContainsString( 'cart/update-item (update) for the cart "guest, a line whose product is unpublished"', $message );
-		$this->assertTellsHowToFix( $message, "'woocommerce_remove_cart_item_from_session' => array( 'in' => array( 'update' ) )" );
-		$this->assertPassesWithTheProposedEntry( 'hooks', 'woocommerce_remove_cart_item_from_session', $message, fn( $proposed ) => $this->checks( $proposed )->trace( $recorder ), $model );
+		$this->assertTellsHowToFix( $message, "'poocommerce_remove_cart_item_from_session' => array( 'in' => array( 'update' ) )" );
+		$this->assertPassesWithTheProposedEntry( 'hooks', 'poocommerce_remove_cart_item_from_session', $message, fn( $proposed ) => $this->checks( $proposed )->trace( $recorder ), $model );
 	}
 
 	/**
@@ -185,7 +185,7 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 					'dispatched' => array( true ),
 					'body'       => array(
 						'responses' => array(
-							array( 'body' => array( 'code' => 'woocommerce_rest_missing_nonce' ) ),
+							array( 'body' => array( 'code' => 'poocommerce_rest_missing_nonce' ) ),
 						),
 					),
 				),
@@ -245,7 +245,7 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 		$messages = $this->checks()->routes( $registered, array( $exchange ) );
 
 		$this->assertSame( 'rest_missing_callback_param', $response['body']['responses'][0]['body']['code'] ?? null, 'WordPress rejects the first part before its handler.' );
-		$this->assertSame( 'woocommerce_rest_cart_coupon_error', $response['body']['responses'][1]['body']['code'] ?? null, 'The second part fails in its operation.' );
+		$this->assertSame( 'poocommerce_rest_cart_coupon_error', $response['body']['responses'][1]['body']['code'] ?? null, 'The second part fails in its operation.' );
 		$this->assertCount( 1, $messages, implode( "\n", $messages ) );
 		$this->message_about( $messages, '"cart/select-shipping-rate" for POST' );
 	}
@@ -255,16 +255,16 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_static_check_names_a_hook_on_a_branch_no_traced_cart_takes(): void {
 		$model = ( new Model() )->get();
-		unset( $model['hooks']['woocommerce_before_cart_item_quantity_zero'] );
+		unset( $model['hooks']['poocommerce_before_cart_item_quantity_zero'] );
 		$recorder  = $this->trace( null, array( 'add', 'update' ) );
 		$pluggable = $this->pluggable();
 
-		$message = $this->message_about( $this->checks( $model )->source( $recorder, $pluggable ), 'Hook "woocommerce_before_cart_item_quantity_zero"' );
+		$message = $this->message_about( $this->checks( $model )->source( $recorder, $pluggable ), 'Hook "poocommerce_before_cart_item_quantity_zero"' );
 
 		$this->assertStringContainsString( 'WC_Cart::set_quantity() at includes/class-wc-cart.php:', $message );
 		$this->assertStringContainsString( 'cart/update-item (update)', $message );
-		$this->assertTellsHowToFix( $message, "'woocommerce_before_cart_item_quantity_zero' => array( 'in' => array(" );
-		$this->assertPassesWithTheProposedEntry( 'hooks', 'woocommerce_before_cart_item_quantity_zero', $message, fn( $proposed ) => $this->checks( $proposed )->source( $recorder, $pluggable ), $model );
+		$this->assertTellsHowToFix( $message, "'poocommerce_before_cart_item_quantity_zero' => array( 'in' => array(" );
+		$this->assertPassesWithTheProposedEntry( 'hooks', 'poocommerce_before_cart_item_quantity_zero', $message, fn( $proposed ) => $this->checks( $proposed )->source( $recorder, $pluggable ), $model );
 	}
 
 	/**
@@ -286,49 +286,49 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 
 		$messages = $this->checks()->source( $recorder, array() );
 
-		$this->assertStringContainsString( 'cart/update-item (update)', $this->message_about( $messages, 'Setting "woocommerce_traced_constant_setting"' ) );
-		$this->assertStringContainsString( 'cart/update-item (update)', $this->message_about( $messages, 'Setting "woocommerce_traced_qualified_setting"' ) );
-		$this->assertStringContainsString( "BuiltNames::read', 'expression' => '\\'woocommerce_traced_\\' . \$type . \\'_setting\\'', 'names' => array( '<name or family>' ) ),", $this->message_about( $messages, 'named like "woocommerce_traced_*_setting"' ) );
-		$this->assertStringContainsString( "'<name or family>' => array( 'in' => array( 'update' ) )", $this->message_about( $messages, 'named like "woocommerce_traced_*_filter"' ) );
+		$this->assertStringContainsString( 'cart/update-item (update)', $this->message_about( $messages, 'Setting "poocommerce_traced_constant_setting"' ) );
+		$this->assertStringContainsString( 'cart/update-item (update)', $this->message_about( $messages, 'Setting "poocommerce_traced_qualified_setting"' ) );
+		$this->assertStringContainsString( "BuiltNames::read', 'expression' => '\\'poocommerce_traced_\\' . \$type . \\'_setting\\'', 'names' => array( '<name or family>' ) ),", $this->message_about( $messages, 'named like "poocommerce_traced_*_setting"' ) );
+		$this->assertStringContainsString( "'<name or family>' => array( 'in' => array( 'update' ) )", $this->message_about( $messages, 'named like "poocommerce_traced_*_filter"' ) );
 		$this->assertStringContainsString( "BuiltNames::read', 'expression' => '\$type', 'names' => array( '<name or family>' ) ),", $this->message_about( $messages, 'A setting built by the expression "$type", which has no literal part' ) );
 		$this->assertCount( 5, $messages );
 
 		$model = ( new Model() )->get();
-		$model['settings']['woocommerce_traced_{id}_setting'] = array();
+		$model['settings']['poocommerce_traced_{id}_setting'] = array();
 
-		$this->message_about( $this->checks( $model )->source( $recorder, array() ), 'named like "woocommerce_traced_*_setting"' );
+		$this->message_about( $this->checks( $model )->source( $recorder, array() ), 'named like "poocommerce_traced_*_setting"' );
 
 		$model = ( new Model() )->get();
-		$model['settings']['woocommerce_traced_{field_type}_setting'] = array();
-		$model['hooks']['woocommerce_traced_{field_type}_filter']     = array( 'values' => array() );
+		$model['settings']['poocommerce_traced_{field_type}_setting'] = array();
+		$model['hooks']['poocommerce_traced_{field_type}_filter']     = array( 'values' => array() );
 		$model['built_names'][]                                       = array(
 			'function'   => BuiltNames::class . '::read',
-			'expression' => "'woocommerce_traced_' . \$type . '_setting'",
-			'names'      => array( 'woocommerce_traced_{field_type}_setting' ),
+			'expression' => "'poocommerce_traced_' . \$type . '_setting'",
+			'names'      => array( 'poocommerce_traced_{field_type}_setting' ),
 		);
 		$model['built_names'][]                                       = array(
 			'function'   => BuiltNames::class . '::read',
-			'expression' => '"woocommerce_traced_{$type}_filter"',
-			'names'      => array( 'woocommerce_traced_{field_type}_filter' ),
+			'expression' => '"poocommerce_traced_{$type}_filter"',
+			'names'      => array( 'poocommerce_traced_{field_type}_filter' ),
 		);
 		$model['built_names'][]                                       = array(
 			'function'   => BuiltNames::class . '::read',
 			'expression' => '$type',
-			'names'      => array( 'woocommerce_traced_unknown' ),
+			'names'      => array( 'poocommerce_traced_unknown' ),
 		);
 
 		$messages = $this->checks( $model )->source( $recorder, array() );
 
-		$this->assertStringContainsString( 'cart/update-item (update)', $this->message_about( $messages, 'Setting "woocommerce_traced_unknown"' ) );
+		$this->assertStringContainsString( 'cart/update-item (update)', $this->message_about( $messages, 'Setting "poocommerce_traced_unknown"' ) );
 		$this->assertCount( 1, $messages, 'Entries whose families fit and are known, even one that can change every value, cover their calls, and the family covers the constant settings it fits.' );
 
-		$model['settings']['woocommerce_traced_unknown']                     = array( 'values' => array() );
-		$model['settings']['woocommerce_traced_red_setting']                 = array( 'values' => array() );
-		$model['built_names'][ count( $model['built_names'] ) - 3 ]['names'] = array( 'woocommerce_traced_red_setting' );
+		$model['settings']['poocommerce_traced_unknown']                     = array( 'values' => array() );
+		$model['settings']['poocommerce_traced_red_setting']                 = array( 'values' => array() );
+		$model['built_names'][ count( $model['built_names'] ) - 3 ]['names'] = array( 'poocommerce_traced_red_setting' );
 
 		$messages = $this->checks( $model )->source( $recorder, array() );
 
-		$this->message_about( $messages, 'lists "woocommerce_traced_red_setting", which does not fit "woocommerce_traced_*_setting"' );
+		$this->message_about( $messages, 'lists "poocommerce_traced_red_setting", which does not fit "poocommerce_traced_*_setting"' );
 		$this->assertCount( 1, $messages, 'A single name covers one name only.' );
 	}
 
@@ -350,34 +350,34 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 
 		$messages = $this->checks()->source( $recorder, array() );
 
-		$this->message_about( $messages, 'Setting "woocommerce_traced\kept_setting"' );
-		$this->message_about( $messages, 'Setting "woocommerce_traced_escaped_setting"' );
-		$this->message_about( $messages, 'Setting "woocommerce_traced_upper_setting"' );
-		$this->message_about( $messages, 'named like "woocommerce_traced\limit_*_enabled"' );
-		$this->message_about( $messages, 'A setting built by the expression ""woocommerce_traced\u{5F}unicode_setting"", which has no literal part' );
-		$this->message_about( $messages, 'named like "woocommerce_traced  *"' );
-		$this->message_about( $messages, 'named like "woocommerce_traced *"' );
+		$this->message_about( $messages, 'Setting "poocommerce_traced\kept_setting"' );
+		$this->message_about( $messages, 'Setting "poocommerce_traced_escaped_setting"' );
+		$this->message_about( $messages, 'Setting "poocommerce_traced_upper_setting"' );
+		$this->message_about( $messages, 'named like "poocommerce_traced\limit_*_enabled"' );
+		$this->message_about( $messages, 'A setting built by the expression ""poocommerce_traced\u{5F}unicode_setting"", which has no literal part' );
+		$this->message_about( $messages, 'named like "poocommerce_traced  *"' );
+		$this->message_about( $messages, 'named like "poocommerce_traced *"' );
 		$this->assertCount( 7, $messages, implode( "\n", $messages ) );
 
 		foreach ( array(
-			'woocommerce_traced\limit_{field_type}_enabled' => true,
+			'poocommerce_traced\limit_{field_type}_enabled' => true,
 			'{field_type}_enabled' => false,
 		) as $family => $fits ) {
 			$model                        = ( new Model() )->get();
 			$model['settings'][ $family ] = array( 'values' => array() );
 			$model['built_names'][]       = array(
 				'function'   => BuiltNames::class . '::quoted',
-				'expression' => '"woocommerce_traced\\\\limit_{$type}_enabled"',
+				'expression' => '"poocommerce_traced\\\\limit_{$type}_enabled"',
 				'names'      => array( $family ),
 			);
-			$about_the_call               = 'woocommerce_traced\\\\limit_{$type}_enabled';
+			$about_the_call               = 'poocommerce_traced\\\\limit_{$type}_enabled';
 
 			$messages = $this->checks( $model )->source( $recorder, array() );
 
 			if ( $fits ) {
 				$this->assertNoMessageAbout( $messages, $about_the_call );
 			} else {
-				$this->assertStringContainsString( 'which does not fit "woocommerce_traced\limit_*_enabled"', $this->message_about( $messages, 'lists "{field_type}_enabled"' ) );
+				$this->assertStringContainsString( 'which does not fit "poocommerce_traced\limit_*_enabled"', $this->message_about( $messages, 'lists "{field_type}_enabled"' ) );
 			}
 		}
 	}
@@ -408,9 +408,9 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	 */
 	public function ambiguous_reached_lines(): array {
 		return array(
-			'a read nested in another read\'s arguments, at the line PHP 8.1 and earlier give for the outer read' => array( 'nested', 5, 'Setting "woocommerce_traced_legacy_setting"' ),
-			'a second read short-circuited on the line of the first'                                          => array( 'either', 1, 'Setting "woocommerce_traced_second_setting"' ),
-			'a network read short-circuited on the line of a read'                                            => array( 'either_network', 1, 'Setting "woocommerce_traced_network_setting"' ),
+			'a read nested in another read\'s arguments, at the line PHP 8.1 and earlier give for the outer read' => array( 'nested', 5, 'Setting "poocommerce_traced_legacy_setting"' ),
+			'a second read short-circuited on the line of the first'                                          => array( 'either', 1, 'Setting "poocommerce_traced_second_setting"' ),
+			'a network read short-circuited on the line of a read'                                            => array( 'either_network', 1, 'Setting "poocommerce_traced_network_setting"' ),
 			'one name read as a network setting or as a site setting'                                         => array( 'network_or_site', 1, 'A setting built by the expression "$key"' ),
 		);
 	}
@@ -455,11 +455,11 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 
 		$messages = $this->checks()->source( $recorder, array() );
 
-		$this->assertStringContainsString( 'cart/update-item (update)', $this->message_about( $messages, 'Setting "woocommerce_traced_fallback_setting"' ) );
+		$this->assertStringContainsString( 'cart/update-item (update)', $this->message_about( $messages, 'Setting "poocommerce_traced_fallback_setting"' ) );
 	}
 
 	/**
-	 * @testdox The source scanner reads WooCommerce's files as written while the test suite's code hacker rewrites calls in them, and names a function that returns by reference alike on every PHP version.
+	 * @testdox The source scanner reads PooCommerce's files as written while the test suite's code hacker rewrites calls in them, and names a function that returns by reference alike on every PHP version.
 	 */
 	public function test_scanner_reads_source_as_written(): void {
 		$enabled = CodeHacker::is_enabled();
@@ -477,7 +477,7 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The static check fails on a deprecated name WooCommerce runs in place of a known hook when the model does not list it with that hook, or when the name's own entry takes out less than the hook's where its call runs.
+	 * @testdox The static check fails on a deprecated name PooCommerce runs in place of a known hook when the model does not list it with that hook, or when the name's own entry takes out less than the hook's where its call runs.
 	 */
 	public function test_static_check_names_a_deprecated_name_run_in_place_of_a_known_hook(): void {
 		$model = ( new Model() )->get();
@@ -486,17 +486,17 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 
 		$message = $this->message_about( $this->checks( $model )->source( $recorder, $this->pluggable() ), 'deprecated name "wooocommerce_store_api_validate_add_to_cart"' );
 
-		$this->assertStringContainsString( 'in place of "woocommerce_store_api_validate_add_to_cart"', $message );
-		$this->assertStringContainsString( "'wooocommerce_store_api_validate_add_to_cart' => 'woocommerce_store_api_validate_add_to_cart',", $message );
+		$this->assertStringContainsString( 'in place of "poocommerce_store_api_validate_add_to_cart"', $message );
+		$this->assertStringContainsString( "'wooocommerce_store_api_validate_add_to_cart' => 'poocommerce_store_api_validate_add_to_cart',", $message );
 		$this->assertStringContainsString( 'cart/add-item (add_new)', $message );
 
-		$model['deprecated_calls']['wooocommerce_store_api_validate_add_to_cart'] = 'woocommerce_store_api_validate_add_to_cart';
+		$model['deprecated_calls']['wooocommerce_store_api_validate_add_to_cart'] = 'poocommerce_store_api_validate_add_to_cart';
 		$model['hooks']['wooocommerce_store_api_validate_add_to_cart']            = array(
 			'in'     => array( 'add_new', 'add_existing', 'cart/items' ),
 			'values' => array( 'items_count' ),
 		);
 
-		$message = $this->message_about( $this->checks( $model )->source( $recorder, $this->pluggable() ), 'takes out less than "woocommerce_store_api_validate_add_to_cart"' );
+		$message = $this->message_about( $this->checks( $model )->source( $recorder, $this->pluggable() ), 'takes out less than "poocommerce_store_api_validate_add_to_cart"' );
 
 		$this->assertStringContainsString( 'it misses items, items.*.quantity, items.*.parent_item_key', $message );
 		$this->assertStringContainsString( 'cart/add-item (add_new)', $message );
@@ -524,21 +524,21 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The callback check fails on a WooCommerce callback that is not reviewed, naming the callback, its hook and its priority.
+	 * @testdox The callback check fails on a PooCommerce callback that is not reviewed, naming the callback, its hook and its priority.
 	 */
-	public function test_callback_check_names_an_unreviewed_woocommerce_callback(): void {
+	public function test_callback_check_names_an_unreviewed_poocommerce_callback(): void {
 		$model                   = ( new Model() )->get();
 		$model['callbacks']      = array_values(
 			array_filter(
 				$model['callbacks'],
 				function ( $entry ) {
-					return 'woocommerce_stock_amount' !== $entry['hook'];
+					return 'poocommerce_stock_amount' !== $entry['hook'];
 				}
 			)
 		);
 		$proposed                = $model;
 		$proposed['callbacks'][] = array(
-			'hook'      => 'woocommerce_stock_amount',
+			'hook'      => 'poocommerce_stock_amount',
 			'priority'  => 10,
 			'function'  => 'intval',
 			'unchanged' => array( 'items.*.quantity', 'items_count' ),
@@ -556,8 +556,8 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 
 		$message = $this->message_about( $messages, 'callback intval' );
 
-		$this->assertStringContainsString( 'on "woocommerce_stock_amount" at priority 10 matches no reviewed callback', $message );
-		$this->assertStringContainsString( "array( 'hook' => 'woocommerce_stock_amount', 'priority' => 10, 'function' => 'intval', 'unchanged' => array( 'items.*.quantity', 'items_count' ) )", $message );
+		$this->assertStringContainsString( 'on "poocommerce_stock_amount" at priority 10 matches no reviewed callback', $message );
+		$this->assertStringContainsString( "array( 'hook' => 'poocommerce_stock_amount', 'priority' => 10, 'function' => 'intval', 'unchanged' => array( 'items.*.quantity', 'items_count' ) )", $message );
 		$this->assertStringContainsString( Checks::MODEL_FILE, $message );
 		$this->assertNoMessageAbout( $with_entry, 'callback intval' );
 	}
@@ -594,27 +594,27 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The callback check fails on a WooCommerce callback that no entry names on a hook that changes no value, proposing a registration entry.
+	 * @testdox The callback check fails on a PooCommerce callback that no entry names on a hook that changes no value, proposing a registration entry.
 	 */
-	public function test_callback_check_names_an_unlisted_woocommerce_callback_on_a_hook_that_changes_no_value(): void {
+	public function test_callback_check_names_an_unlisted_poocommerce_callback_on_a_hook_that_changes_no_value(): void {
 		$model              = ( new Model() )->get();
 		$model['callbacks'] = array_values(
 			array_filter(
 				$model['callbacks'],
 				function ( $entry ) {
-					return 'woocommerce_coupon_is_valid' !== $entry['hook'];
+					return 'poocommerce_coupon_is_valid' !== $entry['hook'];
 				}
 			)
 		);
 
 		$message = $this->message_about( $this->checks( $model )->callbacks( 'the test ran' ), 'callback WC_Brands_Coupons->is_coupon_valid' );
 
-		$this->assertStringContainsString( 'on "woocommerce_coupon_is_valid" at priority 10 matches no entry', $message );
-		$this->assertStringContainsString( "array( 'hook' => 'woocommerce_coupon_is_valid', 'priority' => 10, 'class' => 'WC_Brands_Coupons', 'method' => 'is_coupon_valid' )", $message );
+		$this->assertStringContainsString( 'on "poocommerce_coupon_is_valid" at priority 10 matches no entry', $message );
+		$this->assertStringContainsString( "array( 'hook' => 'poocommerce_coupon_is_valid', 'priority' => 10, 'class' => 'WC_Brands_Coupons', 'method' => 'is_coupon_valid' )", $message );
 		$this->assertStringContainsString( Checks::MODEL_FILE, $message );
 
 		$model['callbacks'][] = array(
-			'hook'     => 'woocommerce_coupon_is_valid',
+			'hook'     => 'poocommerce_coupon_is_valid',
 			'priority' => 10,
 			'class'    => 'WC_Brands_Coupons',
 			'method'   => 'is_coupon_valid',
@@ -624,54 +624,54 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The registry check fails on a WooCommerce registration in the extension registry, naming the endpoint and namespace.
+	 * @testdox The registry check fails on a PooCommerce registration in the extension registry, naming the endpoint and namespace.
 	 */
-	public function test_registry_check_names_a_woocommerce_registration(): void {
+	public function test_registry_check_names_a_poocommerce_registration(): void {
 		$registrations = array(
 			'cart-item' => array(
-				'traced-woocommerce' => array(
+				'traced-poocommerce' => array(
 					'data_callback'   => 'wc_tax_enabled',
 					'schema_callback' => null,
 				),
 			),
 		);
 
-		$message = $this->message_about( $this->checks()->registry( $registrations ), '"traced-woocommerce"' );
+		$message = $this->message_about( $this->checks()->registry( $registrations ), '"traced-poocommerce"' );
 
 		$this->assertStringContainsString( 'the "cart-item" endpoint', $message );
-		$this->assertStringContainsString( "array( 'endpoint' => 'cart-item', 'namespace' => 'traced-woocommerce' )", $message );
+		$this->assertStringContainsString( "array( 'endpoint' => 'cart-item', 'namespace' => 'traced-poocommerce' )", $message );
 
 		$model                                = ( new Model() )->get();
 		$model['registry']['registrations'][] = array(
 			'endpoint'  => 'cart-item',
-			'namespace' => 'traced-woocommerce',
+			'namespace' => 'traced-poocommerce',
 		);
 
 		$this->assertSame( array(), $this->checks( $model )->registry( $registrations ) );
 	}
 
 	/**
-	 * @testdox The deprecated-names check fails on a deprecated name WooCommerce runs in place of a known hook, naming both.
+	 * @testdox The deprecated-names check fails on a deprecated name PooCommerce runs in place of a known hook, naming both.
 	 */
 	public function test_deprecated_names_check_names_a_deprecated_name(): void {
 		$model = ( new Model() )->get();
-		unset( $model['deprecated']['woocommerce_get_stock_quantity'] );
+		unset( $model['deprecated']['poocommerce_get_stock_quantity'] );
 		$maps = array(
-			'WC_Deprecated_Filter_Hooks' => array( 'woocommerce_product_get_stock_quantity' => 'woocommerce_get_stock_quantity' ),
+			'WC_Deprecated_Filter_Hooks' => array( 'poocommerce_product_get_stock_quantity' => 'poocommerce_get_stock_quantity' ),
 		);
 
-		$message = $this->message_about( $this->checks( $model )->deprecated( $maps ), '"woocommerce_get_stock_quantity"' );
+		$message = $this->message_about( $this->checks( $model )->deprecated( $maps ), '"poocommerce_get_stock_quantity"' );
 
-		$this->assertStringContainsString( 'in place of "woocommerce_product_get_stock_quantity"', $message );
-		$this->assertStringContainsString( "'woocommerce_get_stock_quantity' => 'woocommerce_product_get_stock_quantity',", $message );
+		$this->assertStringContainsString( 'in place of "poocommerce_product_get_stock_quantity"', $message );
+		$this->assertStringContainsString( "'poocommerce_get_stock_quantity' => 'poocommerce_product_get_stock_quantity',", $message );
 
-		$model['deprecated']['woocommerce_get_stock_quantity'] = 'woocommerce_product_get_stock_quantity';
+		$model['deprecated']['poocommerce_get_stock_quantity'] = 'poocommerce_product_get_stock_quantity';
 
 		$this->assertSame( array(), $this->checks( $model )->deprecated( $maps ) );
 	}
 
 	/**
-	 * @testdox The product-class check fails on a WooCommerce product class the model does not list, naming the class.
+	 * @testdox The product-class check fails on a PooCommerce product class the model does not list, naming the class.
 	 */
 	public function test_product_class_check_names_a_product_class(): void {
 		$model = ( new Model() )->get();
@@ -702,7 +702,7 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The product-class check fails on a listed class that is not a WooCommerce product class, without creating one.
+	 * @testdox The product-class check fails on a listed class that is not a PooCommerce product class, without creating one.
 	 */
 	public function test_product_class_check_names_a_listed_class_that_is_not_a_product_class(): void {
 		$model = ( new Model() )->get();
@@ -711,7 +711,7 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 
 		$messages = $this->checks( $model )->product_classes( $scanner->class_parents( $scanner->php_files( array( 'includes', 'src' ) ) ) );
 
-		$this->assertStringContainsString( 'which WooCommerce no longer declares', $this->message_about( $messages, 'product class WC_Product_Attribute' ) );
+		$this->assertStringContainsString( 'which PooCommerce no longer declares', $this->message_about( $messages, 'product class WC_Product_Attribute' ) );
 	}
 
 	/**
@@ -733,26 +733,26 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The model check fails on entries that name a value, kind, route, placeholder or identity outside the vocabulary or give their routes and kinds other than as a list, on a pluggable function's entry that names a file other than WooCommerce's definition, on registration entries on hooks that can change a value, on deprecated names of unknown hooks or, when WooCommerce fires them itself, without an entry of their own, and on built-name entries that name what the model does not know.
+	 * @testdox The model check fails on entries that name a value, kind, route, placeholder or identity outside the vocabulary or give their routes and kinds other than as a list, on a pluggable function's entry that names a file other than PooCommerce's definition, on registration entries on hooks that can change a value, on deprecated names of unknown hooks or, when PooCommerce fires them itself, without an entry of their own, and on built-name entries that name what the model does not know.
 	 */
 	public function test_model_check_names_entries_it_cannot_read(): void {
 		$model                                        = ( new Model() )->get();
-		$model['hooks']['woocommerce_traced_value']   = array( 'values' => array( 'items_total' ) );
-		$model['hooks']['woocommerce_traced_route']   = array( 'in' => array( 'checkout' ) );
-		$model['hooks']['woocommerce_traced_{nope}']  = array();
-		$model['hooks']['woocommerce_traced_scalar']  = array( 'in' => 'update' );
-		$model['hooks']['woocommerce_traced_null']    = array( 'in' => null );
-		$model['hooks']['woocommerce_traced_nowhere'] = array( 'in' => array() );
-		$model['pluggable']['wc_tax_enabled']['file'] = 'woocommerce.php';
-		$model['deprecated']['woocommerce_traced_old']         = 'woocommerce_traced_missing';
-		$model['deprecated_calls']['woocommerce_traced_fired'] = 'woocommerce_traced_missing';
+		$model['hooks']['poocommerce_traced_value']   = array( 'values' => array( 'items_total' ) );
+		$model['hooks']['poocommerce_traced_route']   = array( 'in' => array( 'checkout' ) );
+		$model['hooks']['poocommerce_traced_{nope}']  = array();
+		$model['hooks']['poocommerce_traced_scalar']  = array( 'in' => 'update' );
+		$model['hooks']['poocommerce_traced_null']    = array( 'in' => null );
+		$model['hooks']['poocommerce_traced_nowhere'] = array( 'in' => array() );
+		$model['pluggable']['wc_tax_enabled']['file'] = 'poocommerce.php';
+		$model['deprecated']['poocommerce_traced_old']         = 'poocommerce_traced_missing';
+		$model['deprecated_calls']['poocommerce_traced_fired'] = 'poocommerce_traced_missing';
 		$model['built_names'][]                                = array(
 			'function'   => 'WC_Traced::read',
 			'expression' => '$key',
-			'names'      => array( 'woocommerce_traced_unknown' ),
+			'names'      => array( 'poocommerce_traced_unknown' ),
 		);
 		$model['callbacks'][]                                  = array(
-			'hook'      => 'woocommerce_stock_amount',
+			'hook'      => 'poocommerce_stock_amount',
 			'priority'  => 10,
 			'function'  => 'intval',
 			'object'    => 'WC()',
@@ -760,31 +760,31 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 			'unchanged' => array(),
 		);
 		$model['callbacks'][]                                  = array(
-			'hook'      => 'woocommerce_stock_amount',
+			'hook'      => 'poocommerce_stock_amount',
 			'priority'  => 10,
 			'object'    => 'somewhere',
 			'method'    => 'intval',
 			'unchanged' => array(),
 		);
 		$model['callbacks'][]                                  = array(
-			'hook'     => 'woocommerce_stock_amount',
+			'hook'     => 'poocommerce_stock_amount',
 			'priority' => 10,
 			'function' => 'floatval',
 		);
 
 		$messages = $this->checks( $model )->model();
 
-		$this->assertStringContainsString( 'names the value "items_total"', $this->message_about( $messages, '"woocommerce_traced_value"' ) );
-		$this->assertStringContainsString( 'names "checkout" in "in"', $this->message_about( $messages, '"woocommerce_traced_route"' ) );
-		$this->assertStringContainsString( 'uses the placeholder "{nope}"', $this->message_about( $messages, '"woocommerce_traced_{nope}"' ) );
-		$this->assertStringContainsString( 'has an "in" that is not a list', $this->message_about( $messages, '"woocommerce_traced_scalar"' ) );
-		$this->assertStringContainsString( 'has an "in" that is not a list', $this->message_about( $messages, '"woocommerce_traced_null"' ) );
-		$this->assertNoMessageAbout( $messages, '"woocommerce_traced_nowhere"' );
-		$this->assertStringContainsString( 'WooCommerce defines it in includes/wc-conditional-functions.php', $this->message_about( $messages, '"wc_tax_enabled"' ) );
-		$this->assertStringContainsString( 'stands in for "woocommerce_traced_missing"', $this->message_about( $messages, '"woocommerce_traced_old"' ) );
-		$this->assertStringContainsString( 'stands in for "woocommerce_traced_missing"', $this->message_about( $messages, '"deprecated_calls" entry "woocommerce_traced_fired" stands' ) );
-		$this->message_about( $messages, '"deprecated_calls" entry "woocommerce_traced_fired" has no entry of its own' );
-		$this->assertStringContainsString( 'names "woocommerce_traced_unknown", which is neither in "hooks" nor in "settings"', $this->message_about( $messages, '($key in WC_Traced::read)' ) );
+		$this->assertStringContainsString( 'names the value "items_total"', $this->message_about( $messages, '"poocommerce_traced_value"' ) );
+		$this->assertStringContainsString( 'names "checkout" in "in"', $this->message_about( $messages, '"poocommerce_traced_route"' ) );
+		$this->assertStringContainsString( 'uses the placeholder "{nope}"', $this->message_about( $messages, '"poocommerce_traced_{nope}"' ) );
+		$this->assertStringContainsString( 'has an "in" that is not a list', $this->message_about( $messages, '"poocommerce_traced_scalar"' ) );
+		$this->assertStringContainsString( 'has an "in" that is not a list', $this->message_about( $messages, '"poocommerce_traced_null"' ) );
+		$this->assertNoMessageAbout( $messages, '"poocommerce_traced_nowhere"' );
+		$this->assertStringContainsString( 'PooCommerce defines it in includes/wc-conditional-functions.php', $this->message_about( $messages, '"wc_tax_enabled"' ) );
+		$this->assertStringContainsString( 'stands in for "poocommerce_traced_missing"', $this->message_about( $messages, '"poocommerce_traced_old"' ) );
+		$this->assertStringContainsString( 'stands in for "poocommerce_traced_missing"', $this->message_about( $messages, '"deprecated_calls" entry "poocommerce_traced_fired" stands' ) );
+		$this->message_about( $messages, '"deprecated_calls" entry "poocommerce_traced_fired" has no entry of its own' );
+		$this->assertStringContainsString( 'names "poocommerce_traced_unknown", which is neither in "hooks" nor in "settings"', $this->message_about( $messages, '($key in WC_Traced::read)' ) );
 		$this->assertStringContainsString( 'needs exactly one identity', implode( "\n", $messages ) );
 		$this->assertStringContainsString( 'names the accessor "somewhere"', implode( "\n", $messages ) );
 		$this->assertStringContainsString( 'is a registration entry on a hook that can change items.*.quantity, items_count', implode( "\n", $messages ) );
@@ -875,7 +875,7 @@ class CheckFailuresTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * The pluggable functions WooCommerce defines.
+	 * The pluggable functions PooCommerce defines.
 	 *
 	 * @return array
 	 */

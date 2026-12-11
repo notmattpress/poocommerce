@@ -74,7 +74,7 @@ describe( 'maybeSetAnonId', () => {
 	} );
 
 	it.each( [ 'woo%3Aabc', 'woo%3aabc', 'woo:abc' ] )(
-		'leaves the session visitor ID WooCommerce sets in the admin as is (%s)',
+		'leaves the session visitor ID PooCommerce sets in the admin as is (%s)',
 		( value ) => {
 			document.cookie = `tk_ai=${ value }; path=/`;
 			setCookie.mockClear();

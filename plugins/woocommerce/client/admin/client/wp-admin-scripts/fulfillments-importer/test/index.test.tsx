@@ -95,7 +95,7 @@ describe( 'fulfillments importer script', () => {
 			document.body.innerHTML =
 				ORDERS_HEADING +
 				MOUNT_POINT +
-				`<div class="woocommerce-fulfillment-drawer__panel ${ drawerState }"></div>`;
+				`<div class="poocommerce-fulfillment-drawer__panel ${ drawerState }"></div>`;
 			const act = loadScript();
 			const onKeyDown = jest.fn();
 			document.addEventListener( 'keydown', onKeyDown );

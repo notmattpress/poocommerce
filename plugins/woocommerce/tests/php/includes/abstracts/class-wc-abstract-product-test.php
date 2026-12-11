@@ -1,8 +1,8 @@
 <?php
 
-use Automattic\WooCommerce\Enums\ProductStatus;
-use Automattic\WooCommerce\Internal\CostOfGoodsSold\CogsAwareUnitTestSuiteTrait;
-use Automattic\WooCommerce\Internal\ProductDownloads\ApprovedDirectories\Register as Download_Directories;
+use Automattic\PooCommerce\Enums\ProductStatus;
+use Automattic\PooCommerce\Internal\CostOfGoodsSold\CogsAwareUnitTestSuiteTrait;
+use Automattic\PooCommerce\Internal\ProductDownloads\ApprovedDirectories\Register as Download_Directories;
 
 // phpcs:disable Squiz.Classes.ClassFileName.NoMatch, Squiz.Classes.ValidClassName.NotCamelCaps -- Backward compatibility.
 /**
@@ -94,7 +94,7 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 			2
 		);
 
-		$product->get_image( 'woocommerce_thumbnail', array(), false );
+		$product->get_image( 'poocommerce_thumbnail', array(), false );
 
 		$this->assertSame( $image_id, $received_id, 'The attachment ID passed to WordPress should be an integer.' );
 	}
@@ -351,7 +351,7 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The total Cost of Goods Sold value van be modified using the woocommerce_get_cogs_total_value filter.
+	 * @testdox The total Cost of Goods Sold value van be modified using the poocommerce_get_cogs_total_value filter.
 	 */
 	public function test_cogs_total_value_can_be_altered_via_filter() {
 		$this->enable_cogs_feature();
@@ -359,7 +359,7 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 		$product = WC_Helper_Product::create_simple_product();
 		$product->set_cogs_value( 12.34 );
 
-		add_filter( 'woocommerce_get_product_cogs_total_value', fn( $value, $product ) => $value + $product->get_id(), 10, 2 );
+		add_filter( 'poocommerce_get_product_cogs_total_value', fn( $value, $product ) => $value + $product->get_id(), 10, 2 );
 
 		$this->assertEquals( 12.34 + $product->get_id(), $product->get_cogs_total_value() );
 	}
@@ -395,13 +395,13 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox validate_props() keeps a product in stock when stock quantity is a positive float below 1 and the woocommerce_stock_amount filter is set to floatval.
+	 * @testdox validate_props() keeps a product in stock when stock quantity is a positive float below 1 and the poocommerce_stock_amount filter is set to floatval.
 	 *
-	 * See https://github.com/woocommerce/woocommerce/issues/41676 for more details.
+	 * See https://github.com/poocommerce/poocommerce/issues/41676 for more details.
 	 */
 	public function test_validate_props_preserves_in_stock_for_float_stock_quantity() {
-		remove_filter( 'woocommerce_stock_amount', 'intval' );
-		add_filter( 'woocommerce_stock_amount', 'floatval' );
+		remove_filter( 'poocommerce_stock_amount', 'intval' );
+		add_filter( 'poocommerce_stock_amount', 'floatval' );
 
 		$product = new WC_Product_Simple();
 		$product->set_manage_stock( true );
@@ -413,19 +413,19 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 		$this->assertSame( 0.5, $product->get_stock_quantity() );
 		$this->assertSame( 'instock', $product->get_stock_status() );
 
-		remove_filter( 'woocommerce_stock_amount', 'floatval' );
-		add_filter( 'woocommerce_stock_amount', 'intval' );
+		remove_filter( 'poocommerce_stock_amount', 'floatval' );
+		add_filter( 'poocommerce_stock_amount', 'intval' );
 	}
 
 	/**
-	 * @testdox validate_props() compares fractional stock against a non-default woocommerce_notify_no_stock_amount threshold using a float comparison.
+	 * @testdox validate_props() compares fractional stock against a non-default poocommerce_notify_no_stock_amount threshold using a float comparison.
 	 *
-	 * See https://github.com/woocommerce/woocommerce/issues/41676 for more details.
+	 * See https://github.com/poocommerce/poocommerce/issues/41676 for more details.
 	 */
 	public function test_validate_props_respects_non_default_no_stock_threshold_for_float_stock_quantity() {
-		update_option( 'woocommerce_notify_no_stock_amount', 5 );
-		remove_filter( 'woocommerce_stock_amount', 'intval' );
-		add_filter( 'woocommerce_stock_amount', 'floatval' );
+		update_option( 'poocommerce_notify_no_stock_amount', 5 );
+		remove_filter( 'poocommerce_stock_amount', 'intval' );
+		add_filter( 'poocommerce_stock_amount', 'floatval' );
 
 		$above_threshold = new WC_Product_Simple();
 		$above_threshold->set_manage_stock( true );
@@ -447,20 +447,20 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 		$this->assertSame( 4.5, $at_threshold->get_stock_quantity() );
 		$this->assertSame( 'outofstock', $at_threshold->get_stock_status(), 'A fractional stock quantity below the threshold should flip to out of stock.' );
 
-		remove_filter( 'woocommerce_stock_amount', 'floatval' );
-		add_filter( 'woocommerce_stock_amount', 'intval' );
+		remove_filter( 'poocommerce_stock_amount', 'floatval' );
+		add_filter( 'poocommerce_stock_amount', 'intval' );
 	}
 
 	/**
-	 * @testdox validate_props() treats a negative woocommerce_notify_no_stock_amount threshold by its magnitude (absolute value), matching the pre-#37855 absint() behaviour.
+	 * @testdox validate_props() treats a negative poocommerce_notify_no_stock_amount threshold by its magnitude (absolute value), matching the pre-#37855 absint() behaviour.
 	 *
 	 * Without the abs() wrap, a negative threshold would let every positive stock value compare as "above threshold"
 	 * and stay in stock. With abs(), the threshold is compared by magnitude, so -5 behaves like 5.
 	 */
 	public function test_validate_props_treats_negative_no_stock_threshold_by_magnitude() {
-		update_option( 'woocommerce_notify_no_stock_amount', -5 );
-		remove_filter( 'woocommerce_stock_amount', 'intval' );
-		add_filter( 'woocommerce_stock_amount', 'floatval' );
+		update_option( 'poocommerce_notify_no_stock_amount', -5 );
+		remove_filter( 'poocommerce_stock_amount', 'intval' );
+		add_filter( 'poocommerce_stock_amount', 'floatval' );
 
 		$below_magnitude = new WC_Product_Simple();
 		$below_magnitude->set_manage_stock( true );
@@ -482,8 +482,8 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 		$this->assertSame( 5.5, $above_magnitude->get_stock_quantity() );
 		$this->assertSame( 'instock', $above_magnitude->get_stock_status(), 'A stock quantity above the threshold magnitude (5.5 vs abs(-5)=5) should stay in stock.' );
 
-		remove_filter( 'woocommerce_stock_amount', 'floatval' );
-		add_filter( 'woocommerce_stock_amount', 'intval' );
+		remove_filter( 'poocommerce_stock_amount', 'floatval' );
+		add_filter( 'poocommerce_stock_amount', 'intval' );
 	}
 
 	/**
@@ -655,10 +655,10 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 	 * @testdox Shows a price without tax rounded like the cart total, not lowered by float noise, wherever it's shown.
 	 */
 	public function test_prices_without_tax_round_like_the_cart_total(): void {
-		update_option( 'woocommerce_calc_taxes', 'yes' );
-		update_option( 'woocommerce_prices_include_tax', 'yes' );
-		update_option( 'woocommerce_tax_display_shop', 'excl' );
-		update_option( 'woocommerce_tax_display_cart', 'excl' );
+		update_option( 'poocommerce_calc_taxes', 'yes' );
+		update_option( 'poocommerce_prices_include_tax', 'yes' );
+		update_option( 'poocommerce_tax_display_shop', 'excl' );
+		update_option( 'poocommerce_tax_display_cart', 'excl' );
 		WC_Tax::_insert_tax_rate(
 			array(
 				'tax_rate_country'  => '',
@@ -683,17 +683,17 @@ class WC_Abstract_Product_Test extends WC_Unit_Test_Case {
 		$sale_html  = $on_sale->get_price_html();
 		$cart_price = WC()->cart->get_product_price( $product );
 		$cart_row   = WC()->cart->get_product_subtotal( $product, 1 );
-		update_option( 'woocommerce_price_display_suffix', '{price_excluding_tax}' );
+		update_option( 'poocommerce_price_display_suffix', '{price_excluding_tax}' );
 		$suffix = $product->get_price_suffix();
 
-		update_option( 'woocommerce_price_display_suffix', '' );
-		update_option( 'woocommerce_calc_taxes', 'no' );
-		update_option( 'woocommerce_prices_include_tax', 'no' );
+		update_option( 'poocommerce_price_display_suffix', '' );
+		update_option( 'poocommerce_calc_taxes', 'no' );
+		update_option( 'poocommerce_prices_include_tax', 'no' );
 
 		$this->assertSame( wc_price( 1.18 ), $price_html, 'Product page price' );
 		$this->assertSame( wc_format_sale_price( 1.25, 1.18 ), $sale_html, 'Product page sale price' );
 		$this->assertSame( wc_price( 1.18 ), $cart_price, 'Cart unit price' );
 		$this->assertSame( wc_price( 1.18 ), $cart_row, 'Cart row total for 1' );
-		$this->assertSame( ' <small class="woocommerce-price-suffix">' . wc_price( 1.18 ) . '</small>', $suffix, 'Price suffix' );
+		$this->assertSame( ' <small class="poocommerce-price-suffix">' . wc_price( 1.18 ) . '</small>', $suffix, 'Price suffix' );
 	}
 }

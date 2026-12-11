@@ -21,7 +21,7 @@ import {
 // The tab is a same-origin about:blank until the link arrives, so it can say what it's waiting for.
 // If its document can't be written (an extension or isolation policy), the tab just stays blank.
 function showOpeningMessage( tab: Window ) {
-	const message = __( 'Opening WooCommerce.com…', 'woocommerce' );
+	const message = __( 'Opening PooCommerce.com…', 'poocommerce' );
 
 	try {
 		const { documentElement, body } = tab.document;
@@ -42,14 +42,14 @@ function offerReviewLink( subscription: Subscription, url: string ) {
 		productKey,
 		sprintf(
 			// translators: %s is the extension name.
-			__( 'Your link to review %s is ready.', 'woocommerce' ),
+			__( 'Your link to review %s is ready.', 'poocommerce' ),
 			productName
 		),
 		NoticeStatus.Info,
 		{
 			actions: [
 				{
-					label: __( 'Leave a review', 'woocommerce' ),
+					label: __( 'Leave a review', 'poocommerce' ),
 					url,
 					openInNewTab: true,
 					onClick: () => removeNotice( productKey ),
@@ -70,7 +70,7 @@ export default function ActionsDropdownMenu( props: {
 		isDisabled?: boolean;
 	} > = [
 		{
-			title: __< string >( 'Manage in Plugins', 'woocommerce' ),
+			title: __< string >( 'Manage in Plugins', 'poocommerce' ),
 			onClick: () => {
 				window.location.href = ADMIN_URL + 'plugins.php';
 			},
@@ -79,7 +79,7 @@ export default function ActionsDropdownMenu( props: {
 
 	if ( props.subscription.can_review && props.subscription.product_key ) {
 		controls.unshift( {
-			title: __( 'Leave a review', 'woocommerce' ),
+			title: __( 'Leave a review', 'poocommerce' ),
 			// One link per click: a second click while waiting would open a second tab and request a second link.
 			isDisabled: isOpeningReview,
 			onClick: () => {
@@ -119,10 +119,10 @@ export default function ActionsDropdownMenu( props: {
 
 	if ( ! props.subscription.is_shared ) {
 		controls.unshift( {
-			title: __( 'Manage on WooCommerce.com', 'woocommerce' ),
+			title: __( 'Manage on PooCommerce.com', 'poocommerce' ),
 			onClick: () => {
 				window.open(
-					'https://woocommerce.com/my-account/my-subscriptions',
+					'https://poocommerce.com/my-account/my-subscriptions',
 					'_blank'
 				);
 			},
@@ -131,7 +131,7 @@ export default function ActionsDropdownMenu( props: {
 
 	if ( props.subscription.documentation_url ) {
 		controls.unshift( {
-			title: __( 'View documentation', 'woocommerce' ),
+			title: __( 'View documentation', 'poocommerce' ),
 			onClick: () => {
 				window.open( props.subscription.documentation_url, '_blank' );
 			},
@@ -141,7 +141,7 @@ export default function ActionsDropdownMenu( props: {
 	return (
 		<DropdownMenu
 			icon={ moreVertical }
-			label={ __( 'Actions', 'woocommerce' ) }
+			label={ __( 'Actions', 'poocommerce' ) }
 			controls={ controls }
 			toggleProps={ {
 				isBusy: isOpeningReview,

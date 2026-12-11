@@ -3,9 +3,9 @@
  * Controller Tests.
  */
 
-namespace Automattic\WooCommerce\Tests\Blocks\StoreApi\Formatters;
+namespace Automattic\PooCommerce\Tests\Blocks\StoreApi\Formatters;
 
-use Automattic\WooCommerce\StoreApi\Formatters\MoneyFormatter;
+use Automattic\PooCommerce\StoreApi\Formatters\MoneyFormatter;
 
 /**
  * TestMoneyFormatter tests.
@@ -67,9 +67,9 @@ class TestMoneyFormatter extends \WP_UnitTestCase {
 	 */
 	public function test_format_rounding_mode_with_lowered_precision() {
 		$precision = fn() => 2;
-		add_filter( 'woocommerce_internal_rounding_precision', $precision );
+		add_filter( 'poocommerce_internal_rounding_precision', $precision );
 		$half_down = $this->formatter->format( 4.975, array( 'rounding_mode' => PHP_ROUND_HALF_DOWN ) );
-		remove_filter( 'woocommerce_internal_rounding_precision', $precision );
+		remove_filter( 'poocommerce_internal_rounding_precision', $precision );
 
 		$this->assertEquals( '497', $half_down );
 	}

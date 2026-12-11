@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { expect, test as base, wpCLI } from '@woocommerce/e2e-utils';
+import { expect, test as base, wpCLI } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -32,7 +32,7 @@ test.describe( 'Shopper → Notices', () => {
 	} ) => {
 		const checkMiniCartTitle = async ( itemCount: number ) => {
 			const miniCartTitleLabelBlock = page.locator(
-				'[data-block-name="woocommerce/mini-cart-title-label-block"]'
+				'[data-block-name="poocommerce/mini-cart-title-label-block"]'
 			);
 
 			// `count()` samples the DOM once and never waits, so a title block
@@ -50,7 +50,7 @@ test.describe( 'Shopper → Notices', () => {
 			if ( usesIapiMiniCart ) {
 				// iAPI Mini Cart.
 				const miniCartTitleItemsCounterBlock = page.locator(
-					'[data-block-name="woocommerce/mini-cart-title-items-counter-block"]'
+					'[data-block-name="poocommerce/mini-cart-title-items-counter-block"]'
 				);
 				await expect( miniCartTitleLabelBlock ).toHaveText(
 					'Your cart'
@@ -77,7 +77,7 @@ test.describe( 'Shopper → Notices', () => {
 			postType: 'wp_template_part',
 			canvas: 'edit',
 		} );
-		const miniCart = await editor.getBlockByName( 'woocommerce/mini-cart' );
+		const miniCart = await editor.getBlockByName( 'poocommerce/mini-cart' );
 		await editor.selectBlocks( miniCart );
 		const openDrawerControl = editor.page.getByLabel(
 			'Open drawer when adding'
@@ -118,8 +118,8 @@ test.describe( 'Shopper → Notices', () => {
 
 test.describe( 'Shopper → Tax', () => {
 	test.beforeEach( async () => {
-		await wpCLI( 'option set woocommerce_prices_include_tax no' );
-		await wpCLI( 'option set woocommerce_tax_display_cart incl' );
+		await wpCLI( 'option set poocommerce_prices_include_tax no' );
+		await wpCLI( 'option set poocommerce_tax_display_cart incl' );
 	} );
 
 	test( 'User can see tax label and price including tax', async ( {
@@ -138,13 +138,13 @@ test.describe( 'Shopper → Tax', () => {
 		await expect( miniCartLocator ).toContainText( '(incl. tax)' );
 
 		// Hovering over the mini cart should not change the label,
-		// see https://github.com/woocommerce/woocommerce/issues/43691
+		// see https://github.com/poocommerce/poocommerce/issues/43691
 		await miniCartLocator.dispatchEvent( 'mouseover' );
 
 		await expect( miniCartLocator ).toContainText( '(incl. tax)' );
 
-		await wpCLI( 'option set woocommerce_prices_include_tax yes' );
-		await wpCLI( 'option set woocommerce_tax_display_cart excl' );
+		await wpCLI( 'option set poocommerce_prices_include_tax yes' );
+		await wpCLI( 'option set poocommerce_tax_display_cart excl' );
 		await page.reload();
 
 		await expect( miniCartLocator ).toContainText( '(excl. tax)' );

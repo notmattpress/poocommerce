@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { test as base, expect, guestFile } from '@woocommerce/e2e-utils';
+import { test as base, expect, guestFile } from '@poocommerce/e2e-utils';
 import type { Page } from '@playwright/test';
 
 /**

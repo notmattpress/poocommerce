@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Admin\ImportExport\Product;
+namespace Automattic\PooCommerce\Tests\Internal\Admin\ImportExport\Product;
 
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\MappingResolver;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\MappingResolver;
 use WC_Unit_Test_Case;
 
 /**
@@ -241,7 +241,7 @@ class MappingResolverTest extends WC_Unit_Test_Case {
 			$headers[0] = 'sku';
 			return $headers;
 		};
-		add_filter( 'woocommerce_csv_product_import_mapped_columns', $filter );
+		add_filter( 'poocommerce_csv_product_import_mapped_columns', $filter );
 
 		$result = $this->sut->resolve( array( 'Code' ) );
 
@@ -252,7 +252,7 @@ class MappingResolverTest extends WC_Unit_Test_Case {
 	 * @testdox Should treat a non-array mapped columns filter result as no auto-mapping.
 	 */
 	public function test_resolve_ignores_a_non_array_mapped_columns_filter_result(): void {
-		add_filter( 'woocommerce_csv_product_import_mapped_columns', '__return_false' );
+		add_filter( 'poocommerce_csv_product_import_mapped_columns', '__return_false' );
 
 		$result = $this->sut->resolve( array( 'SKU' ) );
 
@@ -266,7 +266,7 @@ class MappingResolverTest extends WC_Unit_Test_Case {
 		$filter = static function (): array {
 			return array( 0 => 123 );
 		};
-		add_filter( 'woocommerce_csv_product_import_mapped_columns', $filter );
+		add_filter( 'poocommerce_csv_product_import_mapped_columns', $filter );
 
 		$this->expectException( \InvalidArgumentException::class );
 

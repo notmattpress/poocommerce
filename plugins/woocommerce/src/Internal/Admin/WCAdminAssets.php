@@ -1,14 +1,14 @@
 <?php
 /**
- * Register the scripts, and styles used within WooCommerce Admin.
+ * Register the scripts, and styles used within PooCommerce Admin.
  */
 
-namespace Automattic\WooCommerce\Internal\Admin;
+namespace Automattic\PooCommerce\Internal\Admin;
 
 use _WP_Dependency;
-use Automattic\WooCommerce\Admin\Features\Features;
-use Automattic\WooCommerce\Admin\PageController;
-use Automattic\WooCommerce\Internal\Admin\Loader;
+use Automattic\PooCommerce\Admin\Features\Features;
+use Automattic\PooCommerce\Admin\PageController;
+use Automattic\PooCommerce\Internal\Admin\Loader;
 
 /**
  * WCAdminAssets Class.
@@ -101,7 +101,7 @@ class WCAdminAssets {
 
 		// Potentially enqueue minified JavaScript, but only if the minified file exists.
 		// Core builds do not ship minified JS files, so this also guards against the
-		// 'minified-js' feature being force-enabled (e.g. via WooCommerce Beta Tester).
+		// 'minified-js' feature being force-enabled (e.g. via PooCommerce Beta Tester).
 		if ( $ext === 'js' ) {
 			$script_debug = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG;
 			$suffix       = self::should_use_minified_js_file( $script_debug ) && is_readable( WC_ADMIN_ABSPATH . self::get_path( $ext ) . $file . '.min.' . $ext ) ? '.min' : '';
@@ -112,7 +112,7 @@ class WCAdminAssets {
 
 	/**
 	 * Gets the file modified time as a cache buster if we're in dev mode,
-	 * or the asset version (file content hash) if exists, or the WooCommerce version.
+	 * or the asset version (file content hash) if exists, or the PooCommerce version.
 	 *
 	 * @param string      $ext File extension.
 	 * @param string|null $asset_version Optional. The version from the asset file.
@@ -315,7 +315,7 @@ class WCAdminAssets {
 			'wc-explat',
 			'wc-experimental',
 			'wc-customer-effort-score',
-			// NOTE: This should be removed when Gutenberg is updated and the notices package is removed from WooCommerce Admin.
+			// NOTE: This should be removed when Gutenberg is updated and the notices package is removed from PooCommerce Admin.
 			'wc-notices',
 			'wc-number',
 			'wc-tracks',
@@ -365,7 +365,7 @@ class WCAdminAssets {
 				);
 
 				if ( in_array( $script, $translated_scripts, true ) ) {
-					wp_set_script_translations( $script, 'woocommerce' );
+					wp_set_script_translations( $script, 'poocommerce' );
 				}
 
 				if ( WC_ADMIN_APP === $script ) {
@@ -440,7 +440,7 @@ class WCAdminAssets {
 	 * Get the handle of the WordPress Design System tokens stylesheet.
 	 *
 	 * Uses the `wp-theme` style registered by WordPress 7.1+ or the Gutenberg plugin when available,
-	 * and falls back to the copy of the tokens bundled with WooCommerce otherwise. The caller lists
+	 * and falls back to the copy of the tokens bundled with PooCommerce otherwise. The caller lists
 	 * the handle as a style dependency, so WordPress enqueues it.
 	 *
 	 * @return string The style handle.
@@ -463,7 +463,7 @@ class WCAdminAssets {
 				'wc-customer-effort-score',
 				'wc-navigation',
 				// NOTE: This should be removed when Gutenberg is updated and
-				// the notices package is removed from WooCommerce Admin.
+				// the notices package is removed from PooCommerce Admin.
 				'wc-notices',
 				'wc-number',
 				'wc-date',
@@ -485,7 +485,7 @@ class WCAdminAssets {
 					// Show a warning.
 					$error_handle  = 'wc-settings-dep-in-header';
 					$used_deps     = implode( ', ', array_intersect( $handles_for_injection, $script->deps ) );
-					$error_message = "Scripts that have a dependency on [$used_deps] must be loaded in the footer, {$handle} was registered to load in the header, but has been switched to load in the footer instead. See https://github.com/woocommerce/woocommerce-gutenberg-products-block/pull/5059";
+					$error_message = "Scripts that have a dependency on [$used_deps] must be loaded in the footer, {$handle} was registered to load in the header, but has been switched to load in the footer instead. See https://github.com/poocommerce/poocommerce-gutenberg-products-block/pull/5059";
 					// phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NotInFooter,WordPress.WP.EnqueuedResourceParameters.MissingVersion
 					wp_register_script( $error_handle, '' );
 					wp_enqueue_script( $error_handle );
@@ -519,7 +519,7 @@ class WCAdminAssets {
 			true
 		);
 		if ( $need_translation ) {
-			wp_set_script_translations( 'wc-admin-' . $script_name, 'woocommerce' );
+			wp_set_script_translations( 'wc-admin-' . $script_name, 'poocommerce' );
 		}
 	}
 

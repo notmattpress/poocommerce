@@ -2,12 +2,12 @@
 /**
  * Tests for the product_view event in the Universal class.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
 
-use Automattic\WooCommerce\Internal\ComingSoon\ComingSoonRequestHandler;
+use Automattic\PooCommerce\Internal\ComingSoon\ComingSoonRequestHandler;
 use WC_Product;
 use WorDBless\BaseTestCase;
 
@@ -60,7 +60,7 @@ class Universal_Product_View_Test extends BaseTestCase {
 			}
 
 			/**
-			 * Skip the cart and checkout page lookup, which needs WooCommerce.
+			 * Skip the cart and checkout page lookup, which needs PooCommerce.
 			 */
 			public function find_cart_checkout_content_sources() {}
 		};
@@ -155,40 +155,40 @@ class Universal_Product_View_Test extends BaseTestCase {
 	}
 
 	/**
-	 * @testdox Queues nothing from the footer when WooCommerce shows the coming soon page instead of the product.
+	 * @testdox Queues nothing from the footer when PooCommerce shows the coming soon page instead of the product.
 	 */
 	public function test_footer_queues_nothing_when_coming_soon_page_is_shown(): void {
-		update_option( 'woocommerce_coming_soon', 'yes' );
+		update_option( 'poocommerce_coming_soon', 'yes' );
 		ComingSoonRequestHandler::$showing = true;
 
 		$this->universal->capture_product_page_view();
 
 		ComingSoonRequestHandler::$showing = false;
-		delete_option( 'woocommerce_coming_soon' );
+		delete_option( 'poocommerce_coming_soon' );
 		$this->assertSame( array(), $this->universal->queued );
 	}
 
 	/**
-	 * @testdox Queues product_view in coming soon mode for a visitor WooCommerce shows the product to, such as an admin or a private link holder.
+	 * @testdox Queues product_view in coming soon mode for a visitor PooCommerce shows the product to, such as an admin or a private link holder.
 	 */
 	public function test_footer_queues_product_view_when_coming_soon_lets_visitor_see_product(): void {
-		update_option( 'woocommerce_coming_soon', 'yes' );
+		update_option( 'poocommerce_coming_soon', 'yes' );
 
 		$this->universal->capture_product_page_view();
 
-		delete_option( 'woocommerce_coming_soon' );
+		delete_option( 'poocommerce_coming_soon' );
 		$this->assertSame( array( array( 'product_view', self::MAIN_PRODUCT_ID ) ), $this->universal->queued );
 	}
 
 	/**
-	 * @testdox Queues nothing from the footer in coming soon mode on WooCommerce without the per-request coming soon check.
+	 * @testdox Queues nothing from the footer in coming soon mode on PooCommerce without the per-request coming soon check.
 	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
 	 */
-	public function test_footer_queues_nothing_in_coming_soon_mode_on_older_woocommerce(): void {
+	public function test_footer_queues_nothing_in_coming_soon_mode_on_older_poocommerce(): void {
 		require_once __DIR__ . '/mocks/class-coming-soon-request-handler-legacy.php';
-		update_option( 'woocommerce_coming_soon', 'yes' );
+		update_option( 'poocommerce_coming_soon', 'yes' );
 
 		$this->universal->capture_product_page_view();
 

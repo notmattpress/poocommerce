@@ -2,12 +2,12 @@
 /**
  * Per-order lock for code that changes the fulfillments of an order.
  *
- * @package Automattic\WooCommerce\Admin\Features\Fulfillments
+ * @package Automattic\PooCommerce\Admin\Features\Fulfillments
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Admin\Features\Fulfillments;
+namespace Automattic\PooCommerce\Admin\Features\Fulfillments;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,7 +31,7 @@ final class FulfillmentOrderLock {
 	/**
 	 * Prefix of the option row that locks an order; the order ID follows it.
 	 */
-	private const OPTION_PREFIX = 'woocommerce_fulfillment_order_lock_';
+	private const OPTION_PREFIX = 'poocommerce_fulfillment_order_lock_';
 
 	/**
 	 * Seconds after which a lock that was never released can be taken over.

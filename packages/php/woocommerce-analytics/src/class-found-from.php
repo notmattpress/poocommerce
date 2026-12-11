@@ -2,7 +2,7 @@
 /**
  * The store page a shopper found a product on, carried from the add to the cart to the purchase event.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -33,7 +33,7 @@ class Found_From {
 	 *
 	 * @internal Not for use outside this package; the contract may change.
 	 */
-	const RECENT_PAGES_COOKIE = 'woocommerceanalytics_pages';
+	const RECENT_PAGES_COOKIE = 'poocommerceanalytics_pages';
 
 	/**
 	 * Whether found-from pages are recorded. Only the ClickHouse events use them.
@@ -51,9 +51,9 @@ class Found_From {
 	 */
 	public static function init_cart_hooks() {
 		// Classic carts and the Store API both apply it to new cart items only, after the item key is set and before
-		// `woocommerce_add_to_cart`, where Universal::capture_add_to_cart() sends the stored value. An item already in
+		// `poocommerce_add_to_cart`, where Universal::capture_add_to_cart() sends the stored value. An item already in
 		// the cart keeps what it has, so adds and purchases always agree.
-		add_filter( 'woocommerce_add_cart_item', array( __CLASS__, 'remember' ), 10, 1 );
+		add_filter( 'poocommerce_add_cart_item', array( __CLASS__, 'remember' ), 10, 1 );
 	}
 
 	/**
@@ -105,7 +105,7 @@ class Found_From {
 	 */
 	public static function cart_for_order( $order ) {
 		$cart = self::is_enabled() ? WC()->cart : null;
-		// WC_Cart::get_cart_hash() is new in WooCommerce 3.6.
+		// WC_Cart::get_cart_hash() is new in PooCommerce 3.6.
 		if ( ! is_callable( array( $cart, 'get_cart_hash' ) ) ) {
 			return null;
 		}

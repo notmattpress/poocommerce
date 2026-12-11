@@ -1,17 +1,17 @@
 <?php
 /**
- * This file is part of the WooCommerce Email Editor package
+ * This file is part of the PooCommerce Email Editor package
  *
- * @package Automattic\WooCommerce\EmailEditor
+ * @package Automattic\PooCommerce\EmailEditor
  */
 
 declare( strict_types = 1 );
-namespace Automattic\WooCommerce\EmailEditor\Integrations\Core\Renderer\Blocks;
+namespace Automattic\PooCommerce\EmailEditor\Integrations\Core\Renderer\Blocks;
 
-use Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Rendering_Context;
-use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Dom_Document_Helper;
-use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Html_Processing_Helper;
-use Automattic\WooCommerce\EmailEditor\Integrations\Utils\Styles_Helper;
+use Automattic\PooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Rendering_Context;
+use Automattic\PooCommerce\EmailEditor\Integrations\Utils\Dom_Document_Helper;
+use Automattic\PooCommerce\EmailEditor\Integrations\Utils\Html_Processing_Helper;
+use Automattic\PooCommerce\EmailEditor\Integrations\Utils\Styles_Helper;
 
 /**
  * Video block renderer.
@@ -100,7 +100,7 @@ class Video extends Cover {
 			'<img src="%1$s" width="%3$d" height="%3$d" alt="%2$s" style="display:inline-block;width:%3$dpx;height:%3$dpx;border:0;vertical-align:middle;" />',
 			esc_url( $this->get_play_icon_url() ),
 			// translators: Alt text for video play button icon.
-			esc_attr( __( 'Play', 'woocommerce' ) ),
+			esc_attr( __( 'Play', 'poocommerce' ) ),
 			$icon_size
 		);
 

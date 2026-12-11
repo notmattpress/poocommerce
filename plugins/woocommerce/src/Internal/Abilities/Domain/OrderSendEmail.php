@@ -5,17 +5,17 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\OrderAbilityTrait;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\OrderAbilityTrait;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the WooCommerce order send email ability.
+ * Registers the PooCommerce order send email ability.
  */
 class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition {
 
@@ -23,7 +23,7 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 
 	/**
 	 * Get the emails that the ability can send: Core's emails, then the order emails
-	 * that extensions add with the `woocommerce_ability_order_send_email_emails` filter.
+	 * that extensions add with the `poocommerce_ability_order_send_email_emails` filter.
 	 *
 	 * @return array<string, array{email_class: string, description: string, statuses: array<int, string>, trigger_callback?: callable|null}>
 	 */
@@ -31,23 +31,23 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 		$core_emails = array(
 			'invoice'    => array(
 				'email_class' => 'WC_Email_Customer_Invoice',
-				'description' => __( 'The order details, with a payment link while the order is pending.', 'woocommerce' ),
+				'description' => __( 'The order details, with a payment link while the order is pending.', 'poocommerce' ),
 				'statuses'    => array(),
 			),
 			'processing' => array(
 				'email_class' => 'WC_Email_Customer_Processing_Order',
-				'description' => __( 'Tells the customer that the order is being processed.', 'woocommerce' ),
+				'description' => __( 'Tells the customer that the order is being processed.', 'poocommerce' ),
 				'statuses'    => array( OrderStatus::PROCESSING ),
 			),
 			'completed'  => array(
 				'email_class' => 'WC_Email_Customer_Completed_Order',
-				'description' => __( 'Tells the customer that the order is complete.', 'woocommerce' ),
+				'description' => __( 'Tells the customer that the order is complete.', 'poocommerce' ),
 				'statuses'    => array( OrderStatus::COMPLETED ),
 			),
 		);
 
 		/**
-		 * Filter the order emails that the `woocommerce/order-send-email` ability can send.
+		 * Filter the order emails that the `poocommerce/order-send-email` ability can send.
 		 *
 		 * Add an email of an extension under a `<namespace>/<email>` key, such as
 		 * `deposits/payment-reminder`. Core's emails keep their plain keys, and a callback
@@ -67,13 +67,13 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 		 *     @type callable $trigger_callback Optional. Receives the WC_Email and the order, and sends the email.
 		 *                                      Leave it out when `$email->trigger( $order_id, $order )` sends it.
 		 *                                      The ability checks that the email was sent through the
-		 *                                      `woocommerce_email_sent` action of that WC_Email.
+		 *                                      `poocommerce_email_sent` action of that WC_Email.
 		 * }
 		 */
-		$emails = apply_filters( 'woocommerce_ability_order_send_email_emails', $core_emails );
+		$emails = apply_filters( 'poocommerce_ability_order_send_email_emails', $core_emails );
 
 		if ( ! is_array( $emails ) ) {
-			wc_doing_it_wrong( 'woocommerce_ability_order_send_email_emails', 'The filter must return an array of order emails.', '11.5.0' );
+			wc_doing_it_wrong( 'poocommerce_ability_order_send_email_emails', 'The filter must return an array of order emails.', '11.5.0' );
 			$emails = $core_emails;
 		}
 
@@ -81,7 +81,7 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 		foreach ( $emails as $name => $args ) {
 			$error = self::get_email_args_error( $name, $args, array_keys( $core_emails ) );
 			if ( null !== $error ) {
-				wc_doing_it_wrong( 'woocommerce_ability_order_send_email_emails', $error, '11.5.0' );
+				wc_doing_it_wrong( 'poocommerce_ability_order_send_email_emails', $error, '11.5.0' );
 				continue;
 			}
 			$valid[ $name ] = array(
@@ -96,7 +96,7 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 	}
 
 	/**
-	 * Check an email that a `woocommerce_ability_order_send_email_emails` callback returned.
+	 * Check an email that a `poocommerce_ability_order_send_email_emails` callback returned.
 	 *
 	 * @param mixed    $name       Email name.
 	 * @param mixed    $args       Email arguments.
@@ -134,7 +134,7 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/order-send-email';
+		return 'poocommerce/order-send-email';
 	}
 
 	/**
@@ -148,12 +148,12 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 		$emails = self::get_emails();
 
 		return array(
-			'label'               => __( 'Send order email', 'woocommerce' ),
+			'label'               => __( 'Send order email', 'poocommerce' ),
 			'description'         => __(
 				'Send an order email again. A customer email goes to the billing email of the order, and a store email goes to the recipients set in the email settings.',
-				'woocommerce'
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => self::get_input_schema( $emails ),
 			'output_schema'       => self::get_output_schema( $emails ),
 			'execute_callback'    => array( __CLASS__, 'execute' ),
@@ -204,17 +204,17 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 
 		if ( ! $email instanceof \WC_Email || ( ! $email->is_manual() && ! $email->is_enabled() ) ) {
 			return new \WP_Error(
-				'woocommerce_ability_order_email_disabled',
+				'poocommerce_ability_order_email_disabled',
 				/* translators: %s: email name. */
-				sprintf( __( 'The %s email is turned off on this store. Ask the store owner to turn it on in WooCommerce > Settings > Emails.', 'woocommerce' ), $email_name ),
+				sprintf( __( 'The %s email is turned off on this store. Ask the store owner to turn it on in PooCommerce > Settings > Emails.', 'poocommerce' ), $email_name ),
 				array( 'status' => 400 )
 			);
 		}
 
 		if ( $email->is_customer_email() && ! is_email( $order->get_billing_email() ) ) {
 			return new \WP_Error(
-				'woocommerce_ability_order_email_no_recipient',
-				__( 'The order has no valid billing email. Set billing.email with the woocommerce/order-update ability, then send the email again.', 'woocommerce' ),
+				'poocommerce_ability_order_email_no_recipient',
+				__( 'The order has no valid billing email. Set billing.email with the poocommerce/order-update ability, then send the email again.', 'poocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -226,12 +226,12 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 			}
 		};
 
-		// phpcs:disable WooCommerce.Commenting.CommentHooks.MissingSinceComment
+		// phpcs:disable PooCommerce.Commenting.CommentHooks.MissingSinceComment
 		/** This action is documented in includes/admin/meta-boxes/class-wc-meta-box-order-actions.php */
-		do_action( 'woocommerce_before_resend_order_emails', $order, $email->id );
+		do_action( 'poocommerce_before_resend_order_emails', $order, $email->id );
 
 		$failed = false;
-		add_action( 'woocommerce_email_sent', $capture, 10, 2 );
+		add_action( 'poocommerce_email_sent', $capture, 10, 2 );
 		try {
 			if ( isset( $email_args['trigger_callback'] ) ) {
 				call_user_func( $email_args['trigger_callback'], $email, $order );
@@ -242,30 +242,30 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 			$failed = true;
 			wc_get_logger()->error( sprintf( 'Sending the %1$s email of order %2$d failed: %3$s', $email_name, $order->get_id(), $e->getMessage() ), array( 'source' => 'extensible-abilities' ) );
 		} finally {
-			remove_action( 'woocommerce_email_sent', $capture, 10 );
+			remove_action( 'poocommerce_email_sent', $capture, 10 );
 		}
 
 		if ( ! $sent && $failed ) {
 			return new \WP_Error(
-				'woocommerce_ability_order_email_send_failed',
+				'poocommerce_ability_order_email_send_failed',
 				/* translators: %s: email name. */
-				sprintf( __( 'The %s email failed with an error before the site sent it. Ask the store owner to check the extensible-abilities log in WooCommerce > Status > Logs.', 'woocommerce' ), $email_name ),
+				sprintf( __( 'The %s email failed with an error before the site sent it. Ask the store owner to check the extensible-abilities log in PooCommerce > Status > Logs.', 'poocommerce' ), $email_name ),
 				array( 'status' => 500 )
 			);
 		}
 
 		if ( ! $sent ) {
 			return new \WP_Error(
-				'woocommerce_ability_order_email_send_failed',
+				'poocommerce_ability_order_email_send_failed',
 				/* translators: %s: email name. */
-				sprintf( __( 'The site could not send the %s email. Ask the store owner to check the mail setup of the site.', 'woocommerce' ), $email_name ),
+				sprintf( __( 'The site could not send the %s email. Ask the store owner to check the mail setup of the site.', 'poocommerce' ), $email_name ),
 				array( 'status' => 500 )
 			);
 		}
 
 		/** This action is documented in includes/admin/meta-boxes/class-wc-meta-box-order-actions.php */
-		do_action( 'woocommerce_after_resend_order_email', $order, $email->id );
-		// phpcs:enable WooCommerce.Commenting.CommentHooks.MissingSinceComment
+		do_action( 'poocommerce_after_resend_order_email', $order, $email->id );
+		// phpcs:enable PooCommerce.Commenting.CommentHooks.MissingSinceComment
 
 		return array(
 			'order_id' => $order->get_id(),
@@ -295,15 +295,15 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 			)
 		);
 		$hint       = empty( $applicable )
-			? __( 'Change the status with the woocommerce/order-update-status ability first.', 'woocommerce' )
+			? __( 'Change the status with the poocommerce/order-update-status ability first.', 'poocommerce' )
 			/* translators: %s: comma-separated email names. */
-			: sprintf( __( 'Send an email that applies to this status (%s), or change the status with the woocommerce/order-update-status ability first.', 'woocommerce' ), implode( ', ', $applicable ) );
+			: sprintf( __( 'Send an email that applies to this status (%s), or change the status with the poocommerce/order-update-status ability first.', 'poocommerce' ), implode( ', ', $applicable ) );
 
 		return new \WP_Error(
-			'woocommerce_ability_order_email_status_mismatch',
+			'poocommerce_ability_order_email_status_mismatch',
 			sprintf(
 				/* translators: 1: email name, 2: comma-separated order status slugs, 3: order status slug, 4: what to do instead. */
-				__( 'The %1$s email only applies to an order with the status %2$s, and this order has the "%3$s" status. %4$s', 'woocommerce' ),
+				__( 'The %1$s email only applies to an order with the status %2$s, and this order has the "%3$s" status. %4$s', 'poocommerce' ),
 				$email_name,
 				implode( ', ', $statuses ),
 				$order->get_status(),
@@ -324,10 +324,10 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 		foreach ( $emails as $email_name => $email_args ) {
 			$lines[] = sprintf(
 				/* translators: 1: email name, 2: email description, 3: comma-separated order status slugs. */
-				__( '%1$s: %2$s Statuses: %3$s.', 'woocommerce' ),
+				__( '%1$s: %2$s Statuses: %3$s.', 'poocommerce' ),
 				$email_name,
 				$email_args['description'],
-				empty( $email_args['statuses'] ) ? __( 'any', 'woocommerce' ) : implode( ', ', $email_args['statuses'] )
+				empty( $email_args['statuses'] ) ? __( 'any', 'poocommerce' ) : implode( ', ', $email_args['statuses'] )
 			);
 		}
 
@@ -340,7 +340,7 @@ class OrderSendEmail extends AbstractDomainAbility implements AbilityDefinition 
 				),
 				'email' => array(
 					'type'        => 'string',
-					'description' => __( 'The email to send, from the emails of WooCommerce and extensions. An email is refused for an order without one of its statuses.', 'woocommerce' ) . ' ' . implode( ' ', $lines ),
+					'description' => __( 'The email to send, from the emails of PooCommerce and extensions. An email is refused for an order without one of its statuses.', 'poocommerce' ) . ' ' . implode( ' ', $lines ),
 					'enum'        => array_keys( $emails ),
 				),
 			),

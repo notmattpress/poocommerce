@@ -19,11 +19,11 @@ const SERVER_COOKIE_VALUE =
 	'%7B%22session_id%22%3A%22f27a5984-6585-5a86-aa2e-9e55462c9c77%22%7D';
 
 const writeServerCookie = () => {
-	document.cookie = `woocommerceanalytics_session=${ SERVER_COOKIE_VALUE }; path=/`;
+	document.cookie = `poocommerceanalytics_session=${ SERVER_COOKIE_VALUE }; path=/`;
 };
 
 const writeClientCookie = ( data: Record< string, unknown > ) => {
-	document.cookie = `woocommerceanalytics_session=${ encodeURIComponent( JSON.stringify( data ) ) }; path=/`;
+	document.cookie = `poocommerceanalytics_session=${ encodeURIComponent( JSON.stringify( data ) ) }; path=/`;
 };
 
 const startPageView = () => {

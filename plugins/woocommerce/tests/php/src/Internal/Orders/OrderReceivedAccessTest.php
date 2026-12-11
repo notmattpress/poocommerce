@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Orders;
+namespace Automattic\PooCommerce\Tests\Internal\Orders;
 
-use Automattic\WooCommerce\Internal\Orders\OrderReceivedAccess;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Internal\Orders\OrderReceivedAccess;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 use WC_Helper_Customer;
 use WC_Order;
 use WC_Unit_Test_Case;
@@ -27,7 +27,7 @@ class OrderReceivedAccessTest extends WC_Unit_Test_Case {
 	public function setUp(): void {
 		parent::setUp();
 		$this->sut = wc_get_container()->get( OrderReceivedAccess::class );
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
 		wp_set_current_user( 0 );
 	}
 
@@ -37,7 +37,7 @@ class OrderReceivedAccessTest extends WC_Unit_Test_Case {
 	public function tearDown(): void {
 		WC()->session->set( 'store_api_draft_order', null );
 		WC()->session->set( 'customer', null );
-		delete_option( 'woocommerce_enable_guest_checkout' );
+		delete_option( 'poocommerce_enable_guest_checkout' );
 		wp_set_current_user( 0 );
 		parent::tearDown();
 	}
@@ -103,11 +103,11 @@ class OrderReceivedAccessTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Turning off woocommerce_order_received_verify_known_shoppers shows customer orders with the key.
+	 * @testdox Turning off poocommerce_order_received_verify_known_shoppers shows customer orders with the key.
 	 */
 	public function test_verify_known_shoppers_filter_shows_customer_orders(): void {
 		$order = $this->create_old_order( WC_Helper_Customer::create_customer()->get_id() );
-		add_filter( 'woocommerce_order_received_verify_known_shoppers', '__return_false' );
+		add_filter( 'poocommerce_order_received_verify_known_shoppers', '__return_false' );
 
 		$this->assertTrue( $this->sut->current_user_can_view_order( $order, $order->get_order_key() ) );
 	}
@@ -129,7 +129,7 @@ class OrderReceivedAccessTest extends WC_Unit_Test_Case {
 	 */
 	public function test_guest_order_cannot_be_unlocked_without_guest_checkout(): void {
 		$order = $this->create_old_order();
-		update_option( 'woocommerce_enable_guest_checkout', 'no' );
+		update_option( 'poocommerce_enable_guest_checkout', 'no' );
 
 		$this->assertFalse( $this->sut->guest_can_unlock_order( $order, $order->get_order_key() ) );
 	}
@@ -194,12 +194,12 @@ class OrderReceivedAccessTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox woocommerce_order_email_verification_grace_period can remove the grace period.
+	 * @testdox poocommerce_order_email_verification_grace_period can remove the grace period.
 	 */
 	public function test_grace_period_filter(): void {
 		$order = $this->create_order();
 		add_filter(
-			'woocommerce_order_email_verification_grace_period',
+			'poocommerce_order_email_verification_grace_period',
 			static function () {
 				return -1;
 			}
@@ -219,11 +219,11 @@ class OrderReceivedAccessTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox woocommerce_order_email_verification_required can remove the email step for guest orders.
+	 * @testdox poocommerce_order_email_verification_required can remove the email step for guest orders.
 	 */
 	public function test_email_verification_required_filter(): void {
 		$order = $this->create_old_order();
-		add_filter( 'woocommerce_order_email_verification_required', '__return_false' );
+		add_filter( 'poocommerce_order_email_verification_required', '__return_false' );
 
 		$this->assertTrue( $this->sut->current_user_can_view_order( $order, $order->get_order_key() ) );
 	}

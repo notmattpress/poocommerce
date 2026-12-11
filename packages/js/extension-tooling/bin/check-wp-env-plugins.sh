@@ -17,7 +17,7 @@ fi
 
 status=0
 
-for plugin in woocommerce.php woocommerce-gateway-dummy.php "$main_file"; do
+for plugin in poocommerce.php poocommerce-gateway-dummy.php "$main_file"; do
 	if ! jq -e --arg plugin "$plugin" 'index($plugin) != null' >/dev/null <<< "$active_plugins"; then
 		printf 'Plugin not active: %s\n' "$plugin" >&2
 		status=1

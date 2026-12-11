@@ -22,7 +22,7 @@ import { SettingsBreadcrumbs } from './components/settings-breadcrumbs';
 import type { ViewLink } from './types';
 
 /**
- * WooCommerce > Settings > AI tools > AI shopping health: when the store was last checked, Fix first,
+ * PooCommerce > Settings > AI tools > AI shopping health: when the store was last checked, Fix first,
  * then a card per merchant question with the checks from the last scan, and what the store shares with agents.
  */
 export default function SalesReadiness( { parent }: { parent: ViewLink } ) {
@@ -44,7 +44,7 @@ export default function SalesReadiness( { parent }: { parent: ViewLink } ) {
 				<SettingsBreadcrumbs
 					parent={ parent }
 					title={
-						view?.title ?? __( 'AI shopping health', 'woocommerce' )
+						view?.title ?? __( 'AI shopping health', 'poocommerce' )
 					}
 				/>
 			}

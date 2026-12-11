@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Internal\Abilities\AbilitiesLoader;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\Abilities\AbilitiesLoader;
 use WC_Unit_Test_Case;
 
 /**
@@ -49,7 +49,7 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 	 */
 	public function tearDown(): void {
 		if ( $this->registered_again ) {
-			remove_all_filters( 'woocommerce_ability_order_send_email_emails' );
+			remove_all_filters( 'poocommerce_ability_order_send_email_emails' );
 			$this->register_ability_again();
 			$this->registered_again = false;
 		}
@@ -77,7 +77,7 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 		};
 		add_filter( 'pre_wp_mail', $capture, 10, 2 );
 
-		$result = wp_get_ability( 'woocommerce/order-send-email' )->execute(
+		$result = wp_get_ability( 'poocommerce/order-send-email' )->execute(
 			array(
 				'id'    => $order->get_id(),
 				'email' => $email,
@@ -117,7 +117,7 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 			return true;
 		};
 
-		$ability          = wp_get_ability( 'woocommerce/order-send-email' );
+		$ability          = wp_get_ability( 'poocommerce/order-send-email' );
 		$pending_order    = $this->create_order( 'pending' );
 		$processing_order = $this->create_order( 'processing' );
 		// Count only what the ability sends: moving the second order to processing can send its own emails.
@@ -130,7 +130,7 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 			)
 		);
 
-		add_filter( 'woocommerce_order_get_billing_email', '__return_empty_string' );
+		add_filter( 'poocommerce_order_get_billing_email', '__return_empty_string' );
 		$no_recipient = $ability->execute(
 			array(
 				'id'    => $pending_order->get_id(),
@@ -138,21 +138,21 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 			)
 		);
 
-		remove_filter( 'woocommerce_order_get_billing_email', '__return_empty_string' );
+		remove_filter( 'poocommerce_order_get_billing_email', '__return_empty_string' );
 
-		add_filter( 'woocommerce_email_enabled_customer_processing_order', '__return_false' );
+		add_filter( 'poocommerce_email_enabled_customer_processing_order', '__return_false' );
 		$disabled = $ability->execute(
 			array(
 				'id'    => $processing_order->get_id(),
 				'email' => 'processing',
 			)
 		);
-		remove_filter( 'woocommerce_email_enabled_customer_processing_order', '__return_false' );
+		remove_filter( 'poocommerce_email_enabled_customer_processing_order', '__return_false' );
 		remove_filter( 'pre_wp_mail', $capture );
 
-		$this->assertSame( 'woocommerce_ability_order_email_status_mismatch', $mismatch->get_error_code() );
-		$this->assertSame( 'woocommerce_ability_order_email_no_recipient', $no_recipient->get_error_code() );
-		$this->assertSame( 'woocommerce_ability_order_email_disabled', $disabled->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_order_email_status_mismatch', $mismatch->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_order_email_no_recipient', $no_recipient->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_order_email_disabled', $disabled->get_error_code() );
 		$this->assertSame( 0, $mails );
 
 		add_filter( 'pre_wp_mail', '__return_false' );
@@ -164,7 +164,7 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 		);
 		remove_filter( 'pre_wp_mail', '__return_false' );
 
-		$this->assertSame( 'woocommerce_ability_order_email_send_failed', $failed->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_order_email_send_failed', $failed->get_error_code() );
 	}
 
 	/**
@@ -176,7 +176,7 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 		$on_hold_order->set_billing_email( 'customer@example.com' );
 		$on_hold_order->save();
 		$pending_order = $this->create_order( 'pending' );
-		$ability       = wp_get_ability( 'woocommerce/order-send-email' );
+		$ability       = wp_get_ability( 'poocommerce/order-send-email' );
 		$mails         = array();
 		$capture       = static function ( $short_circuit, $atts ) use ( &$mails ) {
 			unset( $short_circuit );
@@ -197,14 +197,14 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 				'email' => 'test-ext/note',
 			)
 		);
-		add_filter( 'woocommerce_order_get_billing_email', '__return_empty_string' );
+		add_filter( 'poocommerce_order_get_billing_email', '__return_empty_string' );
 		$new_order = $ability->execute(
 			array(
 				'id'    => $pending_order->get_id(),
 				'email' => 'test-ext/new-order',
 			)
 		);
-		remove_filter( 'woocommerce_order_get_billing_email', '__return_empty_string' );
+		remove_filter( 'poocommerce_order_get_billing_email', '__return_empty_string' );
 		$mismatch = $ability->execute(
 			array(
 				'id'    => $pending_order->get_id(),
@@ -223,7 +223,7 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 		$this->assertSame( 'customer@example.com', $mails[0]['to'] );
 		$this->assertStringContainsString( 'Pay the second payment.', $mails[1]['message'] );
 		$this->assertSame( get_option( 'admin_email' ), $mails[2]['to'] );
-		$this->assertSame( 'woocommerce_ability_order_email_status_mismatch', $mismatch->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_order_email_status_mismatch', $mismatch->get_error_code() );
 		$this->assertStringContainsString( 'on-hold, failed', $mismatch->get_error_message() );
 		$this->assertStringContainsString( '(invoice, test-ext/note, test-ext/new-order)', $mismatch->get_error_message() );
 	}
@@ -236,16 +236,16 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 	 * @param mixed $emails What the filter callback returns next to Core's emails, or instead of them when it is not an array.
 	 */
 	public function test_drops_an_invalid_order_email( $emails ): void {
-		$this->setExpectedIncorrectUsage( 'woocommerce_ability_order_send_email_emails' );
+		$this->setExpectedIncorrectUsage( 'poocommerce_ability_order_send_email_emails' );
 		add_filter(
-			'woocommerce_ability_order_send_email_emails',
+			'poocommerce_ability_order_send_email_emails',
 			static function ( $core_emails ) use ( $emails ) {
 				return is_array( $emails ) ? $core_emails + $emails : $emails;
 			}
 		);
 		$this->register_ability_again();
 
-		$schema = wp_get_ability( 'woocommerce/order-send-email' )->get_input_schema()['properties']['email'];
+		$schema = wp_get_ability( 'poocommerce/order-send-email' )->get_input_schema()['properties']['email'];
 
 		$this->assertSame( array( 'invoice', 'processing', 'completed' ), $schema['enum'] );
 	}
@@ -303,21 +303,21 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 					}
 				)
 			);
-		add_filter( 'woocommerce_logging_class', $logger_filter );
+		add_filter( 'poocommerce_logging_class', $logger_filter );
 
 		try {
-			$result = wp_get_ability( 'woocommerce/order-send-email' )->execute(
+			$result = wp_get_ability( 'poocommerce/order-send-email' )->execute(
 				array(
 					'id'    => $this->create_order( 'pending' )->get_id(),
 					'email' => 'test-ext/broken',
 				)
 			);
 		} finally {
-			remove_filter( 'woocommerce_logging_class', $logger_filter );
+			remove_filter( 'poocommerce_logging_class', $logger_filter );
 		}
 
-		$this->assertSame( 'woocommerce_ability_order_email_send_failed', $result->get_error_code() );
-		$this->assertStringContainsString( 'WooCommerce > Status > Logs', $result->get_error_message() );
+		$this->assertSame( 'poocommerce_ability_order_email_send_failed', $result->get_error_code() );
+		$this->assertStringContainsString( 'PooCommerce > Status > Logs', $result->get_error_message() );
 	}
 
 	/**
@@ -352,7 +352,7 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 			),
 		);
 		add_filter(
-			'woocommerce_ability_order_send_email_emails',
+			'poocommerce_ability_order_send_email_emails',
 			static function ( $core_emails ) use ( $emails ) {
 				return array_merge( $core_emails, $emails );
 			}
@@ -379,11 +379,11 @@ class OrderSendEmailTest extends WC_Unit_Test_Case {
 	 */
 	private function register_ability_again(): void {
 		$this->registered_again = true;
-		wp_unregister_ability( 'woocommerce/order-send-email' );
+		wp_unregister_ability( 'poocommerce/order-send-email' );
 
 		$callback = array( AbilitiesLoader::class, 'register_abilities' );
 		add_action( 'wp_abilities_api_init', $callback );
-		do_action( 'wp_abilities_api_init' ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- WordPress core action.
+		do_action( 'wp_abilities_api_init' ); // phpcs:ignore PooCommerce.Commenting.CommentHooks.MissingHookComment -- WordPress core action.
 		remove_action( 'wp_abilities_api_init', $callback );
 	}
 }

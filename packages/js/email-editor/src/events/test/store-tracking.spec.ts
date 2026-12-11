@@ -49,8 +49,8 @@ const SLASH_INSERTER_LIST = `
 
 // Inserter search and the pattern explorer pass the bare name before Gutenberg #86745.
 const PATTERN_META = [
-	[ 'object', { patternName: 'woocommerce/email-footer' } ],
-	[ 'string', 'woocommerce/email-footer' ],
+	[ 'object', { patternName: 'poocommerce/email-footer' } ],
+	[ 'string', 'poocommerce/email-footer' ],
 ];
 
 let blockEditorActions: typeof originalActions;
@@ -179,7 +179,7 @@ describe( 'initStoreTracking', () => {
 				expect( recordEvent ).toHaveBeenCalledTimes( 1 );
 				expect( recordEvent ).toHaveBeenCalledWith(
 					'inserter_sidebar_library_pattern_selected',
-					{ patternName: 'woocommerce/email-footer' }
+					{ patternName: 'poocommerce/email-footer' }
 				);
 				expect( originalActions.replaceBlocks ).toHaveBeenCalledWith(
 					paragraph.clientId,
@@ -317,7 +317,7 @@ describe( 'initStoreTracking', () => {
 
 				expect( recordEvent ).toHaveBeenCalledWith(
 					'other_inserter_library_pattern_selected',
-					{ patternName: 'woocommerce/email-footer' }
+					{ patternName: 'poocommerce/email-footer' }
 				);
 				expect( originalActions.insertBlocks ).toHaveBeenCalledTimes(
 					1

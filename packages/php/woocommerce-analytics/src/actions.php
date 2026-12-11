@@ -2,7 +2,7 @@
 /**
  * Hooks registered whenever the package is loaded.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 // Not in Woocommerce_Analytics::init(): consumers skip init() once a store stops tracking, but its orders keep their references.

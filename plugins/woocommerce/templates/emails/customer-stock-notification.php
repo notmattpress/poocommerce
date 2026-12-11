@@ -2,16 +2,16 @@
 /**
  * Customer back-in-stock notification email.
  *
- * This template can be overridden by copying it to yourtheme/woocommerce/emails/customer-stock-notification.php.
+ * This template can be overridden by copying it to yourtheme/poocommerce/emails/customer-stock-notification.php.
  *
- * HOWEVER, on occasion WooCommerce will need to update template files and you
+ * HOWEVER, on occasion PooCommerce will need to update template files and you
  * (the theme developer) will need to copy the new files to your theme to
  * maintain compatibility. We try to do this as little as possible, but it does
  * happen. When this occurs the version of the template file will be bumped and
  * the readme will list any important changes.
  *
- * @see https://woocommerce.com/document/template-structure/
- * @package WooCommerce\Templates\Emails
+ * @see https://poocommerce.com/document/template-structure/
+ * @package PooCommerce\Templates\Emails
  * @version 11.4.0
  */
 
@@ -21,13 +21,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Hook: woocommerce_email_header.
+ * Hook: poocommerce_email_header.
  *
  * @since 10.2.0
  *
  * @hooked WC_Emails::email_header() Output the email header
  */
-do_action( 'woocommerce_email_header', $email_heading, $email );
+do_action( 'poocommerce_email_header', $email_heading, $email );
 
 ?>
 
@@ -40,16 +40,16 @@ do_action( 'woocommerce_email_header', $email_heading, $email );
 	<div id="notification__product">
 		<?php
 		/**
-		 * Hook: woocommerce_email_stock_notification_product.
+		 * Hook: poocommerce_email_stock_notification_product.
 		 *
 		 * @since 10.2.0
 		 *
-		 * @hooked \Automattic\WooCommerce\Internal\StockNotifications\Templates::email_product_image - 10
-		 * @hooked \Automattic\WooCommerce\Internal\StockNotifications\Templates::email_product_title - 20
-		 * @hooked \Automattic\WooCommerce\Internal\StockNotifications\Templates::email_product_attributes - 30
-		 * @hooked \Automattic\WooCommerce\Internal\StockNotifications\Templates::email_product_price - 40
+		 * @hooked \Automattic\PooCommerce\Internal\StockNotifications\Templates::email_product_image - 10
+		 * @hooked \Automattic\PooCommerce\Internal\StockNotifications\Templates::email_product_title - 20
+		 * @hooked \Automattic\PooCommerce\Internal\StockNotifications\Templates::email_product_attributes - 30
+		 * @hooked \Automattic\PooCommerce\Internal\StockNotifications\Templates::email_product_price - 40
 		 */
-		do_action( 'woocommerce_email_stock_notification_product', $product, $notification, $plain_text, $email );
+		do_action( 'poocommerce_email_stock_notification_product', $product, $notification, $plain_text, $email );
 		?>
 
 		<a href="<?php echo esc_url( $button_link ); ?>" id="notification__action_button">
@@ -60,15 +60,15 @@ do_action( 'woocommerce_email_header', $email_heading, $email );
 	<table id="notification__footer"><tr><td>
 
 		<?php
-		echo esc_html( __( 'You have received this message because your e-mail address was used to sign up for stock notifications on our store.', 'woocommerce' ) );
+		echo esc_html( __( 'You have received this message because your e-mail address was used to sign up for stock notifications on our store.', 'poocommerce' ) );
 		echo ' ';
 
 		if ( $account_link ) {
 			if ( $is_guest ) {
-				esc_html_e( 'Create an account or log in with this email address to manage your notifications.', 'woocommerce' );
+				esc_html_e( 'Create an account or log in with this email address to manage your notifications.', 'poocommerce' );
 				echo ' ';
 			}
-			printf( '<a href="%1$s" id="notification__manage_link">%2$s</a>', esc_url( $account_link ), esc_html__( 'Manage notifications', 'woocommerce' ) );
+			printf( '<a href="%1$s" id="notification__manage_link">%2$s</a>', esc_url( $account_link ), esc_html__( 'Manage notifications', 'poocommerce' ) );
 		}
 		?>
 		<br><br>
@@ -88,10 +88,10 @@ do_action( 'woocommerce_email_header', $email_heading, $email );
 <?php
 
 /**
- * Hook: woocommerce_email_footer.
+ * Hook: poocommerce_email_footer.
  *
  * @since 10.2.0
  *
  * @hooked WC_Emails::email_footer() Output the email footer
  */
-do_action( 'woocommerce_email_footer', $email );
+do_action( 'poocommerce_email_footer', $email );

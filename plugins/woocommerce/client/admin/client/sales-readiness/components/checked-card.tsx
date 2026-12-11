@@ -54,7 +54,7 @@ export const CheckedCard = ( {
 										view.run.message ||
 										__(
 											'Checking your store',
-											'woocommerce'
+											'poocommerce'
 										),
 								} }
 							/>
@@ -78,7 +78,7 @@ export const CheckedCard = ( {
 									{ createInterpolateElement(
 										__(
 											'Need help? <download>Download your results</download> and <support>contact support</support>.',
-											'woocommerce'
+											'poocommerce'
 										),
 										{
 											download: (
@@ -115,14 +115,14 @@ export const CheckedCard = ( {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Automatically run checks daily',
-								'woocommerce'
+								'poocommerce'
 							) }
 							help={
 								view.daily_checks
 									? undefined
 									: __(
 											'For an updated report on how well AI assistants can find and shop your store, select Check again above.',
-											'woocommerce'
+											'poocommerce'
 										)
 							}
 							checked={ view.daily_checks }

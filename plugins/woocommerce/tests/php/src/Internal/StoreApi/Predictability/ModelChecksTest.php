@@ -1,14 +1,14 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability;
 
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
-use Automattic\WooCommerce\StoreApi\Schemas\ExtendSchema;
-use Automattic\WooCommerce\StoreApi\StoreApi;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\Checks;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\SourceScanner;
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\TracedRun;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\Model;
+use Automattic\PooCommerce\StoreApi\Schemas\ExtendSchema;
+use Automattic\PooCommerce\StoreApi\StoreApi;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\Checks;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\SourceScanner;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\TracedRun;
 
 /**
  * The checks that keep the model of the cart line values complete. They fail when the cart code comes to depend on
@@ -65,7 +65,7 @@ class ModelChecksTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Every hook, setting and pluggable function written in the WooCommerce code the cart routes run is in the model.
+	 * @testdox Every hook, setting and pluggable function written in the PooCommerce code the cart routes run is in the model.
 	 * @depends test_serves_the_traced_carts
 	 *
 	 * @param array $traced The traced run.
@@ -79,7 +79,7 @@ class ModelChecksTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Every WooCommerce callback on a hook the model knows is in the model, and every WooCommerce or WordPress callback on one that can change a line value is reviewed.
+	 * @testdox Every PooCommerce callback on a hook the model knows is in the model, and every PooCommerce or WordPress callback on one that can change a line value is reviewed.
 	 * @depends test_serves_the_traced_carts
 	 *
 	 * @param array $traced The traced run.
@@ -148,7 +148,7 @@ class ModelChecksTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Every deprecated name WooCommerce runs in place of a hook the model knows is in the model.
+	 * @testdox Every deprecated name PooCommerce runs in place of a hook the model knows is in the model.
 	 */
 	public function test_deprecated_names_check(): void {
 		$messages = $this->checks()->deprecated( $this->deprecated_maps() );
@@ -157,7 +157,7 @@ class ModelChecksTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The model lists exactly the product classes WooCommerce declares.
+	 * @testdox The model lists exactly the product classes PooCommerce declares.
 	 */
 	public function test_product_class_check(): void {
 		$scanner  = new SourceScanner();
@@ -365,7 +365,7 @@ class ModelChecksTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * The maps of WooCommerce's deprecated-hook handlers, by handler.
+	 * The maps of PooCommerce's deprecated-hook handlers, by handler.
 	 *
 	 * @return array
 	 */

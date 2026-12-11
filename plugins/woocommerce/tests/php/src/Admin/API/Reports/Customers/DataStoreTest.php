@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\API\Reports\Customers;
+namespace Automattic\PooCommerce\Tests\Admin\API\Reports\Customers;
 
-use Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
+use Automattic\PooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
 use WC_Unit_Test_Case;
 
 /**
@@ -61,7 +61,7 @@ class DataStoreTest extends WC_Unit_Test_Case {
 			$order_by = $clauses;
 			return $clauses;
 		};
-		add_filter( 'woocommerce_analytics_clauses_order_by_customers_subquery', $capture );
+		add_filter( 'poocommerce_analytics_clauses_order_by_customers_subquery', $capture );
 
 		( new CustomersDataStore() )->get_data(
 			array(
@@ -73,7 +73,7 @@ class DataStoreTest extends WC_Unit_Test_Case {
 				'force_cache_refresh' => true,
 			)
 		);
-		remove_filter( 'woocommerce_analytics_clauses_order_by_customers_subquery', $capture );
+		remove_filter( 'poocommerce_analytics_clauses_order_by_customers_subquery', $capture );
 
 		$this->assertStringEndsWith( CustomersDataStore::get_db_table_name() . '.customer_id', implode( ' ', $order_by ) );
 	}
@@ -91,7 +91,7 @@ class DataStoreTest extends WC_Unit_Test_Case {
 			$order_by = $clauses;
 			return $clauses;
 		};
-		add_filter( 'woocommerce_analytics_clauses_order_by_customers_subquery', $capture );
+		add_filter( 'poocommerce_analytics_clauses_order_by_customers_subquery', $capture );
 
 		$data_store = new class() extends CustomersDataStore {
 			// phpcs:ignore Squiz.Commenting.FunctionComment.Missing
@@ -108,7 +108,7 @@ class DataStoreTest extends WC_Unit_Test_Case {
 				'force_cache_refresh' => true,
 			)
 		);
-		remove_filter( 'woocommerce_analytics_clauses_order_by_customers_subquery', $capture );
+		remove_filter( 'poocommerce_analytics_clauses_order_by_customers_subquery', $capture );
 
 		$this->assertSame( array(), $order_by );
 		$this->assertSame( array( $id ), array_map( 'intval', array_column( $data->data, 'id' ) ) );

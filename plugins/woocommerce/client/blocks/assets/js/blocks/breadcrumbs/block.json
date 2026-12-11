@@ -1,14 +1,14 @@
 {
-	"name": "woocommerce/breadcrumbs",
+	"name": "poocommerce/breadcrumbs",
 	"title": "Store Breadcrumbs",
 	"description": "Enable customers to keep track of their location within the store and navigate back to parent pages.",
-	"category": "woocommerce",
-	"keywords": [ "WooCommerce" ],
+	"category": "poocommerce",
+	"keywords": [ "PooCommerce" ],
 	"style": [
 		"wc-blocks-style",
 		"file:../breadcrumbs.css"
 	],
-	"textdomain": "woocommerce",
+	"textdomain": "poocommerce",
 	"attributes": {
 		"contentJustification": {
 			"type": "string"

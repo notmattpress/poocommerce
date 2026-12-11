@@ -7,10 +7,10 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Admin\API;
+namespace Automattic\PooCommerce\Admin\API;
 
-use Automattic\WooCommerce\Admin\WCAdminHelper;
-use Automattic\WooCommerce\Internal\ComingSoon\ComingSoonHelper;
+use Automattic\PooCommerce\Admin\WCAdminHelper;
+use Automattic\PooCommerce\Internal\ComingSoon\ComingSoonHelper;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -113,7 +113,7 @@ class LaunchYourStore {
 	 */
 	public function must_be_shop_manager_or_admin() {
 		// phpcs:ignore
-		if ( ! current_user_can( 'manage_woocommerce' ) && ! current_user_can( 'administrator' ) ) {
+		if ( ! current_user_can( 'manage_poocommerce' ) && ! current_user_can( 'administrator' ) ) {
 			return false;
 		}
 		return true;
@@ -142,7 +142,7 @@ class LaunchYourStore {
 		 *
 		 * @param string $coming_soon Initial coming soon state, 'yes' or 'no'. Default 'yes'.
 		 */
-		$coming_soon = apply_filters( 'woocommerce_initial_coming_soon', 'yes' );
+		$coming_soon = apply_filters( 'poocommerce_initial_coming_soon', 'yes' );
 		$coming_soon = in_array( $coming_soon, array( 'yes', 'no' ), true ) ? $coming_soon : 'yes';
 
 		$store_pages_only = WCAdminHelper::is_site_fresh() ? 'no' : 'yes';
@@ -154,15 +154,15 @@ class LaunchYourStore {
 		 *
 		 * @param string $store_pages_only Initial store-pages-only state, 'yes' or 'no'. Default 'no' for fresh sites, 'yes' otherwise.
 		 */
-		$filtered_store_pages_only = apply_filters( 'woocommerce_initial_store_pages_only', $store_pages_only );
+		$filtered_store_pages_only = apply_filters( 'poocommerce_initial_store_pages_only', $store_pages_only );
 		$store_pages_only          = in_array( $filtered_store_pages_only, array( 'yes', 'no' ), true ) ? $filtered_store_pages_only : $store_pages_only;
 		$private_link              = 'no';
 		$share_key                 = wp_generate_password( 32, false );
 
-		update_option( 'woocommerce_coming_soon', $coming_soon );
-		update_option( 'woocommerce_store_pages_only', $store_pages_only );
-		add_option( 'woocommerce_private_link', $private_link );
-		add_option( 'woocommerce_share_key', $share_key );
+		update_option( 'poocommerce_coming_soon', $coming_soon );
+		update_option( 'poocommerce_store_pages_only', $store_pages_only );
+		add_option( 'poocommerce_private_link', $private_link );
+		add_option( 'poocommerce_share_key', $share_key );
 
 		wc_admin_record_tracks_event(
 			'launch_your_store_initialize_coming_soon',
@@ -226,23 +226,23 @@ class LaunchYourStore {
 	}
 
 	/**
-	 * Update woocommerce_admin_launch_your_store_survey_completed to yes or no
+	 * Update poocommerce_admin_launch_your_store_survey_completed to yes or no
 	 *
 	 * @param \WP_REST_Request $request WP_REST_Request object.
 	 *
 	 * @return \WP_REST_Response
 	 */
 	public function update_survey_status( \WP_REST_Request $request ) {
-		update_option( 'woocommerce_admin_launch_your_store_survey_completed', $request->get_param( 'status' ) );
+		update_option( 'poocommerce_admin_launch_your_store_survey_completed', $request->get_param( 'status' ) );
 		return new \WP_REST_Response();
 	}
 
 	/**
-	 * Return woocommerce_admin_launch_your_store_survey_completed option.
+	 * Return poocommerce_admin_launch_your_store_survey_completed option.
 	 *
 	 * @return \WP_REST_Response
 	 */
 	public function has_survey_completed() {
-		return new \WP_REST_Response( get_option( 'woocommerce_admin_launch_your_store_survey_completed', 'no' ) );
+		return new \WP_REST_Response( get_option( 'poocommerce_admin_launch_your_store_survey_completed', 'no' ) );
 	}
 }

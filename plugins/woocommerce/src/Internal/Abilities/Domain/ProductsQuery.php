@@ -5,18 +5,18 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Enums\ProductType;
-use Automattic\WooCommerce\Internal\Abilities\AbilitiesLoader;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Enums\ProductType;
+use Automattic\PooCommerce\Internal\Abilities\AbilitiesLoader;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the WooCommerce products query ability.
+ * Registers the PooCommerce products query ability.
  */
 class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
@@ -25,7 +25,7 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	/**
 	 * Query var that limits a query to the children of these product types.
 	 */
-	private const PARENT_TYPES_QUERY_VAR = 'woocommerce_ability_parent_types';
+	private const PARENT_TYPES_QUERY_VAR = 'poocommerce_ability_parent_types';
 
 	/**
 	 * Taxonomies of the term filters, keyed by input property.
@@ -44,7 +44,7 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * @since 10.9.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/products-query';
+		return 'poocommerce/products-query';
 	}
 
 	/**
@@ -56,12 +56,12 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Query products', 'woocommerce' ),
+			'label'               => __( 'Query products', 'poocommerce' ),
 			'description'         => __(
 				'Find a product by ID or list readable products that match catalog filters, newest first. To scan the live catalog, start on page 1 and follow next_cursor until it is absent, even if a batch is empty.',
-				'woocommerce'
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => self::get_input_schema(),
 			'output_schema'       => self::get_output_schema(),
 			'execute_callback'    => array( __CLASS__, 'execute' ),
@@ -94,8 +94,8 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 		if ( isset( $input['cursor'] ) ) {
 			if ( isset( $input['id'] ) || ( $input['page'] ?? 1 ) > 1 ) {
 				return new \WP_Error(
-					'woocommerce_ability_conflicting_cursor',
-					__( 'Use the cursor with the same filters and omit the product ID and page number.', 'woocommerce' ),
+					'poocommerce_ability_conflicting_cursor',
+					__( 'Use the cursor with the same filters and omit the product ID and page number.', 'poocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -103,8 +103,8 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 			$cursor = self::decode_cursor( $input['cursor'] );
 			if ( null === $cursor ) {
 				return new \WP_Error(
-					'woocommerce_ability_invalid_cursor',
-					__( 'Pass the next_cursor returned by a previous product query.', 'woocommerce' ),
+					'poocommerce_ability_invalid_cursor',
+					__( 'Pass the next_cursor returned by a previous product query.', 'poocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -112,8 +112,8 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 		if ( ! empty( $input['id'] ) && ! empty( $input['filters'] ) ) {
 			return new \WP_Error(
-				'woocommerce_ability_filters_with_id',
-				__( 'Send either an id or filters, not both.', 'woocommerce' ),
+				'poocommerce_ability_filters_with_id',
+				__( 'Send either an id or filters, not both.', 'poocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -276,7 +276,7 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * @return string
 	 */
 	private static function get_cursor_key(): string {
-		return hash_hmac( 'sha256', 'woocommerce/products-query/cursor/' . get_current_blog_id(), wp_salt( 'auth' ), true );
+		return hash_hmac( 'sha256', 'poocommerce/products-query/cursor/' . get_current_blog_id(), wp_salt( 'auth' ), true );
 	}
 
 	/**
@@ -331,14 +331,14 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 		// Cached or split WP_Query results store only IDs. Select the local post_date with the ID.
 		$batch_id                                 = wp_unique_id();
 		$args['cache_results']                    = false;
-		$args['woocommerce_products_query_batch'] = $batch_id;
+		$args['poocommerce_products_query_batch'] = $batch_id;
 
 		$split_query      = static function ( $split, $query ) use ( $batch_id ) {
-			return $batch_id === $query->get( 'woocommerce_products_query_batch' ) ? false : $split;
+			return $batch_id === $query->get( 'poocommerce_products_query_batch' ) ? false : $split;
 		};
 		$next_cursor      = null;
 		$capture_boundary = static function ( $posts, $query ) use ( $batch_id, $cursor, $per_page, &$next_cursor ) {
-			if ( $batch_id !== $query->get( 'woocommerce_products_query_batch' ) || ! $posts ) {
+			if ( $batch_id !== $query->get( 'poocommerce_products_query_batch' ) || ! $posts ) {
 				return $posts;
 			}
 
@@ -358,7 +358,7 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 
 		$where_after_cursor = static function ( $where, $query ) use ( $batch_id, $cursor ) {
 			global $wpdb;
-			if ( null === $cursor || $batch_id !== $query->get( 'woocommerce_products_query_batch' ) ) {
+			if ( null === $cursor || $batch_id !== $query->get( 'poocommerce_products_query_batch' ) ) {
 				return $where;
 			}
 
@@ -446,15 +446,15 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 		$schema                        = self::get_collection_output_schema( 'products', self::get_product_output_schema() );
 		$schema['properties']['total'] = array(
 			'type'        => 'integer',
-			'description' => __( 'Number of matching products across the entire live catalog at the time of this request, including products before the cursor and matches you cannot read. This can change between requests.', 'woocommerce' ),
+			'description' => __( 'Number of matching products across the entire live catalog at the time of this request, including products before the cursor and matches you cannot read. This can change between requests.', 'poocommerce' ),
 		);
 
-		$schema['properties']['products']['description']    = __( 'Matching products in this batch. A cursor request can return an empty batch even when total is positive.', 'woocommerce' );
-		$schema['properties']['total_pages']['description'] = __( 'Number of numbered pages for all current matches at this per_page size. This can change between requests. Follow next_cursor until it is absent to finish a scan.', 'woocommerce' );
-		$schema['properties']['page']['description']        = __( 'Requested page number. Omitted when continuing with a cursor.', 'woocommerce' );
+		$schema['properties']['products']['description']    = __( 'Matching products in this batch. A cursor request can return an empty batch even when total is positive.', 'poocommerce' );
+		$schema['properties']['total_pages']['description'] = __( 'Number of numbered pages for all current matches at this per_page size. This can change between requests. Follow next_cursor until it is absent to finish a scan.', 'poocommerce' );
+		$schema['properties']['page']['description']        = __( 'Requested page number. Omitted when continuing with a cursor.', 'poocommerce' );
 		$schema['properties']['next_cursor']                = array(
 			'type'        => 'string',
-			'description' => __( 'Opaque identifier for the next batch in descending creation date and ID order. Pass it unchanged as cursor. Omitted at the end of the scan.', 'woocommerce' ),
+			'description' => __( 'Opaque identifier for the next batch in descending creation date and ID order. Pass it unchanged as cursor. Omitted at the end of the scan.', 'poocommerce' ),
 		);
 
 		return $schema;
@@ -471,17 +471,17 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 			'properties'           => array(
 				'id'               => array(
 					'type'        => 'integer',
-					'description' => __( 'Look up one product by ID. Omit id to list or scan products.', 'woocommerce' ),
+					'description' => __( 'Look up one product by ID. Omit id to list or scan products.', 'poocommerce' ),
 					'minimum'     => 1,
 				),
 				'search'           => array( 'type' => 'string' ),
 				'sku'              => array(
 					'type'        => 'string',
-					'description' => __( 'Limit results to products with SKUs that partially match this string. Use * to match products with any non-empty SKU.', 'woocommerce' ),
+					'description' => __( 'Limit results to products with SKUs that partially match this string. Use * to match products with any non-empty SKU.', 'poocommerce' ),
 				),
 				'global_unique_id' => array(
 					'type'        => 'array',
-					'description' => __( 'Exact GTINs, UPCs, EANs or ISBNs. Matches any of them. Finds variations too, unless category, tag or brand is also sent.', 'woocommerce' ),
+					'description' => __( 'Exact GTINs, UPCs, EANs or ISBNs. Matches any of them. Finds variations too, unless category, tag or brand is also sent.', 'poocommerce' ),
 					'maxItems'    => 100,
 					'items'       => array(
 						'type'      => 'string',
@@ -496,38 +496,38 @@ class ProductsQuery extends AbstractDomainAbility implements AbilityDefinition {
 				'type'             => self::get_product_type_schema( array_values( array_unique( array_merge( array_keys( self::get_supported_product_type_configs() ), array_keys( self::get_variation_subclass_parent_types() ) ) ) ) ),
 				'parent_id'        => array(
 					'type'        => 'integer',
-					'description' => __( 'Limit results to the variations of this variable product.', 'woocommerce' ),
+					'description' => __( 'Limit results to the variations of this variable product.', 'poocommerce' ),
 					'minimum'     => 1,
 				),
 				'virtual'          => array(
 					'type'        => 'boolean',
-					'description' => __( 'Limit results to products that are not shipped (true) or that are shipped (false).', 'woocommerce' ),
+					'description' => __( 'Limit results to products that are not shipped (true) or that are shipped (false).', 'poocommerce' ),
 				),
 				'downloadable'     => array(
 					'type'        => 'boolean',
-					'description' => __( 'Limit results to products that have files to download (true) or that do not (false).', 'woocommerce' ),
+					'description' => __( 'Limit results to products that have files to download (true) or that do not (false).', 'poocommerce' ),
 				),
 				'stock_status'     => array(
 					'type' => 'string',
 					'enum' => array_keys( wc_get_product_stock_status_options() ),
 				),
-				'category'         => self::get_term_filter_input_schema( __( 'Only products in any of these product category IDs, including their child categories.', 'woocommerce' ) ),
-				'tag'              => self::get_term_filter_input_schema( __( 'Only products with any of these product tag IDs.', 'woocommerce' ) ),
-				'brand'            => self::get_term_filter_input_schema( __( 'Only products of any of these brand IDs, including their child brands.', 'woocommerce' ) ),
+				'category'         => self::get_term_filter_input_schema( __( 'Only products in any of these product category IDs, including their child categories.', 'poocommerce' ) ),
+				'tag'              => self::get_term_filter_input_schema( __( 'Only products with any of these product tag IDs.', 'poocommerce' ) ),
+				'brand'            => self::get_term_filter_input_schema( __( 'Only products of any of these brand IDs, including their child brands.', 'poocommerce' ) ),
 				'cursor'           => array(
 					'type'        => 'string',
 					'maxLength'   => 108,
-					'description' => __( 'Pass the opaque next_cursor from the previous response. Keep the same filters and omit page and id.', 'woocommerce' ),
+					'description' => __( 'Pass the opaque next_cursor from the previous response. Keep the same filters and omit page and id.', 'poocommerce' ),
 				),
 				'page'             => array(
 					'type'        => 'integer',
-					'description' => __( 'Request a numbered page. Continue while page is less than total_pages, even if a page is empty. Adding or removing products can shift items between numbered pages. For a full scan, start on page 1 and omit page when continuing with a cursor.', 'woocommerce' ),
+					'description' => __( 'Request a numbered page. Continue while page is less than total_pages, even if a page is empty. Adding or removing products can shift items between numbered pages. For a full scan, start on page 1 and omit page when continuing with a cursor.', 'poocommerce' ),
 					'default'     => 1,
 					'minimum'     => 1,
 				),
 				'per_page'         => array(
 					'type'        => 'integer',
-					'description' => __( 'Maximum number of products to return in this batch. You can change the batch size when continuing with a cursor.', 'woocommerce' ),
+					'description' => __( 'Maximum number of products to return in this batch. You can change the batch size when continuing with a cursor.', 'poocommerce' ),
 					'default'     => 10,
 					'minimum'     => 1,
 					'maximum'     => 100,

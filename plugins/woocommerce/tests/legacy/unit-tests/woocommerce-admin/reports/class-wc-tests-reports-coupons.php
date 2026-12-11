@@ -2,16 +2,16 @@
 /**
  * Reports coupons tests.
  *
- * @package WooCommerce\Admin\Tests\Coupons
+ * @package PooCommerce\Admin\Tests\Coupons
  */
 
-use Automattic\WooCommerce\Admin\API\Reports\Cache as ReportsCache;
-use Automattic\WooCommerce\Admin\API\Reports\GenericQuery;
-use Automattic\WooCommerce\Admin\ReportCSVExporter;
-use Automattic\WooCommerce\Admin\API\Reports\Coupons\DataStore as CouponsDataStore;
-use Automattic\WooCommerce\Admin\API\Reports\Revenue\Query as RevenueQuery;
-use Automattic\WooCommerce\Admin\API\Reports\TimeInterval;
-use Automattic\WooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Admin\API\Reports\Cache as ReportsCache;
+use Automattic\PooCommerce\Admin\API\Reports\GenericQuery;
+use Automattic\PooCommerce\Admin\ReportCSVExporter;
+use Automattic\PooCommerce\Admin\API\Reports\Coupons\DataStore as CouponsDataStore;
+use Automattic\PooCommerce\Admin\API\Reports\Revenue\Query as RevenueQuery;
+use Automattic\PooCommerce\Admin\API\Reports\TimeInterval;
+use Automattic\PooCommerce\Enums\OrderStatus;
 
 /**
  * Class WC_Admin_Tests_Reports_Coupons
@@ -490,13 +490,13 @@ class WC_Admin_Tests_Reports_Coupons extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Make coupon codes that exist only through the woocommerce_get_shop_coupon_data filter, so their ID is 0.
+	 * Make coupon codes that exist only through the poocommerce_get_shop_coupon_data filter, so their ID is 0.
 	 *
 	 * @param array $amounts Fixed cart discount for each code, keyed by code.
 	 */
 	private function add_coupons_without_id( array $amounts ): void {
 		add_filter(
-			'woocommerce_get_shop_coupon_data',
+			'poocommerce_get_shop_coupon_data',
 			function ( $data, $code ) use ( $amounts ) {
 				if ( ! isset( $amounts[ $code ] ) ) {
 					return $data;

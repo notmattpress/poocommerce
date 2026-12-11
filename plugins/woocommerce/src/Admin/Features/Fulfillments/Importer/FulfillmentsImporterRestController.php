@@ -2,17 +2,17 @@
 /**
  * FulfillmentsImporterRestController class file.
  *
- * @package Automattic\WooCommerce\Admin\Features\Fulfillments\Importer
+ * @package Automattic\PooCommerce\Admin\Features\Fulfillments\Importer
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Admin\Features\Fulfillments\Importer;
+namespace Automattic\PooCommerce\Admin\Features\Fulfillments\Importer;
 
-use Automattic\WooCommerce\Internal\Admin\ImportExport\CSVUploadHelper;
-use Automattic\WooCommerce\Internal\RestApiControllerBase;
-use Automattic\WooCommerce\Internal\Utilities\FilesystemUtil;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\CSVUploadHelper;
+use Automattic\PooCommerce\Internal\RestApiControllerBase;
+use Automattic\PooCommerce\Internal\Utilities\FilesystemUtil;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 use WC_Order_Factory;
 use WP_Error;
 use WP_Http;
@@ -43,7 +43,7 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	/**
 	 * Prefix of the option row that locks a user's import while one of its chunks runs.
 	 */
-	private const RUN_LOCK_PREFIX = 'woocommerce_fulfillments_import_lock_';
+	private const RUN_LOCK_PREFIX = 'poocommerce_fulfillments_import_lock_';
 
 	/**
 	 * Seconds after which a run lock that was never released can be taken over.
@@ -73,7 +73,7 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	}
 
 	/**
-	 * Get the WooCommerce REST API namespace key for this controller.
+	 * Get the PooCommerce REST API namespace key for this controller.
 	 *
 	 * @since 11.4.0
 	 *
@@ -101,19 +101,19 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 						'delimiter'       => array(
 							'type'              => 'string',
 							'default'           => ',',
-							'description'       => __( 'Single ASCII character used as the CSV delimiter, or "tab". Defaults to comma.', 'woocommerce' ),
+							'description'       => __( 'Single ASCII character used as the CSV delimiter, or "tab". Defaults to comma.', 'poocommerce' ),
 							'validate_callback' => fn( $value ) => $this->validate_delimiter( $value ),
 							'sanitize_callback' => array( FulfillmentsCsvImporter::class, 'normalize_delimiter' ),
 						),
 						'notify_customer' => array(
 							'type'        => 'boolean',
 							'default'     => false,
-							'description' => __( 'Initial value for the import run: whether customers are notified about imported fulfillments. Stored on the session.', 'woocommerce' ),
+							'description' => __( 'Initial value for the import run: whether customers are notified about imported fulfillments. Stored on the session.', 'poocommerce' ),
 						),
 						'update_existing' => array(
 							'type'        => 'boolean',
 							'default'     => true,
-							'description' => __( 'Initial value for the import run: whether a fulfillment with the same tracking number is updated instead of skipped. Stored on the session.', 'woocommerce' ),
+							'description' => __( 'Initial value for the import run: whether a fulfillment with the same tracking number is updated instead of skipped. Stored on the session.', 'poocommerce' ),
 						),
 					),
 				),
@@ -134,24 +134,24 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 							'type'        => 'string',
 							'required'    => true,
 							'pattern'     => '^([a-f0-9]{32}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$',
-							'description' => __( 'Import session token returned by the prepare endpoint.', 'woocommerce' ),
+							'description' => __( 'Import session token returned by the prepare endpoint.', 'poocommerce' ),
 						),
 						'offset'  => array(
 							'type'        => 'integer',
 							'default'     => 0,
 							'minimum'     => 0,
-							'description' => __( 'Number of data rows processed so far, as reported by the previous response.', 'woocommerce' ),
+							'description' => __( 'Number of data rows processed so far, as reported by the previous response.', 'poocommerce' ),
 						),
 						'limit'   => array(
 							'type'        => 'integer',
 							'minimum'     => 1,
 							'maximum'     => FulfillmentsCsvImporter::MAX_CHUNK_SIZE,
-							'description' => __( 'Most data rows to import in this request. Defaults to, and is capped by, the chunk size of the store.', 'woocommerce' ),
+							'description' => __( 'Most data rows to import in this request. Defaults to, and is capped by, the chunk size of the store.', 'poocommerce' ),
 						),
 						'mapping' => array(
 							'type'                 => 'object',
 							'required'             => true,
-							'description'          => __( 'Canonical column for each CSV column index. Stored by the first chunk and ignored afterwards.', 'woocommerce' ),
+							'description'          => __( 'Canonical column for each CSV column index. Stored by the first chunk and ignored afterwards.', 'poocommerce' ),
 							'patternProperties'    => array(
 								'^[0-9]+$' => array(
 									'type' => 'string',
@@ -163,15 +163,15 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 						'options' => array(
 							'type'                 => 'object',
 							'default'              => array(),
-							'description'          => __( 'Run options. Stored by the first chunk and ignored afterwards; an omitted option keeps the value sent to the prepare endpoint.', 'woocommerce' ),
+							'description'          => __( 'Run options. Stored by the first chunk and ignored afterwards; an omitted option keeps the value sent to the prepare endpoint.', 'poocommerce' ),
 							'properties'           => array(
 								'notify_customer' => array(
 									'type'        => 'boolean',
-									'description' => __( 'Whether customers are notified about imported fulfillments.', 'woocommerce' ),
+									'description' => __( 'Whether customers are notified about imported fulfillments.', 'poocommerce' ),
 								),
 								'update_existing' => array(
 									'type'        => 'boolean',
-									'description' => __( 'Whether a fulfillment with the same tracking number is updated instead of skipped.', 'woocommerce' ),
+									'description' => __( 'Whether a fulfillment with the same tracking number is updated instead of skipped.', 'poocommerce' ),
 								),
 							),
 							'additionalProperties' => false,
@@ -190,34 +190,34 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 */
 	private function get_schema_for_prepare(): array {
 		$schema               = $this->get_base_schema();
-		$schema['title']      = __( 'Prepare fulfillments import response.', 'woocommerce' );
+		$schema['title']      = __( 'Prepare fulfillments import response.', 'poocommerce' );
 		$schema['properties'] = array(
 			'token'            => array(
 				'type'        => 'string',
-				'description' => __( 'Import session token to pass to the next step of the import.', 'woocommerce' ),
+				'description' => __( 'Import session token to pass to the next step of the import.', 'poocommerce' ),
 			),
 			'headers'          => array(
 				'type'        => 'array',
 				'items'       => array( 'type' => 'string' ),
-				'description' => __( 'Header row of the staged CSV.', 'woocommerce' ),
+				'description' => __( 'Header row of the staged CSV.', 'poocommerce' ),
 			),
 			'sample'           => array(
 				'type'        => 'array',
 				'items'       => array( 'type' => 'string' ),
-				'description' => __( 'First non-blank data row, for the mapping preview. Cells are trimmed and padded to the header length.', 'woocommerce' ),
+				'description' => __( 'First non-blank data row, for the mapping preview. Cells are trimmed and padded to the header length.', 'poocommerce' ),
 			),
 			'total'            => array(
 				'type'        => 'integer',
-				'description' => __( 'Number of non-blank data rows after the header.', 'woocommerce' ),
+				'description' => __( 'Number of non-blank data rows after the header.', 'poocommerce' ),
 			),
 			'detected_mapping' => array(
 				'type'                 => 'object',
 				'additionalProperties' => array( 'type' => 'string' ),
-				'description'          => __( 'Auto-detected column mapping, keyed by CSV column index.', 'woocommerce' ),
+				'description'          => __( 'Auto-detected column mapping, keyed by CSV column index.', 'poocommerce' ),
 			),
 			'delimiter'        => array(
 				'type'        => 'string',
-				'description' => __( 'Effective CSV delimiter.', 'woocommerce' ),
+				'description' => __( 'Effective CSV delimiter.', 'poocommerce' ),
 			),
 		);
 		return $schema;
@@ -232,23 +232,23 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		$counts = array(
 			'created'  => array(
 				'type'        => 'integer',
-				'description' => __( 'Rows that created a fulfillment.', 'woocommerce' ),
+				'description' => __( 'Rows that created a fulfillment.', 'poocommerce' ),
 			),
 			'updated'  => array(
 				'type'        => 'integer',
-				'description' => __( 'Rows that updated a fulfillment.', 'woocommerce' ),
+				'description' => __( 'Rows that updated a fulfillment.', 'poocommerce' ),
 			),
 			'skipped'  => array(
 				'type'        => 'integer',
-				'description' => __( 'Rows that changed nothing.', 'woocommerce' ),
+				'description' => __( 'Rows that changed nothing.', 'poocommerce' ),
 			),
 			'failed'   => array(
 				'type'        => 'integer',
-				'description' => __( 'Rows that could not be imported.', 'woocommerce' ),
+				'description' => __( 'Rows that could not be imported.', 'poocommerce' ),
 			),
 			'notified' => array(
 				'type'        => 'integer',
-				'description' => __( 'Rows whose customer notification action ran.', 'woocommerce' ),
+				'description' => __( 'Rows whose customer notification action ran.', 'poocommerce' ),
 			),
 		);
 		$rows   = array(
@@ -258,15 +258,15 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 				'properties' => array(
 					'row'            => array(
 						'type'        => 'integer',
-						'description' => __( 'Record number of the row in the file, counting the header and blank lines.', 'woocommerce' ),
+						'description' => __( 'Record number of the row in the file, counting the header and blank lines.', 'poocommerce' ),
 					),
 					'order_number'   => array(
 						'type'        => 'string',
-						'description' => __( 'Order number cell of the row.', 'woocommerce' ),
+						'description' => __( 'Order number cell of the row.', 'poocommerce' ),
 					),
 					'status'         => array(
 						'type'        => 'string',
-						'description' => __( 'Result of the row.', 'woocommerce' ),
+						'description' => __( 'Result of the row.', 'poocommerce' ),
 						'enum'        => array(
 							FulfillmentsCsvImporter::STATUS_CREATED,
 							FulfillmentsCsvImporter::STATUS_UPDATED,
@@ -276,60 +276,60 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 					),
 					'message'        => array(
 						'type'        => 'string',
-						'description' => __( 'Plain text that can quote values from the file. Escape it before output.', 'woocommerce' ),
+						'description' => __( 'Plain text that can quote values from the file. Escape it before output.', 'poocommerce' ),
 					),
 					'code'           => array(
 						'type'        => 'string',
-						'description' => __( 'Failure code, on failed rows only.', 'woocommerce' ),
+						'description' => __( 'Failure code, on failed rows only.', 'poocommerce' ),
 					),
 					'order_id'       => array(
 						'type'        => 'integer',
-						'description' => __( 'ID of the order, once it is found.', 'woocommerce' ),
+						'description' => __( 'ID of the order, once it is found.', 'poocommerce' ),
 					),
 					'order_edit_url' => array(
 						'type'        => 'string',
 						'format'      => 'uri',
-						'description' => __( 'Admin URL of the order.', 'woocommerce' ),
+						'description' => __( 'Admin URL of the order.', 'poocommerce' ),
 					),
 					'fulfillment_id' => array(
 						'type'        => 'integer',
-						'description' => __( 'ID of the fulfillment the row matched or saved.', 'woocommerce' ),
+						'description' => __( 'ID of the fulfillment the row matched or saved.', 'poocommerce' ),
 					),
 					'notified'       => array(
 						'type'        => 'boolean',
-						'description' => __( 'Whether the customer notification action ran for the row.', 'woocommerce' ),
+						'description' => __( 'Whether the customer notification action ran for the row.', 'poocommerce' ),
 					),
 				),
 			),
 		);
 
 		$schema               = $this->get_base_schema();
-		$schema['title']      = __( 'Run fulfillments import chunk response.', 'woocommerce' );
+		$schema['title']      = __( 'Run fulfillments import chunk response.', 'poocommerce' );
 		$schema['properties'] = array(
 			'processed' => array(
 				'type'        => 'integer',
-				'description' => __( 'Data rows processed so far. Send it as the offset of the next request.', 'woocommerce' ),
+				'description' => __( 'Data rows processed so far. Send it as the offset of the next request.', 'poocommerce' ),
 			),
 			'total'     => array(
 				'type'        => 'integer',
-				'description' => __( 'Number of non-blank data rows in the file.', 'woocommerce' ),
+				'description' => __( 'Number of non-blank data rows in the file.', 'poocommerce' ),
 			),
 			'done'      => array(
 				'type'        => 'boolean',
-				'description' => __( 'Whether every data row has been processed.', 'woocommerce' ),
+				'description' => __( 'Whether every data row has been processed.', 'poocommerce' ),
 			),
 			'counts'    => array(
 				'type'        => 'object',
-				'description' => __( 'Results of all chunks so far.', 'woocommerce' ),
+				'description' => __( 'Results of all chunks so far.', 'poocommerce' ),
 				'properties'  => $counts,
 			),
 			'rows'      => array_merge(
 				$rows,
-				array( 'description' => __( 'Result of each row in this chunk.', 'woocommerce' ) )
+				array( 'description' => __( 'Result of each row in this chunk.', 'poocommerce' ) )
 			),
 			'summary'   => array(
 				'type'        => 'object',
-				'description' => __( 'Final counts, present once the import is done. Its rows list is always empty.', 'woocommerce' ),
+				'description' => __( 'Final counts, present once the import is done. Its rows list is always empty.', 'poocommerce' ),
 				'properties'  => array_merge( $counts, array( 'rows' => $rows ) ),
 			),
 		);
@@ -346,7 +346,7 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 * @return bool|WP_Error True when allowed; WP_Error otherwise.
 	 */
 	protected function check_permission_for_fulfillments_import( WP_REST_Request $request ) {
-		return $this->check_permission( $request, 'manage_woocommerce' );
+		return $this->check_permission( $request, 'manage_poocommerce' );
 	}
 
 	/**
@@ -364,8 +364,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	protected function validate_delimiter( $value ) {
 		if ( ! is_string( $value ) ) {
 			return new WP_Error(
-				'woocommerce_fulfillments_import_invalid_delimiter',
-				__( 'The delimiter must be a string.', 'woocommerce' ),
+				'poocommerce_fulfillments_import_invalid_delimiter',
+				__( 'The delimiter must be a string.', 'poocommerce' ),
 				array( 'status' => WP_Http::BAD_REQUEST )
 			);
 		}
@@ -374,8 +374,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		}
 		if ( strlen( $value ) > 1 || FulfillmentsCsvImporter::normalize_delimiter( $value ) !== $value ) {
 			return new WP_Error(
-				'woocommerce_fulfillments_import_invalid_delimiter',
-				__( 'The delimiter must be a single ASCII character or "tab".', 'woocommerce' ),
+				'poocommerce_fulfillments_import_invalid_delimiter',
+				__( 'The delimiter must be a single ASCII character or "tab".', 'poocommerce' ),
 				array( 'status' => WP_Http::BAD_REQUEST )
 			);
 		}
@@ -416,7 +416,7 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		if ( isset( $parsed['error'] ) ) {
 			$this->discard_failed_upload( $file_path, $attachment_id );
 			return new WP_Error(
-				'woocommerce_fulfillments_csv_parse_error',
+				'poocommerce_fulfillments_csv_parse_error',
 				(string) $parsed['error']['message'],
 				array(
 					'status' => WP_Http::BAD_REQUEST,
@@ -429,18 +429,18 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		if ( 0 === $total ) {
 			$this->discard_failed_upload( $file_path, $attachment_id );
 			return new WP_Error(
-				'woocommerce_fulfillments_csv_parse_error',
-				__( 'The CSV file has no data rows.', 'woocommerce' ),
+				'poocommerce_fulfillments_csv_parse_error',
+				__( 'The CSV file has no data rows.', 'poocommerce' ),
 				array( 'status' => WP_Http::BAD_REQUEST )
 			);
 		}
 		if ( $total > FulfillmentsCsvImporter::MAX_IMPORT_ROWS ) {
 			$this->discard_failed_upload( $file_path, $attachment_id );
 			return new WP_Error(
-				'woocommerce_fulfillments_import_too_many_rows',
+				'poocommerce_fulfillments_import_too_many_rows',
 				sprintf(
 					/* translators: %s: maximum supported rows. */
-					__( 'The importer supports up to %s rows per file. Please split the file and import it in parts.', 'woocommerce' ),
+					__( 'The importer supports up to %s rows per file. Please split the file and import it in parts.', 'poocommerce' ),
 					number_format_i18n( FulfillmentsCsvImporter::MAX_IMPORT_ROWS )
 				),
 				array( 'status' => WP_Http::REQUEST_ENTITY_TOO_LARGE )
@@ -484,8 +484,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		if ( ! $session->persisted() ) {
 			$this->discard_failed_upload( $file_path, $attachment_id );
 			return new WP_Error(
-				'woocommerce_fulfillments_import_session_failed',
-				__( 'The import session could not be saved. Please try again.', 'woocommerce' ),
+				'poocommerce_fulfillments_import_session_failed',
+				__( 'The import session could not be saved. Please try again.', 'poocommerce' ),
 				array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 			);
 		}
@@ -541,8 +541,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		$lock = $this->acquire_run_lock( $user_id );
 		if ( false === $lock ) {
 			return new WP_Error(
-				'woocommerce_fulfillments_import_lock_failed',
-				__( 'The import could not be locked because of a database error, so nothing was imported. Please try again.', 'woocommerce' ),
+				'poocommerce_fulfillments_import_lock_failed',
+				__( 'The import could not be locked because of a database error, so nothing was imported. Please try again.', 'poocommerce' ),
 				array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 			);
 		}
@@ -609,8 +609,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 			$session->delete();
 			$session->release_staged_file();
 			return new WP_Error(
-				'woocommerce_fulfillments_import_file_changed',
-				__( 'The uploaded CSV file was changed or removed. Please upload it again.', 'woocommerce' ),
+				'poocommerce_fulfillments_import_file_changed',
+				__( 'The uploaded CSV file was changed or removed. Please upload it again.', 'poocommerce' ),
 				array( 'status' => WP_Http::CONFLICT )
 			);
 		}
@@ -638,8 +638,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 				array( 'source' => 'fulfillments-importer' )
 			);
 			return new WP_Error(
-				'woocommerce_fulfillments_import_lock_lost',
-				__( 'This part of the import took too long and its result could not be confirmed. Please try again.', 'woocommerce' ),
+				'poocommerce_fulfillments_import_lock_lost',
+				__( 'This part of the import took too long and its result could not be confirmed. Please try again.', 'poocommerce' ),
 				array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 			);
 		}
@@ -648,8 +648,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		// updated, never as created a second time.
 		if ( ! $session->record_chunk( $offset, $chunk ) ) {
 			return new WP_Error(
-				'woocommerce_fulfillments_import_progress_failed',
-				__( 'The progress of the import could not be saved. Please try again.', 'woocommerce' ),
+				'poocommerce_fulfillments_import_progress_failed',
+				__( 'The progress of the import could not be saved. Please try again.', 'poocommerce' ),
 				array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 			);
 		}
@@ -687,7 +687,7 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		// The importer wrote nothing, so the session is kept and the same chunk can be sent again.
 		if ( isset( $chunk['error'] ) ) {
 			return new WP_Error(
-				'woocommerce_fulfillments_import_chunk_failed',
+				'poocommerce_fulfillments_import_chunk_failed',
 				(string) $chunk['error']['message'],
 				array(
 					'status' => WP_Http::INTERNAL_SERVER_ERROR,
@@ -713,8 +713,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		if ( ! $session->complete() ) {
 			if ( $session->done() && ! $session->completed() ) {
 				return new WP_Error(
-					'woocommerce_fulfillments_import_progress_failed',
-					__( 'The end of the import could not be saved. Please try again.', 'woocommerce' ),
+					'poocommerce_fulfillments_import_progress_failed',
+					__( 'The end of the import could not be saved. Please try again.', 'poocommerce' ),
 					array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 				);
 			}
@@ -732,12 +732,12 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 			 *                       plus notified, the rows whose notification action ran.
 			 * @param int   $user_id User who ran the import.
 			 */
-			do_action( 'woocommerce_fulfillments_csv_import_completed', $session->counts(), $session->user_id() );
+			do_action( 'poocommerce_fulfillments_csv_import_completed', $session->counts(), $session->user_id() );
 		} catch ( \Throwable $e ) {
 			// WordPress leaves the hook on the stack when a callback throws.
 			array_splice( $GLOBALS['wp_current_filter'], $hook_depth );
 			wc_get_logger()->error(
-				'A callback of woocommerce_fulfillments_csv_import_completed failed: ' . $e->getMessage(),
+				'A callback of poocommerce_fulfillments_csv_import_completed failed: ' . $e->getMessage(),
 				array( 'source' => 'fulfillments-importer' )
 			);
 		}
@@ -767,13 +767,13 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 			if ( (string) (int) $index !== (string) $index || (int) $index >= $columns ) {
 				return $this->mapping_invalid_error(
 					/* translators: %s: column index sent in the mapping. */
-					sprintf( __( 'The mapping names column %s, which the file does not have.', 'woocommerce' ), (string) $index )
+					sprintf( __( 'The mapping names column %s, which the file does not have.', 'poocommerce' ), (string) $index )
 				);
 			}
 			if ( in_array( $column, $mapping, true ) ) {
 				return $this->mapping_invalid_error(
 					/* translators: %s: canonical column name, e.g. tracking_number. */
-					sprintf( __( 'The mapping assigns %s to more than one column.', 'woocommerce' ), (string) $column )
+					sprintf( __( 'The mapping assigns %s to more than one column.', 'poocommerce' ), (string) $column )
 				);
 			}
 			$mapping[ (int) $index ] = (string) $column;
@@ -783,7 +783,7 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		if ( array() !== $missing ) {
 			return $this->mapping_invalid_error(
 				/* translators: %s: comma-separated list of missing column names. */
-				sprintf( __( 'The column mapping is missing required columns: %s.', 'woocommerce' ), implode( ', ', $missing ) )
+				sprintf( __( 'The column mapping is missing required columns: %s.', 'poocommerce' ), implode( ', ', $missing ) )
 			);
 		}
 
@@ -793,8 +793,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 
 		if ( ! $session->freeze_run_settings( $mapping, $notify, $update ) ) {
 			return new WP_Error(
-				'woocommerce_fulfillments_import_progress_failed',
-				__( 'The settings of the import could not be saved. Please try again.', 'woocommerce' ),
+				'poocommerce_fulfillments_import_progress_failed',
+				__( 'The settings of the import could not be saved. Please try again.', 'poocommerce' ),
 				array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 			);
 		}
@@ -954,8 +954,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 */
 	private function chunk_in_progress_error(): WP_Error {
 		return new WP_Error(
-			'woocommerce_fulfillments_import_chunk_in_progress',
-			__( 'Another request of your import is still being processed. Please try again in a moment.', 'woocommerce' ),
+			'poocommerce_fulfillments_import_chunk_in_progress',
+			__( 'Another request of your import is still being processed. Please try again in a moment.', 'poocommerce' ),
 			array( 'status' => WP_Http::CONFLICT )
 		);
 	}
@@ -967,8 +967,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 */
 	private function token_invalid_error(): WP_Error {
 		return new WP_Error(
-			'woocommerce_fulfillments_import_token_invalid',
-			__( 'The import session is missing or has expired. Please upload the CSV file again.', 'woocommerce' ),
+			'poocommerce_fulfillments_import_token_invalid',
+			__( 'The import session is missing or has expired. Please upload the CSV file again.', 'poocommerce' ),
 			array( 'status' => WP_Http::BAD_REQUEST )
 		);
 	}
@@ -980,8 +980,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 */
 	private function offset_mismatch_error(): WP_Error {
 		return new WP_Error(
-			'woocommerce_fulfillments_import_offset_mismatch',
-			__( 'The import is out of step with its recorded progress. Please start the import again.', 'woocommerce' ),
+			'poocommerce_fulfillments_import_offset_mismatch',
+			__( 'The import is out of step with its recorded progress. Please start the import again.', 'poocommerce' ),
 			array( 'status' => WP_Http::CONFLICT )
 		);
 	}
@@ -994,7 +994,7 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 */
 	private function mapping_invalid_error( string $message ): WP_Error {
 		return new WP_Error(
-			'woocommerce_fulfillments_import_mapping_invalid',
+			'poocommerce_fulfillments_import_mapping_invalid',
 			$message,
 			array( 'status' => WP_Http::BAD_REQUEST )
 		);
@@ -1039,14 +1039,14 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		}
 
 		/** This filter is documented in wp-admin/includes/import.php. */
-		$upload_limit = (int) apply_filters( 'import_upload_size_limit', wp_max_upload_size() ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingSinceComment
+		$upload_limit = (int) apply_filters( 'import_upload_size_limit', wp_max_upload_size() ); // phpcs:ignore PooCommerce.Commenting.CommentHooks.MissingSinceComment
 
 		// On multisite the limit is the site's remaining upload space, so 0 means no space left
 		// and no file could be stored, whatever PHP reported for it.
 		if ( $upload_limit <= 0 ) {
 			return new WP_Error(
-				'woocommerce_fulfillments_import_file_too_large',
-				__( 'This site has no upload space left for the file.', 'woocommerce' ),
+				'poocommerce_fulfillments_import_file_too_large',
+				__( 'This site has no upload space left for the file.', 'poocommerce' ),
 				array( 'status' => WP_Http::REQUEST_ENTITY_TOO_LARGE )
 			);
 		}
@@ -1071,8 +1071,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 		$file_size = (int) ( $file['size'] ?? 0 );
 		if ( 0 === $file_size ) {
 			return new WP_Error(
-				'woocommerce_fulfillments_csv_parse_error',
-				__( 'CSV file is empty.', 'woocommerce' ),
+				'poocommerce_fulfillments_csv_parse_error',
+				__( 'CSV file is empty.', 'poocommerce' ),
 				array(
 					'status' => WP_Http::BAD_REQUEST,
 					'reason' => 'empty_csv',
@@ -1171,8 +1171,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 					array( 'source' => 'fulfillments-importer' )
 				);
 				return new WP_Error(
-					'woocommerce_fulfillments_import_upload_failed',
-					__( 'The upload could not be processed. Please try again.', 'woocommerce' ),
+					'poocommerce_fulfillments_import_upload_failed',
+					__( 'The upload could not be processed. Please try again.', 'poocommerce' ),
 					array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 				);
 			}
@@ -1192,8 +1192,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 */
 	private function no_file_error(): WP_Error {
 		return new WP_Error(
-			'woocommerce_fulfillments_import_no_file',
-			__( 'No CSV file was uploaded.', 'woocommerce' ),
+			'poocommerce_fulfillments_import_no_file',
+			__( 'No CSV file was uploaded.', 'poocommerce' ),
 			array( 'status' => WP_Http::BAD_REQUEST )
 		);
 	}
@@ -1207,8 +1207,8 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 */
 	private function upload_failed_error(): WP_Error {
 		return new WP_Error(
-			'woocommerce_fulfillments_import_upload_failed',
-			__( 'The file could not be uploaded.', 'woocommerce' ),
+			'poocommerce_fulfillments_import_upload_failed',
+			__( 'The file could not be uploaded.', 'poocommerce' ),
 			array( 'status' => WP_Http::BAD_REQUEST )
 		);
 	}
@@ -1221,10 +1221,10 @@ class FulfillmentsImporterRestController extends RestApiControllerBase {
 	 */
 	private function file_too_large_error( int $upload_limit ): WP_Error {
 		return new WP_Error(
-			'woocommerce_fulfillments_import_file_too_large',
+			'poocommerce_fulfillments_import_file_too_large',
 			sprintf(
 				/* translators: %s: human-readable maximum upload size, e.g. "8 MB". */
-				__( 'The uploaded file is larger than the allowed maximum of %s.', 'woocommerce' ),
+				__( 'The uploaded file is larger than the allowed maximum of %s.', 'poocommerce' ),
 				size_format( $upload_limit )
 			),
 			array( 'status' => WP_Http::REQUEST_ENTITY_TOO_LARGE )

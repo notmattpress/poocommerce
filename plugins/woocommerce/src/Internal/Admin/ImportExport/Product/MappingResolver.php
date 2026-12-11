@@ -2,12 +2,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Admin\ImportExport\Product;
+namespace Automattic\PooCommerce\Internal\Admin\ImportExport\Product;
 
 use InvalidArgumentException;
 
 /**
- * Resolves CSV header names to WooCommerce product importer schema keys.
+ * Resolves CSV header names to PooCommerce product importer schema keys.
  *
  * Wraps the auto-mapping and validation logic that
  * `WC_Product_CSV_Importer_Controller` uses for the admin CSV importer UI, so

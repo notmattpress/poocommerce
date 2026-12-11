@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Abilities;
+namespace Automattic\PooCommerce\Abilities;
 
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Utilities\DatabaseTransaction;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Utilities\DatabaseTransaction;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -94,7 +94,7 @@ abstract class ActionableAbility extends Ability {
 	 * its resource. The field writes and the validators of that resource run on
 	 * each one after the primary object, before save(). An ability that saves
 	 * only the primary object returns null. The resource must be registered,
-	 * otherwise the call is refused with `woocommerce_ability_resource_unknown`
+	 * otherwise the call is refused with `poocommerce_ability_resource_unknown`
 	 * and nothing is saved.
 	 *
 	 * @since 11.3.0
@@ -146,7 +146,7 @@ abstract class ActionableAbility extends Ability {
 		if ( null !== $error ) {
 			wc_get_logger()->error(
 				sprintf( 'Ability "%s" failed to save: %s', $this->get_name(), $error->getMessage() ),
-				array( 'source' => 'woocommerce-abilities' )
+				array( 'source' => 'poocommerce-abilities' )
 			);
 			return self::save_failed();
 		}
@@ -325,7 +325,7 @@ abstract class ActionableAbility extends Ability {
 			$failed             = self::after_complete( $own, $call, $sent );
 			if ( ! empty( $failed ) ) {
 				return ExtensibleAbilities::saved_write_error(
-					new \WP_Error( 'woocommerce_after_complete_failed', implode( ' ', $failed ) ),
+					new \WP_Error( 'poocommerce_after_complete_failed', implode( ' ', $failed ) ),
 					$this->get_resource(),
 					$id
 				);
@@ -337,8 +337,8 @@ abstract class ActionableAbility extends Ability {
 		} catch ( \Throwable $e ) {
 			$this->log_failure( 'response', $e );
 			$response = new \WP_Error(
-				'woocommerce_ability_response_failed',
-				__( 'The response could not be built.', 'woocommerce' ),
+				'poocommerce_ability_response_failed',
+				__( 'The response could not be built.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -367,10 +367,10 @@ abstract class ActionableAbility extends Ability {
 			'11.4.0'
 		);
 		return new \WP_Error(
-			'woocommerce_ability_resource_unknown',
+			'poocommerce_ability_resource_unknown',
 			sprintf(
 				/* translators: 1: resource name, 2: ability name. */
-				__( 'The "%1$s" resource is not registered, so the "%2$s" ability cannot save the change.', 'woocommerce' ),
+				__( 'The "%1$s" resource is not registered, so the "%2$s" ability cannot save the change.', 'poocommerce' ),
 				$resource_name,
 				$this->get_name()
 			),
@@ -472,7 +472,7 @@ abstract class ActionableAbility extends Ability {
 					ExtensibleAbilities::log_error( sprintf( 'After-complete callback of "%s" for "%s" failed: %s', $args['namespace'], $resource_name, $e->getMessage() ) );
 					$failed[] = sprintf(
 						/* translators: 1: Extension namespace, such as subscriptions. 2: Resource, such as product. */
-						__( 'The after-complete callback of "%1$s" for "%2$s" failed.', 'woocommerce' ),
+						__( 'The after-complete callback of "%1$s" for "%2$s" failed.', 'poocommerce' ),
 						$args['namespace'],
 						$resource_name
 					);
@@ -557,7 +557,7 @@ abstract class ActionableAbility extends Ability {
 		if ( empty( $refusals ) ) {
 			return $result;
 		}
-		return new \WP_Error( 'woocommerce_ability_invalid_fields', implode( ' ', $refusals ), array( 'status' => 400 ) );
+		return new \WP_Error( 'poocommerce_ability_invalid_fields', implode( ' ', $refusals ), array( 'status' => 400 ) );
 	}
 
 	/**
@@ -593,7 +593,7 @@ abstract class ActionableAbility extends Ability {
 		foreach ( is_array( $values ) ? $values : array() as $namespace => $fields ) {
 			if ( ! isset( $registered[ $namespace ] ) ) {
 				/* translators: %s: Extension namespace. */
-				$refusals[] = sprintf( __( 'No extension registered the namespace "%s" for this ability. Remove it from the input, or use a namespace from the input schema.', 'woocommerce' ), $namespace );
+				$refusals[] = sprintf( __( 'No extension registered the namespace "%s" for this ability. Remove it from the input, or use a namespace from the input schema.', 'poocommerce' ), $namespace );
 				continue;
 			}
 			$candidates = null === $field_filter ? $registered[ $namespace ] : array_filter( $registered[ $namespace ], $field_filter );
@@ -603,7 +603,7 @@ abstract class ActionableAbility extends Ability {
 					$refusals[] = self::describe_unknown_field( $candidates, (string) $namespace, (string) $field );
 				} elseif ( ! isset( $args['input_schema'] ) ) {
 					/* translators: 1: Extension namespace. 2: Field name. */
-					$refusals[] = sprintf( __( 'The extension field "%1$s.%2$s" is read-only. Remove it from the input.', 'woocommerce' ), $namespace, $field );
+					$refusals[] = sprintf( __( 'The extension field "%1$s.%2$s" is read-only. Remove it from the input.', 'poocommerce' ), $namespace, $field );
 				} else {
 					$param = 'extensions.' . $namespace . '.' . $field;
 					$valid = rest_validate_value_from_schema( $value, $args['input_schema'], $param );
@@ -632,7 +632,7 @@ abstract class ActionableAbility extends Ability {
 			return null;
 		}
 		/* translators: 1: Path of the field in the input. 2: Comma-separated list of JSON types. */
-		return sprintf( __( '%1$s is not of type %2$s.', 'woocommerce' ), $param, implode( ',', array_unique( $types ) ) );
+		return sprintf( __( '%1$s is not of type %2$s.', 'poocommerce' ), $param, implode( ',', array_unique( $types ) ) );
 	}
 
 	/**
@@ -647,10 +647,10 @@ abstract class ActionableAbility extends Ability {
 		$writable = array_keys( array_filter( $fields, static fn( array $args ): bool => isset( $args['input_schema'] ) ) );
 		if ( empty( $writable ) ) {
 			/* translators: 1: Extension namespace. 2: Field name. */
-			return sprintf( __( 'The extension namespace "%1$s" has no field "%2$s", and it has no fields you can write. Remove "%1$s.%2$s" from the input.', 'woocommerce' ), $extension_namespace, $field );
+			return sprintf( __( 'The extension namespace "%1$s" has no field "%2$s", and it has no fields you can write. Remove "%1$s.%2$s" from the input.', 'poocommerce' ), $extension_namespace, $field );
 		}
 		/* translators: 1: Extension namespace. 2: Field name. 3: Comma-separated list of field names. */
-		return sprintf( __( 'The extension namespace "%1$s" has no field "%2$s". The fields you can write in this namespace are: %3$s. Use one of them, or remove "%1$s.%2$s" from the input.', 'woocommerce' ), $extension_namespace, $field, implode( ', ', $writable ) );
+		return sprintf( __( 'The extension namespace "%1$s" has no field "%2$s". The fields you can write in this namespace are: %3$s. Use one of them, or remove "%1$s.%2$s" from the input.', 'poocommerce' ), $extension_namespace, $field, implode( ', ', $writable ) );
 	}
 
 	/**
@@ -685,9 +685,9 @@ abstract class ActionableAbility extends Ability {
 				$args = $registered[ $namespace ][ $field ] ?? array();
 				if ( ! isset( $args['input_schema'] ) ) {
 					return new \WP_Error(
-						'woocommerce_ability_field_not_writable',
+						'poocommerce_ability_field_not_writable',
 						/* translators: 1: Extension namespace. 2: Field name. */
-						sprintf( __( 'The extension field "%1$s.%2$s" cannot be written.', 'woocommerce' ), $namespace, $field ),
+						sprintf( __( 'The extension field "%1$s.%2$s" cannot be written.', 'poocommerce' ), $namespace, $field ),
 						array( 'status' => 400 )
 					);
 				}
@@ -720,10 +720,10 @@ abstract class ActionableAbility extends Ability {
 		foreach ( $updates as $param => list( $args, $value ) ) {
 			if ( ! ExtensibleAbilities::field_applies_to( $args, $subject ) ) {
 				$rejected = new \WP_Error(
-					'woocommerce_ability_field_object_type',
+					'poocommerce_ability_field_object_type',
 					sprintf(
 						/* translators: 1: extension field, 2: object type, 3: sentence that lists the object types the field applies to. */
-						__( 'The %1$s field does not apply to the %2$s type. %3$s', 'woocommerce' ),
+						__( 'The %1$s field does not apply to the %2$s type. %3$s', 'poocommerce' ),
 						$param,
 						ExtensibleAbilities::get_object_type( $subject, $args['resource'] ),
 						ExtensibleAbilities::describe_object_types( $args )
@@ -878,8 +878,8 @@ abstract class ActionableAbility extends Ability {
 				array( 'source' => 'extensible-abilities' )
 			);
 			$result = new \WP_Error(
-				'woocommerce_ability_extension_failed',
-				__( 'An extension failed while checking this change.', 'woocommerce' ),
+				'poocommerce_ability_extension_failed',
+				__( 'An extension failed while checking this change.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -901,7 +901,7 @@ abstract class ActionableAbility extends Ability {
 			foreach ( array_keys( $schema[ $keyword ] ?? array() ) as $index ) {
 				$schema[ $keyword ][ $index ]['properties']['extensions'] = array(
 					'type'        => 'object',
-					'description' => __( 'The fields are listed in the top-level extensions property.', 'woocommerce' ),
+					'description' => __( 'The fields are listed in the top-level extensions property.', 'poocommerce' ),
 				);
 			}
 		}
@@ -919,7 +919,7 @@ abstract class ActionableAbility extends Ability {
 		try {
 			wc_get_logger()->error(
 				sprintf( 'Ability "%s" failed during %s: %s', $this->get_name(), $step, $exception->getMessage() ),
-				array( 'source' => 'woocommerce-abilities' )
+				array( 'source' => 'poocommerce-abilities' )
 			);
 		} catch ( \Throwable $logging_error ) {
 			unset( $logging_error );
@@ -935,8 +935,8 @@ abstract class ActionableAbility extends Ability {
 	 */
 	protected static function save_failed(): \WP_Error {
 		return new \WP_Error(
-			'woocommerce_ability_save_failed',
-			__( 'The change could not be saved.', 'woocommerce' ),
+			'poocommerce_ability_save_failed',
+			__( 'The change could not be saved.', 'poocommerce' ),
 			array( 'status' => 500 )
 		);
 	}

@@ -7,40 +7,40 @@ sidebar_label: 'Support guidelines'
 
 Adhering to the support expectations outlined in this guide is a requirement under the Marketplace Vendor Agreement. Failure to meet these expectations may result in temporary or permanent removal of your products from the Marketplace.
 
-By participating in the WooCommerce.com Marketplace, you're not just selling a product — you're offering a complete customer experience. Providing timely, high-quality support is a core part of that experience and a key factor in building long-term trust with your customers.
+By participating in the PooCommerce.com Marketplace, you're not just selling a product — you're offering a complete customer experience. Providing timely, high-quality support is a core part of that experience and a key factor in building long-term trust with your customers.
 
 That said, great support is not only a requirement — it's a growth opportunity. Providing excellent support boosts customer loyalty, increases positive reviews, encourages repeat purchases, and strengthens your reputation in the Marketplace, ultimately contributing to your long-term growth and profitability.
 
 ## Support expectations
 
-Marketplace vendors are responsible for customer support in line with [WooCommerce's Support Policy](https://woocommerce.com/support-policy/), including:
+Marketplace vendors are responsible for customer support in line with [PooCommerce's Support Policy](https://poocommerce.com/support-policy/), including:
 
 - Responses to customer emails within two (2) business days.
 - Handling customer reviews and ratings promptly.
 - Managing feature requests posted on product pages.
 - Following the site access rules below whenever you work on a merchant's store.
 
-The WooCommerce team supports vendors by managing account issues, refunds, coupons, escalations, and live chat queries.
+The PooCommerce team supports vendors by managing account issues, refunds, coupons, escalations, and live chat queries.
 
 ### Response times
 
 Reply to every customer email within two (2) business days. An autoresponder doesn't count as a reply.
 
-If you expect to be slower than that, for example because of holidays, time off, or a high volume of tickets, add the delay to your autoresponder so customers know when to expect a response. It also helps to let the WooCommerce team know, so we can follow up appropriately if a customer contacts us.
+If you expect to be slower than that, for example because of holidays, time off, or a high volume of tickets, add the delay to your autoresponder so customers know when to expect a response. It also helps to let the PooCommerce team know, so we can follow up appropriately if a customer contacts us.
 
 ### Check-ins and support ratings
 
 About two (2) business days after a customer submits a ticket, we email them to ask whether their issue has been resolved.
 
 - If they say yes, they can rate their support experience right away.
-- If they say they still need help, they can ask the WooCommerce support team to step in. We open a ticket that includes their original request to you, and the customer tells us whether they've heard back from you. A member of the WooCommerce support team reviews it and may contact you.
+- If they say they still need help, they can ask the PooCommerce support team to step in. We open a ticket that includes their original request to you, and the customer tells us whether they've heard back from you. A member of the PooCommerce support team reviews it and may contact you.
 - If they don't respond, they'll receive the rating request below.
 
 Seven (7) days after the ticket is submitted, we send a rating request to every customer who hasn't already rated their support experience. Maintaining good support ratings is crucial for continued Marketplace participation.
 
 ### Live chat
 
-Marketplace vendors provide support exclusively via email. WooCommerce handles live chat queries and redirects product-specific requests to a vendor's support email address.
+Marketplace vendors provide support exclusively via email. PooCommerce handles live chat queries and redirects product-specific requests to a vendor's support email address.
 
 ## How support works
 
@@ -55,7 +55,7 @@ Customers submit tickets through the support request form and are automatically 
 
 ### Specifying your support email address
 
-Specify the email address that support tickets should be routed to in your vendor dashboard via _Settings > Store_. The WooCommerce team will also use this address to copy (CC) you in on tickets.
+Specify the email address that support tickets should be routed to in your vendor dashboard via _Settings > Store_. The PooCommerce team will also use this address to copy (CC) you in on tickets.
 
 :::note
 The Support Email field is different from Contact Email, which is used for order notifications.
@@ -81,7 +81,7 @@ Merchant stores contain real customer data. Treat access to a store as a last re
 ### If you need to log in
 
 - **Remind the customer** that their store's terms and conditions should disclose that third parties may be given access for support.
-- **Ask for a temporary administrator account** created with your own email address, following our [temporary administrator account documentation](https://woocommerce.com/document/create-new-admin-account-wordpress/). This doesn't require the customer to share a password.
+- **Ask for a temporary administrator account** created with your own email address, following our [temporary administrator account documentation](https://poocommerce.com/document/create-new-admin-account-wordpress/). This doesn't require the customer to share a password.
 - **Only request FTP, SSH, or hosting control panel access if the customer has already agreed that you may install software.** Treat it as a final resort, not a standard request.
 - **Never ask for passwords in plain text.** If you need a password for FTP, SSH, or hosting control panel access, ask the customer to share it through a one-time, expiring link such as [QuickForget.com](https://quickforget.com/).
 - **If a customer shares their own login details with you before you've explained these steps**, tell them it's best not to, and recommend they change their password once support is complete.
@@ -90,7 +90,7 @@ Merchant stores contain real customer data. Treat access to a store as a last re
 
 - **Get express permission, in writing in the ticket, for every action that changes the store.** This includes installing or activating plugins, changing settings, placing test orders, and any other change to the store.
 - **Don't download or export any data or files from the site** without the customer's express permission.
-- **Don't share credentials with other vendors or third parties,** including by CC on a ticket. Anyone else who needs access, including the WooCommerce team, must request it from the customer directly.
+- **Don't share credentials with other vendors or third parties,** including by CC on a ticket. Anyone else who needs access, including the PooCommerce team, must request it from the customer directly.
 
 ### When support is complete
 
@@ -101,7 +101,7 @@ Merchant stores contain real customer data. Treat access to a store as a last re
 
 To collaborate with other Marketplace vendors, you can copy in (CC) relevant parties on support tickets. Contact information for other vendors is available via the [Tools menu](/docs/woo-marketplace/managing-your-account/#vendor-details) in your vendor dashboard. Before copying anyone in, make sure the ticket doesn't contain credentials or access links.
 
-All refunds, coupons, and escalations are managed by WooCommerce. Forward relevant tickets by CCing WooCommerce support instead of asking the customer to create a new ticket.
+All refunds, coupons, and escalations are managed by PooCommerce. Forward relevant tickets by CCing PooCommerce support instead of asking the customer to create a new ticket.
 
 ## Marketplace support tools
 

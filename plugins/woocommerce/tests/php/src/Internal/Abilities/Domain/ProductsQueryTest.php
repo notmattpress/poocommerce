@@ -1,12 +1,12 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Enums\ProductTaxStatus;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductsQuery;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Enums\ProductTaxStatus;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductsQuery;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
 
@@ -67,11 +67,11 @@ class ProductsQueryTest extends WC_Unit_Test_Case {
 		);
 
 		$can_read = static fn( $allowed, $context, $id, $type ) => $allowed && ! ( 'product' === $type && 'read' === $context && $excluded_id === $id );
-		add_filter( 'woocommerce_rest_check_permissions', $can_read, 10, 4 );
+		add_filter( 'poocommerce_rest_check_permissions', $can_read, 10, 4 );
 		try {
 			$result = ProductsQuery::execute( array() );
 		} finally {
-			remove_filter( 'woocommerce_rest_check_permissions', $can_read );
+			remove_filter( 'poocommerce_rest_check_permissions', $can_read );
 		}
 
 		$this->assertSame( 2, $result['total'] );
@@ -363,7 +363,7 @@ class ProductsQueryTest extends WC_Unit_Test_Case {
 			}
 			return $args;
 		};
-		add_filter( 'woocommerce_product_data_store_cpt_get_products_query', $callback );
+		add_filter( 'poocommerce_product_data_store_cpt_get_products_query', $callback );
 		try {
 			foreach ( array(
 				1 => 5,
@@ -382,7 +382,7 @@ class ProductsQueryTest extends WC_Unit_Test_Case {
 				$this->assertSame( 10, $result['per_page'] );
 			}
 		} finally {
-			remove_filter( 'woocommerce_product_data_store_cpt_get_products_query', $callback );
+			remove_filter( 'poocommerce_product_data_store_cpt_get_products_query', $callback );
 		}
 	}
 
@@ -397,9 +397,9 @@ class ProductsQueryTest extends WC_Unit_Test_Case {
 			$args['post__not_in'] = array( $excluded->get_id() );
 			return $args;
 		};
-		add_filter( 'woocommerce_product_data_store_cpt_get_products_query', $callback );
+		add_filter( 'poocommerce_product_data_store_cpt_get_products_query', $callback );
 		$result = ProductsQuery::execute( array() );
-		remove_filter( 'woocommerce_product_data_store_cpt_get_products_query', $callback );
+		remove_filter( 'poocommerce_product_data_store_cpt_get_products_query', $callback );
 
 		$this->assertSame( 1, $result['total'] );
 		$this->assertSame( $kept->get_id(), $result['products'][0]['id'] );

@@ -5,18 +5,18 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Abilities;
+namespace Automattic\PooCommerce\Abilities;
 
-use Automattic\WooCommerce\Utilities\FeaturesUtil;
+use Automattic\PooCommerce\Utilities\FeaturesUtil;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * The entry point for extensions in WooCommerce's abilities.
+ * The entry point for extensions in PooCommerce's abilities.
  *
- * An extension registers a resource inside the `woocommerce_extensible_abilities_resources_init`
+ * An extension registers a resource inside the `poocommerce_extensible_abilities_resources_init`
  * action. It registers a field on a resource, such as `product`, inside the
- * `woocommerce_extensible_abilities_init` action, which fires after. An ability that formats an
+ * `poocommerce_extensible_abilities_init` action, which fires after. An ability that formats an
  * object of that resource returns the field values under
  * `extensions.<namespace>.<field>`, and lists the fields in its output schema.
  * An ActionableAbility checks and stages the same `extensions` input on the fields
@@ -110,7 +110,7 @@ class ExtensibleAbilities {
 	/**
 	 * Register a resource that abilities format, so extensions can register fields on it.
 	 *
-	 * Call it inside the `woocommerce_extensible_abilities_resources_init` action. A call after that action is refused.
+	 * Call it inside the `poocommerce_extensible_abilities_resources_init` action. A call after that action is refused.
 	 * Core registers `product`, `order`, `order_item`, `order_refund`, `product_term`, `product_review`, `customer`
 	 * and `coupon` there. An extension registers a resource that its own abilities format, and then calls
 	 * `add_fields_to_object()` and `add_fields_schema()` from those abilities, exactly as Core's abilities do.
@@ -144,8 +144,8 @@ class ExtensibleAbilities {
 	 * }
 	 */
 	public static function register_resource( string $resource_name, array $args = array() ): void {
-		if ( did_action( 'woocommerce_extensible_abilities_resources_init' ) && ! doing_action( 'woocommerce_extensible_abilities_resources_init' ) ) {
-			wc_doing_it_wrong( __METHOD__, 'Register a resource inside the woocommerce_extensible_abilities_resources_init action, before the fields are registered.', '11.3.0' );
+		if ( did_action( 'poocommerce_extensible_abilities_resources_init' ) && ! doing_action( 'poocommerce_extensible_abilities_resources_init' ) ) {
+			wc_doing_it_wrong( __METHOD__, 'Register a resource inside the poocommerce_extensible_abilities_resources_init action, before the fields are registered.', '11.3.0' );
 			return;
 		}
 		if ( '' === $resource_name || sanitize_key( $resource_name ) !== $resource_name || ctype_digit( $resource_name ) ) {
@@ -180,8 +180,8 @@ class ExtensibleAbilities {
 	/**
 	 * Register a field that the abilities of a resource return under `extensions.<namespace>.<field>`.
 	 *
-	 * Call it inside the `woocommerce_extensible_abilities_init` action. A call after that action is refused.
-	 * The resource must be registered with `register_resource()` in the earlier `woocommerce_extensible_abilities_resources_init` action.
+	 * Call it inside the `poocommerce_extensible_abilities_init` action. A call after that action is refused.
+	 * The resource must be registered with `register_resource()` in the earlier `poocommerce_extensible_abilities_resources_init` action.
 	 * A field declares `get_callback` and `output_schema` to be readable, and `input_schema` to be writable.
 	 * A writable field can have three callbacks, which run in this order: `validate_callback` checks the
 	 * value, `stage_callback` puts it on the object in memory, and `after_save_callback` writes it after
@@ -209,7 +209,7 @@ class ExtensibleAbilities {
 	 *                                  `patternProperties`, `additionalProperties`, `items`, `anyOf` and `oneOf`,
 	 *                                  which are the keywords with a nested schema that WordPress supports (see
 	 *                                  `rest_get_allowed_schema_keywords()`), and under `allOf`, which
-	 *                                  WooCommerce also reads, because some clients refuse it.
+	 *                                  PooCommerce also reads, because some clients refuse it.
 	 *     @type array    $object_types Optional. The object types the field applies to, as the `object_type_callback` of
 	 *                                  the resource returns them, such as `simple` and `subscription` for a product,
 	 *                                  `line_item`, `shipping`, `fee` and `coupon` for an order item or `product_brand`
@@ -240,8 +240,8 @@ class ExtensibleAbilities {
 	 *                                  is not in the output. Required with `output_schema`. Return null when the
 	 *                                  object has no value, and the field is left out with no error. Any other
 	 *                                  value that `output_schema` does not allow fails the call with
-	 *                                  `woocommerce_ability_field_output_invalid`. A callback that throws fails
-	 *                                  the call with `woocommerce_ability_extension_failed`. It reads the object
+	 *                                  `poocommerce_ability_field_output_invalid`. A callback that throws fails
+	 *                                  the call with `poocommerce_ability_extension_failed`. It reads the object
 	 *                                  it is given, not the database, because an ability can format an object
 	 *                                  before it is saved. An empty array for an `object` is sent as `{}`. The
 	 *                                  callback must not return a list for an `object` or a `date-time` without
@@ -290,8 +290,8 @@ class ExtensibleAbilities {
 	 * }
 	 */
 	public static function register_field( array $args ): void {
-		if ( did_action( 'woocommerce_extensible_abilities_init' ) && ! doing_action( 'woocommerce_extensible_abilities_init' ) ) {
-			wc_doing_it_wrong( __METHOD__, 'Register a field inside the woocommerce_extensible_abilities_init action, before the abilities build their schemas.', '11.3.0' );
+		if ( did_action( 'poocommerce_extensible_abilities_init' ) && ! doing_action( 'poocommerce_extensible_abilities_init' ) ) {
+			wc_doing_it_wrong( __METHOD__, 'Register a field inside the poocommerce_extensible_abilities_init action, before the abilities build their schemas.', '11.3.0' );
 			return;
 		}
 		foreach ( array( 'resource', 'namespace', 'field' ) as $key ) {
@@ -307,8 +307,8 @@ class ExtensibleAbilities {
 				return;
 			}
 		}
-		if ( ! isset( self::$resources[ $args['resource'] ] ) && ! did_action( 'woocommerce_extensible_abilities_resources_init' ) ) {
-			wc_doing_it_wrong( __METHOD__, 'Register a field inside the woocommerce_extensible_abilities_init action. The resources are not registered yet.', '11.3.0' );
+		if ( ! isset( self::$resources[ $args['resource'] ] ) && ! did_action( 'poocommerce_extensible_abilities_resources_init' ) ) {
+			wc_doing_it_wrong( __METHOD__, 'Register a field inside the poocommerce_extensible_abilities_init action. The resources are not registered yet.', '11.3.0' );
 			return;
 		}
 		if ( ! isset( self::$resources[ $args['resource'] ] ) ) {
@@ -462,7 +462,7 @@ class ExtensibleAbilities {
 	/**
 	 * Register a filter that the list ability of a resource accepts under `filters.extensions.<namespace>.<filter>`.
 	 *
-	 * Call it inside the `woocommerce_extensible_abilities_init` action. A call after that action is refused.
+	 * Call it inside the `poocommerce_extensible_abilities_init` action. A call after that action is refused.
 	 * The resource must be registered with `register_resource()`.
 	 *
 	 * @since 11.3.0
@@ -489,8 +489,8 @@ class ExtensibleAbilities {
 	 * }
 	 */
 	public static function register_query_filter( array $args ): void {
-		if ( did_action( 'woocommerce_extensible_abilities_init' ) && ! doing_action( 'woocommerce_extensible_abilities_init' ) ) {
-			wc_doing_it_wrong( __METHOD__, 'Register a filter inside the woocommerce_extensible_abilities_init action, before the abilities build their schemas.', '11.3.0' );
+		if ( did_action( 'poocommerce_extensible_abilities_init' ) && ! doing_action( 'poocommerce_extensible_abilities_init' ) ) {
+			wc_doing_it_wrong( __METHOD__, 'Register a filter inside the poocommerce_extensible_abilities_init action, before the abilities build their schemas.', '11.3.0' );
 			return;
 		}
 		foreach ( array( 'resource', 'namespace', 'filter' ) as $key ) {
@@ -561,7 +561,7 @@ class ExtensibleAbilities {
 
 		$extensions = array(
 			'type'                 => 'object',
-			'description'          => __( 'Filters that extensions add, keyed by extension namespace, then filter.', 'woocommerce' ),
+			'description'          => __( 'Filters that extensions add, keyed by extension namespace, then filter.', 'poocommerce' ),
 			'properties'           => array(),
 			'additionalProperties' => false,
 		);
@@ -699,10 +699,10 @@ class ExtensibleAbilities {
 	 */
 	private static function get_filter_failed_error( string $filter ): \WP_Error {
 		return new \WP_Error(
-			'woocommerce_ability_extension_filter_failed',
+			'poocommerce_ability_extension_filter_failed',
 			sprintf(
 				/* translators: %s: filter name, such as subscriptions.subscribable. */
-				__( 'The "%s" filter failed. Call again without it, and ask the store owner to check the extensible-abilities log in WooCommerce > Status > Logs.', 'woocommerce' ),
+				__( 'The "%s" filter failed. Call again without it, and ask the store owner to check the extensible-abilities log in PooCommerce > Status > Logs.', 'poocommerce' ),
 				$filter
 			),
 			array( 'status' => 500 )
@@ -739,7 +739,7 @@ class ExtensibleAbilities {
 	/**
 	 * Register a validator that can refuse a change to an object of a resource.
 	 *
-	 * Call it inside the `woocommerce_extensible_abilities_init` action. Validators
+	 * Call it inside the `poocommerce_extensible_abilities_init` action. Validators
 	 * run only when the `extensible_abilities` feature is on.
 	 *
 	 * Use a field `validate_callback` to refuse a bad value of one field. It runs
@@ -775,7 +775,7 @@ class ExtensibleAbilities {
 	 *                               1. It only reads. It does not change the object, save, send email or
 	 *                                  make HTTP requests.
 	 *                               2. It sees the object before the save. A listener that changes the object
-	 *                                  during the save, such as one on `woocommerce_before_product_object_save`,
+	 *                                  during the save, such as one on `poocommerce_before_product_object_save`,
 	 *                                  is outside its check. A register_after_save() callback sees the stored
 	 *                                  object and can still refuse the change.
 	 * }
@@ -800,7 +800,7 @@ class ExtensibleAbilities {
 	 * when WC_USE_TRANSACTIONS is not false and the tables they touch support
 	 * transactions. For email, HTTP requests and charges, use register_after_complete().
 	 *
-	 * Call it inside the `woocommerce_extensible_abilities_init` action.
+	 * Call it inside the `poocommerce_extensible_abilities_init` action.
 	 * After-save callbacks run only when the `extensible_abilities` feature is on.
 	 *
 	 * An after-save callback registered for a resource runs only when an object
@@ -839,7 +839,7 @@ class ExtensibleAbilities {
 	 * per call, after the save succeeds, and before the ability prepares its
 	 * response. "Save" means the save of the whole call, not of one object.
 	 *
-	 * Call it inside the `woocommerce_extensible_abilities_init` action.
+	 * Call it inside the `poocommerce_extensible_abilities_init` action.
 	 * After-complete callbacks run only when the `extensible_abilities` feature is on,
 	 * on the same calls as after-save callbacks.
 	 *
@@ -854,7 +854,7 @@ class ExtensibleAbilities {
 	 *                               an after-save callback. Core ignores the return value, so it cannot refuse the
 	 *                               change. It may save, send email and make HTTP requests. A write commits on its own, as on a normal save.
 	 *                               When it throws, Core logs the exception and runs the next callback. The
-	 *                               change stays saved, and the ability returns a `woocommerce_after_complete_failed`
+	 *                               change stays saved, and the ability returns a `poocommerce_after_complete_failed`
 	 *                               error that names each failed namespace, with `saved` set to true and the ID
 	 *                               of the object.
 	 * }
@@ -873,10 +873,10 @@ class ExtensibleAbilities {
 	 * resource once, with the full list. An extension loads the data of its
 	 * fields for the whole list in one query and returns it. Core passes the
 	 * entry of each object to the get_callbacks of the same namespace. Data in
-	 * the meta of a product or an order needs no prime callback: WooCommerce
+	 * the meta of a product or an order needs no prime callback: PooCommerce
 	 * loads that meta with the object, and clears it when the object is saved.
 	 *
-	 * Call it inside the `woocommerce_extensible_abilities_init` action. A namespace
+	 * Call it inside the `poocommerce_extensible_abilities_init` action. A namespace
 	 * has one prime callback per resource, and a second one is refused. Prime
 	 * callbacks run only when the `extensible_abilities` feature is on, in the
 	 * order they were registered.
@@ -1002,8 +1002,8 @@ class ExtensibleAbilities {
 	 * @return bool Whether the arguments are valid.
 	 */
 	private static function check_callback_args( array $args, string $method, string $kind, string $version ): bool {
-		if ( did_action( 'woocommerce_extensible_abilities_init' ) && ! doing_action( 'woocommerce_extensible_abilities_init' ) ) {
-			wc_doing_it_wrong( $method, sprintf( 'Register a %s inside the woocommerce_extensible_abilities_init action.', $kind ), $version );
+		if ( did_action( 'poocommerce_extensible_abilities_init' ) && ! doing_action( 'poocommerce_extensible_abilities_init' ) ) {
+			wc_doing_it_wrong( $method, sprintf( 'Register a %s inside the poocommerce_extensible_abilities_init action.', $kind ), $version );
 			return false;
 		}
 		foreach ( array( 'resource', 'namespace' ) as $key ) {
@@ -1028,8 +1028,8 @@ class ExtensibleAbilities {
 	 * `extensions.<namespace>.<field>`. A value is cast to its schema type, so
 	 * `'12'` becomes `12` for an integer field. A field that returns null is
 	 * left out. Any other value that its output schema
-	 * does not allow returns a `woocommerce_ability_field_output_invalid` error,
-	 * and a get_callback that throws returns a `woocommerce_ability_extension_failed`
+	 * does not allow returns a `poocommerce_ability_field_output_invalid` error,
+	 * and a get_callback that throws returns a `poocommerce_ability_extension_failed`
 	 * error. The ability returns the error. A namespace with no
 	 * values is left out, and `extensions` is left out when no namespace has
 	 * values or the feature is off.
@@ -1159,11 +1159,11 @@ class ExtensibleAbilities {
 	public static function describe_object_types( array $args ): string {
 		if ( isset( $args['object_types']['exclude'] ) ) {
 			/* translators: %s: Comma-separated list of object types. */
-			return sprintf( __( 'Applies to every type except: %s.', 'woocommerce' ), implode( ', ', $args['object_types']['exclude'] ) );
+			return sprintf( __( 'Applies to every type except: %s.', 'poocommerce' ), implode( ', ', $args['object_types']['exclude'] ) );
 		}
 		if ( isset( $args['object_types']['include'] ) ) {
 			/* translators: %s: Comma-separated list of object types. */
-			return sprintf( __( 'Applies to: %s.', 'woocommerce' ), implode( ', ', $args['object_types']['include'] ) );
+			return sprintf( __( 'Applies to: %s.', 'poocommerce' ), implode( ', ', $args['object_types']['include'] ) );
 		}
 		return '';
 	}
@@ -1223,7 +1223,7 @@ class ExtensibleAbilities {
 	 */
 	private static function get_registered_resource( string $resource_name ): array {
 		if ( ! isset( self::$resources[ $resource_name ] ) ) {
-			throw new \LogicException( esc_html( sprintf( 'The "%s" resource is not registered. Call ExtensibleAbilities::register_resource() inside the woocommerce_extensible_abilities_resources_init action.', $resource_name ) ) );
+			throw new \LogicException( esc_html( sprintf( 'The "%s" resource is not registered. Call ExtensibleAbilities::register_resource() inside the poocommerce_extensible_abilities_resources_init action.', $resource_name ) ) );
 		}
 		return self::$resources[ $resource_name ];
 	}
@@ -1231,7 +1231,7 @@ class ExtensibleAbilities {
 	/**
 	 * Add the `extensions` property to an object schema when the feature is on.
 	 * It lists each namespace with its fields. Call it after the
-	 * `woocommerce_extensible_abilities_init` action, when the ability builds its
+	 * `poocommerce_extensible_abilities_init` action, when the ability builds its
 	 * schema. The schema stays unchanged when the resource has no readable field.
 	 *
 	 * @since 11.3.0
@@ -1248,7 +1248,7 @@ class ExtensibleAbilities {
 
 		$extensions = array(
 			'type'                 => 'object',
-			'description'          => __( 'Values that extensions add, keyed by extension namespace, then field.', 'woocommerce' ),
+			'description'          => __( 'Values that extensions add, keyed by extension namespace, then field.', 'poocommerce' ),
 			'additionalProperties' => false,
 		);
 		foreach ( self::$fields[ $resource_name ] ?? array() as $namespace => $fields ) {
@@ -1298,7 +1298,7 @@ class ExtensibleAbilities {
 	public static function get_input_schema( string $resource_name, ?callable $field_filter = null ): array {
 		$extensions = array(
 			'type'                 => 'object',
-			'description'          => __( 'Values to write to the fields that extensions add, keyed by extension namespace, then field.', 'woocommerce' ),
+			'description'          => __( 'Values to write to the fields that extensions add, keyed by extension namespace, then field.', 'poocommerce' ),
 			'additionalProperties' => false,
 		);
 		foreach ( self::get_fields( $resource_name ) as $namespace => $fields ) {
@@ -1413,7 +1413,7 @@ class ExtensibleAbilities {
 			$error->get_error_code(),
 			sprintf(
 				/* translators: 1: Error message. 2: Resource, such as product. 3: Object ID. */
-				__( '%1$s The change is saved on the %2$s %3$d, so do not send it again.', 'woocommerce' ),
+				__( '%1$s The change is saved on the %2$s %3$d, so do not send it again.', 'poocommerce' ),
 				$error->get_error_message(),
 				$resource_name,
 				$id
@@ -1441,7 +1441,7 @@ class ExtensibleAbilities {
 	private static function field_output_invalid_error( array $args, \WP_Error $error ): \WP_Error {
 		$message = sprintf(
 			/* translators: 1: Extension namespace. 2: Field name. 3: Resource, such as product. 4: What the field schema expected. */
-			__( 'The "%1$s" extension returned a value for the "%2$s" field of the %3$s that does not match the field schema: %4$s', 'woocommerce' ),
+			__( 'The "%1$s" extension returned a value for the "%2$s" field of the %3$s that does not match the field schema: %4$s', 'poocommerce' ),
 			$args['namespace'],
 			$args['field'],
 			$args['resource'],
@@ -1449,7 +1449,7 @@ class ExtensibleAbilities {
 		);
 		wc_doing_it_wrong( __CLASS__ . '::register_field', $message, '11.4.0' );
 		return new \WP_Error(
-			'woocommerce_ability_field_output_invalid',
+			'poocommerce_ability_field_output_invalid',
 			$message,
 			array(
 				'status'    => 500,
@@ -1471,14 +1471,14 @@ class ExtensibleAbilities {
 	private static function field_callback_failed_error( array $args, \Throwable $exception ): \WP_Error {
 		$message = sprintf(
 			/* translators: 1: Extension namespace. 2: Field name. 3: Resource, such as product. */
-			__( 'The "%1$s" extension failed while reading the "%2$s" field of the %3$s.', 'woocommerce' ),
+			__( 'The "%1$s" extension failed while reading the "%2$s" field of the %3$s.', 'poocommerce' ),
 			$args['namespace'],
 			$args['field'],
 			$args['resource']
 		);
 		wc_doing_it_wrong( __CLASS__ . '::register_field', $message . ' ' . $exception->getMessage(), '11.3.0' );
 		return new \WP_Error(
-			'woocommerce_ability_extension_failed',
+			'poocommerce_ability_extension_failed',
 			$message,
 			array(
 				'status'    => 500,

@@ -1,7 +1,7 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\StoreApi\Predictability;
+namespace Automattic\PooCommerce\Internal\StoreApi\Predictability;
 
 /**
  * Reads the model of everything on the Store API cart routes that can change a line value of the cart response.
@@ -101,7 +101,7 @@ class Model {
 	}
 
 	/**
-	 * The setting a hook is named after, such as "woocommerce_manage_stock" for "pre_option_woocommerce_manage_stock"
+	 * The setting a hook is named after, such as "poocommerce_manage_stock" for "pre_option_poocommerce_manage_stock"
 	 * or "wc_var_prices_15" for "pre_option__transient_wc_var_prices_15".
 	 *
 	 * @param string $hook Hook name.

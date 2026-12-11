@@ -9,9 +9,9 @@ const { spawnSync } = require( 'node:child_process' );
 const { test } = require( 'node:test' );
 
 const tooling = path.join( __dirname, '../bin/woo-extension-tooling.js' );
-const wooCommerce = 'woocommerce.latest-stable/woocommerce.php';
+const wooCommerce = 'poocommerce.latest-stable/poocommerce.php';
 const extension = 'another-worktree/extension-main.php';
-const dummyGateway = 'woocommerce-gateway-dummy/woocommerce-gateway-dummy.php';
+const dummyGateway = 'poocommerce-gateway-dummy/poocommerce-gateway-dummy.php';
 
 function runCheck( context, output ) {
 	const root = fs.mkdtempSync(
@@ -61,7 +61,7 @@ test( 'accepts active plugins mounted under different directory names', ( contex
 test( 'fails when wp-env silently skips the gateway activation', ( context ) => {
 	const result = runCheck( context, [ wooCommerce, extension ] );
 	assert.equal( result.status, 1 );
-	assert.match( result.stderr, /not active: woocommerce-gateway-dummy\.php/ );
+	assert.match( result.stderr, /not active: poocommerce-gateway-dummy\.php/ );
 } );
 
 test( 'distinguishes malformed output from missing plugins', ( context ) => {

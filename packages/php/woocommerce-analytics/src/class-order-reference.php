@@ -1,13 +1,13 @@
 <?php
 /**
- * The random number an order is known by in WooCommerce Analytics events.
+ * The random number an order is known by in PooCommerce Analytics events.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
 
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 use WC_Order;
 
 /**
@@ -38,12 +38,12 @@ class Order_Reference {
 	 */
 	public static function init_hooks() {
 		add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'register_eraser' ) );
-		add_action( 'woocommerce_privacy_before_remove_order_personal_data', array( __CLASS__, 'forget' ) );
+		add_action( 'poocommerce_privacy_before_remove_order_personal_data', array( __CLASS__, 'forget' ) );
 		add_filter( 'wc_subscriptions_object_data', array( __CLASS__, 'exclude_from_copy' ) );
 	}
 
 	/**
-	 * Keep WooCommerce Subscriptions from copying the reference onto subscriptions and renewal orders.
+	 * Keep PooCommerce Subscriptions from copying the reference onto subscriptions and renewal orders.
 	 *
 	 * @param array $data Meta to copy, keyed by meta key.
 	 * @return array
@@ -112,17 +112,17 @@ class Order_Reference {
 		$order->delete_meta_data( self::META_KEY );
 		if ( $order->get_id() > 0 && self::sync_needs_modified_date() ) {
 			self::$pending_modified[ $order->get_id() ] = true;
-			add_action( 'woocommerce_after_order_object_save', array( __CLASS__, 'mark_modified' ) );
+			add_action( 'poocommerce_after_order_object_save', array( __CLASS__, 'mark_modified' ) );
 		}
 
 		return true;
 	}
 
 	/**
-	 * Write only the post's modified date, as WooCommerce 11.4 does for a meta-only save. Setting the date on
+	 * Write only the post's modified date, as PooCommerce 11.4 does for a meta-only save. Setting the date on
 	 * the order instead rewrites the whole post from it, undoing a status change made since it was loaded.
 	 *
-	 * @internal Hooked to `woocommerce_after_order_object_save`.
+	 * @internal Hooked to `poocommerce_after_order_object_save`.
 	 *
 	 * @param mixed $order The saved order.
 	 */
@@ -148,7 +148,7 @@ class Order_Reference {
 
 	/**
 	 * Whether a meta-only save must mark the order modified for posts-to-HPOS sync to delete the meta.
-	 * Sync deletes meta from WooCommerce 10.4, and saves mark the order modified themselves from 11.4.
+	 * Sync deletes meta from PooCommerce 10.4, and saves mark the order modified themselves from 11.4.
 	 *
 	 * @return bool
 	 */
@@ -169,8 +169,8 @@ class Order_Reference {
 		if ( ! is_array( $erasers ) || ! function_exists( 'wc_get_orders' ) ) {
 			return $erasers;
 		}
-		$erasers['woocommerce-analytics-order-reference'] = array(
-			'eraser_friendly_name' => __( 'WooCommerce Analytics order references', 'woocommerce-analytics' ),
+		$erasers['poocommerce-analytics-order-reference'] = array(
+			'eraser_friendly_name' => __( 'PooCommerce Analytics order references', 'poocommerce-analytics' ),
 			'callback'             => array( __CLASS__, 'erase' ),
 		);
 
@@ -181,7 +181,7 @@ class Order_Reference {
 	 * Remove the references from one page of a shopper's orders.
 	 *
 	 * Runs whether or not the store removes personal data from orders, since the reference is
-	 * what ties the shopper's events in WooCommerce Analytics to the order.
+	 * what ties the shopper's events in PooCommerce Analytics to the order.
 	 *
 	 * @param string $email_address The shopper's email address.
 	 * @param int    $page          Page, from 1.
@@ -221,7 +221,7 @@ class Order_Reference {
 			}
 		}
 		if ( $response['items_removed'] ) {
-			$response['messages'][] = __( 'Removed WooCommerce Analytics order references.', 'woocommerce-analytics' );
+			$response['messages'][] = __( 'Removed PooCommerce Analytics order references.', 'poocommerce-analytics' );
 		}
 		$response['done'] = count( $orders ) < self::ERASER_BATCH_SIZE;
 
@@ -241,11 +241,11 @@ class Order_Reference {
 		$skip_full_save = static function () {
 			return false;
 		};
-		add_filter( 'woocommerce_orders_table_datastore_should_save_after_meta_change', $skip_full_save );
+		add_filter( 'poocommerce_orders_table_datastore_should_save_after_meta_change', $skip_full_save );
 		try {
 			$order->save_meta_data();
 		} finally {
-			remove_filter( 'woocommerce_orders_table_datastore_should_save_after_meta_change', $skip_full_save );
+			remove_filter( 'poocommerce_orders_table_datastore_should_save_after_meta_change', $skip_full_save );
 		}
 	}
 

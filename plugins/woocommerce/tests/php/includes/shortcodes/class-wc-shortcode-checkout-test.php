@@ -2,12 +2,12 @@
 /**
  * Tests for WC_Shortcode_Checkout.
  *
- * @package WooCommerce\Tests\Shortcodes
+ * @package PooCommerce\Tests\Shortcodes
  */
 
 declare( strict_types = 1 );
 
-use Automattic\WooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Enums\OrderStatus;
 
 /**
  * Class WC_Shortcode_Checkout_Test.
@@ -95,7 +95,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 			return isset( $gateways[ $gateway_id ] ) ? array( $gateway_id => $gateways[ $gateway_id ] ) + $gateways : $gateways;
 		};
 
-		add_filter( 'woocommerce_available_payment_gateways', $gateway_order_filter );
+		add_filter( 'poocommerce_available_payment_gateways', $gateway_order_filter );
 	}
 
 	/**
@@ -184,7 +184,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 		WC_Shortcode_Checkout::output( array() );
 		$output = (string) ob_get_clean();
 
-		$this->assertStringNotContainsString( 'woocommerce-thankyou-order-details', $output );
+		$this->assertStringNotContainsString( 'poocommerce-thankyou-order-details', $output );
 		$this->assertStringNotContainsString( (string) $order->get_order_number(), $output );
 	}
 
@@ -247,7 +247,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 		$output = $this->render_pay_page( $this->create_checkout_draft_order() );
 
 		$this->assertStringContainsString( 'it cannot be paid for', $output, 'The pay page must tell the shopper a draft cannot be paid for.' );
-		$this->assertStringNotContainsString( 'name="woocommerce_pay"', $output, 'No payment form may be offered for a draft.' );
+		$this->assertStringNotContainsString( 'name="poocommerce_pay"', $output, 'No payment form may be offered for a draft.' );
 	}
 
 	/**
@@ -287,7 +287,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 		$output = (string) ob_get_clean();
 
 		$this->assertMatchesRegularExpression(
-			'#<div class="woocommerce-notices-wrapper">\s*<(ul|div) class="[^"]*(woocommerce-error|is-error)[^"]*"[^>]*>.*Sorry, this order is invalid and cannot be paid for\..*</div>#s',
+			'#<div class="poocommerce-notices-wrapper">\s*<(ul|div) class="[^"]*(poocommerce-error|is-error)[^"]*"[^>]*>.*Sorry, this order is invalid and cannot be paid for\..*</div>#s',
 			$output,
 			'The pay page error should be wrapped in the notices wrapper.'
 		);
@@ -317,7 +317,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 	 * @testdox After the grace period, a guest order asks for the billing email, and the right email shows the order.
 	 */
 	public function test_order_received_unlocks_guest_order_with_billing_email(): void {
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
 		$order = WC_Helper_Order::create_order( 0 );
 		WC()->session->set( 'customer', array( 'email' => $order->get_billing_email() ) );
 
@@ -328,11 +328,11 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 		$unlocked                  = $this->render_old_order_received_page( $order );
 		unset( $_POST['check_submission'], $_POST['email'] );
 		WC()->session->set( 'customer', null );
-		delete_option( 'woocommerce_enable_guest_checkout' );
+		delete_option( 'poocommerce_enable_guest_checkout' );
 
 		$this->assertStringContainsString( 'check_submission', $locked, 'The session email alone should not unlock the order.' );
-		$this->assertStringNotContainsString( 'woocommerce-order-overview', $locked );
-		$this->assertStringContainsString( 'woocommerce-order-overview', $unlocked, 'The billing email should unlock the order.' );
+		$this->assertStringNotContainsString( 'poocommerce-order-overview', $locked );
+		$this->assertStringContainsString( 'poocommerce-order-overview', $unlocked, 'The billing email should unlock the order.' );
 	}
 
 	/**
@@ -345,7 +345,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 	 * @param bool   $with_nonce Whether to submit a valid nonce.
 	 */
 	public function test_order_received_keeps_guest_order_locked( string $email, bool $with_nonce ): void {
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
 		$order          = WC_Helper_Order::create_order( 0 );
 		$_POST['email'] = 'right' === $email ? $order->get_billing_email() : 'someone-else@example.com';
 
@@ -355,9 +355,9 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 
 		$output = $this->render_old_order_received_page( $order );
 		unset( $_POST['check_submission'], $_POST['email'] );
-		delete_option( 'woocommerce_enable_guest_checkout' );
+		delete_option( 'poocommerce_enable_guest_checkout' );
 
-		$this->assertStringNotContainsString( 'woocommerce-order-overview', $output );
+		$this->assertStringNotContainsString( 'poocommerce-order-overview', $output );
 		$this->assertStringContainsString( 'check_submission', $output, 'The email form should show again.' );
 	}
 
@@ -365,15 +365,15 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 	 * @testdox A user who can read private orders sees a guest order after the grace period without entering the email.
 	 */
 	public function test_order_received_shows_guest_order_to_store_staff(): void {
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
 		$order = WC_Helper_Order::create_order( 0 );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'shop_manager' ) ) );
 
 		$output = $this->render_old_order_received_page( $order );
 		wp_set_current_user( 0 );
-		delete_option( 'woocommerce_enable_guest_checkout' );
+		delete_option( 'poocommerce_enable_guest_checkout' );
 
-		$this->assertStringContainsString( 'woocommerce-order-overview', $output );
+		$this->assertStringContainsString( 'poocommerce-order-overview', $output );
 		$this->assertStringNotContainsString( 'check_submission', $output );
 	}
 
@@ -381,28 +381,28 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 	 * @testdox The billing email does not unlock a guest order while guest checkout is off.
 	 */
 	public function test_order_received_billing_email_needs_guest_checkout(): void {
-		update_option( 'woocommerce_enable_guest_checkout', 'no' );
+		update_option( 'poocommerce_enable_guest_checkout', 'no' );
 		$order                     = WC_Helper_Order::create_order( 0 );
 		$_POST['check_submission'] = wp_create_nonce( 'wc_verify_email' );
 		$_POST['email']            = $order->get_billing_email();
 
 		$output = $this->render_old_order_received_page( $order );
 		unset( $_POST['check_submission'], $_POST['email'] );
-		delete_option( 'woocommerce_enable_guest_checkout' );
+		delete_option( 'poocommerce_enable_guest_checkout' );
 
-		$this->assertStringNotContainsString( 'woocommerce-order-overview', $output );
+		$this->assertStringNotContainsString( 'poocommerce-order-overview', $output );
 	}
 
 	/**
 	 * @testdox A guest order after the grace period shows no details and no email form while guest checkout is off.
 	 */
 	public function test_order_received_hides_guest_order_without_guest_checkout(): void {
-		update_option( 'woocommerce_enable_guest_checkout', 'no' );
+		update_option( 'poocommerce_enable_guest_checkout', 'no' );
 
 		$output = $this->render_old_order_received_page( WC_Helper_Order::create_order( 0 ) );
-		delete_option( 'woocommerce_enable_guest_checkout' );
+		delete_option( 'poocommerce_enable_guest_checkout' );
 
-		$this->assertStringNotContainsString( 'woocommerce-order-overview', $output );
+		$this->assertStringNotContainsString( 'poocommerce-order-overview', $output );
 		$this->assertStringNotContainsString( 'check_submission', $output );
 		$this->assertStringNotContainsString( 'Please log in to your account to view this order.', $output );
 	}
@@ -425,7 +425,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 		$output = (string) ob_get_clean();
 
 		$this->assertMatchesRegularExpression(
-			'#<div class="woocommerce-notices-wrapper">\s*<div class="[^"]*(woocommerce-info|is-info)[^"]*"[^>]*>.*Please log in to your account to view this order\..*</div>#s',
+			'#<div class="poocommerce-notices-wrapper">\s*<div class="[^"]*(poocommerce-info|is-info)[^"]*"[^>]*>.*Please log in to your account to view this order\..*</div>#s',
 			$output,
 			'The order received login prompt should be wrapped in the notices wrapper.'
 		);
@@ -463,7 +463,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 
 		if ( null !== $override ) {
 			add_filter(
-				'woocommerce_should_clear_cart_after_payment',
+				'poocommerce_should_clear_cart_after_payment',
 				static function () use ( $override ) {
 					return $override;
 				}
@@ -586,7 +586,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 	public function test_order_pay_prefers_merchant_assigned_gateway_over_the_default_payment_method_callback(): void {
 		$this->enable_gateways( array( WC_Gateway_BACS::ID, WC_Gateway_Cheque::ID ) );
 		$order = $this->create_pending_order( 'admin', WC_Gateway_Cheque::ID );
-		add_filter( 'woocommerce_default_payment_method', '__return_empty_string' );
+		add_filter( 'poocommerce_default_payment_method', '__return_empty_string' );
 
 		$output = $this->render_pay_page( $order );
 
@@ -600,7 +600,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 	public function test_order_pay_leaves_nothing_selected_when_the_default_payment_method_callback_returns_nothing(): void {
 		$this->enable_gateways( array( WC_Gateway_BACS::ID, WC_Gateway_Cheque::ID ) );
 		$order = $this->create_pending_order( 'checkout', WC_Gateway_Cheque::ID );
-		add_filter( 'woocommerce_default_payment_method', '__return_empty_string' );
+		add_filter( 'poocommerce_default_payment_method', '__return_empty_string' );
 
 		$output = $this->render_pay_page( $order );
 
@@ -649,7 +649,7 @@ class WC_Shortcode_Checkout_Test extends WC_Unit_Test_Case {
 		$order = $this->create_pending_order( 'checkout', WC_Gateway_Cheque::ID );
 		$this->put_gateway_first( WC_Gateway_Cheque::ID );
 		add_filter(
-			'woocommerce_default_payment_method',
+			'poocommerce_default_payment_method',
 			function () {
 				return WC_Gateway_BACS::ID;
 			}

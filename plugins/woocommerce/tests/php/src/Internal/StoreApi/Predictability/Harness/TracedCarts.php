@@ -1,19 +1,19 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
-use Automattic\WooCommerce\Enums\ProductStatus;
-use Automattic\WooCommerce\Enums\ProductStockStatus;
-use Automattic\WooCommerce\Tests\Blocks\Helpers\FixtureData;
+use Automattic\PooCommerce\Enums\ProductStatus;
+use Automattic\PooCommerce\Enums\ProductStockStatus;
+use Automattic\PooCommerce\Tests\Blocks\Helpers\FixtureData;
 
 /**
  * The store and the carts the checks trace: every Store API cart route, each kind of change alone and in batches,
  * over carts with simple and variable products, managed stock, products sold individually, taxes off and on, a
  * coupon, calculated shipping, failing requests, a logged-in customer, and a line the server drops when the cart
- * loads. The checkout page holds the checkout block, which makes WooCommerce offer local pickup, and the tax rate
+ * loads. The checkout page holds the checkout block, which makes PooCommerce offer local pickup, and the tax rate
  * has no label, so tax totals fall back to "Tax" or "VAT". The cart with a coupon and shipping runs on a block theme,
- * where WooCommerce looks for the checkout block in the theme's templates. Bank transfer, check and cash on delivery
+ * where PooCommerce looks for the checkout block in the theme's templates. Bank transfer, check and cash on delivery
  * are enabled, so each response works out the payment methods available.
  */
 class TracedCarts {
@@ -205,7 +205,7 @@ class TracedCarts {
 									'height'    => 150,
 									'mime-type' => 'image/png',
 								),
-								'woocommerce_thumbnail' => array(
+								'poocommerce_thumbnail' => array(
 									'file'      => 'traced-300x300.png',
 									'width'     => 300,
 									'height'    => 300,
@@ -277,7 +277,7 @@ class TracedCarts {
 			)
 		);
 		foreach ( array( 'bacs', 'cheque', 'cod' ) as $gateway ) {
-			update_option( 'woocommerce_' . $gateway . '_settings', array( 'enabled' => 'yes' ) );
+			update_option( 'poocommerce_' . $gateway . '_settings', array( 'enabled' => 'yes' ) );
 		}
 		$fixtures->shipping_add_flat_rate();
 		$fixtures->shipping_add_flat_rate_instance();
@@ -297,18 +297,18 @@ class TracedCarts {
 				'tax_rate_class'    => '',
 			)
 		);
-		// WooCommerce names a rate saved without a name, but imported rates can have none.
-		$GLOBALS['wpdb']->update( $GLOBALS['wpdb']->prefix . 'woocommerce_tax_rates', array( 'tax_rate_name' => '' ), array( 'tax_rate_id' => $tax_rate ) );
+		// PooCommerce names a rate saved without a name, but imported rates can have none.
+		$GLOBALS['wpdb']->update( $GLOBALS['wpdb']->prefix . 'poocommerce_tax_rates', array( 'tax_rate_name' => '' ), array( 'tax_rate_id' => $tax_rate ) );
 		\WC_Cache_Helper::invalidate_cache_group( 'taxes' );
 		$checkout = wp_insert_post(
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
 				'post_title'   => 'Traced checkout',
-				'post_content' => '<!-- wp:woocommerce/checkout /-->',
+				'post_content' => '<!-- wp:poocommerce/checkout /-->',
 			)
 		);
-		update_option( 'woocommerce_checkout_page_id', $checkout );
+		update_option( 'poocommerce_checkout_page_id', $checkout );
 		$this->customer_id = wp_insert_user(
 			array(
 				'user_login' => 'traced_customer',
@@ -333,9 +333,9 @@ class TracedCarts {
 			if ( null !== $names && ! in_array( $name, $names, true ) ) {
 				continue;
 			}
-			update_option( 'woocommerce_calc_taxes', $cart['taxes'] ? 'yes' : 'no' );
-			update_option( 'woocommerce_tax_display_cart', $cart['taxes'] ? 'incl' : 'excl' );
-			update_option( 'woocommerce_tax_total_display', $cart['taxes'] ? 'itemized' : 'single' );
+			update_option( 'poocommerce_calc_taxes', $cart['taxes'] ? 'yes' : 'no' );
+			update_option( 'poocommerce_tax_display_cart', $cart['taxes'] ? 'incl' : 'excl' );
+			update_option( 'poocommerce_tax_total_display', $cart['taxes'] ? 'itemized' : 'single' );
 			if ( get_stylesheet() !== ( $cart['theme'] ?? $site_theme ) ) {
 				switch_theme( $cart['theme'] ?? $site_theme );
 			}

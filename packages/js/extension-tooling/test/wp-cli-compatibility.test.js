@@ -35,7 +35,7 @@ for ( const { context, value, memory, wizard } of cases ) {
 					$GLOBALS['filters'][ $hook ] = $callback;
 				}
 				require $argv[1];
-				$wizard = $GLOBALS['filters']['woocommerce_enable_setup_wizard'] ?? null;
+				$wizard = $GLOBALS['filters']['poocommerce_enable_setup_wizard'] ?? null;
 				echo json_encode( [ ini_get( 'memory_limit' ), $wizard ? $wizard() : true ] );
 				`,
 				shim,

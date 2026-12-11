@@ -41,7 +41,7 @@ function getOpenPostType( page: Page ) {
 }
 
 test.describe(
-	'WooCommerce Email Editor template areas',
+	'PooCommerce Email Editor template areas',
 	{ tag: [ tags.GUTENBERG ], lock: locks.EMAIL_FEATURE_FLAGS },
 	() => {
 		test.use( { storageState: ADMIN_STATE_PATH } );
@@ -86,12 +86,12 @@ test.describe(
 			const canvas = page.frameLocator( 'iframe[name="editor-canvas"]' );
 			await canvas
 				.locator(
-					'.woocommerce-email-editor-template-area-affordance__frame'
+					'.poocommerce-email-editor-template-area-affordance__frame'
 				)
 				.click();
 			await canvas
 				.locator(
-					'.woocommerce-email-editor-template-area-affordance__button'
+					'.poocommerce-email-editor-template-area-affordance__button'
 				)
 				.click();
 

@@ -1,12 +1,12 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
-use Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\Products\BaseProduct as TracedBase;
+use Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\Products\BaseProduct as TracedBase;
 
 /**
- * A product class that extends another through an imported name: the product-class check reads it among WooCommerce's
+ * A product class that extends another through an imported name: the product-class check reads it among PooCommerce's
  * classes in its tests.
  */
 class ImportedProduct extends TracedBase {

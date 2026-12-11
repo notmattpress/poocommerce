@@ -23,11 +23,11 @@ import {
 import type { StepComponentProps } from './types';
 
 const FIELD_LABELS: Record< Exclude< CanonicalColumnKey, '' >, string > = {
-	order_number: __( 'Order number', 'woocommerce' ),
-	tracking_number: __( 'Tracking number', 'woocommerce' ),
-	shipment_provider: __( 'Carrier / provider', 'woocommerce' ),
-	tracking_url: __( 'Tracking URL', 'woocommerce' ),
-	items: __( 'Items', 'woocommerce' ),
+	order_number: __( 'Order number', 'poocommerce' ),
+	tracking_number: __( 'Tracking number', 'poocommerce' ),
+	shipment_provider: __( 'Carrier / provider', 'poocommerce' ),
+	tracking_url: __( 'Tracking URL', 'poocommerce' ),
+	items: __( 'Items', 'poocommerce' ),
 };
 
 const MAPPING_OPTIONS: Array< {
@@ -43,7 +43,7 @@ const MAPPING_OPTIONS: Array< {
 	{ value: 'shipment_provider', label: FIELD_LABELS.shipment_provider },
 	{ value: 'tracking_url', label: FIELD_LABELS.tracking_url },
 	{ value: 'items', label: FIELD_LABELS.items },
-	{ value: 'skip', label: __( 'Do not import', 'woocommerce' ) },
+	{ value: 'skip', label: __( 'Do not import', 'poocommerce' ) },
 ];
 
 // An unassigned column reads as excluded, except while a required field is
@@ -88,7 +88,7 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 				list
 					? sprintf(
 							/* translators: Joins field names into a list. 1: the list so far, 2: the next field name. */
-							__( '%1$s, %2$s', 'woocommerce' ),
+							__( '%1$s, %2$s', 'poocommerce' ),
 							list,
 							label
 						)
@@ -108,19 +108,19 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 	);
 
 	return (
-		<div className="woocommerce-fulfillment-importer-step woocommerce-fulfillment-importer-step--mapping">
-			<Card.Root className="woocommerce-fulfillment-importer-step__card">
+		<div className="poocommerce-fulfillment-importer-step poocommerce-fulfillment-importer-step--mapping">
+			<Card.Root className="poocommerce-fulfillment-importer-step__card">
 				<Card.Content>
 					<Stack
 						direction="column"
 						gap="lg"
-						className="woocommerce-fulfillment-importer-step__card-body"
+						className="poocommerce-fulfillment-importer-step__card-body"
 					>
 						<Text
 							variant="heading-md"
 							render={ <h2 tabIndex={ -1 } /> }
 						>
-							{ __( 'Map your columns', 'woocommerce' ) }
+							{ __( 'Map your columns', 'poocommerce' ) }
 						</Text>
 
 						{ hasMissingRequired ? (
@@ -131,7 +131,7 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 										'%s is not mapped. Choose the column that holds it, or go back and upload a different file.',
 										'%s are not mapped. Choose the columns that hold them, or go back and upload a different file.',
 										missingRequired.length,
-										'woocommerce'
+										'poocommerce'
 									),
 									missingLabels
 								) }
@@ -141,7 +141,7 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 						<Text render={ <p /> }>
 							{ __(
 								'Check the field for each column. Change any column that was not matched correctly.',
-								'woocommerce'
+								'poocommerce'
 							) }
 						</Text>
 						<Text render={ <p /> }>
@@ -151,26 +151,26 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 									'%s row found.',
 									'%s rows found.',
 									state.total,
-									'woocommerce'
+									'poocommerce'
 								),
 								state.total.toLocaleString()
 							) }
 						</Text>
 
-						<table className="woocommerce-fulfillment-importer-mapping-table">
+						<table className="poocommerce-fulfillment-importer-mapping-table">
 							<caption className="screen-reader-text">
-								{ __( 'Column mapping', 'woocommerce' ) }
+								{ __( 'Column mapping', 'poocommerce' ) }
 							</caption>
 							<thead>
 								<tr>
 									<th scope="col">
-										{ __( 'CSV column', 'woocommerce' ) }
+										{ __( 'CSV column', 'poocommerce' ) }
 									</th>
 									<th scope="col">
-										{ __( 'Sample value', 'woocommerce' ) }
+										{ __( 'Sample value', 'poocommerce' ) }
 									</th>
 									<th scope="col">
-										{ __( 'Map to field', 'woocommerce' ) }
+										{ __( 'Map to field', 'poocommerce' ) }
 									</th>
 								</tr>
 							</thead>
@@ -192,14 +192,14 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 											     field get the tag; an unassigned
 											     column may hold anything. */ }
 												{ isRequiredMapping ? (
-													<span className="woocommerce-fulfillment-importer-mapping-table__required">
+													<span className="poocommerce-fulfillment-importer-mapping-table__required">
 														{ __(
 															'Required',
-															'woocommerce'
+															'poocommerce'
 														) }
 													</span>
 												) : null }
-												<span className="woocommerce-fulfillment-importer-mapping-table__header-name">
+												<span className="poocommerce-fulfillment-importer-mapping-table__header-name">
 													{ row.header }
 												</span>
 											</th>
@@ -218,7 +218,7 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 														/* translators: %s: CSV column header name. */
 														__(
 															'Map column %s',
-															'woocommerce'
+															'poocommerce'
 														),
 														row.header
 													) }
@@ -237,7 +237,7 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 																/>
 																{ __(
 																	'Not mapped.',
-																	'woocommerce'
+																	'poocommerce'
 																) }
 															</>
 														) : undefined
@@ -260,11 +260,11 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 													<Text
 														render={ <p /> }
 														variant="body-sm"
-														className="woocommerce-fulfillment-importer-mapping-help"
+														className="poocommerce-fulfillment-importer-mapping-help"
 													>
 														{ __(
 															'Optional. Write each item as "<line item ID>:<quantity>" or "sku:<SKU>:<quantity>", separated by "|" or ";". Leave the cell blank to fulfill the items that are not fulfilled yet. An update keeps the items it already has.',
-															'woocommerce'
+															'poocommerce'
 														) }
 													</Text>
 												) : null }
@@ -281,7 +281,7 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Send shipment notification emails to customers.',
-								'woocommerce'
+								'poocommerce'
 							) }
 							checked={ state.notifyCustomer }
 							onChange={ ( value: boolean ) =>
@@ -302,14 +302,14 @@ const MappingStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 					variant="tertiary"
 					onClick={ () => dispatch( { type: 'BACK_TO_UPLOAD' } ) }
 				>
-					{ __( 'Back', 'woocommerce' ) }
+					{ __( 'Back', 'poocommerce' ) }
 				</Button>
 				<Button
 					variant="primary"
 					disabled={ continueDisabled }
 					onClick={ () => dispatch( { type: 'GO_IMPORT' } ) }
 				>
-					{ __( 'Start import', 'woocommerce' ) }
+					{ __( 'Start import', 'poocommerce' ) }
 				</Button>
 			</Stack>
 		</div>

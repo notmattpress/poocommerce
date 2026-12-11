@@ -1,14 +1,14 @@
 <?php declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\Features\Fulfillments\Importer;
+namespace Automattic\PooCommerce\Tests\Admin\Features\Fulfillments\Importer;
 
-use Automattic\WooCommerce\Admin\Features\Fulfillments\FulfillmentsController;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsCsvImporter;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsImporterRestController;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Importer\ImportSession;
-use Automattic\WooCommerce\Internal\Admin\ImportExport\CSVUploadHelper;
-use Automattic\WooCommerce\Tests\Admin\Features\Fulfillments\Helpers\FulfillmentsHelper;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\FulfillmentsController;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsCsvImporter;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsImporterRestController;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Importer\ImportSession;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\CSVUploadHelper;
+use Automattic\PooCommerce\Tests\Admin\Features\Fulfillments\Helpers\FulfillmentsHelper;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 use WC_Data_Store;
 use WC_Order;
 use WC_REST_Unit_Test_Case;
@@ -75,8 +75,8 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 */
 	public static function setUpBeforeClass(): void {
 		parent::setUpBeforeClass();
-		self::$original_fulfillments_flag = get_option( 'woocommerce_feature_fulfillments_enabled' );
-		update_option( 'woocommerce_feature_fulfillments_enabled', 'yes' );
+		self::$original_fulfillments_flag = get_option( 'poocommerce_feature_fulfillments_enabled' );
+		update_option( 'poocommerce_feature_fulfillments_enabled', 'yes' );
 		$sut = wc_get_container()->get( FulfillmentsController::class );
 		$sut->register();
 		$sut->initialize_fulfillments();
@@ -102,9 +102,9 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 			wp_delete_user( self::$admin_id );
 		}
 		if ( false === self::$original_fulfillments_flag ) {
-			delete_option( 'woocommerce_feature_fulfillments_enabled' );
+			delete_option( 'poocommerce_feature_fulfillments_enabled' );
 		} else {
-			update_option( 'woocommerce_feature_fulfillments_enabled', self::$original_fulfillments_flag );
+			update_option( 'poocommerce_feature_fulfillments_enabled', self::$original_fulfillments_flag );
 		}
 		parent::tearDownAfterClass();
 	}
@@ -450,7 +450,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	private function run_lock_value(): ?string {
 		global $wpdb;
 		return $wpdb->get_var(
-			$wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", 'woocommerce_fulfillments_import_lock_' . get_current_user_id() )
+			$wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", 'poocommerce_fulfillments_import_lock_' . get_current_user_id() )
 		);
 	}
 
@@ -464,7 +464,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$wpdb->query(
 			$wpdb->prepare(
 				"INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %d, 'no') ON DUPLICATE KEY UPDATE option_value = VALUES(option_value)",
-				'woocommerce_fulfillments_import_lock_' . get_current_user_id(),
+				'poocommerce_fulfillments_import_lock_' . get_current_user_id(),
 				$expires
 			)
 		);
@@ -484,10 +484,10 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox register() exposes the prepare and run routes on the REST server through the WooCommerce namespace filter.
+	 * @testdox register() exposes the prepare and run routes on the REST server through the PooCommerce namespace filter.
 	 */
 	public function test_register_exposes_the_import_routes(): void {
-		$this->assertSame( 10, has_filter( 'woocommerce_rest_api_get_rest_namespaces', array( $this->sut, 'handle_woocommerce_rest_api_get_rest_namespaces' ) ) );
+		$this->assertSame( 10, has_filter( 'poocommerce_rest_api_get_rest_namespaces', array( $this->sut, 'handle_poocommerce_rest_api_get_rest_namespaces' ) ) );
 		$this->assertArrayHasKey( '/wc/v3/fulfillments/import/prepare', rest_get_server()->get_routes( 'wc/v3' ) );
 		$this->assertArrayHasKey( '/wc/v3/fulfillments/import/run', rest_get_server()->get_routes( 'wc/v3' ) );
 	}
@@ -545,7 +545,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->prepare_with_staged_file( $file );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_too_many_rows', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_too_many_rows', $response->get_error_code() );
 		$this->assertSame( 413, $response->get_error_data()['status'] );
 		$this->assertFileDoesNotExist( $file, 'The staged file must be cleaned up when the row cap rejects it' );
 		$this->assertNull( ImportSession::active_for_user( get_current_user_id() ) );
@@ -561,7 +561,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->prepare_with_staged_file( $file, $attachment_id );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_too_many_rows', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_too_many_rows', $response->get_error_code() );
 		$this->assertSame( 413, $response->get_error_data()['status'] );
 		$this->assertStringContainsString( number_format_i18n( FulfillmentsCsvImporter::MAX_IMPORT_ROWS ), $response->get_error_message(), 'The message names the cap, never the capped total' );
 		$this->assertFileDoesNotExist( $file );
@@ -623,7 +623,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->prepare_with_staged_file( $file, $attachment_id );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_csv_parse_error', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_csv_parse_error', $response->get_error_code() );
 		$this->assertSame( 'The CSV file has no data rows.', $response->get_error_message() );
 		$this->assertSame( 400, $response->get_error_data()['status'] );
 		$this->assertFileDoesNotExist( $file );
@@ -641,7 +641,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->prepare_with_staged_file( $file, $attachment_id );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_csv_parse_error', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_csv_parse_error', $response->get_error_code() );
 		$this->assertSame( 'CSV file is empty.', $response->get_error_message() );
 		$this->assertFileDoesNotExist( $file );
 		$this->assertNull( get_post( $attachment_id ) );
@@ -719,7 +719,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		}
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_session_failed', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_session_failed', $response->get_error_code() );
 		$this->assertSame( 500, $response->get_error_data()['status'] );
 		$this->assertFileDoesNotExist( $file, 'A staged file with no cleanup owner must not be left behind' );
 		$this->assertNull( get_post( $attachment_id ) );
@@ -772,7 +772,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->invoke( 'handle_prepare', $request, $sut );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_upload_failed', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_upload_failed', $response->get_error_code() );
 		$this->assertSame( 400, $response->get_error_data()['status'] );
 		$this->assertFileDoesNotExist( $staged, 'A misplaced upload is still removed' );
 		$this->assertNull( get_post( $attachment_id ) );
@@ -822,10 +822,10 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	/**
 	 * @testdox PHP upload errors are mapped to the matching error code before the helper runs.
 	 *
-	 * @testWith [1, "woocommerce_fulfillments_import_file_too_large", 413]
-	 *           [2, "woocommerce_fulfillments_import_file_too_large", 413]
-	 *           [4, "woocommerce_fulfillments_import_no_file", 400]
-	 *           [3, "woocommerce_fulfillments_import_upload_failed", 400]
+	 * @testWith [1, "poocommerce_fulfillments_import_file_too_large", 413]
+	 *           [2, "poocommerce_fulfillments_import_file_too_large", 413]
+	 *           [4, "poocommerce_fulfillments_import_no_file", 400]
+	 *           [3, "poocommerce_fulfillments_import_upload_failed", 400]
 	 *
 	 * @param int    $error  PHP upload error code.
 	 * @param string $code   Expected error code.
@@ -865,7 +865,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->invoke( 'handle_prepare', $request, $sut );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_csv_parse_error', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_csv_parse_error', $response->get_error_code() );
 		$this->assertSame( 'CSV file is empty.', $response->get_error_message() );
 		$this->assertSame( 400, $response->get_error_data()['status'] );
 	}
@@ -886,7 +886,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->invoke( 'handle_prepare', $request, $sut );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_upload_failed', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_upload_failed', $response->get_error_code() );
 		$this->assertSame( 500, $response->get_error_data()['status'] );
 		$this->assertStringNotContainsString( 'wp_import_handle_upload', $response->get_error_message() );
 		$this->assertArrayNotHasKey( 'fulfillment_import_file', $_FILES ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Asserting the superglobal was restored, not reading input.
@@ -987,7 +987,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertGreaterThan( 0, $helper->stored_id, 'The helper created an attachment' );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_upload_failed', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_upload_failed', $response->get_error_code() );
 		$this->assertSame( 400, $response->get_error_data()['status'] );
 		$this->assertFileDoesNotExist( $helper->stored_file, 'The stored file is removed' );
 		$this->assertNull( get_post( $helper->stored_id ), 'The attachment is removed' );
@@ -1011,7 +1011,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->invoke( 'handle_prepare', $request, $sut );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_upload_failed', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_upload_failed', $response->get_error_code() );
 		$this->assertSame( 'The file could not be uploaded.', $response->get_error_message() );
 		$this->assertSame( 400, $response->get_error_data()['status'] );
 		$this->assertStringNotContainsString( '/var/www', $response->get_error_message() );
@@ -1025,12 +1025,12 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = $this->invoke( 'handle_prepare', $this->make_prepare_request() );
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_no_file', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_no_file', $response->get_error_code() );
 		$this->assertSame( 400, $response->get_error_data()['status'] );
 	}
 
 	/**
-	 * @testdox The permission check returns 403 for a user without manage_woocommerce.
+	 * @testdox The permission check returns 403 for a user without manage_poocommerce.
 	 */
 	public function test_permission_check_returns_403_for_subscriber(): void {
 		$subscriber = wp_insert_user(
@@ -1071,7 +1071,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = rest_do_request( $request );
 
 		$this->assertSame( 400, $response->get_status() );
-		$this->assertSame( 'woocommerce_fulfillments_import_no_file', $response->get_data()['code'] );
+		$this->assertSame( 'poocommerce_fulfillments_import_no_file', $response->get_data()['code'] );
 	}
 
 	/**
@@ -1117,7 +1117,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$response = rest_do_request( $request );
 
 		$this->assertSame( 400, $response->get_status() );
-		$this->assertSame( 'woocommerce_fulfillments_import_no_file', $response->get_data()['code'], 'A valid delimiter must pass validation and fail only on the missing file' );
+		$this->assertSame( 'poocommerce_fulfillments_import_no_file', $response->get_data()['code'], 'A valid delimiter must pass validation and fail only on the missing file' );
 	}
 
 	/**
@@ -1139,7 +1139,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		}
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_file_too_large', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_file_too_large', $response->get_error_code() );
 		$this->assertSame( 413, $response->get_error_data()['status'] );
 		$this->assertStringContainsString( 'no upload space', $response->get_error_message() );
 	}
@@ -1163,7 +1163,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		}
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_file_too_large', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_file_too_large', $response->get_error_code() );
 		$this->assertSame( 413, $response->get_error_data()['status'] );
 		$this->assertSame( 'This site has no upload space left for the file.', $response->get_error_message() );
 	}
@@ -1197,7 +1197,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		}
 
 		$this->assertInstanceOf( \WP_Error::class, $response );
-		$this->assertSame( 'woocommerce_fulfillments_import_file_too_large', $response->get_error_code() );
+		$this->assertSame( 'poocommerce_fulfillments_import_file_too_large', $response->get_error_code() );
 		$this->assertSame( 413, $response->get_error_data()['status'] );
 		$this->assertNull( ImportSession::active_for_user( get_current_user_id() ) );
 		$this->assertArrayNotHasKey( 'fulfillment_import_file', $_FILES ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Asserting the superglobal was never written, not reading input.
@@ -1241,7 +1241,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$attachment_id    = $session->attachment_id();
 		$fired            = array();
 		add_action(
-			'woocommerce_fulfillments_csv_import_completed',
+			'poocommerce_fulfillments_csv_import_completed',
 			function ( $counts, $user_id ) use ( &$fired ) {
 				$fired[] = array( $counts, $user_id );
 			},
@@ -1261,7 +1261,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertFileDoesNotExist( $file );
 		$this->assertNull( get_post( $attachment_id ), 'The attachment of the staged file is deleted' );
 		$this->assertFalse(
-			as_has_scheduled_action( ImportSession::CLEANUP_HOOK, array( get_current_user_id(), $session->token(), $file, $attachment_id ), 'woocommerce-fulfillments-importer' ),
+			as_has_scheduled_action( ImportSession::CLEANUP_HOOK, array( get_current_user_id(), $session->token(), $file, $attachment_id ), 'poocommerce-fulfillments-importer' ),
 			'The cleanup of the released file is unscheduled'
 		);
 		$this->assertTrue( ImportSession::load( get_current_user_id(), $session->token() )->completed(), 'The record of a completed import is kept' );
@@ -1275,7 +1275,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$options                     = array( 'options' => array( 'notify_customer' => true ) );
 
 		$first    = $this->run_chunk( $session->token(), 0, 1, $options );
-		$notified = did_action( 'woocommerce_fulfillment_created_notification' );
+		$notified = did_action( 'poocommerce_fulfillment_created_notification' );
 		$repeated = $this->run_chunk( $session->token(), 0, 1, $options );
 
 		$this->assertSame( 1, $first['counts']['notified'], 'The option of the first chunk turns notifications on' );
@@ -1285,7 +1285,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertSame( OrderUtil::get_order_admin_edit_url( $order_ids[0] ), $repeated['rows'][0]['order_edit_url'] );
 		$this->assertCount( 1, $this->fulfillments_of( $order_ids[0] ), 'The row is not written a second time' );
 		$this->assertCount( 0, $this->fulfillments_of( $order_ids[1] ), 'The repeated request does not import the next chunk' );
-		$this->assertSame( $notified, did_action( 'woocommerce_fulfillment_created_notification' ), 'The customer is not notified a second time' );
+		$this->assertSame( $notified, did_action( 'poocommerce_fulfillment_created_notification' ), 'The customer is not notified a second time' );
 	}
 
 	/**
@@ -1302,7 +1302,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertSame( $last['counts'], $repeated['counts'], 'The repeated request does not count the rows again' );
 		$this->assertSame( $last['rows'], $repeated['rows'], 'The repeated request gets the row results of the last chunk' );
 		$this->assertSame( $last['summary'], $repeated['summary'] );
-		$this->assertSame( 1, did_action( 'woocommerce_fulfillments_csv_import_completed' ), 'The repeated request does not complete the import again' );
+		$this->assertSame( 1, did_action( 'poocommerce_fulfillments_csv_import_completed' ), 'The repeated request does not complete the import again' );
 	}
 
 	/**
@@ -1319,7 +1319,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$refused  = $this->run_chunk( $session->token(), 1 );
 
 		$this->assertTrue( $repeated['done'], 'The record still answers the repeated last chunk' );
-		$this->assert_run_error( 'woocommerce_fulfillments_import_offset_mismatch', 409, $refused );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_offset_mismatch', 409, $refused );
 		$this->assertSame( $expires_soon, (int) get_option( $timeout_option ), 'A completed session keeps the lifetime it got when the import finished' );
 	}
 
@@ -1329,7 +1329,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	public function test_run_answers_the_last_chunk_when_a_completed_callback_throws(): void {
 		list( $session, $order_ids ) = $this->make_run_session( 1 );
 		add_action(
-			'woocommerce_fulfillments_csv_import_completed',
+			'poocommerce_fulfillments_csv_import_completed',
 			function () {
 				throw new \Error( 'A listener failed after the import.' );
 			}
@@ -1340,7 +1340,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertIsArray( $last, 'The rows are imported and recorded, so the request succeeds' );
 		$this->assertTrue( $last['done'] );
 		$this->assertCount( 1, $this->fulfillments_of( $order_ids[0] ) );
-		$this->assertFalse( doing_action( 'woocommerce_fulfillments_csv_import_completed' ), 'The hook the callback threw from is taken off the stack' );
+		$this->assertFalse( doing_action( 'poocommerce_fulfillments_csv_import_completed' ), 'The hook the callback threw from is taken off the stack' );
 		$this->assertTrue( ImportSession::load( get_current_user_id(), $session->token() )->completed() );
 	}
 
@@ -1417,8 +1417,8 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$last = $this->run_chunk( $session->token(), 0 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_progress_failed', 500, $last );
-		$this->assertSame( 0, did_action( 'woocommerce_fulfillments_csv_import_completed' ), 'An import that is not marked completed does not fire the action' );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_progress_failed', 500, $last );
+		$this->assertSame( 0, did_action( 'poocommerce_fulfillments_csv_import_completed' ), 'An import that is not marked completed does not fire the action' );
 		$this->assertFileExists( $file, 'The file stays with its scheduled cleanup until the session is completed' );
 		$this->assertCount( 1, $this->fulfillments_of( $order_ids[0] ), 'The row of the chunk is imported and recorded' );
 
@@ -1427,7 +1427,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$this->assertTrue( $repeated['done'], 'The repeated request reports the end from the recorded chunk' );
 		$this->assertSame( 1, $repeated['counts']['created'], 'The repeated request does not import the row again' );
-		$this->assertSame( 1, did_action( 'woocommerce_fulfillments_csv_import_completed' ), 'The repeated request completes the import' );
+		$this->assertSame( 1, did_action( 'poocommerce_fulfillments_csv_import_completed' ), 'The repeated request completes the import' );
 		$this->assertFileDoesNotExist( $file );
 	}
 
@@ -1446,12 +1446,12 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$this->assertIsArray( $first, 'A chunk with a row after it is a normal chunk' );
 		$this->assertFalse( $first['done'] );
-		$this->assert_run_error( 'woocommerce_fulfillments_import_chunk_failed', 500, $second );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_chunk_failed', 500, $second );
 		$this->assertSame( 'unexpected_eof', $second->get_error_data()['reason'] );
 		$this->assertCount( 0, $this->fulfillments_of( $second_order ), 'The rows of a chunk that ended early are not written' );
 		$this->assertSame( 1, ImportSession::load( get_current_user_id(), $session->token() )->processed(), 'The chunk that ended early is not recorded' );
 		$this->assertFileExists( $file, 'The staged file is kept while rows are still expected' );
-		$this->assertSame( 0, did_action( 'woocommerce_fulfillments_csv_import_completed' ) );
+		$this->assertSame( 0, did_action( 'poocommerce_fulfillments_csv_import_completed' ) );
 	}
 
 	/**
@@ -1465,15 +1465,15 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$ahead = $this->run_chunk( $session->token(), 3, 1 );
 		$older = $this->run_chunk( $session->token(), 0, 1 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_offset_mismatch', 409, $ahead );
-		$this->assert_run_error( 'woocommerce_fulfillments_import_offset_mismatch', 409, $older );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_offset_mismatch', 409, $ahead );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_offset_mismatch', 409, $older );
 		$this->assertCount( 0, $this->fulfillments_of( $order_ids[2] ), 'A refused request imports nothing' );
 		$this->assertSame( 2, ImportSession::load( get_current_user_id(), $session->token() )->processed() );
 
 		$this->run_chunk( $session->token(), 2, 1 );
 		$after_the_end = $this->run_chunk( $session->token(), 3, 1 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_offset_mismatch', 409, $after_the_end );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_offset_mismatch', 409, $after_the_end );
 	}
 
 	/**
@@ -1485,7 +1485,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$sent                        = false;
 		$lock_after_refusal          = null;
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_resolve_order',
+			'poocommerce_fulfillments_csv_importer_resolve_order',
 			function ( $order ) use ( &$second, &$sent, &$lock_after_refusal, $session ) {
 				// Runs while the first request imports its rows under the lock.
 				if ( ! $sent ) {
@@ -1499,7 +1499,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$first = $this->run_chunk( $session->token(), 0 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_chunk_in_progress', 409, $second );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_chunk_in_progress', 409, $second );
 		$this->assertTrue( $first['done'] );
 		$this->assertSame( 2, $first['counts']['created'] );
 		$this->assertCount( 1, $this->fulfillments_of( $order_ids[0] ), 'The refused request wrote nothing' );
@@ -1525,7 +1525,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$this->assertIsArray( $response );
 		$this->assertFileExists( $old_file, 'The file of the replaced session could not be deleted' );
 		$this->assertIsInt(
-			as_next_scheduled_action( ImportSession::CLEANUP_HOOK, array( get_current_user_id(), $prior->token(), $old_file, 0 ), 'woocommerce-fulfillments-importer' ),
+			as_next_scheduled_action( ImportSession::CLEANUP_HOOK, array( get_current_user_id(), $prior->token(), $old_file, 0 ), 'poocommerce-fulfillments-importer' ),
 			'A cleanup stays scheduled for the file that is left'
 		);
 	}
@@ -1541,7 +1541,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->prepare_with_staged_file( $upload, $this->make_attachment( $upload ) );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_chunk_in_progress', 409, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_chunk_in_progress', 409, $response );
 		$this->assertInstanceOf( ImportSession::class, ImportSession::load( get_current_user_id(), $importing->token() ) );
 		$this->assertFileExists( $importing->file() );
 		$this->assertFileDoesNotExist( $upload, 'The refused upload is not left behind' );
@@ -1571,7 +1571,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		list( $session, ) = $this->make_run_session( 1 );
 		$taken_over       = time() + HOUR_IN_SECONDS;
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_resolve_order',
+			'poocommerce_fulfillments_csv_importer_resolve_order',
 			function ( $order ) use ( $taken_over ) {
 				// The lock value changes under the importing request, as a takeover would do.
 				$this->set_run_lock( $taken_over );
@@ -1581,7 +1581,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->run_chunk( $session->token(), 0 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_lock_lost', 500, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_lock_lost', 500, $response );
 		$this->assertSame( 0, ImportSession::load( get_current_user_id(), $session->token() )->processed(), 'The request that took the lock over records the chunk' );
 		$this->assertSame( (string) $taken_over, $this->run_lock_value(), 'The lock of the other request is left alone' );
 	}
@@ -1590,13 +1590,13 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	 * @testdox handle_run releases the lock when the request ends in an error or an exception.
 	 */
 	public function test_run_releases_the_lock_when_the_request_fails(): void {
-		$this->assert_run_error( 'woocommerce_fulfillments_import_token_invalid', 400, $this->run_chunk( str_repeat( 'a', 32 ), 0 ) );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_token_invalid', 400, $this->run_chunk( str_repeat( 'a', 32 ), 0 ) );
 		$this->assertNull( $this->run_lock_value(), 'An error response releases the lock' );
 
 		list( $session, ) = $this->make_run_session( 1 );
 		$thrown           = new \RuntimeException( 'A callback failed during the import.' );
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_chunk_size',
+			'poocommerce_fulfillments_csv_importer_chunk_size',
 			function () use ( $thrown ) {
 				throw $thrown;
 			}
@@ -1621,7 +1621,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->run_chunk( $session->token(), 0 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_token_invalid', 400, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_token_invalid', 400, $response );
 		$this->assertCount( 0, $this->fulfillments_of( $order_ids[0] ) );
 	}
 
@@ -1656,7 +1656,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->run_chunk( $session->token(), 0 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_file_changed', 409, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_file_changed', 409, $response );
 		$this->assertNull( ImportSession::load( get_current_user_id(), $session->token() ), 'The session of a changed file is ended' );
 		$this->assertFileDoesNotExist( $file );
 		$this->assertNull( get_post( $session->attachment_id() ), 'The attachment of the staged file is deleted' );
@@ -1678,7 +1678,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->run_chunk( $session->token(), 0, null, array( 'mapping' => $mapping ) );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_mapping_invalid', 400, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_mapping_invalid', 400, $response );
 		$this->assertStringContainsString( $reason, $response->get_error_message() );
 		$this->assertNull( ImportSession::load( get_current_user_id(), $session->token() )->frozen_mapping() );
 		$this->assertCount( 0, $this->fulfillments_of( $order_ids[0] ) );
@@ -1736,7 +1736,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	public function test_run_passes_the_limit_to_the_importer(): void {
 		list( $session, ) = $this->make_run_session( 4 );
 		add_filter(
-			'woocommerce_fulfillments_csv_importer_chunk_size',
+			'poocommerce_fulfillments_csv_importer_chunk_size',
 			function () {
 				return 2;
 			}
@@ -1759,7 +1759,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		add_filter(
 			'query',
 			function ( $query ) {
-				return false !== strpos( $query, 'woocommerce_fulfillments_import_lock_' ) ? 'SELECT 1 FROM wc_no_such_table' : $query;
+				return false !== strpos( $query, 'poocommerce_fulfillments_import_lock_' ) ? 'SELECT 1 FROM wc_no_such_table' : $query;
 			}
 		);
 		$suppressed = $wpdb->suppress_errors( true );
@@ -1768,8 +1768,8 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$prepare = $this->prepare_with_staged_file( $upload );
 
 		$wpdb->suppress_errors( $suppressed );
-		$this->assert_run_error( 'woocommerce_fulfillments_import_lock_failed', 500, $run );
-		$this->assert_run_error( 'woocommerce_fulfillments_import_lock_failed', 500, $prepare );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_lock_failed', 500, $run );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_lock_failed', 500, $prepare );
 		$this->assertCount( 0, $this->fulfillments_of( $order_ids[0] ), 'A request without the lock imports nothing' );
 		$this->assertInstanceOf( ImportSession::class, ImportSession::load( get_current_user_id(), $session->token() ), 'The session is not replaced without the lock' );
 		$this->assertFileDoesNotExist( $upload, 'The refused upload is not left behind' );
@@ -1792,7 +1792,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->run_chunk( $session->token(), 0 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_progress_failed', 500, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_progress_failed', 500, $response );
 		$this->assertCount( 0, $this->fulfillments_of( $order_ids[0] ), 'No row is imported under settings that are not stored' );
 		$this->assertNull( ImportSession::load( get_current_user_id(), $session->token() )->frozen_mapping() );
 		$this->assertNull( $this->run_lock_value(), 'The lock is released after the failure' );
@@ -1820,7 +1820,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->run_chunk( $session->token(), 1, 1 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_token_invalid', 400, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_token_invalid', 400, $response );
 		$this->assertCount( 0, $this->fulfillments_of( $order_ids[1] ), 'No row is written for a session that cannot record it' );
 	}
 
@@ -1894,7 +1894,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->run_chunk( $session->token(), 0, 1 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_offset_mismatch', 409, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_offset_mismatch', 409, $response );
 		$this->assertCount( 0, $this->fulfillments_of( $order_ids[1] ), 'The request does not import the next row under an offset that is no longer the progress' );
 		$this->assertSame( 1, ImportSession::load( get_current_user_id(), $session->token() )->processed(), 'The recorded progress is left as the other request stored it' );
 	}
@@ -1913,11 +1913,11 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		// Removed before tearDown() deletes the fixture through the same function.
 		remove_filter( 'wp_delete_file', '__return_empty_string' );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_file_changed', 409, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_file_changed', 409, $response );
 		$this->assertNull( ImportSession::load( get_current_user_id(), $session->token() ), 'The session is ended either way' );
 		$this->assertFileExists( $file );
 		$this->assertIsInt(
-			as_next_scheduled_action( ImportSession::CLEANUP_HOOK, array( get_current_user_id(), $session->token(), $file, 0 ), 'woocommerce-fulfillments-importer' ),
+			as_next_scheduled_action( ImportSession::CLEANUP_HOOK, array( get_current_user_id(), $session->token(), $file, 0 ), 'poocommerce-fulfillments-importer' ),
 			'A cleanup stays scheduled for the file that is left'
 		);
 	}
@@ -1931,7 +1931,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 		$options_table    = $wpdb->options;
 		// A callback that switched to another site and did not switch back leaves another options table.
 		add_action(
-			'woocommerce_fulfillments_csv_import_completed',
+			'poocommerce_fulfillments_csv_import_completed',
 			function () use ( $wpdb ) {
 				$wpdb->options = $wpdb->prefix . 'options_of_another_site';
 			}
@@ -1954,7 +1954,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$response = $this->run_chunk( $session->token(), 0 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_chunk_failed', 500, $response );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_chunk_failed', 500, $response );
 		$this->assertSame( 'cr_line_endings', $response->get_error_data()['reason'] );
 		$this->assertInstanceOf( ImportSession::class, ImportSession::load( get_current_user_id(), $session->token() ) );
 		$this->assertFileExists( $session->file() );
@@ -1975,7 +1975,7 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$failed = $this->run_chunk( $session->token(), 1, 1 );
 
-		$this->assert_run_error( 'woocommerce_fulfillments_import_progress_failed', 500, $failed );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_progress_failed', 500, $failed );
 		$this->assertCount( 1, $this->fulfillments_of( $order_ids[1] ), 'The row was written before its progress could not be saved' );
 
 		remove_filter( $transient_filter, $lose_write, 10 );
@@ -2045,9 +2045,9 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The run route returns 403 for a user without manage_woocommerce, even for that user's own session.
+	 * @testdox The run route returns 403 for a user without manage_poocommerce, even for that user's own session.
 	 */
-	public function test_rest_run_route_requires_manage_woocommerce(): void {
+	public function test_rest_run_route_requires_manage_poocommerce(): void {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
 		list( $session, $order_ids ) = $this->make_run_session( 1 );
 		$request                     = new WP_REST_Request( 'POST', '/wc/v3/fulfillments/import/run' );
@@ -2091,6 +2091,6 @@ class FulfillmentsImporterRestControllerTest extends WC_REST_Unit_Test_Case {
 
 		$this->assertIsArray( $next, 'A prepare after a completed import is accepted although the old staged file is already gone' );
 		$this->assertSame( $next['token'], ImportSession::active_for_user( get_current_user_id() )->token() );
-		$this->assert_run_error( 'woocommerce_fulfillments_import_token_invalid', 400, $this->run_chunk( $prepared['token'], 1, 1 ) );
+		$this->assert_run_error( 'poocommerce_fulfillments_import_token_invalid', 400, $this->run_chunk( $prepared['token'], 1, 1 ) );
 	}
 }

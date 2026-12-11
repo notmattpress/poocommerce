@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Admin\ImportExport\Product;
+namespace Automattic\PooCommerce\Tests\Internal\Admin\ImportExport\Product;
 
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\ProductImportLock;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\ProductImportLock;
 use WC_Unit_Test_Case;
 
 /**

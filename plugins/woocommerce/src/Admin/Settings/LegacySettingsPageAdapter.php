@@ -5,7 +5,7 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Admin\Settings;
+namespace Automattic\PooCommerce\Admin\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,4 +18,4 @@ defined( 'ABSPATH' ) || exit;
  * @since 10.9.0
  * @deprecated 11.5.0 The Settings UI was removed. Settings pages use the classic renderer.
  */
-class LegacySettingsPageAdapter extends \Automattic\WooCommerce\Internal\Admin\Settings\LegacySettingsPageAdapter {}
+class LegacySettingsPageAdapter extends \Automattic\PooCommerce\Internal\Admin\Settings\LegacySettingsPageAdapter {}

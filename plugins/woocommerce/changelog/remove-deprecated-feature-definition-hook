@@ -1,4 +1,4 @@
 Significance: patch
 Type: dev
 
-Remove the deprecated woocommerce_register_feature_definitions hook.
+Remove the deprecated poocommerce_register_feature_definitions hook.

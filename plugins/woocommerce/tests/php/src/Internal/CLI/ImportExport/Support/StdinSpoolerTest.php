@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\CLI\ImportExport\Support;
+namespace Automattic\PooCommerce\Tests\Internal\CLI\ImportExport\Support;
 
-use Automattic\WooCommerce\Internal\CLI\ImportExport\Support\StdinSpooler;
+use Automattic\PooCommerce\Internal\CLI\ImportExport\Support\StdinSpooler;
 use WC_Unit_Test_Case;
 
 /**
