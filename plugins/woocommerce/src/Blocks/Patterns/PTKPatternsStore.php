@@ -1,6 +1,6 @@
 <?php
 
-namespace Automattic\WooCommerce\Blocks\Patterns;
+namespace Automattic\PooCommerce\Blocks\Patterns;
 
 /**
  * PTKPatterns class.
@@ -56,7 +56,7 @@ class PTKPatternsStore {
 	}
 
 	/**
-	 * Cancel old fetch jobs when the WooCommerce plugin is updated.
+	 * Cancel old fetch jobs when the PooCommerce plugin is updated.
 	 *
 	 * @param \WP_Upgrader $upgrader_object WP_Upgrader instance.
 	 * @param array        $options         Array of bulk item update data.

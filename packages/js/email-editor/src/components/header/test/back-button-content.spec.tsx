@@ -93,14 +93,14 @@ describe( 'BackButtonContent', () => {
 		).toHaveAttribute( 'data-icon', 'chevronRight' );
 	} );
 
-	it( 'should apply woocommerce_email_editor_close_content filter to render custom component', () => {
+	it( 'should apply poocommerce_email_editor_close_content filter to render custom component', () => {
 		// Mock the filter to return a custom component
 		const CustomComponent = () => (
 			<span data-testid="custom-back-button">Custom Back Button</span>
 		);
 
 		applyFiltersMock.mockImplementation( ( hook, defaultValue ) => {
-			if ( hook === 'woocommerce_email_editor_close_content' ) {
+			if ( hook === 'poocommerce_email_editor_close_content' ) {
 				return CustomComponent;
 			}
 			return defaultValue;

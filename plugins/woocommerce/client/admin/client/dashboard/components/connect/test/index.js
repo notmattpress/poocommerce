@@ -9,8 +9,8 @@ import {
 	createRegistry,
 	RegistryProvider,
 } from '@wordpress/data';
-import { onboardingStore } from '@woocommerce/data';
-import { mockBrowserLocation } from '@woocommerce/internal-js-tests';
+import { onboardingStore } from '@poocommerce/data';
+import { mockBrowserLocation } from '@poocommerce/internal-js-tests';
 import { speak } from '@wordpress/a11y';
 
 /**
@@ -83,7 +83,7 @@ describe( 'Retry', () => {
 			.mockResolvedValue( { success: true, url: AUTH_URL } );
 		const onConnect = jest.fn();
 		const { retry } = renderRetry( {
-			from: 'woocommerce-services',
+			from: 'poocommerce-services',
 			onConnect,
 			redirectUrl: 'https://store.test/wp-admin/admin.php?page=wc-admin',
 			requestJetpackAuthUrl,
@@ -96,7 +96,7 @@ describe( 'Retry', () => {
 		);
 		expect( requestJetpackAuthUrl ).toHaveBeenCalledWith( {
 			redirectUrl: 'https://store.test/wp-admin/admin.php?page=wc-admin',
-			from: 'woocommerce-services',
+			from: 'poocommerce-services',
 			force: true,
 		} );
 		expect( onConnect ).toHaveBeenCalled();

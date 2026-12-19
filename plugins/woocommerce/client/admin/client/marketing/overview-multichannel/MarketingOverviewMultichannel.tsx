@@ -3,8 +3,8 @@
  */
 import { useRef, useCallback, useState, useMemo } from '@wordpress/element';
 import { useRegistry } from '@wordpress/data';
-import { recordEvent } from '@woocommerce/tracks';
-import { useUser } from '@woocommerce/data';
+import { recordEvent } from '@poocommerce/tracks';
+import { useUser } from '@poocommerce/data';
 
 /**
  * Internal dependencies
@@ -151,7 +151,7 @@ export const MarketingOverviewMultichannel = () => {
 	};
 
 	return (
-		<div className="woocommerce-marketing-overview-multichannel">
+		<div className="poocommerce-marketing-overview-multichannel">
 			<Promotions format="promo-card" />
 			{ ! isIntroductionBannerDismissed && (
 				<IntroductionBanner

@@ -3,8 +3,8 @@
  */
 import { render, screen, act } from '@testing-library/react';
 import { addFilter, removeFilter } from '@wordpress/hooks';
-import { recordPageView } from '@woocommerce/tracks';
-import * as navigation from '@woocommerce/navigation';
+import { recordPageView } from '@poocommerce/tracks';
+import * as navigation from '@poocommerce/navigation';
 
 /**
  * Internal dependencies
@@ -42,21 +42,21 @@ jest.mock( '@wordpress/data', () => {
 	};
 } );
 
-jest.mock( '@woocommerce/data', () => {
-	const originalModule = jest.requireActual( '@woocommerce/data' );
+jest.mock( '@poocommerce/data', () => {
+	const originalModule = jest.requireActual( '@poocommerce/data' );
 	return {
 		...originalModule,
 		useUserPreferences: jest.fn().mockReturnValue( {} ),
 	};
 } );
 
-jest.mock( '@woocommerce/customer-effort-score', () => ( {
+jest.mock( '@poocommerce/customer-effort-score', () => ( {
 	CustomerEffortScoreModalContainer: () => null,
 	triggerExitPageCesSurvey: jest.fn(),
 } ) );
 
-jest.mock( '@woocommerce/components', () => ( {
-	...jest.requireActual( '@woocommerce/components' ),
+jest.mock( '@poocommerce/components', () => ( {
+	...jest.requireActual( '@poocommerce/components' ),
 	Spinner: jest.fn( () => <div>spinner</div> ),
 } ) );
 
@@ -67,16 +67,16 @@ jest.mock( '~/utils/admin-settings', () => {
 	return {
 		...adminSetting,
 		getAdminSetting: jest.fn().mockImplementation( ( name, ...args ) => {
-			if ( name === 'woocommerceTranslation' ) {
-				return 'WooCommerce';
+			if ( name === 'poocommerceTranslation' ) {
+				return 'PooCommerce';
 			}
 			return adminSetting.getAdminSetting( name, ...args );
 		} ),
 	};
 } );
 
-jest.mock( '@woocommerce/navigation', () => ( {
-	...jest.requireActual( '@woocommerce/navigation' ),
+jest.mock( '@poocommerce/navigation', () => ( {
+	...jest.requireActual( '@poocommerce/navigation' ),
 	getHistory: jest.fn(),
 } ) );
 
@@ -138,7 +138,7 @@ describe( 'Layout', () => {
 		} );
 
 		it( 'should show an access denied message right away when the path matches a real page the user cannot access', () => {
-			// /setup-wizard requires manage_woocommerce.
+			// /setup-wizard requires manage_poocommerce.
 			mockedGetCurrentUser.mockReturnValue( {
 				id: 2,
 				is_super_admin: false,
@@ -206,7 +206,7 @@ describe( 'Layout', () => {
 		} );
 
 		it( 'should let an open page win over a denied page whose pattern differs only by parameter name', () => {
-			const namespace = `woocommerce/woocommerce/test_${ PAGES_FILTER }`;
+			const namespace = `poocommerce/poocommerce/test_${ PAGES_FILTER }`;
 			mockedGetCurrentUser.mockReturnValue( {
 				id: 2,
 				is_super_admin: false,
@@ -242,7 +242,7 @@ describe( 'Layout', () => {
 		} );
 
 		it( 'should deny a path that only matches pages the user cannot open, rather than report it as not found', () => {
-			const namespace = `woocommerce/woocommerce/test_${ PAGES_FILTER }`;
+			const namespace = `poocommerce/poocommerce/test_${ PAGES_FILTER }`;
 			mockedGetCurrentUser.mockReturnValue( {
 				id: 2,
 				is_super_admin: false,
@@ -292,7 +292,7 @@ describe( 'Layout', () => {
 		} );
 
 		it( 'should render the page added after the initial filter has been run, not show the error message', () => {
-			const namespace = `woocommerce/woocommerce/test_${ PAGES_FILTER }`;
+			const namespace = `poocommerce/poocommerce/test_${ PAGES_FILTER }`;
 			const path = '/test/greeting';
 
 			mockPath( path );
@@ -328,7 +328,7 @@ describe( 'Layout', () => {
 		} );
 
 		it( 'should still render pages registered after a NoMatch screen unmounts', () => {
-			const namespace = `woocommerce/woocommerce/test_${ PAGES_FILTER }`;
+			const namespace = `poocommerce/poocommerce/test_${ PAGES_FILTER }`;
 			const path = '/test/late-greeting';
 
 			mockPath( path );
@@ -365,7 +365,7 @@ describe( 'Layout', () => {
 	} );
 
 	describe( 'Pages added through the pages filter', () => {
-		const namespace = `woocommerce/woocommerce/test_ext_${ PAGES_FILTER }`;
+		const namespace = `poocommerce/poocommerce/test_ext_${ PAGES_FILTER }`;
 		const ExtensionPage = ( { params, path } ) => (
 			<p>{ `params=${ JSON.stringify( params ) } path=${ path }` }</p>
 		);

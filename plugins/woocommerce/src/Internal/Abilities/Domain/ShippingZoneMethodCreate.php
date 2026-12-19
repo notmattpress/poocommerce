@@ -5,11 +5,11 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ShippingMethodWriteTrait;
+use Automattic\PooCommerce\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ShippingMethodWriteTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  * Adds a method to a zone. Only flat rate, free shipping and local pickup take settings. Other methods take the enabled state, the order and extension fields.
  *
  * The write runs in a transaction. Without one, a failed settings write removes the method again, so listeners see
- * woocommerce_shipping_zone_method_added and, right after, woocommerce_shipping_zone_method_deleted.
+ * poocommerce_shipping_zone_method_added and, right after, poocommerce_shipping_zone_method_deleted.
  */
 class ShippingZoneMethodCreate extends ActionableAbility {
 
@@ -25,7 +25,7 @@ class ShippingZoneMethodCreate extends ActionableAbility {
 	use ShippingMethodWriteTrait;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/shipping-zone-method-create';
+	public const ABILITY_NAME = 'poocommerce/shipping-zone-method-create';
 
 	/**
 	 * Hook name and callback of the filter that answers get_option() from the staged settings of the new method.
@@ -45,9 +45,9 @@ class ShippingZoneMethodCreate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Add shipping method to zone', 'woocommerce' ),
-			'description'         => __( 'Add a shipping method to a zone. Flat rate, free shipping and local pickup also take their settings. Methods from extensions take the enabled state, the order and extension fields. Zone 0 covers every location no other zone matches.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Add shipping method to zone', 'poocommerce' ),
+			'description'         => __( 'Add a shipping method to a zone. Flat rate, free shipping and local pickup also take their settings. Methods from extensions take the enabled state, the order and extension fields. Zone 0 covers every location no other zone matches.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array_merge(
@@ -58,7 +58,7 @@ class ShippingZoneMethodCreate extends ActionableAbility {
 						),
 						'method_id' => array(
 							'type'        => 'string',
-							'description' => __( 'Method ID, such as flat_rate, free_shipping or local_pickup, or the ID of a method that an extension adds.', 'woocommerce' ),
+							'description' => __( 'Method ID, such as flat_rate, free_shipping or local_pickup, or the ID of a method that an extension adds.', 'poocommerce' ),
 						),
 					),
 					self::get_method_write_input_properties()
@@ -117,7 +117,7 @@ class ShippingZoneMethodCreate extends ActionableAbility {
 			$method->settings[ $key ] = '';
 		}
 		$this->staged_option_filter = array(
-			'woocommerce_shipping_' . $method->id . '_option',
+			'poocommerce_shipping_' . $method->id . '_option',
 			static function ( $value, $key, $option_method ) use ( $method ) {
 				if ( $option_method !== $method || ! array_key_exists( $key, $method->get_instance_form_fields() ) ) {
 					return $value;
@@ -173,7 +173,7 @@ class ShippingZoneMethodCreate extends ActionableAbility {
 	/**
 	 * Add the method to the zone and write it, then give the object its stored enabled state and order when neither the input
 	 * nor a field's `stage_callback` set them, so after-save callbacks get them. Without a `stage_callback`, only the settings the
-	 * input set, including those prepare_method_settings() inferred, replace what a woocommerce_shipping_zone_method_added listener saved.
+	 * input set, including those prepare_method_settings() inferred, replace what a poocommerce_shipping_zone_method_added listener saved.
 	 * When a `stage_callback` ran, the whole settings array is written, so it replaces everything that listener saved.
 	 *
 	 * @param \WC_Shipping_Method $subject Method with no instance yet.
@@ -186,7 +186,7 @@ class ShippingZoneMethodCreate extends ActionableAbility {
 			if ( $instance_id ) {
 				$this->zone->delete_shipping_method( $instance_id );
 			}
-			return new \WP_Error( 'woocommerce_ability_shipping_method_create_failed', __( 'The shipping method could not be added to the zone.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'poocommerce_ability_shipping_method_create_failed', __( 'The shipping method could not be added to the zone.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 
 		$subject->instance_id = $instance_id;

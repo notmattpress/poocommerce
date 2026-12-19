@@ -37,11 +37,11 @@ export function getCoreEntities(): SettingsEntityConfig[] {
 			name: 'cheque',
 			baseURL: '/wc/v3/payment_gateways',
 			key: 'id',
-			label: __( 'Check payments', 'woocommerce' ),
-			getTitle: () => __( 'Check payments', 'woocommerce' ),
+			label: __( 'Check payments', 'poocommerce' ),
+			getTitle: () => __( 'Check payments', 'poocommerce' ),
 			meta: {
 				section: {
-					label: __( 'Payments', 'woocommerce' ),
+					label: __( 'Payments', 'poocommerce' ),
 					url: 'admin.php?page=wc-settings&tab=checkout',
 				},
 			},

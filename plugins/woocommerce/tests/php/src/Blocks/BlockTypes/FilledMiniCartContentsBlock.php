@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes;
 
-use Automattic\WooCommerce\Blocks\Utils\BlocksSharedState;
+use Automattic\PooCommerce\Blocks\Utils\BlocksSharedState;
 
 /**
  * Tests for the FilledMiniCartContentsBlock block type.
@@ -15,7 +15,7 @@ class FilledMiniCartContentsBlock extends \WC_Unit_Test_Case {
 	 *
 	 * @var string
 	 */
-	private const NOTICES_CONTEXT_PREFIX = 'woocommerce/store-notices::';
+	private const NOTICES_CONTEXT_PREFIX = 'poocommerce/store-notices::';
 
 	/**
 	 * Set up each test.
@@ -44,7 +44,7 @@ class FilledMiniCartContentsBlock extends \WC_Unit_Test_Case {
 		$state_data    = $reflection->getProperty( 'state_data' );
 		$state_data->setAccessible( true );
 		$state = $state_data->getValue( $interactivity );
-		unset( $state['woocommerce/store-notices'] );
+		unset( $state['poocommerce/store-notices'] );
 		$state_data->setValue( $interactivity, $state );
 	}
 
@@ -66,7 +66,7 @@ class FilledMiniCartContentsBlock extends \WC_Unit_Test_Case {
 	 * @return array|null The decoded context, or null when the block renders none.
 	 */
 	private function render_notices_context(): ?array {
-		$output    = render_block( parse_blocks( '<!-- wp:woocommerce/filled-mini-cart-contents-block /-->' )[0] );
+		$output    = render_block( parse_blocks( '<!-- wp:poocommerce/filled-mini-cart-contents-block /-->' )[0] );
 		$processor = new \WP_HTML_Tag_Processor( $output );
 
 		while ( $processor->next_tag() ) {
@@ -95,7 +95,7 @@ class FilledMiniCartContentsBlock extends \WC_Unit_Test_Case {
 		);
 
 		$context = $this->render_notices_context();
-		$state   = wp_interactivity_state( 'woocommerce/store-notices' );
+		$state   = wp_interactivity_state( 'poocommerce/store-notices' );
 
 		$this->assertIsArray( $context );
 		$this->assertCount( 1, $context['notices'] );

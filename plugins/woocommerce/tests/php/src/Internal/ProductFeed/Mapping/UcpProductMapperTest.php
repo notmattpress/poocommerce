@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\ProductFeed\Mapping;
+namespace Automattic\PooCommerce\Tests\Internal\ProductFeed\Mapping;
 
-use Automattic\WooCommerce\Internal\ProductFeed\Mapping\ProductShapeMapperInterface;
-use Automattic\WooCommerce\Internal\ProductFeed\Mapping\UcpProductMapper;
+use Automattic\PooCommerce\Internal\ProductFeed\Mapping\ProductShapeMapperInterface;
+use Automattic\PooCommerce\Internal\ProductFeed\Mapping\UcpProductMapper;
 use WC_Helper_Product;
 
 /**
@@ -291,13 +291,13 @@ class UcpProductMapperTest extends \WC_Unit_Test_Case {
 		$raise_small = function ( $price, $variation ) use ( $ids ) {
 			return $variation->get_id() === $ids['small'] ? '20' : $price;
 		};
-		add_filter( 'woocommerce_product_variation_get_price', $raise_small, 10, 2 );
+		add_filter( 'poocommerce_product_variation_get_price', $raise_small, 10, 2 );
 
 		$mapper = new UcpProductMapper( 'USD' );
 		$mapper->begin_response( array( 'max' => 1500 ) );
 		$mapped = $mapper->map_detail_product( wc_get_product( $parent_id ) );
 
-		remove_filter( 'woocommerce_product_variation_get_price', $raise_small, 10 );
+		remove_filter( 'poocommerce_product_variation_get_price', $raise_small, 10 );
 
 		$this->assertSame( array( (string) $ids['large'] ), array_column( $mapped['variants'], 'id' ) );
 		$this->assertSame( 'large', $mapped['selected'][0]['label'] );
@@ -427,7 +427,7 @@ class UcpProductMapperTest extends \WC_Unit_Test_Case {
 		$product->set_global_unique_id( '4006381333932' );
 		$product->save();
 
-		$this->assertSame( '4006381333932', $mapper->map_product( $product )['variants'][0]['barcodes'][0]['value'], 'WooCommerce\'s own GTIN is sent as the product page prints it, check digit or not' );
+		$this->assertSame( '4006381333932', $mapper->map_product( $product )['variants'][0]['barcodes'][0]['value'], 'PooCommerce\'s own GTIN is sent as the product page prints it, check digit or not' );
 
 		$product->set_global_unique_id( '12345' );
 		$product->save();
@@ -436,7 +436,7 @@ class UcpProductMapperTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox A GTIN kept by a barcode plugin should be sent when WooCommerce's GTIN field is empty, and WooCommerce's should win when both are set.
+	 * @testdox A GTIN kept by a barcode plugin should be sent when PooCommerce's GTIN field is empty, and PooCommerce's should win when both are set.
 	 */
 	public function test_barcode_plugin_gtin_is_sent(): void {
 		$mapper  = new UcpProductMapper( 'USD' );

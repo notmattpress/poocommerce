@@ -3,7 +3,7 @@
  * Plugin Name: Test Helper APIs
  * Description: Utility REST API for E2E/API testing. Allows setting and deleting WordPress options via REST.
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare(strict_types=1);

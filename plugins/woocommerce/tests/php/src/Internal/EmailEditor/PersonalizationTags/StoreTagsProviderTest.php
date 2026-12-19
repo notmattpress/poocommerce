@@ -1,14 +1,14 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\EmailEditor\PersonalizationTags;
+namespace Automattic\PooCommerce\Tests\Internal\EmailEditor\PersonalizationTags;
 
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Fulfillment;
-use Automattic\WooCommerce\EmailEditor\Engine\Logger\Email_Editor_Logger;
-use Automattic\WooCommerce\EmailEditor\Engine\PersonalizationTags\Personalization_Tags_Registry;
-use Automattic\WooCommerce\EmailEditor\Engine\Personalizer;
-use Automattic\WooCommerce\Internal\EmailEditor\PersonalizationTags\StoreTagsProvider;
-use Automattic\WooCommerce\Internal\EmailEditor\WCTransactionalEmails\WCTransactionalEmailPostsGenerator;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Fulfillment;
+use Automattic\PooCommerce\EmailEditor\Engine\Logger\Email_Editor_Logger;
+use Automattic\PooCommerce\EmailEditor\Engine\PersonalizationTags\Personalization_Tags_Registry;
+use Automattic\PooCommerce\EmailEditor\Engine\Personalizer;
+use Automattic\PooCommerce\Internal\EmailEditor\PersonalizationTags\StoreTagsProvider;
+use Automattic\PooCommerce\Internal\EmailEditor\WCTransactionalEmails\WCTransactionalEmailPostsGenerator;
 use WC_Helper_Order;
 use WC_Unit_Test_Case;
 
@@ -84,7 +84,7 @@ class StoreTagsProviderTest extends WC_Unit_Test_Case {
 	public function test_email_heading_is_escaped_once_in_html(): void {
 		require_once WC_ABSPATH . 'includes/emails/class-wc-email-customer-processing-order.php';
 		add_filter(
-			'woocommerce_email_heading_customer_processing_order',
+			'poocommerce_email_heading_customer_processing_order',
 			function () {
 				return 'Packed & ready';
 			}
@@ -93,7 +93,7 @@ class StoreTagsProviderTest extends WC_Unit_Test_Case {
 		$personalizer = new Personalizer( $this->registry );
 		$personalizer->set_context( array( 'wc_email' => new \WC_Email_Customer_Processing_Order() ) );
 
-		$this->assertSame( '<h2>Packed &amp; ready</h2>', $personalizer->personalize_content( '<h2><!--[woocommerce/email-heading]--></h2>' ) );
+		$this->assertSame( '<h2>Packed &amp; ready</h2>', $personalizer->personalize_content( '<h2><!--[poocommerce/email-heading]--></h2>' ) );
 	}
 
 	/**
@@ -107,7 +107,7 @@ class StoreTagsProviderTest extends WC_Unit_Test_Case {
 	 * @param string $unexpected   Heading the email should not show.
 	 */
 	public function test_block_completed_order_heading_follows_the_order( bool $virtual_only, string $expected, string $unexpected ): void {
-		update_option( 'woocommerce_feature_email_improvements_enabled', 'yes' );
+		update_option( 'poocommerce_feature_email_improvements_enabled', 'yes' );
 		require_once WC_ABSPATH . 'includes/emails/class-wc-email-customer-completed-order.php';
 
 		$product = \WC_Helper_Product::create_simple_product();
@@ -180,11 +180,11 @@ class StoreTagsProviderTest extends WC_Unit_Test_Case {
 	/**
 	 * Resolves a tag in the given context.
 	 *
-	 * @param string $tag     Tag name without the woocommerce/ prefix.
+	 * @param string $tag     Tag name without the poocommerce/ prefix.
 	 * @param array  $context Personalization context.
 	 */
 	private function value( string $tag, array $context ): string {
-		return $this->registry->get_by_token( "[woocommerce/{$tag}]" )->execute_callback( $context );
+		return $this->registry->get_by_token( "[poocommerce/{$tag}]" )->execute_callback( $context );
 	}
 
 	/**

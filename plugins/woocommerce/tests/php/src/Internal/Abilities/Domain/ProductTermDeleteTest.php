@@ -5,17 +5,17 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AfterSaveContext;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Abilities\ValidationContext;
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductAttributeCreate;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductTermDelete;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductTermsQuery;
-use Automattic\WooCommerce\Internal\AssignDefaultCategory;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Abilities\AfterSaveContext;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Abilities\ValidationContext;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductAttributeCreate;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductTermDelete;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductTermsQuery;
+use Automattic\PooCommerce\Internal\AssignDefaultCategory;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
 
@@ -185,7 +185,7 @@ class ProductTermDeleteTest extends WC_Unit_Test_Case {
 		$result = $this->delete( 'product_cat', $default );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_product_term_default_category', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_product_term_default_category', $result->get_error_code() );
 		$this->assertSame( 409, $result->get_error_data()['status'] );
 		$this->assertNotNull( term_exists( $default, 'product_cat' ) );
 	}
@@ -200,7 +200,7 @@ class ProductTermDeleteTest extends WC_Unit_Test_Case {
 		$repeat = $this->delete( 'product_tag', $id );
 
 		$this->assertWPError( $repeat );
-		$this->assertSame( 'woocommerce_ability_product_term_not_found', $repeat->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_product_term_not_found', $repeat->get_error_code() );
 		$this->assertSame( 404, $repeat->get_error_data()['status'] );
 	}
 
@@ -214,7 +214,7 @@ class ProductTermDeleteTest extends WC_Unit_Test_Case {
 		$result = $this->delete( 'pa_other_plugin', $id );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_product_term_taxonomy_unknown', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_product_term_taxonomy_unknown', $result->get_error_code() );
 		$this->assertNotNull( term_exists( $id, 'pa_other_plugin' ) );
 	}
 

@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductReviewReply;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductReviewReply;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 
 /**
  * Tests review replies through the Abilities API.
@@ -126,8 +126,8 @@ class ProductReviewReplyTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_refused_replies(): void {
 		$cases = array(
-			'woocommerce_ability_product_review_not_approved' => array( $this->review( '0' ), 'Thanks' ),
-			'woocommerce_ability_product_review_not_found' => array(
+			'poocommerce_ability_product_review_not_approved' => array( $this->review( '0' ), 'Thanks' ),
+			'poocommerce_ability_product_review_not_found' => array(
 				self::factory()->comment->create(
 					array(
 						'comment_post_ID' => $this->product_id,
@@ -136,7 +136,7 @@ class ProductReviewReplyTest extends \WC_Unit_Test_Case {
 				),
 				'Thanks',
 			),
-			'woocommerce_ability_product_review_reply_empty' => array( $this->review(), '<script> </script>' ),
+			'poocommerce_ability_product_review_reply_empty' => array( $this->review(), '<script> </script>' ),
 		);
 
 		foreach ( $cases as $code => list( $id, $content ) ) {
@@ -186,7 +186,7 @@ class ProductReviewReplyTest extends \WC_Unit_Test_Case {
 
 		$kept = $delete_fails && ! $transactions;
 		$this->assertWPError( $result );
-		$this->assertSame( $kept ? 'woocommerce_ability_product_review_reply_failed' : 'woocommerce_ability_product_review_not_approved', $result->get_error_code() );
+		$this->assertSame( $kept ? 'poocommerce_ability_product_review_reply_failed' : 'poocommerce_ability_product_review_not_approved', $result->get_error_code() );
 		$this->assertSame( $kept, $result->get_error_data()['saved'] ?? false );
 		$this->assertSame(
 			$kept ? 1 : 0,
@@ -352,7 +352,7 @@ class ProductReviewReplyTest extends \WC_Unit_Test_Case {
 		$this->sut->execute( $input );
 		$result = $this->sut->execute( $input );
 
-		$this->assertSame( 'woocommerce_ability_product_review_reply_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_product_review_reply_failed', $result->get_error_code() );
 		$this->assertSame( 409, $result->get_error_data()['status'] );
 		$this->assertStringNotContainsString( '&#', $result->get_error_message(), 'The message should be plain text.' );
 	}

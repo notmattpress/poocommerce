@@ -1,4 +1,4 @@
-# WooCommerce abilities
+# PooCommerce abilities
 
 The Core abilities live in `Domain/`. `AbilitiesLoader` registers them with `Ability` or a subclass of `ActionableAbility`. Two PHPStan rules keep it that way.
 
@@ -10,16 +10,16 @@ When the ability has to behave differently, decide that on purpose and say why i
 
 ## Check permissions as the REST API does
 
-Use the same check as the matching REST route, usually one of the `wc_rest_check_*_permissions()` helpers. Do not invent a capability, and do not use `current_user_can( 'manage_woocommerce' )` instead of a narrower REST check.
+Use the same check as the matching REST route, usually one of the `wc_rest_check_*_permissions()` helpers. Do not invent a capability, and do not use `current_user_can( 'manage_poocommerce' )` instead of a narrower REST check.
 
 - When the ability reads, edits or deletes one object, pass its ID to the helper, as REST does.
-- Make sure the `woocommerce_rest_check_permissions` filter runs, so extensions that change REST access change ability access too. The helpers run it for you. When you cannot use a helper, apply the filter yourself with the same arguments, as `CouponDelete::can_delete_coupon()` does.
+- Make sure the `poocommerce_rest_check_permissions` filter runs, so extensions that change REST access change ability access too. The helpers run it for you. When you cannot use a helper, apply the filter yourself with the same arguments, as `CouponDelete::can_delete_coupon()` does.
 - In query results, skip items the caller cannot read, as `ProductReviewsQuery` does.
 
 ## Keep extensions working
 
-- Write through the `WC_Data` objects and WooCommerce functions that REST uses, so the `woocommerce_new_*`, `woocommerce_update_*` and status change actions fire. Do not write post meta, options or tables directly when an object or function owns the data.
-- Fire the hooks and apply the filters REST does, under the same conditions and with the same arguments. For example, fire a status change hook only when the status changes, and apply `woocommerce_*_object_trashable` before a delete.
+- Write through the `WC_Data` objects and PooCommerce functions that REST uses, so the `poocommerce_new_*`, `poocommerce_update_*` and status change actions fire. Do not write post meta, options or tables directly when an object or function owns the data.
+- Fire the hooks and apply the filters REST does, under the same conditions and with the same arguments. For example, fire a status change hook only when the status changes, and apply `poocommerce_*_object_trashable` before a delete.
 - Build a write ability on `ActionableAbility`, add its resource as a subclass of `Resources/AbstractResource` if it has none yet, and let `save()` write the object. `ActionableAbility` then runs the fields, validators and after-save callbacks that extensions register.
 
 ## Trust the input schema
@@ -39,7 +39,7 @@ Keep:
 
 - Sanitizers on free text, such as `wp_kses_post()` on a note or `wc_clean()` on a SKU.
 - Calls that normalize a valid value, such as `sanitize_title()` on a slug or `wc_format_decimal()` on a price.
-- A cast that a WooCommerce function needs, such as `(int)` for `add_order_note()`.
+- A cast that a PooCommerce function needs, such as `(int)` for `add_order_note()`.
 
 ## Omit unavailable output fields
 
@@ -49,7 +49,7 @@ Core ability output types are never nullable. Omit an unavailable field instead 
 
 Some existing abilities do not follow these rules yet. Follow them in new code, but change an existing ability's error codes, input or annotations only when the task asks for it, because clients may depend on them.
 
-- Name error codes `woocommerce_ability_<resource>_<reason>`, also for not-found errors.
+- Name error codes `poocommerce_ability_<resource>_<reason>`, also for not-found errors.
 - Return a 4xx status when the caller can fix the input or work around the failure. Return 500 only when the store failed. When a WordPress function refuses the input, return its message under an ability error code.
 - Accept in a write every value the matching query returns, in the same format, so an agent can send back what it read.
 - Give every list a `maxItems` and every free-text string a `maxLength`, and state the limit in the field description. Use the limit that similar fields in other abilities use.
@@ -73,7 +73,7 @@ Clients identify the failure by its error code.
 
 ## Use `ExtensibleAbilitiesTestTrait` in tests
 
-A test that needs the `extensible_abilities` feature on uses `Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait`. Do not turn the feature on with `update_option()` alone, fire the init actions by hand, or reach into the registries of `ExtensibleAbilities` with reflection.
+A test that needs the `extensible_abilities` feature on uses `Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait`. Do not turn the feature on with `update_option()` alone, fire the init actions by hand, or reach into the registries of `ExtensibleAbilities` with reflection.
 
 - Call `enable_extensible_abilities()` to turn the feature on with Core's resources registered. Pass a callback to register the fields, validators, after-save or after-complete callbacks, or filters of the test.
 - Call `isolate_extensible_abilities()` when the feature is off. It empties the registries and registers Core's resources, because a write ability refuses a call when its resource is not registered, also with the feature off.

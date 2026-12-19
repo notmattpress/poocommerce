@@ -21,7 +21,7 @@ class WC_Email_Customer_Completed_Order_Test extends \WC_Unit_Test_Case {
 	public function setUp(): void {
 		parent::setUp();
 
-		update_option( 'woocommerce_feature_email_improvements_enabled', 'yes' );
+		update_option( 'poocommerce_feature_email_improvements_enabled', 'yes' );
 
 		$bootstrap = \WC_Unit_Tests_Bootstrap::instance();
 		require_once $bootstrap->plugin_dir . '/includes/emails/class-wc-email.php';
@@ -120,7 +120,7 @@ class WC_Email_Customer_Completed_Order_Test extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should pass the dynamic default to woocommerce_email_get_option when the stored option is empty.
+	 * @testdox Should pass the dynamic default to poocommerce_email_get_option when the stored option is empty.
 	 */
 	public function test_email_get_option_filter_receives_dynamic_default_when_stored_option_is_empty(): void {
 		$virtual_product = \WC_Helper_Product::create_simple_product();
@@ -146,11 +146,11 @@ class WC_Email_Customer_Completed_Order_Test extends \WC_Unit_Test_Case {
 			return $value;
 		};
 
-		add_filter( 'woocommerce_email_get_option', $callback, 10, 5 );
+		add_filter( 'poocommerce_email_get_option', $callback, 10, 5 );
 		try {
 			$heading = $this->sut->get_heading();
 		} finally {
-			remove_filter( 'woocommerce_email_get_option', $callback, 10 );
+			remove_filter( 'poocommerce_email_get_option', $callback, 10 );
 		}
 
 		$this->assertSame( 'Your order is complete!', $captured['value'] );

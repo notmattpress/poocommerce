@@ -4,15 +4,15 @@ sidebar_label: 'UCP API'
 sidebar_position: 5
 ---
 
-# WooCommerce UCP API
+# PooCommerce UCP API
 
-The UCP API lets AI shopping services search products, manage carts, and start checkouts. WooCommerce implements [Universal Commerce Protocol (UCP)](https://ucp.dev/) version `2026-04-08` over REST. Discovery and catalog routes were added in WooCommerce 11.3; cart and checkout routes were added in 11.4.
+The UCP API lets AI shopping services search products, manage carts, and start checkouts. PooCommerce implements [Universal Commerce Protocol (UCP)](https://ucp.dev/) version `2026-04-08` over REST. Discovery and catalog routes were added in PooCommerce 11.3; cart and checkout routes were added in 11.4.
 
 ## Requirements and limitations
 
-- Turn on **Allow AI assistants to shop your store** under **WooCommerce > Settings > AI tools > AI shopping**. See the [merchant setup guide](https://woocommerce.com/document/woocommerce-ai/agentic-commerce/).
+- Turn on **Allow AI assistants to shop your store** under **PooCommerce > Settings > AI tools > AI shopping**. See the [merchant setup guide](https://poocommerce.com/document/poocommerce-ai/agentic-commerce/).
 - Agents can add simple products and variations of variable products to carts. Use a variation's ID, rather than its parent product's ID.
-- Checkout routes are available only when guest checkout is enabled. The buyer pays on the store; WooCommerce does not accept payment through these UCP routes.
+- Checkout routes are available only when guest checkout is enabled. The buyer pays on the store; PooCommerce does not accept payment through these UCP routes.
 - Send request bodies as JSON. Cart and checkout writes require an `Idempotency-Key` header by default. Use a new key for each operation and the same key when retrying that request.
 - Keep cart and checkout IDs private. They identify the buyer's session and are separate from Store API `Cart-Token` headers.
 

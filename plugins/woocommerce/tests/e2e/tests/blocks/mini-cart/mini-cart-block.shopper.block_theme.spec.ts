@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { expect, test as base, wpCLI } from '@woocommerce/e2e-utils';
+import { expect, test as base, wpCLI } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -32,7 +32,7 @@ test.describe( 'Shopper → Notices', () => {
 	} ) => {
 		const checkMiniCartTitle = async ( itemCount: number ) => {
 			const miniCartTitleLabelBlock = page.locator(
-				'[data-block-name="woocommerce/mini-cart-title-label-block"]'
+				'[data-block-name="poocommerce/mini-cart-title-label-block"]'
 			);
 
 			// `count()` samples the DOM once and never waits, so a title block
@@ -50,7 +50,7 @@ test.describe( 'Shopper → Notices', () => {
 			if ( usesIapiMiniCart ) {
 				// iAPI Mini Cart.
 				const miniCartTitleItemsCounterBlock = page.locator(
-					'[data-block-name="woocommerce/mini-cart-title-items-counter-block"]'
+					'[data-block-name="poocommerce/mini-cart-title-items-counter-block"]'
 				);
 				await expect( miniCartTitleLabelBlock ).toHaveText(
 					'Your cart'
@@ -77,7 +77,7 @@ test.describe( 'Shopper → Notices', () => {
 			postType: 'wp_template_part',
 			canvas: 'edit',
 		} );
-		const miniCart = await editor.getBlockByName( 'woocommerce/mini-cart' );
+		const miniCart = await editor.getBlockByName( 'poocommerce/mini-cart' );
 		await editor.selectBlocks( miniCart );
 		const openDrawerControl = editor.page.getByLabel(
 			'Open drawer when adding'
@@ -175,17 +175,17 @@ test.describe( 'Shopper → Tax', () => {
 			page,
 		} ) => {
 			await wpCLI(
-				`option set woocommerce_calc_taxes ${ taxesEnabled }`
+				`option set poocommerce_calc_taxes ${ taxesEnabled }`
 			);
 			await wpCLI(
-				`option set woocommerce_prices_include_tax ${ pricesIncludeTax }`
+				`option set poocommerce_prices_include_tax ${ pricesIncludeTax }`
 			);
 			await wpCLI(
-				`option set woocommerce_tax_display_cart ${ displayCart }`
+				`option set poocommerce_tax_display_cart ${ displayCart }`
 			);
 			// Shop display must not override the cart display setting.
 			await wpCLI(
-				`option set woocommerce_tax_display_shop ${
+				`option set poocommerce_tax_display_shop ${
 					displayCart === 'incl' ? 'excl' : 'incl'
 				}`
 			);

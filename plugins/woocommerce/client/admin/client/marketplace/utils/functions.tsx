@@ -110,7 +110,7 @@ async function fetchJsonWithCache(
 	} );
 }
 
-// Fetch search results for a given set of URLSearchParams from the WooCommerce.com API
+// Fetch search results for a given set of URLSearchParams from the PooCommerce.com API
 async function fetchSearchResults(
 	params: URLSearchParams,
 	abortSignal?: AbortSignal
@@ -192,7 +192,7 @@ async function fetchSearchResults(
 	} );
 }
 
-// Fetch data for the discover page from the WooCommerce.com API
+// Fetch data for the discover page from the PooCommerce.com API
 async function fetchDiscoverPageData(): Promise< ProductGroup[] > {
 	let url = '/wc/v3/marketplace/featured';
 
@@ -337,7 +337,7 @@ function setProductAutoUpdate(
 }
 
 /**
- * Ask the store for the WooCommerce.com link where the admin can review a subscribed product.
+ * Ask the store for the PooCommerce.com link where the admin can review a subscribed product.
  */
 function getReviewUrl( subscription: Subscription ): Promise< string > {
 	const data = new URLSearchParams();
@@ -411,7 +411,7 @@ function wpAjax(
 ): Promise< WpAjaxResponse > {
 	return new Promise( ( resolve, reject ) => {
 		if ( ! window.wp.updates ) {
-			reject( __( 'Please reload and try again', 'woocommerce' ) );
+			reject( __( 'Please reload and try again', 'poocommerce' ) );
 			return;
 		}
 
@@ -461,7 +461,7 @@ function activateProduct( subscription: Subscription ): Promise< void > {
 						// translators: %s is the product name.
 						__(
 							'%s could not be activated. Please activate it manually.',
-							'woocommerce'
+							'poocommerce'
 						),
 						subscription.product_name
 					),
@@ -566,7 +566,7 @@ const getRefreshErrorMessage = ( error: unknown ): string => {
 		( value ): value is string => typeof value === 'string' && value !== ''
 	);
 
-	return message ?? __( 'Unexpected error.', 'woocommerce' );
+	return message ?? __( 'Unexpected error.', 'poocommerce' );
 };
 
 /**
@@ -591,7 +591,7 @@ const getRequirementErrorNotice = (
 						// translators: %s is the product name.
 						__(
 							'%s couldn’t be installed. It requires a newer version of WordPress.',
-							'woocommerce'
+							'poocommerce'
 						),
 						productName
 					)
@@ -599,7 +599,7 @@ const getRequirementErrorNotice = (
 						// translators: %s is the product name.
 						__(
 							'%s couldn’t be updated. This version requires a newer version of WordPress.',
-							'woocommerce'
+							'poocommerce'
 						),
 						productName
 					);
@@ -609,7 +609,7 @@ const getRequirementErrorNotice = (
 				actions: wccomSettings.updateCoreUrl
 					? [
 							{
-								label: __( 'Update WordPress', 'woocommerce' ),
+								label: __( 'Update WordPress', 'poocommerce' ),
 								url: wccomSettings.updateCoreUrl,
 							},
 						]
@@ -622,7 +622,7 @@ const getRequirementErrorNotice = (
 						// translators: %s is the product name.
 						__(
 							'%s couldn’t be installed. It requires a newer version of PHP.',
-							'woocommerce'
+							'poocommerce'
 						),
 						productName
 					)
@@ -630,7 +630,7 @@ const getRequirementErrorNotice = (
 						// translators: %s is the product name.
 						__(
 							'%s couldn’t be updated. This version requires a newer version of PHP.',
-							'woocommerce'
+							'poocommerce'
 						),
 						productName
 					);
@@ -640,7 +640,7 @@ const getRequirementErrorNotice = (
 				actions: wccomSettings.updatePhpUrl
 					? [
 							{
-								label: __( 'Learn more', 'woocommerce' ),
+								label: __( 'Learn more', 'poocommerce' ),
 								url: wccomSettings.updatePhpUrl,
 								openInNewTab: true,
 							},
@@ -674,7 +674,7 @@ const getUpdateErrorNotice = (
 
 	let message = sprintf(
 		// translators: %s is the product name.
-		__( '%s couldn’t be updated.', 'woocommerce' ),
+		__( '%s couldn’t be updated.', 'poocommerce' ),
 		productName
 	);
 	if ( wpMessage ) {
@@ -685,7 +685,7 @@ const getUpdateErrorNotice = (
 		message,
 		actions: [
 			{
-				label: __( 'Try again', 'woocommerce' ),
+				label: __( 'Try again', 'poocommerce' ),
 				onClick: onRetry,
 			},
 		],

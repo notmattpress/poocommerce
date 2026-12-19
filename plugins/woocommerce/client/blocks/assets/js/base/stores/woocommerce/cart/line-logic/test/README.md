@@ -1,10 +1,10 @@
 # Cart line logic: covered cases and parity tests
 
-`computeChange` and `replayChanges` (`../index.ts`) return the cart lines, their quantities, the line each names as its parent, `items_count` and a product's quantity in the cart that the Store API cart routes return when only WooCommerce's own callbacks run on the cart's hooks. Where their inputs don't establish a value, `computeChange` returns `CANT_TELL`, and `replayChanges` keeps the value the earlier changes gave it and marks it `stale`. This file states which cases they cover and which they can't tell. Each case below names the parity cases that exercise it, and `coverage.ts` checks the names against `parity-cases.json`.
+`computeChange` and `replayChanges` (`../index.ts`) return the cart lines, their quantities, the line each names as its parent, `items_count` and a product's quantity in the cart that the Store API cart routes return when only PooCommerce's own callbacks run on the cart's hooks. Where their inputs don't establish a value, `computeChange` returns `CANT_TELL`, and `replayChanges` keeps the value the earlier changes gave it and marks it `stale`. This file states which cases they cover and which they can't tell. Each case below names the parity cases that exercise it, and `coverage.ts` checks the names against `parity-cases.json`.
 
 ## Outside the results
 
-- Callbacks other than WooCommerce's own on the cart's hooks, such as quantity filters or an extension's item data. The server's permissions keep the values they can change from being predicted.
+- Callbacks other than PooCommerce's own on the cart's hooks, such as quantity filters or an extension's item data. The server's permissions keep the values they can change from being predicted.
 - Product types whose classes change prices, limits or stock behavior. The logic treats any product as core code does, and the permissions keep these types from being predicted.
 - Server state the inputs don't show: stock or reservations that changed since the product data or the last answer, remaining stock that other shoppers' checkouts hold in full (the product data then shows the stock quantity as the maximum), a product that stopped being purchasable, a change made in another tab, and a quantity the server lowers at the start of a request because stock dropped.
 
@@ -43,14 +43,14 @@ Each value a change of these kinds can change is `CANT_TELL`, or `stale` in the 
 
 ## How the parity tests work
 
-`parity-cases.json` holds the cases. Each one sets up a store and a cart, then posts changes to the Store API cart routes, alone or as the parts of a Store API batch. The PHPUnit test `CartLineLogicParity` (`plugins/woocommerce/tests/php/src/Blocks/StoreApi/Routes/`) runs each case and writes what the routes answer to `parity-recording.json`: the product data, the cart before the changes, and each change's status and the cart after it, as the route or, for a batch part, the batch response answers it or, for a rejected change, as the cart route returns it right after. It keeps only the fields its `PRODUCT_FIELDS` and `CART_FIELDS` list, with case-local product IDs, and line keys rebuilt from them as the server builds keys. The recording also holds the server model's `formulas` table (`src/Internal/StoreApi/Predictability/model-data.php`): for each kind of change, the values the server allows a client to compute.
+`parity-cases.json` holds the cases. Each one sets up a store and a cart, then posts changes to the Store API cart routes, alone or as the parts of a Store API batch. The PHPUnit test `CartLineLogicParity` (`plugins/poocommerce/tests/php/src/Blocks/StoreApi/Routes/`) runs each case and writes what the routes answer to `parity-recording.json`: the product data, the cart before the changes, and each change's status and the cart after it, as the route or, for a batch part, the batch response answers it or, for a rejected change, as the cart route returns it right after. It keeps only the fields its `PRODUCT_FIELDS` and `CART_FIELDS` list, with case-local product IDs, and line keys rebuilt from them as the server builds keys. The recording also holds the server model's `formulas` table (`src/Internal/StoreApi/Predictability/model-data.php`): for each kind of change, the values the server allows a client to compute.
 
 In CI, the PHPUnit test runs in every PHPUnit job and fails when the routes no longer answer as the recording says, or when the `formulas` table differs from the recorded one. The Jest tests in this folder run the logic over the recording and fail when the logic doesn't return the recorded answers: `computeChange` from the server's cart before each change, and `replayChanges` from the cart before the first change, over each prefix of the changes. `formulas.ts` fails when, for a kind, the table lists a value the logic computes for no accepted change of that kind in the recording, or leaves out one it computes.
 
 When a change to the PHP cart code or to the `formulas` table changes the recording on purpose, rewrite the recording, then change the logic until the Jest tests pass:
 
 ```bash
-pnpm --filter=@woocommerce/plugin-woocommerce wp-env:test run --env-cwd='wp-content/plugins/woocommerce' cli env WC_CART_LINE_PARITY_RECORD=1 tests/php/bin/run-phpunit.sh -c phpunit.xml --filter CartLineLogicParity
+pnpm --filter=@poocommerce/plugin-poocommerce wp-env:test run --env-cwd='wp-content/plugins/poocommerce' cli env WC_CART_LINE_PARITY_RECORD=1 tests/php/bin/run-phpunit.sh -c phpunit.xml --filter CartLineLogicParity
 ```
 
 To add a case, add it to `parity-cases.json`, list it in this file, and rewrite the recording with the same command. A case for another cart value adds the fields that value needs to the PHPUnit test's field lists, and compares the value with the recording in its own Jest test.

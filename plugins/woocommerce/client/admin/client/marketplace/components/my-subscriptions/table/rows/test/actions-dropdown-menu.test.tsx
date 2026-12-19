@@ -80,7 +80,7 @@ describe( 'ActionsDropdownMenu', () => {
 
 	it.each( [
 		[
-			'shows the review item when WooCommerce.com allows it',
+			'shows the review item when PooCommerce.com allows it',
 			{ can_review: true },
 			true,
 		],
@@ -102,20 +102,20 @@ describe( 'ActionsDropdownMenu', () => {
 
 	it( 'sends the tab it opened to the review link', async () => {
 		( getReviewUrl as jest.Mock ).mockResolvedValue(
-			'https://woocommerce.com/products/test/'
+			'https://poocommerce.com/products/test/'
 		);
 		openMenu( { can_review: true } );
 
 		clickReview();
 
 		expect( window.open ).toHaveBeenCalledWith( '', '_blank' );
-		expect( tab.document.title ).toBe( 'Opening WooCommerce.com…' );
+		expect( tab.document.title ).toBe( 'Opening PooCommerce.com…' );
 		expect( tab.document.body.textContent ).toBe(
-			'Opening WooCommerce.com…'
+			'Opening PooCommerce.com…'
 		);
 		await waitFor( () =>
 			expect( tab.location.href ).toBe(
-				'https://woocommerce.com/products/test/'
+				'https://poocommerce.com/products/test/'
 			)
 		);
 		expect( tab.opener ).toBeNull();
@@ -138,14 +138,14 @@ describe( 'ActionsDropdownMenu', () => {
 		expect( getReviewUrl ).toHaveBeenCalledTimes( 1 );
 		expect( window.open ).toHaveBeenCalledTimes( 1 );
 
-		await act( async () => resolveUrl( 'https://woocommerce.com/' ) );
+		await act( async () => resolveUrl( 'https://poocommerce.com/' ) );
 		expect( toggle ).not.toHaveAttribute( 'aria-busy' );
 	} );
 
 	it( 'offers the link in a notice when the browser blocks the tab', async () => {
 		jest.mocked( window.open ).mockReturnValue( null );
 		( getReviewUrl as jest.Mock ).mockResolvedValue(
-			'https://woocommerce.com/products/test/'
+			'https://poocommerce.com/products/test/'
 		);
 		openMenu( { can_review: true, product_name: 'Test Extension' } );
 
@@ -160,7 +160,7 @@ describe( 'ActionsDropdownMenu', () => {
 				actions: [
 					expect.objectContaining( {
 						label: 'Leave a review',
-						url: 'https://woocommerce.com/products/test/',
+						url: 'https://poocommerce.com/products/test/',
 						openInNewTab: true,
 					} ),
 				],
@@ -177,7 +177,7 @@ describe( 'ActionsDropdownMenu', () => {
 
 	it( 'still sends the tab to the link when its document cannot be written', async () => {
 		( getReviewUrl as jest.Mock ).mockResolvedValue(
-			'https://woocommerce.com/products/test/'
+			'https://poocommerce.com/products/test/'
 		);
 		Object.defineProperty( tab, 'document', {
 			get: () => {
@@ -190,14 +190,14 @@ describe( 'ActionsDropdownMenu', () => {
 
 		await waitFor( () =>
 			expect( tab.location.href ).toBe(
-				'https://woocommerce.com/products/test/'
+				'https://poocommerce.com/products/test/'
 			)
 		);
 	} );
 
 	it( 'closes the tab and shows the error when there is no link', async () => {
 		( getReviewUrl as jest.Mock ).mockRejectedValue( {
-			code: 'woocommerce_helper_review_url_failed',
+			code: 'poocommerce_helper_review_url_failed',
 			message: 'Try again later.',
 		} );
 		openMenu( { can_review: true } );

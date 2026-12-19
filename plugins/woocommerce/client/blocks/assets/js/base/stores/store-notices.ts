@@ -43,7 +43,7 @@ const getProductCollectionContext = (): {
 	try {
 		return getContextFn< {
 			notices: NoticeReference[];
-		} >( 'woocommerce/product-collection' );
+		} >( 'poocommerce/product-collection' );
 	} catch ( e ) {
 		return null;
 	}
@@ -91,7 +91,7 @@ const ICON_PATHS = {
 
 // Todo: export this store once the store is public.
 const { state } = store< Store >(
-	'woocommerce/store-notices',
+	'poocommerce/store-notices',
 	{
 		state: {
 			noticesHtml: {},

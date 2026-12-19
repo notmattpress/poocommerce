@@ -4,12 +4,12 @@
  *
  * Usage: php envs/qit/bin/run-playwright.php <project> [playwright arguments]
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare(strict_types=1);
 
-namespace Automattic\WooCommerce\E2EPlaywright\Qit;
+namespace Automattic\PooCommerce\E2EPlaywright\Qit;
 
 // A CLI script QIT runs on the host, outside WordPress: it writes plain text to stdout, sets the
 // environment of the Playwright process it starts, and reads and writes a local report file.
@@ -24,7 +24,7 @@ final class PlaywrightRunner {
 	const KILL_AFTER_SECONDS      = 240;
 	const TIMEOUT_EXIT_CODE       = 124;
 	const KILLED_EXIT_CODE        = 137;
-	const TIMEOUT_TEST_NAME       = 'WooCommerce core test suite exceeded its execution limit';
+	const TIMEOUT_TEST_NAME       = 'PooCommerce core test suite exceeded its execution limit';
 	const PROJECTS                = array( 'qit-e2e', 'qit-api' );
 
 	/**
@@ -67,7 +67,7 @@ final class PlaywrightRunner {
 			$ctrf_path = dirname( __DIR__, 3 ) . '/test-results/ctrf-report.json';
 			self::mark_timeout( $ctrf_path, $timeout_seconds );
 			printf(
-				"WooCommerce core test suite timed out after %d minutes. Partial results were preserved for reporting.\n",
+				"PooCommerce core test suite timed out after %d minutes. Partial results were preserved for reporting.\n",
 				(int) ceil( $timeout_seconds / 60 )
 			);
 		}
@@ -217,7 +217,7 @@ final class PlaywrightRunner {
 			'type'      => 'e2e',
 			'filePath'  => 'qit-test.json',
 			'message'   => sprintf(
-				'The WooCommerce core test suite timed out after %d minutes. Results completed before the timeout are included in this report.',
+				'The PooCommerce core test suite timed out after %d minutes. Results completed before the timeout are included in this report.',
 				(int) ceil( $timeout_seconds / 60 )
 			),
 			'extra'     => array(

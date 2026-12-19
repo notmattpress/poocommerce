@@ -95,7 +95,7 @@ export type ProductInput = {
 };
 
 /**
- * The product data a page has, shaped as the `woocommerce` store's
+ * The product data a page has, shaped as the `poocommerce` store's
  * `ProductDataState`: products and variations keyed by ID.
  */
 export type ProductData = {

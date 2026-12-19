@@ -1,6 +1,6 @@
 <?php
 
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\ProductImportLock;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\ProductImportLock;
 
 /**
  * Class WC_Product_CSV_Importer_Controller_Test
@@ -103,7 +103,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 			}
 		);
 		add_filter(
-			'gettext_woocommerce',
+			'gettext_poocommerce',
 			static function ( $translation, $text ) use ( $locale ) {
 				return 'es_ES' === $locale && 'GTIN, UPC, EAN, or ISBN' === $text ? 'GTIN, UPC, EAN o ISBN' : $translation;
 			},
@@ -113,7 +113,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 
 		$sut = new WC_Product_CSV_Importer_Controller();
 		// Mappings are included once, but the test framework restores hooks between datasets.
-		add_filter( 'woocommerce_csv_product_import_mapping_default_columns', 'wc_importer_default_english_mappings', 100 );
+		add_filter( 'poocommerce_csv_product_import_mapping_default_columns', 'wc_importer_default_english_mappings', 100 );
 		$method = new ReflectionMethod( WC_Product_CSV_Importer_Controller::class, 'auto_map_columns' );
 		$method->setAccessible( true );
 
@@ -382,7 +382,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 			)
 		);
 
-		( new \Automattic\WooCommerce\Internal\Admin\ImportExport\Product\ImportPlaceholders() )->release_stranded_cleanup_claims();
+		( new \Automattic\PooCommerce\Internal\Admin\ImportExport\Product\ImportPlaceholders() )->release_stranded_cleanup_claims();
 
 		// The importer only treats the placeholder status as absent, so the row has to read that way again.
 		$this->assertSame( 'importing', get_post_status( $stranded_id ) );
@@ -437,7 +437,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 			return 0;
 		};
 
-		add_filter( 'woocommerce_product_importer_default_time_limit', $spend_budget );
+		add_filter( 'poocommerce_product_importer_default_time_limit', $spend_budget );
 
 		try {
 			// A spent budget stops after the first placeholder and reports where to resume.
@@ -455,7 +455,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 			$this->assertSame( $post_ids[2], $this->invoke_cleanup_after_import( $cursor ) );
 			$this->assertNull( $this->invoke_cleanup_after_import( $post_ids[2] ) );
 		} finally {
-			remove_filter( 'woocommerce_product_importer_default_time_limit', $spend_budget );
+			remove_filter( 'poocommerce_product_importer_default_time_limit', $spend_budget );
 		}
 
 		foreach ( $post_ids as $post_id ) {
@@ -567,7 +567,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 	 * @testdox A resumed request should leave the markers of the run in progress alone.
 	 */
 	public function test_resumed_request_keeps_the_markers_of_the_run_in_progress(): void {
-		add_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+		add_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 
 		$response = $this->dispatch_import_request( '0' );
 
@@ -597,7 +597,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 		$second = WC_Helper_Product::create_simple_product();
 		$csv    = "ID,Name,Upsells\n{$first->get_id()},First update,missing-upsell\n{$second->get_id()},Second update,\n";
 
-		add_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+		add_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 		$response = $this->dispatch_import_request( '0', $csv, true );
 		$this->assertSame( 1, $response['data']['updated'] );
 		$this->assertSame( 0, $response['data']['skipped'] );
@@ -609,7 +609,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 
 		$sut                  = new WC_Product_CSV_Importer_Controller();
 		$done                 = new ReflectionMethod( $sut, 'done' );
-		$_REQUEST['_wpnonce'] = wp_create_nonce( 'woocommerce-csv-importer' );
+		$_REQUEST['_wpnonce'] = wp_create_nonce( 'poocommerce-csv-importer' );
 		$done->setAccessible( true );
 		ob_start();
 		try {
@@ -631,12 +631,12 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 	public function test_retrying_an_abandoned_run_does_not_duplicate_rows_without_a_sku(): void {
 		$csv = "ID,Type,SKU,Name,Parent\n5001,simple,,Retry first,\n5002,simple,,Retry second,\n";
 
-		add_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+		add_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 
 		try {
 			$response = $this->dispatch_import_request( '0', $csv );
 		} finally {
-			remove_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+			remove_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 		}
 
 		// The run is abandoned here, before the second row and the cleanup requests.
@@ -699,12 +699,12 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 		$fail_batch = static function (): void {
 			throw new \Exception( 'Batch failed' );
 		};
-		add_action( 'woocommerce_product_import_before_import', $fail_batch );
+		add_action( 'poocommerce_product_import_before_import', $fail_batch );
 
 		try {
 			$response = $this->send_import_request( '0' );
 		} finally {
-			remove_action( 'woocommerce_product_import_before_import', $fail_batch );
+			remove_action( 'poocommerce_product_import_before_import', $fail_batch );
 		}
 
 		$this->assertFalse( $response['success'] );
@@ -776,23 +776,23 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 		$age_lock = function (): void {
 			$this->age_import_lock( 2 * MINUTE_IN_SECONDS );
 		};
-		add_action( 'woocommerce_product_import_before_import', $age_lock, 5 );
+		add_action( 'poocommerce_product_import_before_import', $age_lock, 5 );
 
 		try {
 			$this->dispatch_import_request( '0' );
 		} finally {
-			remove_action( 'woocommerce_product_import_before_import', $age_lock, 5 );
+			remove_action( 'poocommerce_product_import_before_import', $age_lock, 5 );
 		}
 
 		$this->assertLessThan( MINUTE_IN_SECONDS, wc_get_container()->get( ProductImportLock::class )->get_age() );
-		$this->assertFalse( has_action( 'woocommerce_product_import_before_import' ) );
+		$this->assertFalse( has_action( 'poocommerce_product_import_before_import' ) );
 	}
 
 	/**
 	 * @testdox A resumed batch should refresh the import lock so a long import is not seen as stale.
 	 */
 	public function test_resumed_batch_refreshes_the_import_lock(): void {
-		add_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+		add_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 
 		try {
 			$response = $this->dispatch_import_request( '0' );
@@ -802,7 +802,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 
 			$this->assertLessThan( MINUTE_IN_SECONDS, wc_get_container()->get( ProductImportLock::class )->get_age() );
 		} finally {
-			remove_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+			remove_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 		}
 	}
 
@@ -822,7 +822,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 	 * @testdox A later batch should stop, and leave the lock alone, once another import has taken the lock over.
 	 */
 	public function test_resumed_batch_stops_after_another_import_takes_over(): void {
-		add_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+		add_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 
 		try {
 			$response = $this->dispatch_import_request( '0' );
@@ -833,7 +833,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 
 			$response = $this->send_import_request( (string) $response['data']['position'] );
 		} finally {
-			remove_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+			remove_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 		}
 
 		$this->assertFalse( $response['success'] );
@@ -868,15 +868,15 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 		$fail_batch = static function (): void {
 			throw new \Exception( 'Batch failed' );
 		};
-		add_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+		add_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 
 		try {
 			$response = $this->dispatch_import_request( '0' );
-			add_action( 'woocommerce_product_import_before_import', $fail_batch );
+			add_action( 'poocommerce_product_import_before_import', $fail_batch );
 			$response = $this->send_import_request( (string) $response['data']['position'] );
 		} finally {
-			remove_action( 'woocommerce_product_import_before_import', $fail_batch );
-			remove_filter( 'woocommerce_product_import_batch_size', array( $this, 'return_one' ) );
+			remove_action( 'poocommerce_product_import_before_import', $fail_batch );
+			remove_filter( 'poocommerce_product_import_batch_size', array( $this, 'return_one' ) );
 		}
 
 		$this->assertFalse( $response['success'] );
@@ -907,12 +907,12 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 				$wpdb->delete( $wpdb->options, array( 'option_name' => 'wc_product_importing' ) );
 			}
 		};
-		add_action( 'woocommerce_product_import_before_import', $lose_lock, 5 );
+		add_action( 'poocommerce_product_import_before_import', $lose_lock, 5 );
 
 		try {
 			$response = $this->send_import_request( '0' );
 		} finally {
-			remove_action( 'woocommerce_product_import_before_import', $lose_lock, 5 );
+			remove_action( 'poocommerce_product_import_before_import', $lose_lock, 5 );
 		}
 
 		$this->assertFalse( $response['success'] );
@@ -929,7 +929,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 		$fail_batch = static function (): void {
 			throw new Error( 'Batch crashed' );
 		};
-		add_action( 'woocommerce_product_import_before_import', $fail_batch );
+		add_action( 'poocommerce_product_import_before_import', $fail_batch );
 
 		try {
 			$this->send_import_request( '0' );
@@ -937,7 +937,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 		} catch ( Error $e ) {
 			$this->assertSame( 'Batch crashed', $e->getMessage() );
 		} finally {
-			remove_action( 'woocommerce_product_import_before_import', $fail_batch );
+			remove_action( 'poocommerce_product_import_before_import', $fail_batch );
 		}
 
 		$this->assertNull( wc_get_container()->get( ProductImportLock::class )->get_age() );
@@ -1077,7 +1077,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 	 * @return int|null ID to resume from, or null once no placeholders are left.
 	 */
 	private function invoke_cleanup_after_import( int $cursor = 0 ): ?int {
-		return ( new \Automattic\WooCommerce\Internal\Admin\ImportExport\Product\ImportPlaceholders() )->cleanup_after_import( $cursor );
+		return ( new \Automattic\PooCommerce\Internal\Admin\ImportExport\Product\ImportPlaceholders() )->cleanup_after_import( $cursor );
 	}
 
 	/**
@@ -1198,7 +1198,7 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 			$import_result = $import_controller->handle_upload();
 
 			$this->assertTrue( is_wp_error( $import_result ) );
-			$this->assertEquals( 'woocommerce_product_csv_importer_upload_invalid_file', $import_result->get_error_code() );
+			$this->assertEquals( 'poocommerce_product_csv_importer_upload_invalid_file', $import_result->get_error_code() );
 		} finally {
 			wp_delete_file( $file );
 		}
@@ -1215,6 +1215,6 @@ class WC_Product_CSV_Importer_Controller_Test extends WC_Unit_Test_Case {
 		$import_result     = $import_controller->handle_upload();
 
 		$this->assertTrue( is_wp_error( $import_result ) );
-		$this->assertEquals( 'woocommerce_product_csv_importer_upload_invalid_file', $import_result->get_error_code() );
+		$this->assertEquals( 'poocommerce_product_csv_importer_upload_invalid_file', $import_result->get_error_code() );
 	}
 }

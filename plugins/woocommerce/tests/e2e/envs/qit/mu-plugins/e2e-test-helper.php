@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: WooCommerce E2E Test Helper
- * Description: Port of WooCommerce Core's always-on E2E helper: synchronous Action Scheduler processing, and REST routes for feature flags, options and theme switching.
+ * Plugin Name: PooCommerce E2E Test Helper
+ * Description: Port of PooCommerce Core's always-on E2E helper: synchronous Action Scheduler processing, and REST routes for feature flags, options and theme switching.
  *
- * Ported from `tests/e2e/test-plugins/woocommerce-e2e-test-helper`, which
+ * Ported from `tests/e2e/test-plugins/poocommerce-e2e-test-helper`, which
  * wp-env auto-activates for every run through the `.wp-env.e2e.json` "plugins"
  * array. QIT has no wp-env, so it ships as an mu-plugin listed in
  * `qit-test.json`. The REST routes are what the specs bind to
@@ -25,7 +25,7 @@
  *
  * None of this should ever run in a production environment.
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare(strict_types=1);
@@ -70,7 +70,7 @@ function qit_e2e_helper_is_allowed(): bool {
 }
 
 /**
- * Merge the flags a spec stored into WooCommerce's feature config.
+ * Merge the flags a spec stored into PooCommerce's feature config.
  *
  * @param array $features Feature config.
  * @return array
@@ -81,7 +81,7 @@ function qit_e2e_enable_experimental_features( $features ) {
 	return array_merge( $features, $stored_features );
 }
 
-add_filter( 'woocommerce_admin_get_feature_config', 'qit_e2e_enable_experimental_features' );
+add_filter( 'poocommerce_admin_get_feature_config', 'qit_e2e_enable_experimental_features' );
 
 /**
  * Disable WordPress comment flood protection during E2E runs.
@@ -209,7 +209,7 @@ add_action(
  * selects it by its title and checks its `e2e_nonmodal` id, so both stay as upstream.
  */
 add_action(
-	'woocommerce_shipping_init',
+	'poocommerce_shipping_init',
 	function () {
 		if ( class_exists( 'QIT_E2E_Nonmodal_Shipping_Method' ) ) {
 			return;
@@ -244,7 +244,7 @@ add_action(
 					),
 				);
 				$this->title                = $this->get_option( 'title' );
-				add_action( 'woocommerce_update_options_shipping_' . $this->id, array( $this, 'process_admin_options' ) );
+				add_action( 'poocommerce_update_options_shipping_' . $this->id, array( $this, 'process_admin_options' ) );
 			}
 
 			/**
@@ -264,7 +264,7 @@ add_action(
 );
 
 add_filter(
-	'woocommerce_shipping_methods',
+	'poocommerce_shipping_methods',
 	function ( $methods ) {
 		$methods['e2e_nonmodal'] = 'QIT_E2E_Nonmodal_Shipping_Method';
 		return $methods;

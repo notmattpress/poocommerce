@@ -10,7 +10,7 @@ declare( strict_types = 1 );
  * *shape* resolves correctly using clean-environment thresholds, plus the gating
  * behaviour in both directions, so they do not depend on seeded order/product volume.
  *
- * @package WooCommerce\Tests\Admin
+ * @package PooCommerce\Tests\Admin
  */
 class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 
@@ -22,14 +22,14 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @var string[]
 	 */
 	private const ADD_ON_SLUGS = array(
-		'woocommerce-product-addons',
-		'advanced-product-fields-for-woocommerce',
+		'poocommerce-product-addons',
+		'advanced-product-fields-for-poocommerce',
 		'woo-custom-product-addons',
 		'woo-custom-product-addons-pro',
 		'woo-extra-product-options',
-		'woocommerce-tm-extra-product-options',
-		'yith-woocommerce-product-add-ons',
-		'woocommerce-product-addon',
+		'poocommerce-tm-extra-product-options',
+		'yith-poocommerce-product-add-ons',
+		'poocommerce-product-addon',
 	);
 
 	/**
@@ -58,7 +58,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 			WC_Admin_Marketplace_Promotions::$locale = $this->original_promotions_locale;
 		}
 		delete_transient( WC_Admin_Marketplace_Promotions::TRANSIENT_NAME );
-		delete_option( 'woocommerce_allow_tracking' );
+		delete_option( 'poocommerce_allow_tracking' );
 		$this->reset_orders_promo_cache();
 		wp_set_current_user( 0 );
 
@@ -79,7 +79,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The scheduled promotions update only calls WooCommerce.com when marketplace suggestions are on and promotions are not suppressed.
+	 * @testdox The scheduled promotions update only calls PooCommerce.com when marketplace suggestions are on and promotions are not suppressed.
 	 * @testWith ["yes", false, 1]
 	 *           ["no", false, 0]
 	 *           [null, false, 1]
@@ -90,11 +90,11 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @param int         $expected_requests Expected number of requests to the promotions API.
 	 */
 	public function test_update_promotions_respects_marketplace_suggestions_setting( ?string $setting, bool $suppressed, int $expected_requests ): void {
-		delete_option( 'woocommerce_show_marketplace_suggestions' );
+		delete_option( 'poocommerce_show_marketplace_suggestions' );
 		if ( null !== $setting ) {
-			update_option( 'woocommerce_show_marketplace_suggestions', $setting );
+			update_option( 'poocommerce_show_marketplace_suggestions', $setting );
 		}
-		add_filter( 'woocommerce_marketplace_suppress_promotions', $suppressed ? '__return_true' : '__return_false' );
+		add_filter( 'poocommerce_marketplace_suppress_promotions', $suppressed ? '__return_true' : '__return_false' );
 		set_transient( WC_Admin_Marketplace_Promotions::TRANSIENT_NAME, array( array( 'id' => 'stale' ) ) );
 
 		$this->http_responder = static fn() => array(
@@ -102,11 +102,11 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 			'body'     => '[]',
 		);
 
-		$suppress_filter_runs = did_filter( 'woocommerce_marketplace_suppress_promotions' );
+		$suppress_filter_runs = did_filter( 'poocommerce_marketplace_suppress_promotions' );
 
 		WC_Admin_Marketplace_Promotions::update_promotions();
 
-		$this->assertSame( $suppress_filter_runs + 1, did_filter( 'woocommerce_marketplace_suppress_promotions' ), 'The suppression filter should still run, whatever the setting.' );
+		$this->assertSame( $suppress_filter_runs + 1, did_filter( 'poocommerce_marketplace_suppress_promotions' ), 'The suppression filter should still run, whatever the setting.' );
 		$requests = array_filter( $this->http_requests, static fn( $request ) => str_starts_with( $request['url'], WC_Admin_Marketplace_Promotions::PROMOTIONS_API_URL ) );
 		$this->assertCount( $expected_requests, $requests, 'Promotions should be requested only when marketplace suggestions are on.' );
 		$this->assertSame( array(), get_transient( WC_Admin_Marketplace_Promotions::TRANSIENT_NAME ), 'Cached promotions should be replaced with an empty list.' );
@@ -123,8 +123,8 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @param bool   $expect_visible Whether the cached promotions should be shown.
 	 */
 	public function test_cached_promotions_respect_marketplace_suggestions_setting( string $setting, bool $suppressed, bool $expect_visible ): void {
-		update_option( 'woocommerce_show_marketplace_suggestions', $setting );
-		add_filter( 'woocommerce_marketplace_suppress_promotions', $suppressed ? '__return_true' : '__return_false' );
+		update_option( 'poocommerce_show_marketplace_suggestions', $setting );
+		add_filter( 'poocommerce_marketplace_suppress_promotions', $suppressed ? '__return_true' : '__return_false' );
 		set_transient(
 			WC_Admin_Marketplace_Promotions::TRANSIENT_NAME,
 			array(
@@ -133,7 +133,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 					'date_from_gmt' => '2025-01-01 00:00:00',
 					'date_to_gmt'   => '2099-01-01 00:00:00',
 					'format'        => 'menu_bubble',
-					'menu_item_id'  => 'woocommerce-marketplace',
+					'menu_item_id'  => 'poocommerce-marketplace',
 					'content'       => array( 'en_US' => 'Sale' ),
 				),
 			)
@@ -146,11 +146,11 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 		$show_bubble->setAccessible( true );
 		$show_bubble->invoke( null );
 		$menu_items = apply_filters(
-			'woocommerce_marketplace_menu_items',
+			'poocommerce_marketplace_menu_items',
 			array(
 				array(
-					'id'     => 'woocommerce-marketplace',
-					'parent' => 'woocommerce',
+					'id'     => 'poocommerce-marketplace',
+					'parent' => 'poocommerce',
 					'title'  => 'Extensions',
 				),
 			)
@@ -210,7 +210,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 					'title'         => array( 'en_US' => 'Add options and personalization to your products' ),
 					'content'       => array( 'en_US' => 'Let customers add gift wrapping, custom text, file uploads, or paid options right on the product page.' ),
 					'cta_label'     => array( 'en_US' => 'See Product Add-Ons' ),
-					'cta_link'      => 'https://woocommerce.com/products/product-add-ons/',
+					'cta_link'      => 'https://poocommerce.com/products/product-add-ons/',
 					'local_rules'   => $local_rules,
 				),
 			)
@@ -229,7 +229,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 		return array(
 			array(
 				'type'        => 'option',
-				'option_name' => 'woocommerce_allow_tracking',
+				'option_name' => 'poocommerce_allow_tracking',
 				'operation'   => '=',
 				'value'       => 'yes',
 			),
@@ -251,7 +251,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @testdox Eligible Product Add-Ons promo is converted into a promo card and local_rules stripped.
 	 */
 	public function test_eligible_rule_based_promo_is_converted_to_promo_card(): void {
-		update_option( 'woocommerce_allow_tracking', 'yes' );
+		update_option( 'poocommerce_allow_tracking', 'yes' );
 
 		$this->set_rule_based_promo( $this->pilot_rules() );
 
@@ -267,18 +267,18 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @testdox Promo is suppressed when the store already has an add-on plugin active.
 	 */
 	public function test_active_add_on_plugin_suppresses_promo(): void {
-		update_option( 'woocommerce_allow_tracking', 'yes' );
+		update_option( 'poocommerce_allow_tracking', 'yes' );
 
-		// Force WooCommerce itself to read as an active plugin, then include its slug in the
+		// Force PooCommerce itself to read as an active plugin, then include its slug in the
 		// exclusion list. This proves not[ or[ plugins_activated... ] ] suppresses when ANY
 		// listed plugin is active (the encoding that a single plugins_activated list would get wrong).
 		$active_plugins_filter = static function (): array {
-			return array( 'woocommerce/woocommerce.php' );
+			return array( 'poocommerce/poocommerce.php' );
 		};
 		add_filter( 'option_active_plugins', $active_plugins_filter );
 
 		$rules    = $this->pilot_rules();
-		$rules[3] = $this->add_on_exclusion_rule( array( 'woocommerce' ) );
+		$rules[3] = $this->add_on_exclusion_rule( array( 'poocommerce' ) );
 		$this->set_rule_based_promo( $rules );
 
 		$this->assertSame( array(), WC_Admin_Marketplace_Promotions::get_active_promotions() );
@@ -288,7 +288,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @testdox Promo is suppressed when product_count is below the threshold.
 	 */
 	public function test_product_count_below_threshold_suppresses_promo(): void {
-		update_option( 'woocommerce_allow_tracking', 'yes' );
+		update_option( 'poocommerce_allow_tracking', 'yes' );
 
 		// Clean test store has fewer than 9999 published products.
 		$this->set_rule_based_promo( $this->pilot_rules( 0, 9999 ) );
@@ -300,7 +300,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @testdox Promo is suppressed when tracking is not opted in.
 	 */
 	public function test_tracking_opt_out_suppresses_promo(): void {
-		delete_option( 'woocommerce_allow_tracking' );
+		delete_option( 'poocommerce_allow_tracking' );
 
 		$this->set_rule_based_promo( $this->pilot_rules() );
 
@@ -410,7 +410,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @testdox An eligible promo targeting the Orders screen is returned with the order count.
 	 */
 	public function test_orders_promo_card_returned_when_targeting_orders(): void {
-		update_option( 'woocommerce_allow_tracking', 'yes' );
+		update_option( 'poocommerce_allow_tracking', 'yes' );
 
 		$this->set_rule_based_promo( $this->pilot_rules(), array( array( 'page' => 'wc-orders' ) ) );
 
@@ -428,7 +428,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @testdox A promo that targets only the Marketplace is not shown on the Orders screen.
 	 */
 	public function test_orders_promo_card_null_when_not_targeting_orders(): void {
-		update_option( 'woocommerce_allow_tracking', 'yes' );
+		update_option( 'poocommerce_allow_tracking', 'yes' );
 
 		// Default pages target the Marketplace app (page=wc-admin), not the Orders list.
 		$this->set_rule_based_promo( $this->pilot_rules() );
@@ -467,7 +467,7 @@ class WC_Admin_Marketplace_Promotions_Test extends WC_Unit_Test_Case {
 	 * @testdox A promo the current user has dismissed is not shown.
 	 */
 	public function test_orders_promo_card_skipped_when_dismissed(): void {
-		update_option( 'woocommerce_allow_tracking', 'yes' );
+		update_option( 'poocommerce_allow_tracking', 'yes' );
 
 		$user_id = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		wp_set_current_user( $user_id );

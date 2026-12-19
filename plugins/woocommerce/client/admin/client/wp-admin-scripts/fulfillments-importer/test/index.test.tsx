@@ -18,7 +18,7 @@ jest.mock( '../components/fulfillments-importer-modal', () => {
 // Every isolated registry gets its own copy of the mock module, so they all
 // report to this one function.
 const mockRecordEvent = jest.fn();
-jest.mock( '@woocommerce/tracks', () => ( {
+jest.mock( '@poocommerce/tracks', () => ( {
 	recordEvent: ( ...args: unknown[] ) => mockRecordEvent( ...args ),
 } ) );
 
@@ -192,7 +192,7 @@ describe( 'fulfillments importer script', () => {
 			document.body.innerHTML =
 				ORDERS_HEADING +
 				MOUNT_POINT +
-				`<div class="woocommerce-fulfillment-drawer__panel ${ drawerState }"></div>`;
+				`<div class="poocommerce-fulfillment-drawer__panel ${ drawerState }"></div>`;
 			const act = loadScript();
 			const onKeyDown = jest.fn();
 			document.addEventListener( 'keydown', onKeyDown );

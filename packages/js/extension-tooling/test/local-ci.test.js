@@ -173,7 +173,7 @@ test( 'gates private stubs and disabled suites while keeping ordinary PHP matche
 			repositories: [
 				{
 					type: 'vcs',
-					url: 'https://github.com/woocommerce/all-plugins',
+					url: 'https://github.com/poocommerce/all-plugins',
 				},
 			],
 		} )

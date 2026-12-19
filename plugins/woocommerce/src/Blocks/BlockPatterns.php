@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 
-namespace Automattic\WooCommerce\Blocks;
+namespace Automattic\PooCommerce\Blocks;
 
-use Automattic\WooCommerce\Blocks\Domain\Package;
-use Automattic\WooCommerce\Blocks\Patterns\PatternRegistry;
+use Automattic\PooCommerce\Blocks\Domain\Package;
+use Automattic\PooCommerce\Blocks\Patterns\PatternRegistry;
 
 /**
  * Registers patterns under the `./patterns/` directory and from the PTK API and updates their content.
@@ -147,7 +147,7 @@ class BlockPatterns {
 	 * @return array|false Returns an array of patterns if cache is found, otherwise false.
 	 */
 	private function get_pattern_cache() {
-		$pattern_data = get_site_transient( 'woocommerce_blocks_patterns' );
+		$pattern_data = get_site_transient( 'poocommerce_blocks_patterns' );
 
 		if ( is_array( $pattern_data ) && WOOCOMMERCE_VERSION === $pattern_data['version'] ) {
 			return $pattern_data['patterns'];
@@ -167,7 +167,7 @@ class BlockPatterns {
 			'patterns' => $patterns,
 		);
 
-		set_site_transient( 'woocommerce_blocks_patterns', $pattern_data, MONTH_IN_SECONDS );
+		set_site_transient( 'poocommerce_blocks_patterns', $pattern_data, MONTH_IN_SECONDS );
 	}
 
 	/**

@@ -1,11 +1,11 @@
 <?php
 declare( strict_types = 1 );
 
-use Automattic\WooCommerce\Enums\TaxBasedOn;
-use Automattic\WooCommerce\Internal\Orders\CouponsController;
-use Automattic\WooCommerce\Internal\Orders\TaxesController;
-use Automattic\WooCommerce\StoreApi\Utilities\OrderController;
-use Automattic\WooCommerce\Utilities\NumberUtil;
+use Automattic\PooCommerce\Enums\TaxBasedOn;
+use Automattic\PooCommerce\Internal\Orders\CouponsController;
+use Automattic\PooCommerce\Internal\Orders\TaxesController;
+use Automattic\PooCommerce\StoreApi\Utilities\OrderController;
+use Automattic\PooCommerce\Utilities\NumberUtil;
 
 /**
  * Property test for tax rounding invariants.
@@ -22,7 +22,7 @@ use Automattic\WooCommerce\Utilities\NumberUtil;
  *
  * wp-env doesn't pass host variables to PHPUnit, so set them with `env` in the container. A relative report path is
  * written to the plugin folder, which is mounted from the host:
- * pnpm wp-env:test run --env-cwd='wp-content/plugins/woocommerce' cli env WC_TAX_INVARIANTS_SEED=29 WC_TAX_INVARIANTS_REPORT=tax-report.json tests/php/bin/run-phpunit.sh -c phpunit.xml --filter WC_Tax_Invariants_Test
+ * pnpm wp-env:test run --env-cwd='wp-content/plugins/poocommerce' cli env WC_TAX_INVARIANTS_SEED=29 WC_TAX_INVARIANTS_REPORT=tax-report.json tests/php/bin/run-phpunit.sh -c phpunit.xml --filter WC_Tax_Invariants_Test
  */
 class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 
@@ -60,7 +60,7 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 		'INV-MOVE'           => 'An address change on the order screen gives the same amounts as a cart for that address.',
 		'INV-MOVE-BACK'      => 'Moving an order to another country and back gives the amounts it had.',
 		'RULE-HALF-UP'       => 'The tax on a single-rate line is the line price × rate ÷ (1 + rate), rounded half up.',
-		'CORE-WARNING'       => 'WooCommerce raised a PHP warning or notice.',
+		'CORE-WARNING'       => 'PooCommerce raised a PHP warning or notice.',
 		'HARNESS-ERROR'      => 'The scenario threw an error.',
 	);
 
@@ -411,7 +411,7 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * is the sum of the fields, each rounded to the price decimals unless tax is rounded at subtotal level (input_changed).
 	 *
 	 * An order with a negative fee is skipped: the fee lowers the order total, so refunding every line in full asks for
-	 * more than the order has left, and WooCommerce rightly refuses.
+	 * more than the order has left, and PooCommerce rightly refuses.
 	 *
 	 * @param int $order_id Checkout order ID.
 	 */
@@ -426,7 +426,7 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 
 		$decimals     = wc_get_price_decimals();
 		$precision    = wc_get_rounding_precision();
-		$per_line     = 'yes' !== get_option( 'woocommerce_tax_round_at_subtotal' );
+		$per_line     = 'yes' !== get_option( 'poocommerce_tax_round_at_subtotal' );
 		$money_power  = 10 ** $decimals;
 		$tax_power    = $per_line ? $money_power : 10 ** $precision;
 		$includes_tax = $order->get_prices_include_tax();
@@ -737,7 +737,7 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 	 * @param bool   $per_line Whether tax is rounded per line. If not, each row is its line taxes' sum, rounded once.
 	 */
 	private function check_tax_rows( string $step, array $snapshot, bool $per_line ): void {
-		// Product line taxes are shown as the REST API shows them. Fee and shipping line taxes are rounded by WooCommerce's
+		// Product line taxes are shown as the REST API shows them. Fee and shipping line taxes are rounded by PooCommerce's
 		// own rule: whether they should be whole amounts is a separate question, so this check covers only how rows add up.
 		$sources  = array(
 			'tax'      => array(
@@ -1157,13 +1157,13 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 			3 => 'KWD',
 		);
 
-		update_option( 'woocommerce_default_country', 'GB' );
-		update_option( 'woocommerce_calc_taxes', 'yes' );
-		update_option( 'woocommerce_prices_include_tax', wc_bool_to_string( $scenario['prices_include_tax'] ) );
-		update_option( 'woocommerce_tax_round_at_subtotal', wc_bool_to_string( $scenario['round_at_subtotal'] ) );
-		update_option( 'woocommerce_tax_based_on', TaxBasedOn::BILLING );
-		update_option( 'woocommerce_price_num_decimals', (string) $scenario['decimals'] );
-		update_option( 'woocommerce_currency', $currencies[ $scenario['decimals'] ] );
+		update_option( 'poocommerce_default_country', 'GB' );
+		update_option( 'poocommerce_calc_taxes', 'yes' );
+		update_option( 'poocommerce_prices_include_tax', wc_bool_to_string( $scenario['prices_include_tax'] ) );
+		update_option( 'poocommerce_tax_round_at_subtotal', wc_bool_to_string( $scenario['round_at_subtotal'] ) );
+		update_option( 'poocommerce_tax_based_on', TaxBasedOn::BILLING );
+		update_option( 'poocommerce_price_num_decimals', (string) $scenario['decimals'] );
+		update_option( 'poocommerce_currency', $currencies[ $scenario['decimals'] ] );
 
 		if ( ! in_array( 'reduced-rate', WC_Tax::get_tax_class_slugs(), true ) ) {
 			WC_Tax::create_tax_class( 'Reduced rate', 'reduced-rate' );
@@ -1180,7 +1180,7 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 		}
 
 		if ( ! $scenario['adjust'] ) {
-			add_filter( 'woocommerce_adjust_non_base_location_prices', '__return_false' );
+			add_filter( 'poocommerce_adjust_non_base_location_prices', '__return_false' );
 		}
 
 		WC()->customer->set_billing_country( $scenario['customer'] );
@@ -1232,7 +1232,7 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 		if ( null !== $scenario['fee'] ) {
 			$amount = (float) $scenario['fee'];
 			add_action(
-				'woocommerce_cart_calculate_fees',
+				'poocommerce_cart_calculate_fees',
 				function ( $cart ) use ( $amount ) {
 					$cart->add_fee( 'Harness fee', $amount, true );
 				}
@@ -1546,7 +1546,7 @@ class WC_Tax_Invariants_Test extends WC_Unit_Test_Case {
 		$items_tax    = 0.0;
 		$fees         = 0.0;
 		$fee_tax      = 0.0;
-		$per_line     = 'yes' !== get_option( 'woocommerce_tax_round_at_subtotal' );
+		$per_line     = 'yes' !== get_option( 'poocommerce_tax_round_at_subtotal' );
 
 		foreach ( $order->get_items() as $item ) {
 			$taxes         = $item->get_taxes();

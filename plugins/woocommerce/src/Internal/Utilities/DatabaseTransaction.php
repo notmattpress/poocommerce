@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Utilities;
+namespace Automattic\PooCommerce\Internal\Utilities;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Utilities\StringUtil;
+use Automattic\PooCommerce\Utilities\StringUtil;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -146,8 +146,8 @@ final class DatabaseTransaction {
 
 		if ( $should_report_lost ) {
 			return new \WP_Error(
-				'woocommerce_transaction_rolled_back',
-				__( 'The change might not have been saved. Check it and try again.', 'woocommerce' ),
+				'poocommerce_transaction_rolled_back',
+				__( 'The change might not have been saved. Check it and try again.', 'poocommerce' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -165,7 +165,7 @@ final class DatabaseTransaction {
 		try {
 			wc_get_logger()->error(
 				sprintf( 'A transaction lost its write after the connection dropped, and its callback threw: %s', $exception->getMessage() ),
-				array( 'source' => 'woocommerce-transactions' )
+				array( 'source' => 'poocommerce-transactions' )
 			);
 		} catch ( \Throwable $logging_error ) {
 			unset( $logging_error );

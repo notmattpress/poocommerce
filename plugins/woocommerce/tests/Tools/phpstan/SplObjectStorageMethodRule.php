@@ -2,12 +2,12 @@
 /**
  * SplObjectStorageMethodRule class file.
  *
- * @package WooCommerce\Tests
+ * @package PooCommerce\Tests
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Testing\Tools\phpstan;
+namespace Automattic\PooCommerce\Testing\Tools\phpstan;
 
 use PhpParser\Node;
 use PhpParser\Node\Expr\MethodCall;
@@ -64,7 +64,7 @@ final class SplObjectStorageMethodRule implements Rule {
 
 		return array(
 			RuleErrorBuilder::message( sprintf( 'SplObjectStorage::%1$s() is deprecated in PHP 8.5. Call %2$s() instead.', $method, self::REPLACEMENTS[ $method ] ) )
-				->identifier( 'woocommerce.splObjectStorageMethod' )
+				->identifier( 'poocommerce.splObjectStorageMethod' )
 				->build(),
 		);
 	}

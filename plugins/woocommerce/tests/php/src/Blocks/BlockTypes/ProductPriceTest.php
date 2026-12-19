@@ -2,7 +2,7 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes;
 
 use WC_Helper_Product;
 use WC_Product_Variable;
@@ -26,8 +26,8 @@ class ProductPriceTest extends WC_Unit_Test_Case {
 	 * @param bool   $expected_interactive Whether the block switches to the selected variation's price.
 	 */
 	public function test_same_price_variations_switch_price_only_for_tax_tag_suffix( string $suffix, string $calc_taxes, string $tax_status, bool $expected_interactive ): void {
-		update_option( 'woocommerce_calc_taxes', $calc_taxes );
-		update_option( 'woocommerce_price_display_suffix', $suffix );
+		update_option( 'poocommerce_calc_taxes', $calc_taxes );
+		update_option( 'poocommerce_price_display_suffix', $suffix );
 		$product = WC_Helper_Product::create_variation_product();
 		$product->set_tax_status( $tax_status );
 		$product->save();
@@ -39,7 +39,7 @@ class ProductPriceTest extends WC_Unit_Test_Case {
 		}
 		WC_Product_Variable::sync( $product->get_id() );
 
-		$markup = do_blocks( '<!-- wp:woocommerce/single-product {"productId":' . $product->get_id() . '} --><!-- wp:woocommerce/product-price /--><!-- /wp:woocommerce/single-product -->' );
+		$markup = do_blocks( '<!-- wp:poocommerce/single-product {"productId":' . $product->get_id() . '} --><!-- wp:poocommerce/product-price /--><!-- /wp:poocommerce/single-product -->' );
 
 		$this->assertSame( $expected_interactive, str_contains( $markup, 'data-wp-watch="callbacks.updateValue"' ) );
 	}
@@ -50,7 +50,7 @@ class ProductPriceTest extends WC_Unit_Test_Case {
 	public function test_inner_price_gets_border_but_not_margin(): void {
 		$product = WC_Helper_Product::create_simple_product();
 
-		$markup = do_blocks( '<!-- wp:woocommerce/single-product {"productId":' . $product->get_id() . '} --><!-- wp:woocommerce/product-price {"style":{"border":{"width":"1px","style":"solid"},"spacing":{"margin":{"top":"8px"}}}} /--><!-- /wp:woocommerce/single-product -->' );
+		$markup = do_blocks( '<!-- wp:poocommerce/single-product {"productId":' . $product->get_id() . '} --><!-- wp:poocommerce/product-price {"style":{"border":{"width":"1px","style":"solid"},"spacing":{"margin":{"top":"8px"}}}} /--><!-- /wp:poocommerce/single-product -->' );
 
 		$html = new \WP_HTML_Tag_Processor( $markup );
 
@@ -66,7 +66,7 @@ class ProductPriceTest extends WC_Unit_Test_Case {
 	public function test_inner_price_gets_its_own_text_align_class(): void {
 		$product = WC_Helper_Product::create_simple_product();
 
-		$markup = do_blocks( '<!-- wp:woocommerce/single-product {"productId":' . $product->get_id() . '} --><!-- wp:woocommerce/product-price {"textAlign":"left"} /--><!-- /wp:woocommerce/single-product -->' );
+		$markup = do_blocks( '<!-- wp:poocommerce/single-product {"productId":' . $product->get_id() . '} --><!-- wp:poocommerce/product-price {"textAlign":"left"} /--><!-- /wp:poocommerce/single-product -->' );
 
 		$html = new \WP_HTML_Tag_Processor( $markup );
 
@@ -80,8 +80,8 @@ class ProductPriceTest extends WC_Unit_Test_Case {
 	public function test_renders_nothing_without_a_price(): void {
 		$product = WC_Helper_Product::create_simple_product( true, array( 'regular_price' => '' ) );
 
-		$markup = do_blocks( '<!-- wp:woocommerce/single-product {"productId":' . $product->get_id() . '} --><!-- wp:woocommerce/product-price {"style":{"border":{"width":"1px","style":"solid"}}} /--><!-- /wp:woocommerce/single-product -->' );
+		$markup = do_blocks( '<!-- wp:poocommerce/single-product {"productId":' . $product->get_id() . '} --><!-- wp:poocommerce/product-price {"style":{"border":{"width":"1px","style":"solid"}}} /--><!-- /wp:poocommerce/single-product -->' );
 
-		$this->assertStringNotContainsString( 'wp-block-woocommerce-product-price', $markup );
+		$this->assertStringNotContainsString( 'wp-block-poocommerce-product-price', $markup );
 	}
 }

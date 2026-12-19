@@ -5,7 +5,7 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Abilities;
+namespace Automattic\PooCommerce\Abilities;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -86,7 +86,7 @@ final class AfterCompleteContext {
 	}
 
 	/**
-	 * The name of the ability, such as `woocommerce/product-update`.
+	 * The name of the ability, such as `poocommerce/product-update`.
 	 *
 	 * @return string
 	 */

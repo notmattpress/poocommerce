@@ -1,6 +1,6 @@
-# WooCommerce abilities API
+# PooCommerce abilities API
 
-This directory contains the public interfaces and classes that WooCommerce and extensions use to define and extend abilities. Core ability implementations live in [Internal/Abilities/Domain](../Internal/Abilities/Domain/). See the [internal abilities guide](../Internal/Abilities/AGENTS.md) when working on them.
+This directory contains the public interfaces and classes that PooCommerce and extensions use to define and extend abilities. Core ability implementations live in [Internal/Abilities/Domain](../Internal/Abilities/Domain/). See the [internal abilities guide](../Internal/Abilities/AGENTS.md) when working on them.
 
 ## Keep shared code independent of resource types
 

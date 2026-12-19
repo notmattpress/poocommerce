@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductReviewAbilityTrait;
+use Automattic\PooCommerce\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductReviewAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,7 +23,7 @@ class ProductReviewUpdate extends ActionableAbility {
 	use ProductReviewAbilityTrait;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/product-review-update';
+	public const ABILITY_NAME = 'poocommerce/product-review-update';
 
 	/**
 	 * Status the review had when it was loaded.
@@ -75,9 +75,9 @@ class ProductReviewUpdate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Update product review', 'woocommerce' ),
-			'description'         => __( 'Moderate a product review, or a reply to one: approve it, hold it for moderation (shown as Pending in wp-admin), mark it as spam or move it to the trash. Moderate for spam, abuse or off-topic content, never to hide negative reviews. Without a status, the call writes only the extension fields and keeps the status. Requesting the status a review already has changes nothing and returns changed false. Reviewer identity is withheld.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Update product review', 'poocommerce' ),
+			'description'         => __( 'Moderate a product review, or a reply to one: approve it, hold it for moderation (shown as Pending in wp-admin), mark it as spam or move it to the trash. Moderate for spam, abuse or off-topic content, never to hide negative reviews. Without a status, the call writes only the extension fields and keeps the status. Requesting the status a review already has changes nothing and returns changed false. Reviewer identity is withheld.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => self::build_input_schema(),
 			'output_schema'       => self::build_output_schema(),
 			'permission_callback' => array( __CLASS__, 'can_edit_review' ),
@@ -147,8 +147,8 @@ class ProductReviewUpdate extends ActionableAbility {
 		$this->wrote_fields = ! empty( array_filter( (array) ( $input['extensions'] ?? array() ) ) );
 		if ( ! isset( $input['status'] ) && ! $this->wrote_fields ) {
 			return new \WP_Error(
-				'woocommerce_ability_product_review_no_fields',
-				__( 'No change was sent. Send a status or extension fields, in addition to the id.', 'woocommerce' ),
+				'poocommerce_ability_product_review_no_fields',
+				__( 'No change was sent. Send a status or extension fields, in addition to the id.', 'poocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -169,11 +169,11 @@ class ProductReviewUpdate extends ActionableAbility {
 		$previous = $this->previous_status;
 		if ( ! array_key_exists( $previous, self::get_review_statuses() ) ) {
 			return new \WP_Error(
-				'woocommerce_ability_product_review_status_locked',
+				'poocommerce_ability_product_review_status_locked',
 				'post-trashed' === $previous
-					? __( 'The product of this review is in the trash. Restore the product to moderate its reviews.', 'woocommerce' )
+					? __( 'The product of this review is in the trash. Restore the product to moderate its reviews.', 'poocommerce' )
 					/* translators: %s: stored comment status. */
-					: sprintf( __( 'The review has the status "%s", which this ability cannot change.', 'woocommerce' ), $previous ),
+					: sprintf( __( 'The review has the status "%s", which this ability cannot change.', 'poocommerce' ), $previous ),
 				array( 'status' => 409 )
 			);
 		}
@@ -191,21 +191,21 @@ class ProductReviewUpdate extends ActionableAbility {
 			 * @param bool        $supports_trash Whether reviews can be trashed.
 			 * @param \WP_Comment $review         Review, or reply to a review, to trash.
 			 */
-			$trashable = (bool) apply_filters( 'woocommerce_rest_product_review_trashable', ( EMPTY_TRASH_DAYS > 0 ), $subject );
+			$trashable = (bool) apply_filters( 'poocommerce_rest_product_review_trashable', ( EMPTY_TRASH_DAYS > 0 ), $subject );
 
 			// wp_trash_comment() deletes permanently when trash is off, whatever the filter says.
 			if ( ! $trashable || EMPTY_TRASH_DAYS <= 0 ) {
 				return new \WP_Error(
-					'woocommerce_ability_product_review_trash_not_supported',
-					__( 'This site deletes trashed comments immediately, so the review cannot be moved to the trash.', 'woocommerce' ),
+					'poocommerce_ability_product_review_trash_not_supported',
+					__( 'This site deletes trashed comments immediately, so the review cannot be moved to the trash.', 'poocommerce' ),
 					array( 'status' => 501 )
 				);
 			}
 
 			if ( $this->wrote_fields ) {
 				return new \WP_Error(
-					'woocommerce_ability_product_review_trash_with_extensions',
-					__( 'A review cannot get extension fields in the call that moves it to the trash. First call this ability with the extension fields and no status, then call it again with status "trash" and no extensions.', 'woocommerce' ),
+					'poocommerce_ability_product_review_trash_with_extensions',
+					__( 'A review cannot get extension fields in the call that moves it to the trash. First call this ability with the extension fields and no status, then call it again with status "trash" and no extensions.', 'poocommerce' ),
 					array( 'status' => 400 )
 				);
 			}
@@ -236,7 +236,7 @@ class ProductReviewUpdate extends ActionableAbility {
 			$columns = array_diff_key( get_object_vars( $subject ), array( 'comment_approved' => true ) );
 			$updated = wp_update_comment( wp_slash( $columns ), true );
 			if ( is_wp_error( $updated ) ) {
-				return new \WP_Error( 'woocommerce_ability_product_review_update_failed', $updated->get_error_message(), array( 'status' => 500 ) );
+				return new \WP_Error( 'poocommerce_ability_product_review_update_failed', $updated->get_error_message(), array( 'status' => 500 ) );
 			}
 		}
 
@@ -271,8 +271,8 @@ class ProductReviewUpdate extends ActionableAbility {
 
 		if ( true !== $ok ) {
 			return new \WP_Error(
-				'woocommerce_ability_product_review_status_failed',
-				is_wp_error( $ok ) ? $ok->get_error_message() : __( 'Failed to update the review status.', 'woocommerce' ),
+				'poocommerce_ability_product_review_status_failed',
+				is_wp_error( $ok ) ? $ok->get_error_message() : __( 'Failed to update the review status.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -280,8 +280,8 @@ class ProductReviewUpdate extends ActionableAbility {
 		$stored = get_comment( $review_id );
 		if ( ! $stored instanceof \WP_Comment ) {
 			return new \WP_Error(
-				'woocommerce_ability_product_review_status_failed',
-				__( 'The review could not be read back.', 'woocommerce' ),
+				'poocommerce_ability_product_review_status_failed',
+				__( 'The review could not be read back.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -356,12 +356,12 @@ class ProductReviewUpdate extends ActionableAbility {
 			'properties'           => array(
 				'id'     => array(
 					'type'        => 'integer',
-					'description' => __( 'Review ID from the woocommerce/product-reviews-query ability, or the ID of a reply to a review.', 'woocommerce' ),
+					'description' => __( 'Review ID from the poocommerce/product-reviews-query ability, or the ID of a reply to a review.', 'poocommerce' ),
 					'minimum'     => 1,
 				),
 				'status' => array(
 					'type'        => 'string',
-					'description' => __( 'New moderation status. "hold" puts the review back in the moderation queue. Leave it out to write only extension fields.', 'woocommerce' ),
+					'description' => __( 'New moderation status. "hold" puts the review back in the moderation queue. Leave it out to write only extension fields.', 'poocommerce' ),
 					'enum'        => array_keys( self::get_review_statuses() ),
 				),
 			),

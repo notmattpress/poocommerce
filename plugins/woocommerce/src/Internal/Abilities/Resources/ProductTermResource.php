@@ -5,7 +5,7 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Resources;
+namespace Automattic\PooCommerce\Internal\Abilities\Resources;
 
 defined( 'ABSPATH' ) || exit;
 

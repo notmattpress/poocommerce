@@ -45,7 +45,7 @@ jest.mock(
 	{ virtual: true }
 );
 
-jest.mock( '@woocommerce/stores/woocommerce/products', () => ( {} ) );
+jest.mock( '@poocommerce/stores/poocommerce/products', () => ( {} ) );
 
 // Each replay runs over every prefix of the case's changes, so each change is
 // compared with the server's answer to it, batch parts included. The case

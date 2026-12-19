@@ -5,11 +5,11 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ShippingMethodWriteTrait;
+use Automattic\PooCommerce\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ShippingMethodWriteTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,7 +22,7 @@ class ShippingZoneMethodUpdate extends ActionableAbility {
 	use ShippingMethodWriteTrait;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/shipping-zone-method-update';
+	public const ABILITY_NAME = 'poocommerce/shipping-zone-method-update';
 
 	/**
 	 * Get the ability registration arguments.
@@ -33,9 +33,9 @@ class ShippingZoneMethodUpdate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Update shipping method', 'woocommerce' ),
-			'description'         => __( 'Turn a shipping method of a zone on or off, move it, or change its extension fields. Flat rate, free shipping and local pickup also take their settings, such as the cost or the free shipping minimum. Get the instance_id from shipping-zones-query.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Update shipping method', 'poocommerce' ),
+			'description'         => __( 'Turn a shipping method of a zone on or off, move it, or change its extension fields. Flat rate, free shipping and local pickup also take their settings, such as the cost or the free shipping minimum. Get the instance_id from shipping-zones-query.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array_merge(
@@ -84,9 +84,9 @@ class ShippingZoneMethodUpdate extends ActionableAbility {
 		$zone        = $method ? \WC_Shipping_Zones::get_zone_by( 'instance_id', $instance_id ) : false;
 		if ( ! $method instanceof \WC_Shipping_Method || ! $zone instanceof \WC_Shipping_Zone ) {
 			return new \WP_Error(
-				'woocommerce_ability_shipping_method_not_found',
+				'poocommerce_ability_shipping_method_not_found',
 				/* translators: %d: shipping method instance ID. */
-				sprintf( __( 'There is no shipping method with instance ID %d.', 'woocommerce' ), $instance_id ),
+				sprintf( __( 'There is no shipping method with instance ID %d.', 'poocommerce' ), $instance_id ),
 				array( 'status' => 404 )
 			);
 		}

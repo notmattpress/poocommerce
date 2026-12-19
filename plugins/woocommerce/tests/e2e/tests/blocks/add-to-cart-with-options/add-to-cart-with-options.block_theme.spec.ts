@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { test as base, expect, wpCLI } from '@woocommerce/e2e-utils';
+import { test as base, expect, wpCLI } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -171,7 +171,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		pageObject,
 		editor,
 	} ) => {
-		await wpCLI( `option set woocommerce_enable_ajax_add_to_cart no` );
+		await wpCLI( `option set poocommerce_enable_ajax_add_to_cart no` );
 
 		await pageObject.updateSingleProductTemplate();
 
@@ -195,7 +195,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		pageObject,
 		editor,
 	} ) => {
-		await wpCLI( `option set woocommerce_cart_redirect_after_add yes` );
+		await wpCLI( `option set poocommerce_cart_redirect_after_add yes` );
 
 		await pageObject.updateSingleProductTemplate();
 
@@ -221,7 +221,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		pageObject,
 		editor,
 	} ) => {
-		await wpCLI( `option set woocommerce_cart_redirect_after_add yes` );
+		await wpCLI( `option set poocommerce_cart_redirect_after_add yes` );
 
 		await pageObject.updateSingleProductTemplate();
 
@@ -262,7 +262,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		pageObject,
 		editor,
 	} ) => {
-		await wpCLI( `option set woocommerce_cart_redirect_after_add yes` );
+		await wpCLI( `option set poocommerce_cart_redirect_after_add yes` );
 
 		await pageObject.updateSingleProductTemplate();
 
@@ -293,7 +293,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		pageObject,
 		editor,
 	} ) => {
-		await wpCLI( 'option set woocommerce_product_wishlist_enabled yes' );
+		await wpCLI( 'option set poocommerce_product_wishlist_enabled yes' );
 
 		await pageObject.updateSingleProductTemplate();
 
@@ -307,7 +307,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 				? route.fulfill( {
 						status: 500,
 						json: {
-							code: 'woocommerce_rest_wishlist_error',
+							code: 'poocommerce_rest_wishlist_error',
 							message: errorMessage,
 							data: { status: 500 },
 						},
@@ -318,7 +318,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		await page.goto( '/product/beanie/' );
 
 		const addToCartBlock = page.locator(
-			'[data-block-name="woocommerce/add-to-cart-with-options"]'
+			'[data-block-name="poocommerce/add-to-cart-with-options"]'
 		);
 
 		// There is the chance the button might be clicked before the iAPI

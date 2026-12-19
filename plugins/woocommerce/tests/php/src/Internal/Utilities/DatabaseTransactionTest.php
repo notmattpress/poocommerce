@@ -1,10 +1,10 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Utilities;
+namespace Automattic\PooCommerce\Tests\Internal\Utilities;
 
-use Automattic\WooCommerce\Internal\Utilities\DatabaseTransaction;
-use Automattic\WooCommerce\RestApi\UnitTests\LoggerSpyTrait;
+use Automattic\PooCommerce\Internal\Utilities\DatabaseTransaction;
+use Automattic\PooCommerce\RestApi\UnitTests\LoggerSpyTrait;
 use WC_Unit_Test_Case;
 
 /**
@@ -208,7 +208,7 @@ class DatabaseTransactionTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_transaction_rolled_back', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_transaction_rolled_back', $result->get_error_code() );
 		$this->assertSame( array( 'SELECT @@autocommit', 'SET autocommit = 0', 'START TRANSACTION', 'ROLLBACK', 'SET autocommit = 1' ), $this->statements );
 		$this->assertFalse( DatabaseTransaction::is_open() );
 	}
@@ -228,7 +228,7 @@ class DatabaseTransactionTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_transaction_rolled_back', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_transaction_rolled_back', $result->get_error_code() );
 		$this->assertSame( array( 'SELECT @@autocommit', 'SET autocommit = 0', 'START TRANSACTION', 'ROLLBACK', 'SET autocommit = 1' ), $this->statements );
 	}
 
@@ -270,7 +270,7 @@ class DatabaseTransactionTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_transaction_rolled_back', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_transaction_rolled_back', $result->get_error_code() );
 		$this->assertSame( $statements, $this->statements );
 		$this->assertFalse( DatabaseTransaction::is_open() );
 	}
@@ -332,7 +332,7 @@ class DatabaseTransactionTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_transaction_rolled_back', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_transaction_rolled_back', $result->get_error_code() );
 	}
 
 	/**
@@ -410,7 +410,7 @@ class DatabaseTransactionTest extends WC_Unit_Test_Case {
 		}
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_transaction_rolled_back', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_transaction_rolled_back', $result->get_error_code() );
 		$this->assertSame( array( 'SELECT @@autocommit', 'SET autocommit = 0', 'START TRANSACTION', 'COMMIT', 'ROLLBACK', 'SET autocommit = 1' ), $this->statements );
 	}
 
@@ -436,7 +436,7 @@ class DatabaseTransactionTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_transaction_rolled_back', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_transaction_rolled_back', $result->get_error_code() );
 		if ( 'throw' === $outcome ) {
 			$this->assertLogged( 'error', 'Disk full.' );
 		}

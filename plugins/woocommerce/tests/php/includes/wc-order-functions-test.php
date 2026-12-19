@@ -2,16 +2,16 @@
 /**
  * Order functions tests
  *
- * @package WooCommerce\Tests\Order.
+ * @package PooCommerce\Tests\Order.
  */
 
-use Automattic\WooCommerce\Caches\OrderCache;
-use Automattic\WooCommerce\Enums\OrderInternalStatus;
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
-use Automattic\WooCommerce\Internal\Orders\UnpaidOrderTimeoutMarker;
-use Automattic\WooCommerce\Internal\Utilities\Users;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Caches\OrderCache;
+use Automattic\PooCommerce\Enums\OrderInternalStatus;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
+use Automattic\PooCommerce\Internal\Orders\UnpaidOrderTimeoutMarker;
+use Automattic\PooCommerce\Internal\Utilities\Users;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 
 /**
  * Class WC_Order_Functions_Test
@@ -42,11 +42,11 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 			->willReturn( 'rejected' === $stage ? new WP_Error( 'rejected', 'Gateway rejected refund' ) : true );
 
 		$hooks   = array(
-			'paid_save'    => 'woocommerce_before_order_refund_object_save',
-			'parent_save'  => 'woocommerce_before_order_object_save',
-			'notification' => 'woocommerce_order_partially_refunded',
-			'manual'       => 'woocommerce_order_partially_refunded',
-			'note_error'   => 'woocommerce_order_partially_refunded',
+			'paid_save'    => 'poocommerce_before_order_refund_object_save',
+			'parent_save'  => 'poocommerce_before_order_object_save',
+			'notification' => 'poocommerce_order_partially_refunded',
+			'manual'       => 'poocommerce_order_partially_refunded',
+			'note_error'   => 'poocommerce_order_partially_refunded',
 		);
 		$failure = static function ( $value ) use ( $stage ) {
 			if ( 'paid_save' === $stage && ! $value->get_refunded_payment( 'edit' ) ) {
@@ -64,7 +64,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 			return $data;
 		};
 		if ( 'note_error' === $stage ) {
-			add_filter( 'woocommerce_new_order_note_data', $note_failure );
+			add_filter( 'poocommerce_new_order_note_data', $note_failure );
 		}
 
 		try {
@@ -80,7 +80,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 				remove_filter( $hooks[ $stage ], $failure );
 			}
 			$controller->payment_gateways = $original_gateways;
-			remove_filter( 'woocommerce_new_order_note_data', $note_failure );
+			remove_filter( 'poocommerce_new_order_note_data', $note_failure );
 		}
 
 		$fresh_order = wc_get_order( $order->get_id() );
@@ -95,7 +95,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 		);
 		if ( $manual || 'rejected' === $stage ) {
 			$this->assertWPError( $result );
-			$this->assertNotSame( 'woocommerce_refund_post_payment_error', $result->get_error_code() );
+			$this->assertNotSame( 'poocommerce_refund_post_payment_error', $result->get_error_code() );
 			$this->assertCount( 0, $refunds, 'A failed or manual refund must retain the existing cleanup behavior.' );
 			$this->assertEquals( 0, $fresh_order->get_total_refunded() );
 			$this->assertCount( 0, $warnings, 'Unpaid refunds must not leave a gateway-success warning.' );
@@ -114,7 +114,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 		}
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_refund_post_payment_error', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_refund_post_payment_error', $result->get_error_code() );
 		$this->assertSame( $refund->get_id(), $result->get_error_data()['refund_id'] );
 		$this->assertTrue( $result->get_error_data()['refunded_payment'] );
 		$this->assertStringContainsString( 'Do not refund again.', $result->get_error_message() );
@@ -372,7 +372,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 
 		// Load the order with a data store that lacks the coupon usage methods of WC_Order_Data_Store_Interface.
 		add_filter(
-			'woocommerce_data_stores',
+			'poocommerce_data_stores',
 			function ( $stores ) {
 				$stores['test-basic-order'] = new class() extends Abstract_WC_Order_Data_Store_CPT {
 				};
@@ -392,7 +392,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 			}
 		);
 		add_filter(
-			'woocommerce_order_class',
+			'poocommerce_order_class',
 			function () use ( $order_class ) {
 				return $order_class;
 			}
@@ -506,7 +506,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 		$this->assertEquals( 1, ( new WC_Coupon( $coupon ) )->get_usage_count() );
 		$this->assertTrue( $order->get_data_store()->get_recorded_coupon_usage_counts( $order ) );
 
-		\Automattic\WooCommerce\Admin\API\Reports\Coupons\DataStore::sync_order_coupons( $order->get_id() );
+		\Automattic\PooCommerce\Admin\API\Reports\Coupons\DataStore::sync_order_coupons( $order->get_id() );
 		global $wpdb;
 		$rows = $wpdb->get_var(
 			$wpdb->prepare(
@@ -628,7 +628,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 		// Track if fully refunded action was triggered.
 		$fully_refunded_triggered = false;
 		add_action(
-			'woocommerce_order_fully_refunded',
+			'poocommerce_order_fully_refunded',
 			function () use ( &$fully_refunded_triggered ) {
 				$fully_refunded_triggered = true;
 			}
@@ -637,7 +637,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 		// Track if partially refunded action was triggered.
 		$partially_refunded_triggered = false;
 		add_action(
-			'woocommerce_order_partially_refunded',
+			'poocommerce_order_partially_refunded',
 			function () use ( &$partially_refunded_triggered ) {
 				$partially_refunded_triggered = true;
 			}
@@ -947,7 +947,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 			$new_item->save_meta_data();
 		};
 
-		add_action( 'woocommerce_new_order_item', $callback, 10, 2 );
+		add_action( 'poocommerce_new_order_item', $callback, 10, 2 );
 		try {
 			$refund = wc_create_refund(
 				array(
@@ -962,7 +962,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 				)
 			);
 		} finally {
-			remove_action( 'woocommerce_new_order_item', $callback, 10 );
+			remove_action( 'poocommerce_new_order_item', $callback, 10 );
 		}
 
 		$this->assertNotWPError( $refund, 'The refund should be created successfully.' );
@@ -1042,7 +1042,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 	/**
 	 * @testdox Should attribute a refund to nobody when no user is logged in, rather than to user 1.
 	 *
-	 * @see https://github.com/woocommerce/woocommerce/issues/36329
+	 * @see https://github.com/poocommerce/poocommerce/issues/36329
 	 */
 	public function test_wc_create_refund_records_no_user_when_nobody_is_logged_in(): void {
 		wp_set_current_user( 0 );
@@ -1070,11 +1070,11 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 	public function test_wc_get_order_notes_pagination(): void {
 		$order = WC_Helper_Order::create_order();
 		$order->add_order_note( 'First internal note' );
-		add_filter( 'woocommerce_email_log_add_order_note', '__return_false' );
+		add_filter( 'poocommerce_email_log_add_order_note', '__return_false' );
 		try {
 			$order->add_order_note( 'Customer note', 1 );
 		} finally {
-			remove_filter( 'woocommerce_email_log_add_order_note', '__return_false' );
+			remove_filter( 'poocommerce_email_log_add_order_note', '__return_false' );
 		}
 		$order->add_order_note( 'Last internal note' );
 
@@ -1101,7 +1101,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 	/**
 	 * @testdox Should return no order notes when order_id or post_id is empty or non-positive unless order__in or post__in is provided.
 	 *
-	 * @see https://github.com/woocommerce/woocommerce/issues/71100
+	 * @see https://github.com/poocommerce/poocommerce/issues/71100
 	 */
 	public function test_wc_get_order_notes_returns_empty_for_empty_or_invalid_order_id(): void {
 		$order1 = WC_Helper_Order::create_order();
@@ -1169,7 +1169,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 	/**
 	 * @testdox Should show an order note's time in the current site timezone after the timezone changes.
 	 *
-	 * @see https://github.com/woocommerce/woocommerce/issues/48953
+	 * @see https://github.com/poocommerce/poocommerce/issues/48953
 	 */
 	public function test_wc_get_order_note_uses_current_site_timezone(): void {
 		update_option( 'timezone_string', 'America/New_York' );
@@ -1197,10 +1197,10 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 	public function test_wc_cancel_unpaid_orders_marks_orders_cancelled_by_timeout(): void {
 		global $wpdb;
 
-		$original_manage_stock = get_option( 'woocommerce_manage_stock' );
-		$original_hold_minutes = get_option( 'woocommerce_hold_stock_minutes' );
-		update_option( 'woocommerce_manage_stock', 'yes' );
-		update_option( 'woocommerce_hold_stock_minutes', '60' );
+		$original_manage_stock = get_option( 'poocommerce_manage_stock' );
+		$original_hold_minutes = get_option( 'poocommerce_hold_stock_minutes' );
+		update_option( 'poocommerce_manage_stock', 'yes' );
+		update_option( 'poocommerce_hold_stock_minutes', '60' );
 
 		$order_cache = wc_get_container()->get( OrderCache::class );
 		$expired     = time() - 3 * HOUR_IN_SECONDS;
@@ -1232,14 +1232,14 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 			$order_cache->remove( $order_id );
 			$marked_in_hook = UnpaidOrderTimeoutMarker::is_marked( wc_get_order( $order_id ) );
 		};
-		add_action( 'woocommerce_order_status_pending_to_cancelled', $callback );
+		add_action( 'poocommerce_order_status_pending_to_cancelled', $callback );
 
 		wc_cancel_unpaid_orders();
 
-		remove_action( 'woocommerce_order_status_pending_to_cancelled', $callback );
-		as_unschedule_all_actions( 'woocommerce_cancel_unpaid_orders' );
-		update_option( 'woocommerce_manage_stock', $original_manage_stock );
-		update_option( 'woocommerce_hold_stock_minutes', $original_hold_minutes );
+		remove_action( 'poocommerce_order_status_pending_to_cancelled', $callback );
+		as_unschedule_all_actions( 'poocommerce_cancel_unpaid_orders' );
+		update_option( 'poocommerce_manage_stock', $original_manage_stock );
+		update_option( 'poocommerce_hold_stock_minutes', $original_hold_minutes );
 
 		$order_cache->remove( $orders['checkout'] );
 		$order_cache->remove( $orders['admin'] );
@@ -1482,7 +1482,7 @@ class WC_Order_Functions_Test extends \WC_Unit_Test_Case {
 	 * @testdox Completing an order, or regenerating its downloads, skips lines that were refunded.
 	 */
 	public function test_wc_downloadable_product_permissions_skips_refunded_lines() {
-		wc_get_container()->get( Automattic\WooCommerce\Internal\ProductDownloads\ApprovedDirectories\Register::class )->add_approved_directory( 'https://always.trusted' );
+		wc_get_container()->get( Automattic\PooCommerce\Internal\ProductDownloads\ApprovedDirectories\Register::class )->add_approved_directory( 'https://always.trusted' );
 		$products = array();
 		foreach ( array( 'qty-refunded', 'amount-refunded', 'kept' ) as $name ) {
 			$products[ $name ] = WC_Helper_Product::create_downloadable_product(

@@ -1,9 +1,9 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\Model;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -126,7 +126,7 @@ const FulfillmentDrawer: React.FC< Props > = ( {
 		<>
 			{ hasBackdrop && (
 				<div
-					className="woocommerce-fulfillment-drawer__backdrop"
+					className="poocommerce-fulfillment-drawer__backdrop"
 					onClick={ onClose }
 					role="presentation"
 					style={ { display: isOpen ? 'block' : 'none' } }
@@ -134,7 +134,7 @@ const FulfillmentDrawer: React.FC< Props > = ( {
 				/>
 			) }
 			<div
-				className="woocommerce-fulfillment-drawer"
+				className="poocommerce-fulfillment-drawer"
 				onScroll={ ( event ) => {
 					event.currentTarget.scrollLeft = 0;
 				} }
@@ -142,7 +142,7 @@ const FulfillmentDrawer: React.FC< Props > = ( {
 				<div
 					ref={ drawerRef }
 					className={ [
-						'woocommerce-fulfillment-drawer__panel',
+						'poocommerce-fulfillment-drawer__panel',
 						isOpen ? 'is-open' : 'is-closed',
 					].join( ' ' ) }
 					role="dialog"

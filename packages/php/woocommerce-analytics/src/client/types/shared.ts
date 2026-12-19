@@ -1,5 +1,5 @@
 /**
- * Shared type definitions for WooCommerce Analytics
+ * Shared type definitions for PooCommerce Analytics
  */
 
 /** The server writes only `session_id`, so `landing_page` and `expires` are missing then. */

@@ -1,7 +1,7 @@
 /**
  * Builds the QIT test packages `core-e2e-tests` and `core-api-tests` from this branch.
  *
- * Usage, from plugins/woocommerce: node tests/e2e/envs/qit/build-packages.mjs <output-dir>
+ * Usage, from plugins/poocommerce: node tests/e2e/envs/qit/build-packages.mjs <output-dir>
  */
 
 /**
@@ -60,7 +60,7 @@ const PACKAGES = [
 	},
 ];
 
-// Pinned to what plugins/woocommerce installs, so the package runs the versions the branch was tested with.
+// Pinned to what plugins/poocommerce installs, so the package runs the versions the branch was tested with.
 const INSTALLED_DEPENDENCIES = [
 	'@faker-js/faker',
 	'@playwright/test',
@@ -68,7 +68,7 @@ const INSTALLED_DEPENDENCIES = [
 	'dotenv',
 	'playwright-ctrf-json-reporter',
 ];
-// Not a plugins/woocommerce dependency: only the QIT config loads it, because QIT reads the run's `allure-dir`.
+// Not a plugins/poocommerce dependency: only the QIT config loads it, because QIT reads the run's `allure-dir`.
 // Pinned so every published package installs the same reporter; bump it with `@playwright/test`.
 const ALLURE_PLAYWRIGHT_VERSION = '3.7.1';
 
@@ -140,7 +140,7 @@ const packE2EUtils = () => {
 	);
 	if ( tarballs.length !== 1 ) {
 		fail(
-			`expected one @woocommerce/e2e-utils-playwright tarball in ${ destination }, found ${ tarballs.length }.`
+			`expected one @poocommerce/e2e-utils-playwright tarball in ${ destination }, found ${ tarballs.length }.`
 		);
 	}
 	return path.join( destination, tarballs[ 0 ] );
@@ -188,11 +188,11 @@ const buildPackage = ( outputPath, tarball, { name, manifest }, specs ) => {
 		path.join( packagePath, 'package.json' ),
 		JSON.stringify(
 			{
-				name: `woocommerce-${ name }`,
+				name: `poocommerce-${ name }`,
 				private: true,
 				dependencies: {
 					...dependencies,
-					'@woocommerce/e2e-utils-playwright': `file:./${ E2E_UTILS_TARBALL }`,
+					'@poocommerce/e2e-utils-playwright': `file:./${ E2E_UTILS_TARBALL }`,
 					'allure-playwright': ALLURE_PLAYWRIGHT_VERSION,
 				},
 			},

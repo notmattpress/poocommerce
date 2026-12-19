@@ -1,15 +1,15 @@
 <?php
 /**
- * This file is part of the WooCommerce Email Editor package
+ * This file is part of the PooCommerce Email Editor package
  *
- * @package Automattic\WooCommerce\EmailEditor
+ * @package Automattic\PooCommerce\EmailEditor
  */
 
 declare(strict_types = 1);
-namespace Automattic\WooCommerce\EmailEditor\Engine\Renderer;
+namespace Automattic\PooCommerce\EmailEditor\Engine\Renderer;
 
-use Automattic\WooCommerce\EmailEditor\Engine\Email_Editor;
-use Automattic\WooCommerce\EmailEditor\Engine\Theme_Controller;
+use Automattic\PooCommerce\EmailEditor\Engine\Email_Editor;
+use Automattic\PooCommerce\EmailEditor\Engine\Theme_Controller;
 
 require_once __DIR__ . '/Wires_Core_Block_Renderers.php';
 
@@ -40,14 +40,14 @@ class Renderer_Theme_Cache_Test extends \Email_Editor_Integration_Test_Case {
 		parent::setUp();
 		$this->di_container->get( Email_Editor::class )->initialize();
 		$this->wire_core_block_renderers();
-		add_filter( 'woocommerce_email_editor_theme_json', array( $this, 'filter_theme' ) );
+		add_filter( 'poocommerce_email_editor_theme_json', array( $this, 'filter_theme' ) );
 	}
 
 	/**
 	 * Clean up after each test.
 	 */
 	public function tearDown(): void {
-		remove_filter( 'woocommerce_email_editor_theme_json', array( $this, 'filter_theme' ) );
+		remove_filter( 'poocommerce_email_editor_theme_json', array( $this, 'filter_theme' ) );
 		$this->unwire_core_block_renderers();
 		parent::tearDown();
 	}
@@ -119,18 +119,18 @@ class Renderer_Theme_Cache_Test extends \Email_Editor_Integration_Test_Case {
 		$read_theme       = function () use ( $theme_controller ) {
 			$theme_controller->get_layout_settings();
 		};
-		add_action( 'woocommerce_email_editor_render_start', $read_theme, 5 );
+		add_action( 'poocommerce_email_editor_render_start', $read_theme, 5 );
 		add_action(
-			'woocommerce_email_editor_render_start',
+			'poocommerce_email_editor_render_start',
 			function () use ( $narrow_layout ) {
-				add_filter( 'woocommerce_email_editor_theme_json', $narrow_layout );
+				add_filter( 'poocommerce_email_editor_theme_json', $narrow_layout );
 			}
 		);
-		add_action( 'woocommerce_email_editor_render_end', $read_theme, 5 );
+		add_action( 'poocommerce_email_editor_render_end', $read_theme, 5 );
 		add_action(
-			'woocommerce_email_editor_render_end',
+			'poocommerce_email_editor_render_end',
 			function () use ( $narrow_layout ) {
-				remove_filter( 'woocommerce_email_editor_theme_json', $narrow_layout );
+				remove_filter( 'poocommerce_email_editor_theme_json', $narrow_layout );
 			}
 		);
 

@@ -5,13 +5,13 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductAttributeCreate;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductCreate;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductAttributesQuery;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductAttributeCreate;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductCreate;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductAttributesQuery;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 use WC_Unit_Test_Case;
 
 /**
@@ -58,7 +58,7 @@ class ProductAttributeCreateTest extends WC_Unit_Test_Case {
 		parent::setUp();
 		$this->taxonomies_before = get_taxonomies();
 		$this->isolate_extensible_abilities();
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'no' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'no' );
 		$this->sut = new Ability( ProductAttributeCreate::get_name(), ProductAttributeCreate::get_registration_args() );
 		wp_set_current_user( self::$administrator_id );
 	}
@@ -95,14 +95,14 @@ class ProductAttributeCreateTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox A term added at init priority 4 survives WooCommerce's taxonomy registration at priority 5.
+	 * @testdox A term added at init priority 4 survives PooCommerce's taxonomy registration at priority 5.
 	 */
 	public function test_early_attribute_term_survives_taxonomy_registration(): void {
 		global $wp_actions;
 
 		// The test suite has already run init. Replay only the callbacks needed for this test.
 		remove_all_actions( 'init' );
-		unset( $wp_actions['init'], $wp_actions['woocommerce_after_register_taxonomy'] );
+		unset( $wp_actions['init'], $wp_actions['poocommerce_after_register_taxonomy'] );
 		unregister_taxonomy( 'product_type' );
 
 		$term = null;
@@ -145,16 +145,16 @@ class ProductAttributeCreateTest extends WC_Unit_Test_Case {
 
 	/**
 	 * @testdox Should refuse an input it cannot store, with an ability error code.
-	 * @testWith ["Other", "test-colour", "woocommerce_ability_product_attribute_slug_exists"]
-	 *           ["Other", "pa_test-colour", "woocommerce_ability_product_attribute_slug_exists"]
-	 *           ["TEST COLOR", "other-color", "woocommerce_ability_product_attribute_name_exists"]
-	 *           ["Shade", "test-color", "woocommerce_ability_product_attribute_name_ambiguous"]
-	 *           ["Test Colour", "shade", "woocommerce_ability_product_attribute_name_ambiguous"]
-	 *           ["Test Color!", "!!!", "woocommerce_ability_product_attribute_name_ambiguous"]
-	 *           ["!!!", "???", "woocommerce_ability_product_attribute_slug_empty"]
-	 *           ["Type", "type", "woocommerce_ability_product_attribute_slug_reserved"]
-	 *           ["Long", "abcdefghijklmnopqrstuvwxyz0123", "woocommerce_ability_product_attribute_slug_too_long"]
-	 *           ["<b></b>", "blank", "woocommerce_ability_product_attribute_name_empty"]
+	 * @testWith ["Other", "test-colour", "poocommerce_ability_product_attribute_slug_exists"]
+	 *           ["Other", "pa_test-colour", "poocommerce_ability_product_attribute_slug_exists"]
+	 *           ["TEST COLOR", "other-color", "poocommerce_ability_product_attribute_name_exists"]
+	 *           ["Shade", "test-color", "poocommerce_ability_product_attribute_name_ambiguous"]
+	 *           ["Test Colour", "shade", "poocommerce_ability_product_attribute_name_ambiguous"]
+	 *           ["Test Color!", "!!!", "poocommerce_ability_product_attribute_name_ambiguous"]
+	 *           ["!!!", "???", "poocommerce_ability_product_attribute_slug_empty"]
+	 *           ["Type", "type", "poocommerce_ability_product_attribute_slug_reserved"]
+	 *           ["Long", "abcdefghijklmnopqrstuvwxyz0123", "poocommerce_ability_product_attribute_slug_too_long"]
+	 *           ["<b></b>", "blank", "poocommerce_ability_product_attribute_name_empty"]
 	 * @param string $name Attribute name.
 	 * @param string $slug Attribute slug.
 	 * @param string $code Expected error code.
@@ -302,6 +302,6 @@ class ProductAttributeCreateTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_attributes_invalid', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_attributes_invalid', $result->get_error_code() );
 	}
 }

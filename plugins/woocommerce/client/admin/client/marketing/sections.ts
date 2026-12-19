@@ -23,11 +23,11 @@ export const SECTIONS: readonly {
 }[] = [
 	{
 		id: MARKETING_CHANNEL_SECTIONS.CROSS_CHANNELS,
-		title: __( 'Cross-channel tools', 'woocommerce' ),
+		title: __( 'Cross-channel tools', 'poocommerce' ),
 	},
 	{
 		id: MARKETING_CHANNEL_SECTIONS.CHANNELS,
-		title: __( 'Channels', 'woocommerce' ),
+		title: __( 'Channels', 'poocommerce' ),
 	},
 ];
 

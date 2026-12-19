@@ -345,7 +345,7 @@ function run( args ) {
 			execute( 'composer', [ 'run', 'test:php:isolated' ] );
 			break;
 		case 'phpstan': {
-			const pins = `${ stubs }/vendor/woocommerce/php-stubs/check-pins.php`;
+			const pins = `${ stubs }/vendor/poocommerce/php-stubs/check-pins.php`;
 			if ( fs.existsSync( pins ) ) {
 				execute( 'php', [ pins ] );
 			}

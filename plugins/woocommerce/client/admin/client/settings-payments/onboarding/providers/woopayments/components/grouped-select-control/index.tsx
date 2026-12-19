@@ -332,7 +332,7 @@ const GroupedSelectControl = < ItemType extends ListItem >( {
 			</label>
 			{ searchable && (
 				<span id={ searchLabelId } hidden>
-					{ __( 'Search', 'woocommerce' ) }
+					{ __( 'Search', 'poocommerce' ) }
 				</span>
 			) }
 			<button
@@ -401,7 +401,7 @@ const GroupedSelectControl = < ItemType extends ListItem >( {
 						onChange={ handleSearch }
 						onKeyDown={ handleSearchKeyDown }
 						tabIndex={ -1 }
-						placeholder={ __( 'Search…', 'woocommerce' ) }
+						placeholder={ __( 'Search…', 'poocommerce' ) }
 					/>
 				) }
 				<ul

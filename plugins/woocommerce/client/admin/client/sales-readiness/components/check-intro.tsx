@@ -22,34 +22,34 @@ export const CheckIntro = () => {
 	const items = [
 		{
 			icon: globe,
-			title: __( 'Store access', 'woocommerce' ),
+			title: __( 'Store access', 'poocommerce' ),
 			text: __(
 				'Can AI assistants open your pages and send shoppers to your checkout?',
-				'woocommerce'
+				'poocommerce'
 			),
 		},
 		{
 			icon: search,
-			title: __( 'Search and discovery', 'woocommerce' ),
+			title: __( 'Search and discovery', 'poocommerce' ),
 			text: __(
 				'Can AI assistants find all your products?',
-				'woocommerce'
+				'poocommerce'
 			),
 		},
 		{
 			icon: tag,
-			title: __( 'Product details', 'woocommerce' ),
+			title: __( 'Product details', 'poocommerce' ),
 			text: __(
 				'Can AI assistants read your prices, stock, and images?',
-				'woocommerce'
+				'poocommerce'
 			),
 		},
 		{
 			icon: cart,
-			title: __( 'Buying through AI assistants', 'woocommerce' ),
+			title: __( 'Buying through AI assistants', 'poocommerce' ),
 			text: __(
 				'Can shoppers learn your shipping and returns terms before they buy?',
-				'woocommerce'
+				'poocommerce'
 			),
 		},
 	];
@@ -58,12 +58,12 @@ export const CheckIntro = () => {
 			<Card.Content>
 				<div className="wc-sales-readiness-intro">
 					<Text variant="heading-xl" render={ <h2 /> }>
-						{ __( 'What the check looks at', 'woocommerce' ) }
+						{ __( 'What the check looks at', 'poocommerce' ) }
 					</Text>
 					<Text variant="body-lg">
 						{ __(
 							'When the check ends, you’ll see what to fix first.',
-							'woocommerce'
+							'poocommerce'
 						) }
 					</Text>
 					<ul className="wc-sales-readiness-intro__items">

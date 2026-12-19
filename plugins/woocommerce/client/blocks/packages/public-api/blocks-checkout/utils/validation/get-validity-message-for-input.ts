@@ -43,7 +43,7 @@ export const getFieldLabel = ( label: string | undefined ) => {
 	const fieldLabel = isDachLocale
 		? label
 		: lowercaseExceptUppercaseWords( label ) ||
-			__( 'field', 'woocommerce' );
+			__( 'field', 'poocommerce' );
 
 	return fieldLabel;
 };
@@ -54,14 +54,14 @@ const defaultValidityMessage =
 		const fieldLabel = getFieldLabel( label );
 		let message = sprintf(
 			/* translators: %s: field label, e.g. "city" or "CEP". The label can be any noun, so use a sentence that does not need to agree with its gender or number, e.g. "Please enter a valid value for %s". */
-			__( 'Please enter a valid %s', 'woocommerce' ),
+			__( 'Please enter a valid %s', 'poocommerce' ),
 			fieldLabel
 		);
 
 		if ( inputElement.type === 'checkbox' ) {
 			message = __(
 				'Please check this box if you want to proceed.',
-				'woocommerce'
+				'poocommerce'
 			);
 		}
 
