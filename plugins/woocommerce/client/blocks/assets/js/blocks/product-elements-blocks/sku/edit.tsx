@@ -5,8 +5,8 @@ import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import type { BlockEditProps } from '@wordpress/blocks';
 import { PanelBody, ToggleControl } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import EditProductLink from '@woocommerce/editor-components/edit-product-link';
-import { ProductQueryContext as Context } from '@woocommerce/blocks/product-query/types';
+import EditProductLink from '@poocommerce/editor-components/edit-product-link';
+import { ProductQueryContext as Context } from '@poocommerce/blocks/product-query/types';
 
 /**
  * Internal dependencies
@@ -23,7 +23,7 @@ const Edit = ( {
 }: BlockEditProps< Attributes > & { context: Context } ): JSX.Element => {
 	const { style, ...blockProps } = useBlockProps( {
 		className:
-			'wc-block-components-product-sku wp-block-woocommerce-product-sku',
+			'wc-block-components-product-sku wp-block-poocommerce-product-sku',
 	} );
 	const blockAttrs = {
 		...attributes,
@@ -43,11 +43,11 @@ const Edit = ( {
 			{ ! isDescendentOfQueryLoop &&
 				! attributes.isDescendantOfAllProducts && (
 					<InspectorControls>
-						<PanelBody title={ __( 'SKU display', 'woocommerce' ) }>
+						<PanelBody title={ __( 'SKU display', 'poocommerce' ) }>
 							<ToggleControl
 								label={ __(
 									'Show N/A when the SKU is missing',
-									'woocommerce'
+									'poocommerce'
 								) }
 								checked={ attributes.showWhenUndefined }
 								onChange={ ( showWhenUndefined ) =>

@@ -6,7 +6,7 @@ import {
 	expect,
 	BlockData,
 	BLOCK_THEME_SLUG,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -16,11 +16,11 @@ import { REGULAR_PRICED_PRODUCT_NAME } from './constants';
 
 const blockData: BlockData = {
 	name: 'Checkout',
-	slug: 'woocommerce/checkout',
-	mainClass: '.wp-block-woocommerce-checkout',
+	slug: 'poocommerce/checkout',
+	mainClass: '.wp-block-poocommerce-checkout',
 	selectors: {
 		editor: {
-			block: '.wp-block-woocommerce-checkout',
+			block: '.wp-block-poocommerce-checkout',
 			insertButton: "//button//span[text()='Checkout']",
 		},
 		frontend: {},
@@ -54,7 +54,7 @@ test.describe( 'Merchant → Checkout', () => {
 		await editor.openDocumentSettingsSidebar();
 		await editor.selectBlocks(
 			blockSelectorInEditor +
-				'  [data-type="woocommerce/checkout-terms-block"]'
+				'  [data-type="poocommerce/checkout-terms-block"]'
 		);
 		let requireTermsCheckbox = editor.page.getByRole( 'checkbox', {
 			name: 'Require checkbox',
@@ -97,7 +97,7 @@ test.describe( 'Merchant → Checkout', () => {
 		await editor.openDocumentSettingsSidebar();
 		await editor.selectBlocks(
 			blockSelectorInEditor +
-				'  [data-type="woocommerce/checkout-terms-block"]'
+				'  [data-type="poocommerce/checkout-terms-block"]'
 		);
 		requireTermsCheckbox = editor.page.getByRole( 'checkbox', {
 			name: 'Require checkbox',

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Prints WooCommerce's stable version, read from the `Stable tag:` line of the readme.txt on WordPress.org's SVN
+# Prints PooCommerce's stable version, read from the `Stable tag:` line of the readme.txt on WordPress.org's SVN
 # trunk: the line Release: Update stable tag commits. The WordPress.org API can lag behind that commit, and a release
 # published minutes after it would leave `latest` on the old line.
 set -euo pipefail
 
-readme_url="https://plugins.svn.wordpress.org/woocommerce/trunk/readme.txt"
+readme_url="https://plugins.svn.wordpress.org/poocommerce/trunk/readme.txt"
 
 # To a file: curl empties it before a retry, but can't take back what a cut-short attempt sent to stdout.
 readme_file="$(mktemp)"

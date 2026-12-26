@@ -2,13 +2,13 @@
 /**
  * Unit tests for the WC_Order_Item_Shipping class functionalities.
  *
- * @package WooCommerce\Tests
+ * @package PooCommerce\Tests
  */
 
 declare( strict_types=1 );
 
-use Automattic\WooCommerce\Blocks\Shipping\PickupLocation;
-use Automattic\WooCommerce\Enums\ProductTaxStatus;
+use Automattic\PooCommerce\Blocks\Shipping\PickupLocation;
+use Automattic\PooCommerce\Enums\ProductTaxStatus;
 
 /**
  * WC_Order_Item_Shipping unit tests.
@@ -77,7 +77,7 @@ class WC_Order_Item_Shipping_Test extends WC_Unit_Test_Case {
 	 * as floats instead of arrays, causing:
 	 * "TypeError: array_map(): Argument #2 ($array) must be of type array, float given"
 	 *
-	 * @see https://github.com/woocommerce/woocommerce/issues/60233
+	 * @see https://github.com/poocommerce/poocommerce/issues/60233
 	 */
 	public function test_set_taxes_with_legacy_float_values_does_not_throw_error() {
 		$order = WC_Helper_Order::create_order();
@@ -121,7 +121,7 @@ class WC_Order_Item_Shipping_Test extends WC_Unit_Test_Case {
 		$item = new WC_Order_Item_Shipping();
 		$item->set_order_id( $order->get_id() );
 
-		// Serialized legacy data with float (as stored in wp_woocommerce_order_itemmeta).
+		// Serialized legacy data with float (as stored in wp_poocommerce_order_itemmeta).
 		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Testing legacy serialized data format.
 		$serialized_legacy_data = serialize(
 			array(
@@ -255,7 +255,7 @@ class WC_Order_Item_Shipping_Test extends WC_Unit_Test_Case {
 			unset( $converted );
 			return array( 999 => $value );
 		};
-		add_filter( 'woocommerce_order_item_legacy_tax_conversion', $filter_callback, 10, 2 );
+		add_filter( 'poocommerce_order_item_legacy_tax_conversion', $filter_callback, 10, 2 );
 
 		// Legacy tax data as float.
 		$legacy_tax_data = array(
@@ -271,7 +271,7 @@ class WC_Order_Item_Shipping_Test extends WC_Unit_Test_Case {
 		$this->assertEquals( 50.00, (float) $taxes['total'][999] );
 
 		// Clean up filter.
-		remove_filter( 'woocommerce_order_item_legacy_tax_conversion', $filter_callback );
+		remove_filter( 'poocommerce_order_item_legacy_tax_conversion', $filter_callback );
 
 		// Clean up order.
 		$order->delete( true );
@@ -330,11 +330,11 @@ class WC_Order_Item_Shipping_Test extends WC_Unit_Test_Case {
 	/**
 	 * @testdox Local pickup shipping lines honor the "Not taxable" setting and are not taxed on recalculation.
 	 *
-	 * @see https://github.com/woocommerce/woocommerce/issues/69198
+	 * @see https://github.com/poocommerce/poocommerce/issues/69198
 	 */
 	public function test_pickup_location_not_taxable_is_not_taxed() {
-		update_option( 'woocommerce_calc_taxes', 'yes' );
-		update_option( 'woocommerce_pickup_location_settings', array( 'tax_status' => ProductTaxStatus::NONE ) );
+		update_option( 'poocommerce_calc_taxes', 'yes' );
+		update_option( 'poocommerce_pickup_location_settings', array( 'tax_status' => ProductTaxStatus::NONE ) );
 		WC_Tax::_insert_tax_rate(
 			array(
 				'tax_rate_country'  => '',
@@ -370,7 +370,7 @@ class WC_Order_Item_Shipping_Test extends WC_Unit_Test_Case {
 		$this->assertNotSame( '', $item->get_total_tax(), 'The pickup line should carry a calculated tax total.' );
 
 		add_filter(
-			'woocommerce_shipping_pickup_location_option',
+			'poocommerce_shipping_pickup_location_option',
 			function ( $value, $key ) {
 				return 'tax_status' === $key ? ProductTaxStatus::TAXABLE : $value;
 			},

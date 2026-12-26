@@ -5,15 +5,15 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\SetupTaskAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\SetupTaskAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Lists the tasks of the WooCommerce Home task lists, in the order the Home screen shows them.
+ * Lists the tasks of the PooCommerce Home task lists, in the order the Home screen shows them.
  */
 class SetupTasksQuery extends AbstractDomainAbility implements AbilityDefinition {
 
@@ -27,7 +27,7 @@ class SetupTasksQuery extends AbstractDomainAbility implements AbilityDefinition
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/setup-tasks-query';
+		return 'poocommerce/setup-tasks-query';
 	}
 
 	/**
@@ -39,18 +39,18 @@ class SetupTasksQuery extends AbstractDomainAbility implements AbilityDefinition
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Query setup tasks', 'woocommerce' ),
+			'label'               => __( 'Query setup tasks', 'poocommerce' ),
 			'description'         => __(
-				'List the store setup tasks on WooCommerce > Home, such as adding products or setting up payments, tax and shipping. Returns the tasks still to do unless status says otherwise. A task completes when its setting is done, and admin_url is where the merchant does that. Dismiss an optional task with woocommerce/setup-task-dismiss.',
-				'woocommerce'
+				'List the store setup tasks on PooCommerce > Home, such as adding products or setting up payments, tax and shipping. Returns the tasks still to do unless status says otherwise. A task completes when its setting is done, and admin_url is where the merchant does that. Dismiss an optional task with poocommerce/setup-task-dismiss.',
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'include' => array(
 						'type'        => 'array',
-						'description' => __( 'Return only these task IDs, up to 50. An empty list applies no filter.', 'woocommerce' ),
+						'description' => __( 'Return only these task IDs, up to 50. An empty list applies no filter.', 'poocommerce' ),
 						'maxItems'    => 50,
 						'items'       => array(
 							'type'      => 'string',
@@ -59,12 +59,12 @@ class SetupTasksQuery extends AbstractDomainAbility implements AbilityDefinition
 					),
 					'list'    => array(
 						'type'        => 'string',
-						'description' => __( 'Return only the tasks of this list: setup for the first steps, extended for the things to do next.', 'woocommerce' ),
+						'description' => __( 'Return only the tasks of this list: setup for the first steps, extended for the things to do next.', 'poocommerce' ),
 						'minLength'   => 1,
 					),
 					'status'  => array(
 						'type'        => 'string',
-						'description' => __( 'Return only tasks with this status, or all of them.', 'woocommerce' ),
+						'description' => __( 'Return only tasks with this status, or all of them.', 'poocommerce' ),
 						'enum'        => array( 'incomplete', 'complete', 'dismissed', 'all' ),
 						'default'     => 'incomplete',
 					),
@@ -81,7 +81,7 @@ class SetupTasksQuery extends AbstractDomainAbility implements AbilityDefinition
 					),
 					'total' => array(
 						'type'        => 'integer',
-						'description' => __( 'Number of tasks returned.', 'woocommerce' ),
+						'description' => __( 'Number of tasks returned.', 'poocommerce' ),
 					),
 				),
 				'additionalProperties' => false,

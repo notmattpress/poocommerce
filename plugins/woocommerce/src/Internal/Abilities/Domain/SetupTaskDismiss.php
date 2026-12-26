@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\SetupTaskAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\SetupTaskAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ class SetupTaskDismiss extends AbstractDomainAbility implements AbilityDefinitio
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/setup-task-dismiss';
+		return 'poocommerce/setup-task-dismiss';
 	}
 
 	/**
@@ -39,18 +39,18 @@ class SetupTaskDismiss extends AbstractDomainAbility implements AbilityDefinitio
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Dismiss setup task', 'woocommerce' ),
+			'label'               => __( 'Dismiss setup task', 'poocommerce' ),
 			'description'         => __(
-				'Dismiss an optional setup task from WooCommerce > Home, such as the marketing step, when the merchant does not need it. Only tasks that woocommerce/setup-tasks-query returns as dismissable can be dismissed; the others complete when their setting is done. The merchant can restore a dismissed task.',
-				'woocommerce'
+				'Dismiss an optional setup task from PooCommerce > Home, such as the marketing step, when the merchant does not need it. Only tasks that poocommerce/setup-tasks-query returns as dismissable can be dismissed; the others complete when their setting is done. The merchant can restore a dismissed task.',
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'id' => array(
 						'type'        => 'string',
-						'description' => __( 'Task ID from woocommerce/setup-tasks-query.', 'woocommerce' ),
+						'description' => __( 'Task ID from poocommerce/setup-tasks-query.', 'poocommerce' ),
 						'minLength'   => 1,
 					),
 				),
@@ -91,8 +91,8 @@ class SetupTaskDismiss extends AbstractDomainAbility implements AbilityDefinitio
 
 		if ( ! $task->is_dismissable() ) {
 			return new \WP_Error(
-				'woocommerce_setup_task_not_dismissable',
-				__( 'This setup task cannot be dismissed. It completes when its setting is done.', 'woocommerce' ),
+				'poocommerce_setup_task_not_dismissable',
+				__( 'This setup task cannot be dismissed. It completes when its setting is done.', 'poocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -100,8 +100,8 @@ class SetupTaskDismiss extends AbstractDomainAbility implements AbilityDefinitio
 		$task->dismiss();
 		if ( ! $task->is_dismissed() ) {
 			return new \WP_Error(
-				'woocommerce_setup_task_dismiss_failed',
-				__( 'The setup task could not be dismissed.', 'woocommerce' ),
+				'poocommerce_setup_task_dismiss_failed',
+				__( 'The setup task could not be dismissed.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}

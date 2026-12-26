@@ -1,7 +1,7 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes;
 
 use WC_Unit_Test_Case;
 use WP_HTML_Tag_Processor;
@@ -49,12 +49,12 @@ class ProductFilterCheckboxListTest extends WC_Unit_Test_Case {
 	private function render_list( string $selection_mode ): string {
 		$block = new \WP_Block(
 			array(
-				'blockName'    => 'woocommerce/product-filter-checkbox-list',
+				'blockName'    => 'poocommerce/product-filter-checkbox-list',
 				'attrs'        => array(),
 				'innerContent' => array(),
 			),
 			array(
-				'woocommerce/selectableItems' => array(
+				'poocommerce/selectableItems' => array(
 					'items'          => array(
 						array(
 							'id'       => 'item-red',
@@ -70,7 +70,7 @@ class ProductFilterCheckboxListTest extends WC_Unit_Test_Case {
 						),
 					),
 					'selectionMode'  => $selection_mode,
-					'storeNamespace' => 'woocommerce/product-filters',
+					'storeNamespace' => 'poocommerce/product-filters',
 				),
 			)
 		);

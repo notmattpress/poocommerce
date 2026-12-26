@@ -29,7 +29,7 @@ export type Subscription = {
 	has_updates: boolean;
 	/** Whether this site's PHP meets the available update's `requires_php`. */
 	update_requires_php_met: boolean;
-	/** The WooCommerce version the available update needs, when this store runs an older one. Empty otherwise. */
+	/** The PooCommerce version the available update needs, when this store runs an older one. Empty otherwise. */
 	update_requires_wc?: string;
 	version: string;
 	subscription_installed: boolean;
@@ -40,7 +40,7 @@ export type Subscription = {
 	is_shared: boolean;
 	owner_email: string;
 	has_changelog: boolean;
-	/** Sent by WooCommerce.com when a store admin can review this product from here. */
+	/** Sent by PooCommerce.com when a store admin can review this product from here. */
 	can_review?: boolean;
 };
 
@@ -56,7 +56,7 @@ export interface SubscriptionLocal {
 	auto_update: boolean;
 	/** Whether auto-updates can be changed from here: not forced, not disabled site-wide, and the user may update plugins. */
 	auto_update_manageable: boolean;
-	/** Whether the installed copy carries a Woo header, so WooCommerce.com delivers its updates rather than WordPress.org. */
+	/** Whether the installed copy carries a Woo header, so PooCommerce.com delivers its updates rather than WordPress.org. */
 	updates_from_wccom: boolean;
 }
 

@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name: WooCommerce Blocks Test Option Override
- * Description: Overrides the store options in the `woocommerce-blocks-test-option-override` cookie, only for requests that send it.
- * Plugin URI: https://github.com/woocommerce/woocommerce
- * Author: WooCommerce
+ * Plugin Name: PooCommerce Blocks Test Option Override
+ * Description: Overrides the store options in the `poocommerce-blocks-test-option-override` cookie, only for requests that send it.
+ * Plugin URI: https://github.com/poocommerce/poocommerce
+ * Author: PooCommerce
  *
- * @package woocommerce-blocks-test-option-override
+ * @package poocommerce-blocks-test-option-override
  */
 
 declare(strict_types=1);
 
 // Only requests from specs that call `overrideOptions()` send the cookie.
-if ( ! isset( $_COOKIE['woocommerce-blocks-test-option-override'] ) ) {
+if ( ! isset( $_COOKIE['poocommerce-blocks-test-option-override'] ) ) {
 	return;
 }
 
@@ -19,28 +19,28 @@ $allowed_options = array(
 	'e2e_feature_flags',
 	'pickup_location_pickup_locations',
 	'wc_blocks_use_blockified_product_grid_block_as_template',
-	'woocommerce_calc_taxes',
-	'woocommerce_cart_redirect_after_add',
-	'woocommerce_customer_stock_notifications_allow_signups',
-	'woocommerce_customer_stock_notifications_require_account',
-	'woocommerce_customer_stock_notifications_require_double_opt_in',
-	'woocommerce_default_customer_address',
-	'woocommerce_enable_ajax_add_to_cart',
-	'woocommerce_enable_delayed_account_creation',
-	'woocommerce_feature_customer_stock_notifications_enabled',
-	'woocommerce_pickup_location_settings',
-	'woocommerce_prices_include_tax',
-	'woocommerce_product_wishlist_enabled',
-	'woocommerce_registration_generate_password',
-	'woocommerce_ship_to_countries',
-	'woocommerce_shipping_cost_requires_address',
-	'woocommerce_tax_display_cart',
-	'woocommerce_tax_display_shop',
+	'poocommerce_calc_taxes',
+	'poocommerce_cart_redirect_after_add',
+	'poocommerce_customer_stock_notifications_allow_signups',
+	'poocommerce_customer_stock_notifications_require_account',
+	'poocommerce_customer_stock_notifications_require_double_opt_in',
+	'poocommerce_default_customer_address',
+	'poocommerce_enable_ajax_add_to_cart',
+	'poocommerce_enable_delayed_account_creation',
+	'poocommerce_feature_customer_stock_notifications_enabled',
+	'poocommerce_pickup_location_settings',
+	'poocommerce_prices_include_tax',
+	'poocommerce_product_wishlist_enabled',
+	'poocommerce_registration_generate_password',
+	'poocommerce_ship_to_countries',
+	'poocommerce_shipping_cost_requires_address',
+	'poocommerce_tax_display_cart',
+	'poocommerce_tax_display_shop',
 );
 
 // WordPress adds slashes to `$_COOKIE` only after it loads the plugins, so the JSON must not be unslashed here.
 // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-$overrides_json = $_COOKIE['woocommerce-blocks-test-option-override'];
+$overrides_json = $_COOKIE['poocommerce-blocks-test-option-override'];
 $overrides      = is_string( $overrides_json ) ? json_decode( $overrides_json, true ) : null;
 
 // Stop the request, because a test that runs without its override can pass for the wrong reason.

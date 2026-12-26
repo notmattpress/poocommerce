@@ -5,11 +5,11 @@ import { InspectorControls } from '@wordpress/block-editor';
 import { __, sprintf } from '@wordpress/i18n';
 import { closeSmall, moreVertical, plus } from '@wordpress/icons';
 import { useEffect, useRef, useState } from '@wordpress/element';
-import { getCurrency } from '@woocommerce/price-format';
+import { getCurrency } from '@poocommerce/price-format';
 import {
 	DisplayStyleSwitcher,
 	resetDisplayStyleBlock,
-} from '@woocommerce/editor-components/display-style-switcher';
+} from '@poocommerce/editor-components/display-style-switcher';
 import {
 	Button,
 	DropdownMenu,
@@ -46,10 +46,10 @@ import {
 } from './utils';
 import './editor.scss';
 
-export const SLIDER_DISPLAY_STYLE = 'woocommerce/product-filter-price-slider';
+export const SLIDER_DISPLAY_STYLE = 'poocommerce/product-filter-price-slider';
 const DISPLAY_STYLE_CONTEXT_KEYS = [
-	'woocommerce/rangeInput',
-	'woocommerce/selectableItems',
+	'poocommerce/rangeInput',
+	'poocommerce/selectableItems',
 ];
 
 type InspectorProps = EditProps & {
@@ -103,7 +103,7 @@ export const PriceRangesControl = ( {
 		<VStack spacing={ 3 } className="wc-block-product-filter-price__ranges">
 			<HStack>
 				<Text weight={ 500 }>
-					{ __( 'Price ranges', 'woocommerce' ) }
+					{ __( 'Price ranges', 'poocommerce' ) }
 				</Text>
 				<HStack spacing={ 1 } expanded={ false }>
 					<Button
@@ -115,11 +115,11 @@ export const PriceRangesControl = ( {
 										/* translators: %d is the most price ranges a filter can have. */
 										__(
 											'You can add up to %d ranges',
-											'woocommerce'
+											'poocommerce'
 										),
 										MAX_PRICE_RANGES
 									)
-								: __( 'Add range', 'woocommerce' )
+								: __( 'Add range', 'poocommerce' )
 						}
 						disabled={ isFull }
 						accessibleWhenDisabled
@@ -127,13 +127,13 @@ export const PriceRangesControl = ( {
 					/>
 					<DropdownMenu
 						icon={ moreVertical }
-						label={ __( 'Price range options', 'woocommerce' ) }
+						label={ __( 'Price range options', 'poocommerce' ) }
 						toggleProps={ { size: 'small' } }
 						controls={ [
 							{
 								title: __(
 									'Suggest from catalog',
-									'woocommerce'
+									'poocommerce'
 								),
 								onClick: onSuggest,
 							},
@@ -150,10 +150,10 @@ export const PriceRangesControl = ( {
 					>
 						<Text className="wc-block-product-filter-price__range-start">
 							{ index === 0
-								? __( 'Up to', 'woocommerce' )
+								? __( 'Up to', 'poocommerce' )
 								: sprintf(
 										/* translators: %s is the formatted price where the range starts. */
-										__( '%s to', 'woocommerce' ),
+										__( '%s to', 'poocommerce' ),
 										formatWholePrice(
 											priceRanges[ index - 1 ]
 										)
@@ -169,7 +169,7 @@ export const PriceRangesControl = ( {
 							hideLabelFromVision
 							label={ sprintf(
 								/* translators: %d is the range number. */
-								__( 'Range %d ends at', 'woocommerce' ),
+								__( 'Range %d ends at', 'poocommerce' ),
 								index + 1
 							) }
 							value={ point }
@@ -217,7 +217,7 @@ export const PriceRangesControl = ( {
 								/* translators: %s is the formatted price where the range ends. */
 								__(
 									'Remove the range that ends at %s',
-									'woocommerce'
+									'poocommerce'
 								),
 								formatWholePrice( point )
 							) }
@@ -237,7 +237,7 @@ export const PriceRangesControl = ( {
 						<Text className="wc-block-product-filter-price__range-start">
 							{ sprintf(
 								/* translators: %s is the formatted price where the last range starts. */
-								__( 'From %s', 'woocommerce' ),
+								__( 'From %s', 'poocommerce' ),
 								formatWholePrice( lastPoint )
 							) }
 						</Text>
@@ -273,7 +273,7 @@ export const Inspector = ( {
 	return (
 		<InspectorControls>
 			<ToolsPanel
-				label={ __( 'Display Settings', 'woocommerce' ) }
+				label={ __( 'Display Settings', 'poocommerce' ) }
 				resetAll={ () => {
 					setAttributes( {
 						priceRanges: undefined,
@@ -283,7 +283,7 @@ export const Inspector = ( {
 				} }
 			>
 				<ToolsPanelItem
-					label={ __( 'Display Style', 'woocommerce' ) }
+					label={ __( 'Display Style', 'poocommerce' ) }
 					hasValue={ () => isRangeStyle }
 					isShownByDefault={ true }
 					onDeselect={ resetDisplayStyle }
@@ -306,7 +306,7 @@ export const Inspector = ( {
 				{ isRangeStyle && (
 					<>
 						<ToolsPanelItem
-							label={ __( 'Price ranges', 'woocommerce' ) }
+							label={ __( 'Price ranges', 'poocommerce' ) }
 							hasValue={ () => true }
 							isShownByDefault={ true }
 							onDeselect={ () =>
@@ -324,7 +324,7 @@ export const Inspector = ( {
 							/>
 						</ToolsPanelItem>
 						<ToolsPanelItem
-							label={ __( 'Show product counts', 'woocommerce' ) }
+							label={ __( 'Show product counts', 'poocommerce' ) }
 							hasValue={ () => !! showCounts }
 							isShownByDefault={ true }
 							onDeselect={ () =>
@@ -334,7 +334,7 @@ export const Inspector = ( {
 							<ToggleControl
 								label={ __(
 									'Show product counts',
-									'woocommerce'
+									'poocommerce'
 								) }
 								checked={ !! showCounts }
 								onChange={ ( value: boolean ) =>

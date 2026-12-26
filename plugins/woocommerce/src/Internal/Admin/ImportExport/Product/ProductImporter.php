@@ -2,10 +2,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Admin\ImportExport\Product;
+namespace Automattic\PooCommerce\Internal\Admin\ImportExport\Product;
 
-use Automattic\WooCommerce\Internal\Admin\ImportExport\ImportLockedException;
-use Automattic\WooCommerce\Internal\ProductFeed\Utils\MemoryManager;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\ImportLockedException;
+use Automattic\PooCommerce\Internal\ProductFeed\Utils\MemoryManager;
 use InvalidArgumentException;
 use WC_Product_CSV_Importer_Controller;
 use WP_Error;
@@ -75,7 +75,7 @@ final class ProductImporter {
 	 * @param ImportPlaceholders $cleanup          The placeholder product cleanup routine.
 	 * @param MemoryManager      $memory_manager   Frees the in-memory caches between batches.
 	 */
-	final public function init( MappingResolver $mapping_resolver, ProductImportLock $import_lock, ImportPlaceholders $cleanup, MemoryManager $memory_manager ): void { // phpcs:ignore Generic.CodeAnalysis.UnnecessaryFinalModifier.Found -- Required by WooCommerce injection method rules
+	final public function init( MappingResolver $mapping_resolver, ProductImportLock $import_lock, ImportPlaceholders $cleanup, MemoryManager $memory_manager ): void { // phpcs:ignore Generic.CodeAnalysis.UnnecessaryFinalModifier.Found -- Required by PooCommerce injection method rules
 		$this->mapping_resolver = $mapping_resolver;
 		$this->import_lock      = $import_lock;
 		$this->cleanup          = $cleanup;
@@ -217,7 +217,7 @@ final class ProductImporter {
 					throw $this->get_lock_lost_exception();
 				}
 			};
-			add_action( 'woocommerce_product_import_before_import', $refresh_lock );
+			add_action( 'poocommerce_product_import_before_import', $refresh_lock );
 
 			try {
 				$position = 0;
@@ -252,7 +252,7 @@ final class ProductImporter {
 					wp_defer_term_counting( true );
 				} while ( ! $batch['done'] );
 			} finally {
-				remove_action( 'woocommerce_product_import_before_import', $refresh_lock );
+				remove_action( 'poocommerce_product_import_before_import', $refresh_lock );
 				wp_suspend_cache_addition( $cache_addition_suspended );
 				wp_defer_term_counting( $term_counting_deferred );
 			}

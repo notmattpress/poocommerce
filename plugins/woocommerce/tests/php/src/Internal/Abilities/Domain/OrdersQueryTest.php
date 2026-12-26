@@ -1,13 +1,13 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Internal\Abilities\Domain\OrdersQuery;
-use Automattic\WooCommerce\RestApi\UnitTests\HPOSToggleTrait;
-use Automattic\WooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\Abilities\Domain\OrdersQuery;
+use Automattic\PooCommerce\RestApi\UnitTests\HPOSToggleTrait;
+use Automattic\PooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 use WC_Helper_Order;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
@@ -139,21 +139,21 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 			$order_ids[] = wc_create_order()->get_id();
 		}
 
-		$all_ids = wp_get_ability( 'woocommerce/orders-query' )->execute( array( 'include' => $order_ids ) );
-		$paged   = wp_get_ability( 'woocommerce/orders-query' )->execute(
+		$all_ids = wp_get_ability( 'poocommerce/orders-query' )->execute( array( 'include' => $order_ids ) );
+		$paged   = wp_get_ability( 'poocommerce/orders-query' )->execute(
 			array(
 				'include'  => $order_ids,
 				'per_page' => 10,
 			)
 		);
 
-		$deduped = wp_get_ability( 'woocommerce/orders-query' )->execute(
+		$deduped = wp_get_ability( 'poocommerce/orders-query' )->execute(
 			array(
 				'include' => array( $order_ids[0], $order_ids[0], $order_ids[1] ),
 				'exclude' => array( $order_ids[1] ),
 			)
 		);
-		$all_out = wp_get_ability( 'woocommerce/orders-query' )->execute(
+		$all_out = wp_get_ability( 'poocommerce/orders-query' )->execute(
 			array(
 				'include' => array( $order_ids[0] ),
 				'exclude' => array( $order_ids[0] ),
@@ -181,7 +181,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_include_with_id', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_include_with_id', $result->get_error_code() );
 		$this->assertSame( 400, $result->get_error_data()['status'] );
 	}
 
@@ -240,12 +240,12 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 			'order'    => 'asc',
 		);
 
-		add_filter( 'woocommerce_shop_order_search_results', '__return_empty_array' );
+		add_filter( 'poocommerce_shop_order_search_results', '__return_empty_array' );
 		try {
 			$page_one = OrdersQuery::execute( $args );
 			$page_two = OrdersQuery::execute( array_merge( $args, array( 'page' => 2 ) ) );
 		} finally {
-			remove_filter( 'woocommerce_shop_order_search_results', '__return_empty_array' );
+			remove_filter( 'poocommerce_shop_order_search_results', '__return_empty_array' );
 		}
 
 		$this->assertSame( array( $first, $second ), array_column( $page_one['orders'], 'id' ) );
@@ -263,7 +263,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 		$this->use_storage( false );
 		$customer = self::factory()->user->create( array( 'role' => 'customer' ) );
 		$order    = $this->create_customer_order( 'Jane', 'Doe', 'jane@example.com', null, $customer );
-		\Automattic\WooCommerce\Admin\API\Reports\Orders\Stats\DataStore::sync_order( $order );
+		\Automattic\PooCommerce\Admin\API\Reports\Orders\Stats\DataStore::sync_order( $order );
 
 		$args   = array( 'search' => '555-0199' );
 		$before = OrdersQuery::execute( $args );
@@ -304,7 +304,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_search_with_id', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_search_with_id', $result->get_error_code() );
 		$this->assertSame( 400, $result->get_error_data()['status'] );
 	}
 
@@ -365,12 +365,12 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 	/**
 	 * @testdox Should refuse a search with no text to match, including "0", which the order queries treat as no search.
 	 *
-	 * @testWith ["", "woocommerce_ability_search_empty"]
-	 *           ["  ", "woocommerce_ability_search_empty"]
-	 *           ["0", "woocommerce_ability_search_unsupported"]
-	 *           [" 0 ", "woocommerce_ability_search_unsupported"]
-	 *           ["<b></b>", "woocommerce_ability_search_empty"]
-	 *           ["Order #", "woocommerce_ability_search_empty"]
+	 * @testWith ["", "poocommerce_ability_search_empty"]
+	 *           ["  ", "poocommerce_ability_search_empty"]
+	 *           ["0", "poocommerce_ability_search_unsupported"]
+	 *           [" 0 ", "poocommerce_ability_search_unsupported"]
+	 *           ["<b></b>", "poocommerce_ability_search_empty"]
+	 *           ["Order #", "poocommerce_ability_search_empty"]
 	 *
 	 * @param string $search Search text.
 	 * @param string $code   Expected error code.
@@ -502,13 +502,13 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 		$child->set_date_completed( $paid_at + HOUR_IN_SECONDS );
 		$child->save();
 		add_filter(
-			'woocommerce_order_number',
+			'poocommerce_order_number',
 			static function ( $number ) {
 				return 'A-' . $number;
 			}
 		);
 
-		$result = wp_get_ability( 'woocommerce/orders-query' )->execute( array( 'include' => array( $parent->get_id(), $child->get_id() ) ) );
+		$result = wp_get_ability( 'poocommerce/orders-query' )->execute( array( 'include' => array( $parent->get_id(), $child->get_id() ) ) );
 
 		$this->assertNotWPError( $result, 'The new fields should match the output schema.' );
 		$orders = array_column( $result['orders'], null, 'id' );
@@ -540,7 +540,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 		wp_set_current_user( self::$administrator_id );
 		list( $order, $rate_id ) = $this->create_order_with_every_line();
 
-		$result = wp_get_ability( 'woocommerce/orders-query' )->execute(
+		$result = wp_get_ability( 'poocommerce/orders-query' )->execute(
 			array(
 				'id'            => $order->get_id(),
 				'include_lines' => true,
@@ -581,7 +581,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 		list( $order ) = $this->create_order_with_every_line();
 		$product       = current( $order->get_items() )->get_product();
 
-		$result = wp_get_ability( 'woocommerce/orders-query' )->execute(
+		$result = wp_get_ability( 'poocommerce/orders-query' )->execute(
 			array(
 				'id'                 => $order->get_id(),
 				'include_line_items' => true,
@@ -609,7 +609,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 		$item->save();
 		wc_get_product( $item->get_product_id() )->delete( true );
 
-		$result = wp_get_ability( 'woocommerce/orders-query' )->execute(
+		$result = wp_get_ability( 'poocommerce/orders-query' )->execute(
 			array(
 				'id'                 => $order->get_id(),
 				'include_line_items' => true,
@@ -641,7 +641,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 	 * @return array{0: \WC_Order, 1: int} The order and the ID of its tax rate.
 	 */
 	private function create_order_with_every_line(): array {
-		update_option( 'woocommerce_calc_taxes', 'yes' );
+		update_option( 'poocommerce_calc_taxes', 'yes' );
 		$rate_id = \WC_Tax::_insert_tax_rate(
 			array(
 				'tax_rate_country'  => '',
@@ -808,7 +808,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 			}
 			return $args;
 		};
-		add_filter( 'woocommerce_order_query_args', $callback );
+		add_filter( 'poocommerce_order_query_args', $callback );
 		try {
 			foreach ( array(
 				1 => 5,
@@ -827,7 +827,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 				$this->assertSame( 10, $result['per_page'] );
 			}
 		} finally {
-			remove_filter( 'woocommerce_order_query_args', $callback );
+			remove_filter( 'poocommerce_order_query_args', $callback );
 		}
 	}
 
@@ -850,7 +850,7 @@ class OrdersQueryTest extends WC_Unit_Test_Case {
 			}
 			return $args;
 		};
-		$hook     = $hpos ? 'woocommerce_order_query_args' : 'woocommerce_order_data_store_cpt_get_orders_query';
+		$hook     = $hpos ? 'poocommerce_order_query_args' : 'poocommerce_order_data_store_cpt_get_orders_query';
 		add_filter( $hook, $callback );
 		$result = OrdersQuery::execute( array() );
 		remove_filter( $hook, $callback );

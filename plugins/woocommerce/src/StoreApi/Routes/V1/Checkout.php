@@ -1,18 +1,18 @@
 <?php
 declare(strict_types=1);
-namespace Automattic\WooCommerce\StoreApi\Routes\V1;
+namespace Automattic\PooCommerce\StoreApi\Routes\V1;
 
-use Automattic\WooCommerce\StoreApi\Utilities\UnexpectedErrorResponse;
-use Automattic\WooCommerce\StoreApi\Payments\PaymentResult;
-use Automattic\WooCommerce\StoreApi\Exceptions\InvalidCartException;
-use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
-use Automattic\WooCommerce\StoreApi\SessionHandler;
-use Automattic\WooCommerce\StoreApi\Utilities\DraftOrderTrait;
-use Automattic\WooCommerce\StoreApi\Utilities\OrderController;
-use Automattic\WooCommerce\StoreApi\Utilities\SessionConcurrencyGuard;
-use Automattic\WooCommerce\StoreApi\Utilities\CheckoutTrait;
-use Automattic\WooCommerce\StoreApi\Utilities\ProcessCheckoutTrait;
-use Automattic\WooCommerce\Internal\Checkout\PaymentRecovery;
+use Automattic\PooCommerce\StoreApi\Utilities\UnexpectedErrorResponse;
+use Automattic\PooCommerce\StoreApi\Payments\PaymentResult;
+use Automattic\PooCommerce\StoreApi\Exceptions\InvalidCartException;
+use Automattic\PooCommerce\StoreApi\Exceptions\RouteException;
+use Automattic\PooCommerce\StoreApi\SessionHandler;
+use Automattic\PooCommerce\StoreApi\Utilities\DraftOrderTrait;
+use Automattic\PooCommerce\StoreApi\Utilities\OrderController;
+use Automattic\PooCommerce\StoreApi\Utilities\SessionConcurrencyGuard;
+use Automattic\PooCommerce\StoreApi\Utilities\CheckoutTrait;
+use Automattic\PooCommerce\StoreApi\Utilities\ProcessCheckoutTrait;
+use Automattic\PooCommerce\Internal\Checkout\PaymentRecovery;
 
 /**
  * Checkout class.
@@ -95,7 +95,7 @@ class Checkout extends AbstractCartRoute {
 				'args'                => array_merge(
 					[
 						'payment_data'      => [
-							'description' => __( 'Data to pass through to the payment method when processing payment.', 'woocommerce' ),
+							'description' => __( 'Data to pass through to the payment method when processing payment.', 'poocommerce' ),
 							'type'        => 'array',
 							'items'       => [
 								'type'       => 'object',
@@ -110,11 +110,11 @@ class Checkout extends AbstractCartRoute {
 							],
 						],
 						'customer_password' => [
-							'description' => __( 'Customer password for new accounts, if applicable.', 'woocommerce' ),
+							'description' => __( 'Customer password for new accounts, if applicable.', 'poocommerce' ),
 							'type'        => 'string',
 						],
 						'expected_total'    => [
-							'description'       => __( 'The order total the shopper confirmed on the client, as a string in the smallest unit of the store currency (e.g. cents), matching the cart `totals.total_price` format. When provided, the order is rejected if the total calculated on the server no longer matches it, protecting the shopper from being charged an unexpected amount.', 'woocommerce' ),
+							'description'       => __( 'The order total the shopper confirmed on the client, as a string in the smallest unit of the store currency (e.g. cents), matching the cart `totals.total_price` format. When provided, the order is rejected if the total calculated on the server no longer matches it, protecting the shopper from being charged an unexpected amount.', 'poocommerce' ),
 							'type'              => 'string',
 							// Digits only. The value is compared as an integer, so decimals or stray characters would silently weaken the check.
 							'pattern'           => '^[0-9]+$',
@@ -131,15 +131,15 @@ class Checkout extends AbstractCartRoute {
 				'args'                => array_merge(
 					[
 						'additional_fields' => [
-							'description' => __( 'Additional fields related to the order.', 'woocommerce' ),
+							'description' => __( 'Additional fields related to the order.', 'poocommerce' ),
 							'type'        => 'object',
 						],
 						'payment_method'    => [
-							'description' => __( 'Selected payment method for the order.', 'woocommerce' ),
+							'description' => __( 'Selected payment method for the order.', 'poocommerce' ),
 							'type'        => 'string',
 						],
 						'order_notes'       => [
-							'description' => __( 'Order notes.', 'woocommerce' ),
+							'description' => __( 'Order notes.', 'poocommerce' ),
 							'type'        => 'string',
 						],
 					],
@@ -199,7 +199,7 @@ class Checkout extends AbstractCartRoute {
 			} catch ( RouteException $error ) {
 				$response = $this->get_route_error_response( $error->getErrorCode(), $error->getMessage(), $error->getCode(), $error->getAdditionalData() );
 			} catch ( \Exception $error ) {
-				$response = $this->get_route_error_response( 'woocommerce_rest_unknown_server_error', $error->getMessage(), 500 );
+				$response = $this->get_route_error_response( 'poocommerce_rest_unknown_server_error', $error->getMessage(), 500 );
 			} catch ( \Throwable $error ) {
 				$response = UnexpectedErrorResponse::create( $error, static::class );
 			}
@@ -251,8 +251,8 @@ class Checkout extends AbstractCartRoute {
 
 		if ( ctype_digit( $customer_id ) && (string) get_current_user_id() !== $customer_id ) {
 			throw new RouteException(
-				'woocommerce_rest_checkout_customer_login_required',
-				esc_html__( 'Log in to check out with this cart.', 'woocommerce' ),
+				'poocommerce_rest_checkout_customer_login_required',
+				esc_html__( 'Log in to check out with this cart.', 'poocommerce' ),
 				401
 			);
 		}
@@ -377,15 +377,15 @@ class Checkout extends AbstractCartRoute {
 		 * checkout state from `WC()->cart`, `WC()->customer`, and the supplied
 		 * `$request`, and persist any extension-owned state to `WC()->session`. To
 		 * apply that state to the real order at place-order time, hook
-		 * `woocommerce_store_api_checkout_update_order_meta` or
-		 * `woocommerce_store_api_checkout_update_order_from_request` — both fire
+		 * `poocommerce_store_api_checkout_update_order_meta` or
+		 * `poocommerce_store_api_checkout_update_order_from_request` — both fire
 		 * against the real, persisted order at POST exactly as they always have.
 		 *
 		 * @since 10.8.0
 		 *
 		 * @param \WP_REST_Request $request The current PATCH request.
 		 */
-		do_action( 'woocommerce_store_api_checkout_update_draft', $request );
+		do_action( 'poocommerce_store_api_checkout_update_draft', $request );
 
 		return $this->build_draft_route_response( $request );
 	}
@@ -422,7 +422,7 @@ class Checkout extends AbstractCartRoute {
 		/**
 		 * Narrow the parent-declared schema property to the checkout subclass for phpstan.
 		 *
-		 * @var \Automattic\WooCommerce\StoreApi\Schemas\V1\CheckoutSchema $schema
+		 * @var \Automattic\PooCommerce\StoreApi\Schemas\V1\CheckoutSchema $schema
 		 */
 		$schema = $this->schema;
 
@@ -524,8 +524,8 @@ class Checkout extends AbstractCartRoute {
 	private function throw_if_persisted_session_changed(): void {
 		if ( $this->has_persisted_session_changed() ) {
 			throw new RouteException(
-				'woocommerce_rest_checkout_session_changed',
-				esc_html__( 'Your cart changed during checkout. Please review it and try again.', 'woocommerce' ),
+				'poocommerce_rest_checkout_session_changed',
+				esc_html__( 'Your cart changed during checkout. Please review it and try again.', 'poocommerce' ),
 				409
 			);
 		}
@@ -553,7 +553,7 @@ class Checkout extends AbstractCartRoute {
 	private function lock_order_or_throw( int $order_id ): void {
 		if ( ! OrderController::lock_order( $order_id ) ) {
 			throw new RouteException(
-				'woocommerce_rest_checkout_order_locked',
+				'poocommerce_rest_checkout_order_locked',
 				esc_html( OrderController::get_order_lock_error_message() ),
 				409
 			);

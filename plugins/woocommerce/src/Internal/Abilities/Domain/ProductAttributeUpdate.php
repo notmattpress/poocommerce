@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductAttributeAbilityTrait;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductAttributeWriteTrait;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductAttributeAbilityTrait;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductAttributeWriteTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +25,7 @@ class ProductAttributeUpdate extends ActionableAbility {
 	use DomainAbilityHelpers;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/product-attribute-update';
+	public const ABILITY_NAME = 'poocommerce/product-attribute-update';
 
 	/**
 	 * Input fields that change the attribute.
@@ -47,9 +47,9 @@ class ProductAttributeUpdate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Update product attribute', 'woocommerce' ),
-			'description'         => __( 'Change the name, slug, type, term sort order or archives of a global product attribute. A new slug renames its pa_ taxonomy and breaks links that use the old one. Returns previous, the old values of the changed fields, to undo the change.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Update product attribute', 'poocommerce' ),
+			'description'         => __( 'Change the name, slug, type, term sort order or archives of a global product attribute. A new slug renames its pa_ taxonomy and breaks links that use the old one. Returns previous, the old values of the changed fields, to undo the change.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => self::build_input_schema(),
 			'output_schema'       => self::build_output_schema(),
 			'permission_callback' => array( __CLASS__, 'can_update_attribute' ),
@@ -89,7 +89,7 @@ class ProductAttributeUpdate extends ActionableAbility {
 		$this->stored           = null;
 
 		if ( ! array_intersect( array_merge( self::FIELDS, array( 'extensions' ) ), array_keys( $input ) ) ) {
-			return new \WP_Error( 'woocommerce_ability_no_fields', __( 'No change was sent. The call has only the id.', 'woocommerce' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'poocommerce_ability_no_fields', __( 'No change was sent. The call has only the id.', 'poocommerce' ), array( 'status' => 400 ) );
 		}
 
 		$attribute = self::get_product_attribute_or_error( $input['id'] );
@@ -114,7 +114,7 @@ class ProductAttributeUpdate extends ActionableAbility {
 		if ( isset( $sent['name'] ) ) {
 			$sent['name'] = sanitize_text_field( $sent['name'] );
 			if ( '' === $sent['name'] ) {
-				return new \WP_Error( 'woocommerce_product_attribute_name_empty', __( 'The attribute name is empty.', 'woocommerce' ), array( 'status' => 400 ) );
+				return new \WP_Error( 'poocommerce_product_attribute_name_empty', __( 'The attribute name is empty.', 'poocommerce' ), array( 'status' => 400 ) );
 			}
 		}
 		if ( isset( $sent['slug'] ) ) {
@@ -144,10 +144,10 @@ class ProductAttributeUpdate extends ActionableAbility {
 		if ( isset( $changes['slug'] ) && true !== ( $input['confirm_slug_change'] ?? false ) ) {
 			$usage = self::count_product_attribute_usage( $subject->slug );
 			return new \WP_Error(
-				'woocommerce_ability_slug_change_unconfirmed',
+				'poocommerce_ability_slug_change_unconfirmed',
 				sprintf(
 					/* translators: 1: current attribute taxonomy, such as pa_colour, 2: new attribute taxonomy. */
-					__( 'Changing the slug renames the taxonomy %1$s to %2$s. Products and variations keep their values, but saved filter links, term archive URLs and code that use %1$s stop working.', 'woocommerce' ),
+					__( 'Changing the slug renames the taxonomy %1$s to %2$s. Products and variations keep their values, but saved filter links, term archive URLs and code that use %1$s stop working.', 'poocommerce' ),
 					$subject->slug,
 					$changes['slug']
 				),
@@ -205,37 +205,37 @@ class ProductAttributeUpdate extends ActionableAbility {
 			'type'                 => 'object',
 			'properties'           => array(
 				'id'                  => array(
-					'description' => __( 'Attribute ID from product-attributes-query.', 'woocommerce' ),
+					'description' => __( 'Attribute ID from product-attributes-query.', 'poocommerce' ),
 					'type'        => 'integer',
 					'minimum'     => 1,
 				),
 				'name'                => array(
-					'description' => __( 'Label shown to shoppers, such as Color. At most 200 characters.', 'woocommerce' ),
+					'description' => __( 'Label shown to shoppers, such as Color. At most 200 characters.', 'poocommerce' ),
 					'type'        => 'string',
 					'minLength'   => 1,
 					'maxLength'   => 200,
 				),
 				'slug'                => array(
-					'description' => __( 'New slug, with or without the pa_ prefix. Needs confirm_slug_change.', 'woocommerce' ),
+					'description' => __( 'New slug, with or without the pa_ prefix. Needs confirm_slug_change.', 'poocommerce' ),
 					'type'        => 'string',
 					'minLength'   => 1,
 				),
 				'type'                => array(
-					'description' => __( 'How the terms show. Plugins can add types, such as color swatches.', 'woocommerce' ),
+					'description' => __( 'How the terms show. Plugins can add types, such as color swatches.', 'poocommerce' ),
 					'type'        => 'string',
 					'enum'        => array_keys( wc_get_attribute_types() ),
 				),
 				'order_by'            => array(
-					'description' => __( 'Default sort order of the terms. name_num sorts names as numbers.', 'woocommerce' ),
+					'description' => __( 'Default sort order of the terms. name_num sorts names as numbers.', 'poocommerce' ),
 					'type'        => 'string',
 					'enum'        => array( 'menu_order', 'name', 'name_num', 'id' ),
 				),
 				'has_archives'        => array(
-					'description' => __( 'Give each term a public archive page.', 'woocommerce' ),
+					'description' => __( 'Give each term a public archive page.', 'poocommerce' ),
 					'type'        => 'boolean',
 				),
 				'confirm_slug_change' => array(
-					'description' => __( 'Set to true only after the merchant agreed to the slug change.', 'woocommerce' ),
+					'description' => __( 'Set to true only after the merchant agreed to the slug change.', 'poocommerce' ),
 					'type'        => 'boolean',
 				),
 			),
@@ -255,7 +255,7 @@ class ProductAttributeUpdate extends ActionableAbility {
 			'properties'           => array(
 				'attribute' => self::get_product_attribute_schema(),
 				'previous'  => array(
-					'description'          => __( 'Stored values of the fields this call changed. Absent when nothing changed.', 'woocommerce' ),
+					'description'          => __( 'Stored values of the fields this call changed. Absent when nothing changed.', 'poocommerce' ),
 					'type'                 => 'object',
 					'properties'           => array(
 						'name'         => array( 'type' => 'string' ),

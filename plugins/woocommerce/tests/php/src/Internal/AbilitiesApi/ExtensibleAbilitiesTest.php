@@ -5,25 +5,25 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\AbilitiesApi;
+namespace Automattic\PooCommerce\Tests\Internal\AbilitiesApi;
 
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Abilities\AfterCompleteContext;
-use Automattic\WooCommerce\Abilities\AfterSaveContext;
-use Automattic\WooCommerce\Abilities\ValidationContext;
-use Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Enums\ProductStatus;
-use Automattic\WooCommerce\Internal\Abilities\AbilitiesLoader;
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesLoader;
-use Automattic\WooCommerce\Internal\DataStores\Orders\DataSynchronizer;
-use Automattic\WooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
-use Automattic\WooCommerce\RestApi\UnitTests\HPOSToggleTrait;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
-use Automattic\WooCommerce\Tests\Internal\Abilities\TestCreditOrderItem;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Abilities\AfterCompleteContext;
+use Automattic\PooCommerce\Abilities\AfterSaveContext;
+use Automattic\PooCommerce\Abilities\ValidationContext;
+use Automattic\PooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Enums\ProductStatus;
+use Automattic\PooCommerce\Internal\Abilities\AbilitiesLoader;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesLoader;
+use Automattic\PooCommerce\Internal\DataStores\Orders\DataSynchronizer;
+use Automattic\PooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
+use Automattic\PooCommerce\RestApi\UnitTests\HPOSToggleTrait;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Tests\Internal\Abilities\TestCreditOrderItem;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 
 /**
  * Namespaced extension fields in the product and order abilities, read and written through the REST route.
@@ -95,8 +95,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		self::$received = array();
 		wp_set_current_user( self::$administrator_id );
 		$this->set_feature( true );
-		add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_test_fields' ) );
-		add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_test_filters' ) );
+		add_action( 'poocommerce_extensible_abilities_init', array( $this, 'register_test_fields' ) );
+		add_action( 'poocommerce_extensible_abilities_init', array( $this, 'register_test_filters' ) );
 	}
 
 	/**
@@ -119,7 +119,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * Register the fields of two extensions, the way an extension does inside woocommerce_extensible_abilities_init.
+	 * Register the fields of two extensions, the way an extension does inside poocommerce_extensible_abilities_init.
 	 *
 	 * @internal
 	 */
@@ -229,7 +229,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * Register a product filter and an order filter, the way an extension does inside woocommerce_extensible_abilities_init.
+	 * Register a product filter and an order filter, the way an extension does inside poocommerce_extensible_abilities_init.
 	 *
 	 * @internal
 	 */
@@ -309,7 +309,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$filters      = array( 'extensions' => array( 'test-ext' => array( 'has_code' => 'true' ) ) );
 
 		$page_one = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'search'   => 'Pen',
 				'per_page' => 2,
@@ -317,7 +317,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 		$page_two = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'search'   => 'Pen',
 				'per_page' => 2,
@@ -326,7 +326,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 		$plain    = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'search'  => 'Pen',
 				'filters' => array( 'extensions' => array( 'test-ext' => array( 'has_code' => 'false' ) ) ),
@@ -334,7 +334,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$beyond = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'search'   => 'Pen',
 				'per_page' => 2,
@@ -368,7 +368,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		\WC_Helper_Product::create_external_product();
 
 		$output = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'type'    => 'external',
 				'filters' => array( 'extensions' => array( 'test-ext' => array( 'category' => 'gifts' ) ) ),
@@ -386,7 +386,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$sale   = wp_insert_term( 'Sale', 'product_cat' )['term_id'];
 		$summer = wp_insert_term( 'Summer', 'product_tag' )['term_id'];
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_query_filter(
 					array(
@@ -433,7 +433,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$tag_only->save();
 
 		$output = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'tag'     => array( $summer ),
 				'filters' => array( 'extensions' => array( 'test-ext' => array( 'gifts_or_sale' => 'true' ) ) ),
@@ -464,14 +464,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 			return $wp_query_args;
 		};
-		add_filter( 'woocommerce_product_data_store_cpt_get_products_query', $run_nested, 5 );
+		add_filter( 'poocommerce_product_data_store_cpt_get_products_query', $run_nested, 5 );
 
 		$output = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'has_code' => 'true' ) ) ) )
 		);
 
-		remove_filter( 'woocommerce_product_data_store_cpt_get_products_query', $run_nested, 5 );
+		remove_filter( 'poocommerce_product_data_store_cpt_get_products_query', $run_nested, 5 );
 		$this->assertSame( array( $with_code->get_id() ), array_column( $output['products'], 'id' ) );
 		$this->assertContains( $without_code->get_id(), $nested );
 	}
@@ -508,7 +508,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 
 			$output = $this->run_ability(
-				'woocommerce/orders-query',
+				'poocommerce/orders-query',
 				array(
 					'per_page' => 1,
 					'filters'  => array( 'extensions' => array( 'test-ext' => array( 'tag' => 'gift' ) ) ),
@@ -518,7 +518,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$this->assertSame( $hpos, OrderUtil::custom_orders_table_usage_is_enabled() );
 			$this->assertSame( $sync, OrderUtil::is_custom_order_tables_in_sync() );
 			$beyond = $this->run_ability(
-				'woocommerce/orders-query',
+				'poocommerce/orders-query',
 				array(
 					'per_page' => 1,
 					'page'     => 3,
@@ -556,7 +556,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		} else {
 			$this->disable_cot_sync();
 		}
-		add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_contains_product_filter' ) );
+		add_action( 'poocommerce_extensible_abilities_init', array( $this, 'register_contains_product_filter' ) );
 
 		try {
 			$coffee = \WC_Helper_Product::create_simple_product();
@@ -570,9 +570,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$other   = wc_create_order();
 			$filters = static fn( array $values ) => array( 'filters' => array( 'extensions' => array( 'test-ext' => $values ) ) );
 
-			$contains = $this->run_ability( 'woocommerce/orders-query', $filters( array( 'contains_product' => $coffee->get_id() ) ) );
+			$contains = $this->run_ability( 'poocommerce/orders-query', $filters( array( 'contains_product' => $coffee->get_id() ) ) );
 			$both     = $this->run_ability(
-				'woocommerce/orders-query',
+				'poocommerce/orders-query',
 				$filters(
 					array(
 						'contains_product' => $coffee->get_id(),
@@ -580,13 +580,13 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 					)
 				)
 			);
-			$none     = $this->run_ability( 'woocommerce/orders-query', $filters( array( 'contains_product' => 999999 ) ) );
-			$without  = $this->run_ability( 'woocommerce/orders-query', $filters( array( 'without' => array( $orders['plain'] ) ) ) );
-			$excluded = $this->run_ability( 'woocommerce/orders-query', array( 'exclude' => array( $orders['gift'] ) ) + $filters( array( 'contains_product' => $coffee->get_id() ) ) );
-			$both_out = $this->run_ability( 'woocommerce/orders-query', array( 'exclude' => array( $other->get_id() ) ) + $filters( array( 'without' => array( $orders['plain'] ) ) ) );
-			$narrowed = $this->run_ability( 'woocommerce/orders-query', array( 'include' => array( $orders['gift'], $other->get_id() ) ) + $filters( array( 'contains_product' => $coffee->get_id() ) ) );
-			$disjoint = $this->run_ability( 'woocommerce/orders-query', array( 'include' => array( $other->get_id() ) ) + $filters( array( 'contains_product' => $coffee->get_id() ) ) );
-			$minus    = $this->run_ability( 'woocommerce/orders-query', array( 'include' => array( $orders['gift'], $orders['plain'] ) ) + $filters( array( 'without' => array( $orders['plain'] ) ) ) );
+			$none     = $this->run_ability( 'poocommerce/orders-query', $filters( array( 'contains_product' => 999999 ) ) );
+			$without  = $this->run_ability( 'poocommerce/orders-query', $filters( array( 'without' => array( $orders['plain'] ) ) ) );
+			$excluded = $this->run_ability( 'poocommerce/orders-query', array( 'exclude' => array( $orders['gift'] ) ) + $filters( array( 'contains_product' => $coffee->get_id() ) ) );
+			$both_out = $this->run_ability( 'poocommerce/orders-query', array( 'exclude' => array( $other->get_id() ) ) + $filters( array( 'without' => array( $orders['plain'] ) ) ) );
+			$narrowed = $this->run_ability( 'poocommerce/orders-query', array( 'include' => array( $orders['gift'], $other->get_id() ) ) + $filters( array( 'contains_product' => $coffee->get_id() ) ) );
+			$disjoint = $this->run_ability( 'poocommerce/orders-query', array( 'include' => array( $other->get_id() ) ) + $filters( array( 'contains_product' => $coffee->get_id() ) ) );
+			$minus    = $this->run_ability( 'poocommerce/orders-query', array( 'include' => array( $orders['gift'], $orders['plain'] ) ) + $filters( array( 'without' => array( $orders['plain'] ) ) ) );
 
 			$this->assertEqualsCanonicalizing( array_values( $orders ), array_column( $contains['orders'], 'id' ) );
 			$this->assertSame( array( $orders['gift'] ), array_column( $both['orders'], 'id' ) );
@@ -598,7 +598,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$this->assertSame( array(), $disjoint['orders'], 'An extension filter that shares no ID with include should return no orders.' );
 			$this->assertSame( array( $orders['gift'] ), array_column( $minus['orders'], 'id' ), 'IDs an extension filter excludes should leave include.' );
 		} finally {
-			remove_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_contains_product_filter' ) );
+			remove_action( 'poocommerce_extensible_abilities_init', array( $this, 'register_contains_product_filter' ) );
 			remove_all_filters( 'pre_option_' . DataSynchronizer::ORDERS_DATA_SYNC_ENABLED_OPTION );
 			$this->toggle_cot_feature_and_usage( $original );
 		}
@@ -615,7 +615,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$original = OrderUtil::custom_orders_table_usage_is_enabled();
 		add_filter( 'wc_allow_changing_orders_storage_while_sync_is_pending', '__return_true' );
 		$this->toggle_cot_feature_and_usage( $hpos );
-		add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_contains_product_filter' ) );
+		add_action( 'poocommerce_extensible_abilities_init', array( $this, 'register_contains_product_filter' ) );
 
 		try {
 			$coffee = \WC_Helper_Product::create_simple_product();
@@ -632,7 +632,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 
 			$result = $this->run_ability(
-				'woocommerce/orders-query',
+				'poocommerce/orders-query',
 				array(
 					'search'  => 'Jane',
 					'filters' => array( 'extensions' => array( 'test-ext' => array( 'contains_product' => $coffee->get_id() ) ) ),
@@ -641,7 +641,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 			$this->assertSame( array( $orders['jane_coffee'] ), array_column( $result['orders'], 'id' ) );
 		} finally {
-			remove_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_contains_product_filter' ) );
+			remove_action( 'poocommerce_extensible_abilities_init', array( $this, 'register_contains_product_filter' ) );
 			$this->toggle_cot_feature_and_usage( $original );
 		}
 	}
@@ -676,7 +676,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 					return array(
 						'include_ids' => $wpdb->get_col(
 							$wpdb->prepare(
-								"SELECT DISTINCT items.order_id FROM {$wpdb->prefix}woocommerce_order_items AS items INNER JOIN {$wpdb->prefix}woocommerce_order_itemmeta AS meta ON meta.order_item_id = items.order_item_id WHERE meta.meta_key = '_product_id' AND meta.meta_value = %d",
+								"SELECT DISTINCT items.order_id FROM {$wpdb->prefix}poocommerce_order_items AS items INNER JOIN {$wpdb->prefix}poocommerce_order_itemmeta AS meta ON meta.order_item_id = items.order_item_id WHERE meta.meta_key = '_product_id' AND meta.meta_value = %d",
 								$product_id
 							)
 						),
@@ -695,7 +695,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$coded->save();
 		$plain = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen plain' ) );
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $plain ) {
 				$callbacks = array(
 					'picked'    => static fn( array $ids ) => array( 'include_ids' => $ids ),
@@ -723,9 +723,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'filters' => array( 'extensions' => array( 'test-ext' => $values ) ),
 		);
 
-		$picked   = $this->run_ability( 'woocommerce/products-query', $filters( array( 'picked' => array( $coded->get_id(), $plain->get_id() ) ) ) );
+		$picked   = $this->run_ability( 'poocommerce/products-query', $filters( array( 'picked' => array( $coded->get_id(), $plain->get_id() ) ) ) );
 		$both     = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			$filters(
 				array(
 					'picked'   => array( $coded->get_id(), $plain->get_id() ),
@@ -733,10 +733,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				)
 			)
 		);
-		$empty    = $this->run_ability( 'woocommerce/products-query', $filters( array( 'picked' => array() ) ) );
-		$excluded = $this->run_ability( 'woocommerce/products-query', $filters( array( 'not_plain' => true ) ) );
+		$empty    = $this->run_ability( 'poocommerce/products-query', $filters( array( 'picked' => array() ) ) );
+		$excluded = $this->run_ability( 'poocommerce/products-query', $filters( array( 'not_plain' => true ) ) );
 		$narrowed = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			$filters(
 				array(
 					'not_plain' => true,
@@ -745,7 +745,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 		$nothing  = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			$filters(
 				array(
 					'not_plain' => true,
@@ -753,7 +753,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				)
 			)
 		);
-		$not_ids  = $this->run_ability_response( 'woocommerce/products-query', $filters( array( 'not_ids' => true ) ) );
+		$not_ids  = $this->run_ability_response( 'poocommerce/products-query', $filters( array( 'not_ids' => true ) ) );
 
 		$this->assertEqualsCanonicalizing( array( $coded->get_id(), $plain->get_id() ), array_column( $picked['products'], 'id' ) );
 		$this->assertSame( array( $coded->get_id() ), array_column( $both['products'], 'id' ) );
@@ -761,18 +761,18 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->assertSame( array( $coded->get_id() ), array_column( $excluded['products'], 'id' ) );
 		$this->assertSame( array( $coded->get_id() ), array_column( $narrowed['products'], 'id' ) );
 		$this->assertSame( array(), $nothing['products'] );
-		$this->assertSame( 'woocommerce_ability_extension_filter_failed', $not_ids->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_extension_filter_failed', $not_ids->get_data()['code'] );
 	}
 
 	/**
 	 * @testdox Should list the filters in the input schemas, and refuse a filter that is not registered.
 	 */
 	public function test_input_schemas_list_filters_and_refuse_unknown_ones(): void {
-		$products = $this->get_ability( 'woocommerce/products-query' )['input_schema']['properties']['filters']['properties']['extensions'];
-		$orders   = $this->get_ability( 'woocommerce/orders-query' )['input_schema']['properties']['filters']['properties']['extensions'];
+		$products = $this->get_ability( 'poocommerce/products-query' )['input_schema']['properties']['filters']['properties']['extensions'];
+		$orders   = $this->get_ability( 'poocommerce/orders-query' )['input_schema']['properties']['filters']['properties']['extensions'];
 
 		$response = $this->run_ability_response(
-			'woocommerce/orders-query',
+			'poocommerce/orders-query',
 			array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'unknown' => 'x' ) ) ) )
 		);
 
@@ -792,9 +792,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				$logged[] = $message;
 			}
 		);
-		add_filter( 'woocommerce_logging_class', static fn() => $logger );
+		add_filter( 'poocommerce_logging_class', static fn() => $logger );
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				$callbacks = array(
 					array( 'order', 'broken', static fn() => array( 'post__in' => array( 1 ) ) ),
@@ -815,16 +815,16 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 
-		$refused = $this->run_ability_response( 'woocommerce/orders-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'tag' => 'bad' ) ) ) ) );
-		$failed  = $this->run_ability_response( 'woocommerce/orders-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'broken' => true ) ) ) ) );
-		$taxed   = $this->run_ability_response( 'woocommerce/orders-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'taxed' => true ) ) ) ) );
-		$scalar  = $this->run_ability_response( 'woocommerce/products-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'scalar' => true ) ) ) ) );
+		$refused = $this->run_ability_response( 'poocommerce/orders-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'tag' => 'bad' ) ) ) ) );
+		$failed  = $this->run_ability_response( 'poocommerce/orders-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'broken' => true ) ) ) ) );
+		$taxed   = $this->run_ability_response( 'poocommerce/orders-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'taxed' => true ) ) ) ) );
+		$scalar  = $this->run_ability_response( 'poocommerce/products-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'scalar' => true ) ) ) ) );
 
 		$this->assertSame( 'test_bad_tag', $refused->get_data()['code'] );
-		$this->assertSame( 'woocommerce_ability_extension_filter_failed', $failed->get_data()['code'] );
-		$this->assertSame( 'woocommerce_ability_extension_filter_failed', $taxed->get_data()['code'] );
-		$this->assertSame( 'woocommerce_ability_extension_filter_failed', $scalar->get_data()['code'] );
-		$this->assertSame( 'The "test-ext.taxed" filter failed. Call again without it, and ask the store owner to check the extensible-abilities log in WooCommerce > Status > Logs.', $taxed->get_data()['message'] );
+		$this->assertSame( 'poocommerce_ability_extension_filter_failed', $failed->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_extension_filter_failed', $taxed->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_extension_filter_failed', $scalar->get_data()['code'] );
+		$this->assertSame( 'The "test-ext.taxed" filter failed. Call again without it, and ask the store owner to check the extensible-abilities log in PooCommerce > Status > Logs.', $taxed->get_data()['message'] );
 		$this->assertSame(
 			array(
 				'Ability filter "test-ext.broken" of "order" returned the clause "post__in". The resource accepts: meta_query, include_ids, exclude_ids.',
@@ -840,7 +840,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_a_filter_that_returns_an_empty_clause_does_not_filter(): void {
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_query_filter(
 					array(
@@ -853,7 +853,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				);
 			}
 		);
-		$this->get_ability( 'woocommerce/products-query' )['input_schema'];
+		$this->get_ability( 'poocommerce/products-query' )['input_schema'];
 
 		$this->assertSame( array(), ExtensibleAbilitiesRuntime::get_query_args( 'product', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'empty_clause' => true ) ) ) ) ) );
 	}
@@ -881,11 +881,11 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$register          = static function () use ( $filter ) {
 			ExtensibleAbilities::register_query_filter( $filter );
 		};
-		add_action( 'woocommerce_extensible_abilities_init', $register_resource, 0 );
-		add_action( 'woocommerce_extensible_abilities_init', $register );
-		$this->get_ability( 'woocommerce/products-query' )['input_schema'];
-		remove_action( 'woocommerce_extensible_abilities_init', $register_resource, 0 );
-		remove_action( 'woocommerce_extensible_abilities_init', $register );
+		add_action( 'poocommerce_extensible_abilities_init', $register_resource, 0 );
+		add_action( 'poocommerce_extensible_abilities_init', $register );
+		$this->get_ability( 'poocommerce/products-query' )['input_schema'];
+		remove_action( 'poocommerce_extensible_abilities_init', $register_resource, 0 );
+		remove_action( 'poocommerce_extensible_abilities_init', $register );
 
 		$this->assertSame( array( 'meta_query' => array( array( array( 'key' => 'gift' ) ) ) ), ExtensibleAbilitiesRuntime::get_query_args( 'ticket', $input ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 	}
@@ -916,11 +916,11 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				);
 			}
 		};
-		add_action( 'woocommerce_extensible_abilities_init', $register_resources, 0 );
-		add_action( 'woocommerce_extensible_abilities_init', $register );
-		$this->get_ability( 'woocommerce/products-query' )['input_schema'];
-		remove_action( 'woocommerce_extensible_abilities_init', $register_resources, 0 );
-		remove_action( 'woocommerce_extensible_abilities_init', $register );
+		add_action( 'poocommerce_extensible_abilities_init', $register_resources, 0 );
+		add_action( 'poocommerce_extensible_abilities_init', $register );
+		$this->get_ability( 'poocommerce/products-query' )['input_schema'];
+		remove_action( 'poocommerce_extensible_abilities_init', $register_resources, 0 );
+		remove_action( 'poocommerce_extensible_abilities_init', $register );
 
 		$input = static fn( bool $tagged ) => array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'tagged' => $tagged ) ) ) );
 
@@ -931,7 +931,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			),
 			ExtensibleAbilitiesRuntime::get_query_args( 'ticket', $input( true ) )
 		);
-		$this->assertSame( 'woocommerce_ability_extension_filter_failed', ExtensibleAbilitiesRuntime::get_query_args( 'id_ticket', $input( true ) )->get_error_code(), 'The resource does not name tax_query.' );
+		$this->assertSame( 'poocommerce_ability_extension_filter_failed', ExtensibleAbilitiesRuntime::get_query_args( 'id_ticket', $input( true ) )->get_error_code(), 'The resource does not name tax_query.' );
 		$this->assertSame( array( 'exclude_ids' => array( 7 ) ), ExtensibleAbilitiesRuntime::get_query_args( 'id_ticket', $input( false ) ) );
 	}
 
@@ -953,9 +953,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				);
 			}
 		};
-		add_action( 'woocommerce_extensible_abilities_init', $register );
-		$schema = $this->get_ability( 'woocommerce/products-query' )['input_schema'];
-		remove_action( 'woocommerce_extensible_abilities_init', $register );
+		add_action( 'poocommerce_extensible_abilities_init', $register );
+		$schema = $this->get_ability( 'poocommerce/products-query' )['input_schema'];
+		remove_action( 'poocommerce_extensible_abilities_init', $register );
 
 		$this->assertSame( array( 'test-ext' ), array_keys( $schema['properties']['filters']['properties']['extensions']['properties'] ) );
 		$this->assertSame( array( 'has_code', 'category' ), array_keys( $schema['properties']['filters']['properties']['extensions']['properties']['test-ext']['properties'] ) );
@@ -984,9 +984,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				)
 			);
 		};
-		add_action( 'woocommerce_extensible_abilities_init', $register );
-		$this->get_ability( 'woocommerce/orders-query' );
-		remove_action( 'woocommerce_extensible_abilities_init', $register );
+		add_action( 'poocommerce_extensible_abilities_init', $register );
+		$this->get_ability( 'poocommerce/orders-query' );
+		remove_action( 'poocommerce_extensible_abilities_init', $register );
 
 		$result = ExtensibleAbilitiesRuntime::get_query_args( 'order', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'tags' => array( 'gift', 'gift' ) ) ) ) ) );
 
@@ -1000,7 +1000,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_a_filter_registered_after_the_init_action_is_refused(): void {
 		$this->setExpectedIncorrectUsage( ExtensibleAbilities::class . '::register_query_filter' );
-		$this->get_ability( 'woocommerce/products-query' )['input_schema'];
+		$this->get_ability( 'poocommerce/products-query' )['input_schema'];
 
 		ExtensibleAbilities::register_query_filter(
 			array(
@@ -1024,13 +1024,13 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'filters' => array( 'extensions' => array( 'test-ext' => array( 'has_code' => true ) ) ),
 		);
 
-		$products = $this->run_ability_response( 'woocommerce/products-query', $input );
-		$orders   = $this->run_ability_response( 'woocommerce/orders-query', array( 'id' => 1 ) + array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'tag' => 'gift' ) ) ) ) );
+		$products = $this->run_ability_response( 'poocommerce/products-query', $input );
+		$orders   = $this->run_ability_response( 'poocommerce/orders-query', array( 'id' => 1 ) + array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'tag' => 'gift' ) ) ) ) );
 
 		$this->assertSame( 400, $products->get_status() );
-		$this->assertSame( 'woocommerce_ability_filters_with_id', $products->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_filters_with_id', $products->get_data()['code'] );
 		$this->assertSame( 400, $orders->get_status() );
-		$this->assertSame( 'woocommerce_ability_filters_with_id', $orders->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_filters_with_id', $orders->get_data()['code'] );
 	}
 
 	/**
@@ -1046,9 +1046,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'other_ext' => array( 'code' => 7 ),
 		);
 
-		$products = array_column( $this->run_ability( 'woocommerce/products-query', array( 'search' => 'Pen' ) )['products'], null, 'id' );
+		$products = array_column( $this->run_ability( 'poocommerce/products-query', array( 'search' => 'Pen' ) )['products'], null, 'id' );
 		$updated  = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $with_code->get_id(),
 				'name' => 'Pencil',
@@ -1068,14 +1068,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$item  = current( $order->get_items() );
 
 		$listed = $this->run_ability(
-			'woocommerce/orders-query',
+			'poocommerce/orders-query',
 			array(
 				'per_page'           => 1,
 				'include_line_items' => true,
 			)
 		)['orders'][0];
 		$noted  = $this->run_ability(
-			'woocommerce/order-add-note',
+			'poocommerce/order-add-note',
 			array(
 				'id'   => $order->get_id(),
 				'note' => 'Hi',
@@ -1092,7 +1092,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_order_item_fields_are_returned_on_every_kind_of_line(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -1124,14 +1124,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order->save();
 
 		$listed = $this->run_ability(
-			'woocommerce/orders-query',
+			'poocommerce/orders-query',
 			array(
 				'id'                 => $order->get_id(),
 				'include_line_items' => true,
 				'include_lines'      => true,
 			)
 		)['orders'][0];
-		$schema = $this->get_output_schema( 'woocommerce/orders-query' )['properties']['orders']['items']['properties'];
+		$schema = $this->get_output_schema( 'poocommerce/orders-query' )['properties']['orders']['items']['properties'];
 
 		$this->assertSame(
 			array(
@@ -1158,16 +1158,16 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should return the items of an order item type that an extension registers in custom_lines, with their type and order item fields.
 	 */
 	public function test_custom_order_item_types_are_returned_with_their_fields(): void {
-		$this->add_test_filter( 'woocommerce_order_type_to_group', static fn( array $groups ) => $groups + array( 'test_credit' => 'test_credit_lines' ) );
-		$this->add_test_filter( 'woocommerce_data_stores', static fn( array $stores ) => $stores + array( 'order-item-test_credit' => 'WC_Order_Item_Fee_Data_Store' ) );
+		$this->add_test_filter( 'poocommerce_order_type_to_group', static fn( array $groups ) => $groups + array( 'test_credit' => 'test_credit_lines' ) );
+		$this->add_test_filter( 'poocommerce_data_stores', static fn( array $stores ) => $stores + array( 'order-item-test_credit' => 'WC_Order_Item_Fee_Data_Store' ) );
 		$this->add_test_filter(
-			'woocommerce_get_order_item_classname',
+			'poocommerce_get_order_item_classname',
 			static fn( $classname, string $item_type ) => 'test_credit' === $item_type ? TestCreditOrderItem::class : $classname,
 			10,
 			2
 		);
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -1188,7 +1188,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order->save();
 
 		$listed = $this->run_ability(
-			'woocommerce/orders-query',
+			'poocommerce/orders-query',
 			array(
 				'id'            => $order->get_id(),
 				'include_lines' => true,
@@ -1226,7 +1226,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_prime_callbacks_get_the_full_list_once( string $resource_name, string $ability, string $list_key, callable $create_input ): void {
 		$calls = array();
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name ) {
 				ExtensibleAbilities::register_field(
 					array(
@@ -1276,7 +1276,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_list_abilities_apply_extension_filters( string $resource_name, string $ability, string $list_key, callable $create_input ): void {
 		$target = 0;
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name, &$target ) {
 				ExtensibleAbilities::register_query_filter(
 					array(
@@ -1321,7 +1321,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		return array(
 			'product'           => array(
 				'product',
-				'woocommerce/products-query',
+				'poocommerce/products-query',
 				'products',
 				static function (): array {
 					\WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen one' ) );
@@ -1331,7 +1331,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			),
 			'customer'          => array(
 				'customer',
-				'woocommerce/customers-query',
+				'poocommerce/customers-query',
 				'customers',
 				static function (): array {
 					$customer_ids = array();
@@ -1344,7 +1344,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			),
 			'product_term'      => array(
 				'product_term',
-				'woocommerce/product-terms-query',
+				'poocommerce/product-terms-query',
 				'terms',
 				static function (): array {
 					return array(
@@ -1356,7 +1356,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			),
 			'product_attribute' => array(
 				'product_attribute',
-				'woocommerce/product-attributes-query',
+				'poocommerce/product-attributes-query',
 				'attributes',
 				static function (): array {
 					$ids = array(
@@ -1368,7 +1368,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			),
 			'product_review'    => array(
 				'product_review',
-				'woocommerce/product-reviews-query',
+				'poocommerce/product-reviews-query',
 				'reviews',
 				static function (): array {
 					$product = \WC_Helper_Product::create_simple_product()->get_id();
@@ -1385,7 +1385,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			),
 			'coupon'            => array(
 				'coupon',
-				'woocommerce/coupons-query',
+				'poocommerce/coupons-query',
 				'coupons',
 				static function (): array {
 					$ids = array();
@@ -1399,7 +1399,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			),
 			'order_refund'      => array(
 				'order_refund',
-				'woocommerce/order-refunds-query',
+				'poocommerce/order-refunds-query',
 				'refunds',
 				static function (): array {
 					$order = wc_create_order();
@@ -1468,7 +1468,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$added_fee = new \WC_Order_Item_Fee();
 		$added_fee->save();
 		$this->add_test_filter(
-			'woocommerce_order_get_items',
+			'poocommerce_order_get_items',
 			static function ( $items, $order, $types ) use ( $added_fee, $orders ) {
 				if ( array( 'fee' ) === $types && $order->get_id() === $orders[0]->get_id() ) {
 					$items[ $added_fee->get_id() ] = $added_fee;
@@ -1491,7 +1491,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		}
 
 		$this->run_ability(
-			'woocommerce/orders-query',
+			'poocommerce/orders-query',
 			array(
 				'per_page'           => 2,
 				'include_line_items' => true,
@@ -1520,7 +1520,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'Ability prime callback of "test-ext" for "product" failed: Table is missing',
 			array( 'source' => 'extensible-abilities' )
 		);
-		add_filter( 'woocommerce_logging_class', static fn() => $logger );
+		add_filter( 'poocommerce_logging_class', static fn() => $logger );
 		$calls = 0;
 		$this->register_prime(
 			'product',
@@ -1540,7 +1540,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		$this->register_entry_field();
 
-		$products = $this->run_ability( 'woocommerce/products-query', array( 'search' => 'Pen' ) )['products'];
+		$products = $this->run_ability( 'poocommerce/products-query', array( 'search' => 'Pen' ) )['products'];
 
 		$this->assertSame( 1, $calls );
 		$this->assertSame(
@@ -1561,7 +1561,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->register_prime( 'product', 'test-ext', static fn() => 'loaded' );
 		$this->register_entry_field();
 
-		$products = $this->run_ability( 'woocommerce/products-query', array( 'search' => 'Pen' ) )['products'];
+		$products = $this->run_ability( 'poocommerce/products-query', array( 'search' => 'Pen' ) )['products'];
 
 		$this->assertSame( 'loaded', $products[0]['extensions']['test-ext']['entry'] );
 	}
@@ -1573,7 +1573,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 		$this->register_prime( 'product', 'test-ext', static fn( array $objects ) => array( $objects[0]->get_id() => 'primed' ) );
 		$this->register_entry_field();
-		$this->get_output_schema( 'woocommerce/products-query' );
+		$this->get_output_schema( 'poocommerce/products-query' );
 
 		ExtensibleAbilitiesRuntime::prime( 'product', array( $product ) );
 		$read    = ExtensibleAbilitiesRuntime::add_fields_to_object( array(), 'product', $product );
@@ -1584,7 +1584,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		ExtensibleAbilitiesRuntime::prime( 'product', array( $product ) );
 		$this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Renamed',
@@ -1600,7 +1600,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_a_prime_entry_uses_the_id_of_the_resource(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilitiesRuntime::register_resource( 'ticket', self::get_ticket_resource_args() );
 			},
@@ -1652,7 +1652,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			);
 		}
 
-		$this->run_ability( 'woocommerce/products-query', array( 'search' => 'Pen' ) );
+		$this->run_ability( 'poocommerce/products-query', array( 'search' => 'Pen' ) );
 
 		$this->assertSame( array( 'first' ), $calls );
 	}
@@ -1666,7 +1666,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product->save();
 		$logger = $this->getMockBuilder( \WC_Logger_Interface::class )->getMock();
 		$logger->method( 'error' )->willThrowException( new \RuntimeException( 'Logger broke' ) );
-		add_filter( 'woocommerce_logging_class', static fn() => $logger );
+		add_filter( 'poocommerce_logging_class', static fn() => $logger );
 		$calls = 0;
 		$this->register_prime(
 			'product',
@@ -1684,7 +1684,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 
-		$products = $this->run_ability( 'woocommerce/products-query', array( 'search' => 'Pen' ) )['products'];
+		$products = $this->run_ability( 'poocommerce/products-query', array( 'search' => 'Pen' ) )['products'];
 
 		$this->assertSame( 1, $calls );
 		$this->assertSame( array( 'code' => 'A1' ), $products[0]['extensions']['test-ext'] );
@@ -1704,10 +1704,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				return array();
 			}
 		);
-		$this->get_output_schema( 'woocommerce/products-query' );
+		$this->get_output_schema( 'poocommerce/products-query' );
 		$this->set_feature( false );
 
-		$this->run_ability( 'woocommerce/products-query', array( 'search' => 'Pen' ) );
+		$this->run_ability( 'poocommerce/products-query', array( 'search' => 'Pen' ) );
 
 		$this->assertSame( 0, $calls );
 	}
@@ -1716,9 +1716,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should list the fields of each namespace in the output schemas, and add nothing for a resource with no fields.
 	 */
 	public function test_output_schemas_list_fields_by_namespace(): void {
-		$products = $this->get_output_schema( 'woocommerce/products-query' )['properties']['products']['items']['properties']['extensions'];
-		$product  = $this->get_output_schema( 'woocommerce/product-update' )['properties']['product']['properties']['extensions'];
-		$order    = $this->get_output_schema( 'woocommerce/orders-query' )['properties']['orders']['items']['properties'];
+		$products = $this->get_output_schema( 'poocommerce/products-query' )['properties']['products']['items']['properties']['extensions'];
+		$product  = $this->get_output_schema( 'poocommerce/product-update' )['properties']['product']['properties']['extensions'];
+		$order    = $this->get_output_schema( 'poocommerce/orders-query' )['properties']['orders']['items']['properties'];
 
 		$this->assertSame( self::CODE_SCHEMA, $products['properties']['test-ext']['properties']['code'] );
 		$this->assertSame( array( 'type' => 'integer' ), $products['properties']['other_ext']['properties']['code'] );
@@ -1731,7 +1731,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should fire woocommerce_extensible_abilities_init one time, before the abilities build their schemas.
+	 * @testdox Should fire poocommerce_extensible_abilities_init one time, before the abilities build their schemas.
 	 */
 	public function test_init_action_fires_once_before_the_schemas(): void {
 		$events     = array();
@@ -1742,18 +1742,18 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$events[] = $name;
 			return $args;
 		};
-		add_action( 'woocommerce_extensible_abilities_init', $on_init );
+		add_action( 'poocommerce_extensible_abilities_init', $on_init );
 		add_filter( 'wp_register_ability_args', $on_ability, 10, 2 );
 
-		$this->get_output_schema( 'woocommerce/products-query' );
+		$this->get_output_schema( 'poocommerce/products-query' );
 		do_action( 'wp_abilities_api_init' );
 
-		remove_action( 'woocommerce_extensible_abilities_init', $on_init );
+		remove_action( 'poocommerce_extensible_abilities_init', $on_init );
 		remove_filter( 'wp_register_ability_args', $on_ability, 10 );
-		$this->assertSame( 1, did_action( 'woocommerce_extensible_abilities_init' ) );
+		$this->assertSame( 1, did_action( 'poocommerce_extensible_abilities_init' ) );
 		$this->assertSame( 'extensions', $events[0] );
 		$this->assertSame( 1, count( array_keys( $events, 'extensions', true ) ) );
-		$this->assertContains( 'woocommerce/products-query', $events );
+		$this->assertContains( 'poocommerce/products-query', $events );
 	}
 
 	/**
@@ -1761,7 +1761,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_a_field_registered_after_the_init_action_is_refused(): void {
 		$this->setExpectedIncorrectUsage( ExtensibleAbilities::class . '::register_field' );
-		$this->get_output_schema( 'woocommerce/products-query' );
+		$this->get_output_schema( 'poocommerce/products-query' );
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen late' ) );
 
 		ExtensibleAbilities::register_field(
@@ -1773,7 +1773,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				'get_callback'  => static fn() => 'late',
 			)
 		);
-		$products = array_column( $this->run_ability( 'woocommerce/products-query', array( 'search' => 'Pen late' ) )['products'], null, 'id' );
+		$products = array_column( $this->run_ability( 'poocommerce/products-query', array( 'search' => 'Pen late' ) )['products'], null, 'id' );
 
 		$this->assertArrayNotHasKey( 'late-ext', $products[ $product->get_id() ]['extensions'] ?? array() );
 		$this->assertArrayNotHasKey( 'late-ext', ExtensibleAbilitiesRuntime::add_fields_to_object( array(), 'product', $product )['extensions'] ?? array() );
@@ -1814,11 +1814,11 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		remove_action( 'doing_it_wrong_run', $capture, 10 );
 
-		$this->assertStringContainsString( 'inside the woocommerce_extensible_abilities_init action', $messages[0] ?? '' );
+		$this->assertStringContainsString( 'inside the poocommerce_extensible_abilities_init action', $messages[0] ?? '' );
 	}
 
 	/**
-	 * @testdox Should not fire woocommerce_extensible_abilities_init or change the abilities with the feature off.
+	 * @testdox Should not fire poocommerce_extensible_abilities_init or change the abilities with the feature off.
 	 */
 	public function test_nothing_changes_with_the_feature_off(): void {
 		$this->set_feature( false );
@@ -1827,9 +1827,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product->save();
 		\WC_Helper_Order::create_order();
 
-		$products = $this->run_ability( 'woocommerce/products-query', array( 'search' => 'Pen' ) )['products'];
+		$products = $this->run_ability( 'poocommerce/products-query', array( 'search' => 'Pen' ) )['products'];
 		$orders   = $this->run_ability(
-			'woocommerce/orders-query',
+			'poocommerce/orders-query',
 			array(
 				'per_page'           => 1,
 				'include_line_items' => true,
@@ -1837,10 +1837,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		)['orders'];
 
 		$this->assertTrue( ExtensibleAbilitiesRuntime::is_resource_registered( 'product' ), 'A write reads the ID of an object from its resource, also with the feature off.' );
-		$this->assertSame( 0, did_action( 'woocommerce_extensible_abilities_init' ) );
-		$this->assertArrayNotHasKey( 'filters', $this->get_ability( 'woocommerce/products-query' )['input_schema']['properties'] );
-		$this->assertSame( 400, $this->run_ability_response( 'woocommerce/products-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'has_code' => true ) ) ) ) )->get_status() );
-		$this->assertArrayNotHasKey( 'extensions', $this->get_output_schema( 'woocommerce/products-query' )['properties']['products']['items']['properties'] );
+		$this->assertSame( 0, did_action( 'poocommerce_extensible_abilities_init' ) );
+		$this->assertArrayNotHasKey( 'filters', $this->get_ability( 'poocommerce/products-query' )['input_schema']['properties'] );
+		$this->assertSame( 400, $this->run_ability_response( 'poocommerce/products-query', array( 'filters' => array( 'extensions' => array( 'test-ext' => array( 'has_code' => true ) ) ) ) )->get_status() );
+		$this->assertArrayNotHasKey( 'extensions', $this->get_output_schema( 'poocommerce/products-query' )['properties']['products']['items']['properties'] );
 		$this->assertArrayNotHasKey( 'extensions', $products[0] );
 		$this->assertArrayNotHasKey( 'extensions', $orders[0] );
 		$this->assertArrayNotHasKey( 'extensions', $orders[0]['line_items'][0] );
@@ -1859,7 +1859,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				array(
 					'label'               => 'Read product',
 					'description'         => 'Reads a product.',
-					'category'            => 'woocommerce',
+					'category'            => 'poocommerce',
 					'input_schema'        => array(
 						'type'       => 'object',
 						'properties' => array( 'id' => array( 'type' => 'integer' ) ),
@@ -2333,7 +2333,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_an_any_of_branch_without_a_type_keeps_the_wordpress_message( array $any_of ): void {
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $any_of ) {
 				ExtensibleAbilities::register_field(
 					array(
@@ -2353,7 +2353,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 
 		$refused = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'untyped' => array( 'size' => 'huge' ) ),
@@ -2369,7 +2369,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_an_any_of_type_mismatch_names_each_type_once(): void {
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -2398,7 +2398,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 
 		$refused = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'shared' => array( 'size' => 7 ) ),
@@ -2414,7 +2414,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_an_unknown_nested_key_is_refused_with_its_field(): void {
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -2440,7 +2440,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 
 		$refused = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'probe' => array( 'dims' => array( 'metal' => array( 'gold' => 1 ) ) ) ),
@@ -2461,7 +2461,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$received     = array();
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $input_schema, &$received ) {
 				ExtensibleAbilities::register_field(
 					array(
@@ -2480,14 +2480,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->reset_registries();
 		$product = \WC_Helper_Product::create_simple_product();
 		$write   = fn( $value ) => $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'nullable' => array( 'days' => $value ) ),
 			)
 		);
 
-		$published = $this->get_ability( 'woocommerce/product-update' )['input_schema']['properties']['extensions']['properties']['nullable']['properties']['days'];
+		$published = $this->get_ability( 'poocommerce/product-update' )['input_schema']['properties']['extensions']['properties']['nullable']['properties']['days'];
 		$this->assertSame( $input_schema, $published );
 		$this->assertSame( 200, $write( 7 )->get_status() );
 		$this->assertSame( 200, $write( null )->get_status() );
@@ -2497,7 +2497,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->assertSame( array( 7, null ), $received );
 
 		$received = array();
-		$result   = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result   = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'nullable' => array( 'days' => '8' ) ),
@@ -2577,7 +2577,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'additionalProperties' => false,
 		);
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $input_schemas, $output_schema ) {
 				foreach ( $input_schemas as $field => $input_schema ) {
 					ExtensibleAbilities::register_field(
@@ -2596,15 +2596,15 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$this->reset_registries();
 
-		$published_input  = $this->get_ability( 'woocommerce/product-update' )['input_schema']['properties']['extensions']['properties']['declared']['properties'];
-		$published_output = $this->get_output_schema( 'woocommerce/product-update' )['properties']['product']['properties']['extensions']['properties']['declared']['properties'];
+		$published_input  = $this->get_ability( 'poocommerce/product-update' )['input_schema']['properties']['extensions']['properties']['declared']['properties'];
+		$published_output = $this->get_output_schema( 'poocommerce/product-update' )['properties']['product']['properties']['extensions']['properties']['declared']['properties'];
 
 		$this->assertSame( $input_schemas, $published_input );
 		$this->assertSame( array_fill_keys( array_keys( $input_schemas ), $output_schema ), $published_output );
 	}
 
 	/**
-	 * @testdox Should publish every WooCommerce ability schema as JSON whose keywords have the value types that an MCP client compiles.
+	 * @testdox Should publish every PooCommerce ability schema as JSON whose keywords have the value types that an MCP client compiles.
 	 */
 	public function test_published_schemas_have_the_keyword_types_that_mcp_clients_compile(): void {
 		$schema = array(
@@ -2638,7 +2638,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'additionalProperties' => false,
 		);
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $schema ) {
 				foreach ( array( 'product', 'order', 'order_item' ) as $resource ) {
 					ExtensibleAbilities::register_field(
@@ -2656,12 +2656,12 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 		$this->reset_registries();
-		$this->get_ability( 'woocommerce/product-update' );
+		$this->get_ability( 'poocommerce/product-update' );
 
 		$errors = array();
 		$names  = array();
 		foreach ( wp_get_abilities() as $ability ) {
-			if ( 0 !== strpos( $ability->get_name(), 'woocommerce/' ) ) {
+			if ( 0 !== strpos( $ability->get_name(), 'poocommerce/' ) ) {
 				continue;
 			}
 			$names[] = $ability->get_name();
@@ -2674,8 +2674,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		}
 
-		$this->assertContains( 'woocommerce/product-update', $names );
-		$this->assertContains( 'woocommerce/orders-query', $names );
+		$this->assertContains( 'poocommerce/product-update', $names );
+		$this->assertContains( 'poocommerce/orders-query', $names );
 		$this->assertEmpty( $errors, implode( "\n", $errors ) );
 	}
 
@@ -2808,22 +2808,22 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should list a read-only field only in the output, and refuse a write to it.
 	 */
 	public function test_a_read_only_field_is_only_in_the_output(): void {
-		add_action( 'woocommerce_extensible_abilities_init', array( $this, 'register_test_fields' ) );
+		add_action( 'poocommerce_extensible_abilities_init', array( $this, 'register_test_fields' ) );
 		$this->reset_registries();
 		$product = \WC_Helper_Product::create_simple_product();
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'test-ext' => array( 'code' => 'x' ) ),
 			)
 		);
 
-		$input_schema = $this->get_ability( 'woocommerce/product-update' )['input_schema']['properties']['extensions']['properties'];
+		$input_schema = $this->get_ability( 'poocommerce/product-update' )['input_schema']['properties']['extensions']['properties'];
 		$this->assertSame( 400, $response->get_status() );
 		$this->assertArrayNotHasKey( 'code', $input_schema['test-ext']['properties'] );
-		$this->assertArrayHasKey( 'code', $this->get_output_schema( 'woocommerce/product-update' )['properties']['product']['properties']['extensions']['properties']['test-ext']['properties'] );
+		$this->assertArrayHasKey( 'code', $this->get_output_schema( 'poocommerce/product-update' )['properties']['product']['properties']['extensions']['properties']['test-ext']['properties'] );
 	}
 
 	/**
@@ -2832,7 +2832,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_a_write_only_field_is_only_in_the_input(): void {
 		$received = array();
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( &$received ) {
 				ExtensibleAbilities::register_field(
 					array(
@@ -2851,18 +2851,18 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 
 		$output = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'write-ext' => array( 'secret' => 'x' ) ),
 			)
 		);
 
-		$input_schema = $this->get_ability( 'woocommerce/product-update' )['input_schema']['properties']['extensions']['properties'];
+		$input_schema = $this->get_ability( 'poocommerce/product-update' )['input_schema']['properties']['extensions']['properties'];
 		$this->assertSame( array( 'x' ), $received );
 		$this->assertArrayNotHasKey( 'write-ext', $output['product']['extensions'] ?? array() );
 		$this->assertArrayHasKey( 'secret', $input_schema['write-ext']['properties'] );
-		$this->assertArrayNotHasKey( 'write-ext', $this->get_output_schema( 'woocommerce/product-update' )['properties']['product']['properties']['extensions']['properties'] );
+		$this->assertArrayNotHasKey( 'write-ext', $this->get_output_schema( 'poocommerce/product-update' )['properties']['product']['properties']['extensions']['properties'] );
 	}
 
 	/**
@@ -2902,7 +2902,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_a_null_input_passes_only_where_it_is_declared(): void {
 		$received = array();
 		add_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( &$received ) {
 				$fields = array(
 					'plain'           => array( 'type' => 'string' ),
@@ -2935,7 +2935,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->reset_registries();
 		$product = \WC_Helper_Product::create_simple_product();
 		$write   = fn( array $fields ) => $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'nulls' => $fields ),
@@ -3169,12 +3169,12 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_product_amounts_are_returned_as_strings(): void {
 		$product = \WC_Helper_Product::create_simple_product();
-		$this->add_test_filter( 'woocommerce_product_get_price', static fn() => 12.5 );
-		$this->add_test_filter( 'woocommerce_product_get_regular_price', static fn() => 15 );
-		$this->add_test_filter( 'woocommerce_product_get_sale_price', static fn() => 12.5 );
+		$this->add_test_filter( 'poocommerce_product_get_price', static fn() => 12.5 );
+		$this->add_test_filter( 'poocommerce_product_get_regular_price', static fn() => 15 );
+		$this->add_test_filter( 'poocommerce_product_get_sale_price', static fn() => 12.5 );
 
-		$query = wp_get_ability( 'woocommerce/products-query' )->execute( array( 'id' => $product->get_id() ) );
-		$write = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$query = wp_get_ability( 'poocommerce/products-query' )->execute( array( 'id' => $product->get_id() ) );
+		$write = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Saved',
@@ -3195,11 +3195,11 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_order_amounts_are_returned_as_strings(): void {
 		$order = \WC_Helper_Order::create_order();
-		$this->add_test_filter( 'woocommerce_order_get_total', static fn() => 40 );
-		$this->add_test_filter( 'woocommerce_order_item_get_subtotal', static fn() => 30 );
-		$this->add_test_filter( 'woocommerce_order_item_get_total', static fn() => 25.5 );
+		$this->add_test_filter( 'poocommerce_order_get_total', static fn() => 40 );
+		$this->add_test_filter( 'poocommerce_order_item_get_subtotal', static fn() => 30 );
+		$this->add_test_filter( 'poocommerce_order_item_get_total', static fn() => 25.5 );
 
-		$result = wp_get_ability( 'woocommerce/orders-query' )->execute(
+		$result = wp_get_ability( 'poocommerce/orders-query' )->execute(
 			array(
 				'id'                 => $order->get_id(),
 				'include_line_items' => true,
@@ -3253,8 +3253,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen one' ) );
 		\WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen two' ) );
 
-		$query = wp_get_ability( 'woocommerce/products-query' )->execute( array( 'search' => 'Pen' ) );
-		$write = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$query = wp_get_ability( 'poocommerce/products-query' )->execute( array( 'search' => 'Pen' ) );
+		$write = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -3282,7 +3282,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->register_invalid_field( $resource_name, $schema, $value );
 		$order = \WC_Helper_Order::create_order();
 
-		$result = wp_get_ability( 'woocommerce/orders-query' )->execute(
+		$result = wp_get_ability( 'poocommerce/orders-query' )->execute(
 			array(
 				'id'                 => $order->get_id(),
 				'include_line_items' => true,
@@ -3300,7 +3300,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->register_invalid_field( 'order', array( 'type' => 'integer' ), 'many' );
 		$order = wc_create_order();
 
-		$result = wp_get_ability( 'woocommerce/order-add-note' )->execute(
+		$result = wp_get_ability( 'poocommerce/order-add-note' )->execute(
 			array(
 				'id'   => $order->get_id(),
 				'note' => 'Packed.',
@@ -3326,7 +3326,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order->set_status( OrderStatus::PROCESSING );
 		$order->save();
 
-		$result = wp_get_ability( 'woocommerce/order-refund-create' )->execute(
+		$result = wp_get_ability( 'poocommerce/order-refund-create' )->execute(
 			array(
 				'id'     => $order->get_id(),
 				'amount' => '5',
@@ -3348,7 +3348,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_a_gateway_refund_whose_field_callback_throws_names_the_saved_refund(): void {
 		$this->setExpectedIncorrectUsage( ExtensibleAbilities::class . '::register_field' );
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -3395,7 +3395,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order->save();
 
 		try {
-			$result = wp_get_ability( 'woocommerce/order-refund-create' )->execute(
+			$result = wp_get_ability( 'poocommerce/order-refund-create' )->execute(
 				array(
 					'id'             => $order->get_id(),
 					'amount'         => '5',
@@ -3407,7 +3407,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		}
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_extension_failed', $result->get_error_code(), $result->get_error_message() );
+		$this->assertSame( 'poocommerce_ability_extension_failed', $result->get_error_code(), $result->get_error_message() );
 		$this->assertStringNotContainsString( 'Secret failure', $result->get_error_message() );
 		$refunds = wc_get_order( $order->get_id() )->get_refunds();
 		$this->assertCount( 1, $refunds );
@@ -3427,7 +3427,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->register_invalid_field( 'order', array( 'type' => 'integer' ), 'many' );
 		$order = wc_create_order();
 
-		$result = wp_get_ability( 'woocommerce/order-update-status' )->execute(
+		$result = wp_get_ability( 'poocommerce/order-update-status' )->execute(
 			array(
 				'id'     => $order->get_id(),
 				'status' => 'completed',
@@ -3454,7 +3454,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->register_invalid_field( $resource_name, $schema, $value );
 		$order = \WC_Helper_Order::create_order();
 
-		$result = wp_get_ability( 'woocommerce/order-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/order-update' )->execute(
 			array(
 				'id'            => $order->get_id(),
 				'customer_note' => 'Probe',
@@ -3474,7 +3474,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_a_get_callback_that_throws_fails_the_call(): void {
 		$this->setExpectedIncorrectUsage( ExtensibleAbilities::class . '::register_field' );
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -3491,10 +3491,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$order = wc_create_order();
 
-		$result = wp_get_ability( 'woocommerce/orders-query' )->execute( array( 'id' => $order->get_id() ) );
+		$result = wp_get_ability( 'poocommerce/orders-query' )->execute( array( 'id' => $order->get_id() ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_extension_failed', $result->get_error_code(), $result->get_error_message() );
+		$this->assertSame( 'poocommerce_ability_extension_failed', $result->get_error_code(), $result->get_error_message() );
 		$this->assertSame( 'The "invalid-ext" extension failed while reading the "bad" field of the order.', $result->get_error_message() );
 		$this->assertSame(
 			array(
@@ -3548,7 +3548,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_invalid_field( string $resource_name, array $schema, $value ): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name, $schema, $value ) {
 				ExtensibleAbilities::register_field(
 					array(
@@ -3571,7 +3571,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function assert_field_output_invalid( $result, string $resource_name ): void {
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_field_output_invalid', $result->get_error_code(), $result->get_error_message() );
+		$this->assertSame( 'poocommerce_ability_field_output_invalid', $result->get_error_code(), $result->get_error_message() );
 		$this->assertStringContainsString( '"invalid-ext" extension', $result->get_error_message() );
 		$this->assertStringContainsString( '"bad" field of the ' . $resource_name, $result->get_error_message() );
 		$data = $result->get_error_data();
@@ -3586,10 +3586,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_a_write_saves_core_and_extension_fields_one_time(): void {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
-		$saves   = did_action( 'woocommerce_update_product' );
+		$saves   = did_action( 'poocommerce_update_product' );
 
 		$output = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'name'       => 'Pencil',
@@ -3601,7 +3601,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$saved = wc_get_product( $product->get_id() );
-		$this->assertSame( 1, did_action( 'woocommerce_update_product' ) - $saves );
+		$this->assertSame( 1, did_action( 'poocommerce_update_product' ) - $saves );
 		$this->assertSame( 12, self::$received['count'] );
 		$this->assertSame( 'Pencil', $saved->get_name() );
 		$this->assertSame( 'red', $saved->get_meta( '_test_color' ) );
@@ -3620,7 +3620,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_product_create_and_order_abilities_accept_extension_fields(): void {
 		$created = $this->run_ability(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'       => 'Mug',
 				'extensions' => array( 'test-ext' => array( 'color' => 'blue' ) ),
@@ -3628,7 +3628,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$this->assertSame( 'blue', wc_get_product( $created['product']['id'] )->get_meta( '_test_color' ) );
-		foreach ( array( 'woocommerce/order-create', 'woocommerce/order-update', 'woocommerce/order-update-status' ) as $name ) {
+		foreach ( array( 'poocommerce/order-create', 'poocommerce/order-update', 'poocommerce/order-update-status' ) as $name ) {
 			$this->assertArrayHasKey( 'extensions', $this->get_ability( $name )['input_schema']['properties'], $name );
 		}
 	}
@@ -3653,18 +3653,18 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order   = \WC_Helper_Order::create_order();
 
 		$created = $this->run_ability_response(
-			'woocommerce/order-create',
+			'poocommerce/order-create',
 			array( 'line_items' => array( array( 'product_id' => $product->get_id() ) ) )
 		);
 		$updated = $this->run_ability_response(
-			'woocommerce/order-update',
+			'poocommerce/order-update',
 			array(
 				'id'       => $order->get_id(),
 				'shipping' => array( 'city' => 'Lisbon' ),
 			)
 		);
 		$status  = $this->run_ability_response(
-			'woocommerce/order-update-status',
+			'poocommerce/order-update-status',
 			array(
 				'id'     => $order->get_id(),
 				'status' => 'on-hold',
@@ -3704,7 +3704,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order->add_product( $product, 1 );
 		$order->calculate_totals();
 		$this->add_test_action(
-			'woocommerce_order_after_calculate_totals',
+			'poocommerce_order_after_calculate_totals',
 			static function ( $and_taxes, $order ) use ( &$log ) {
 				$log[] = 'hook';
 				$order->set_total( (float) $order->get_total() + 5 );
@@ -3714,7 +3714,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$line = current( $order->get_items() )->get_id();
 		$run  = fn( int $quantity ) => $this->run_ability_response(
-			'woocommerce/order-update',
+			'poocommerce/order-update',
 			array(
 				'id'         => $order->get_id(),
 				'line_items' => array(
@@ -3744,7 +3744,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$totals = array();
 		$this->register_status_field();
 		$this->add_test_action(
-			'woocommerce_order_status_processing',
+			'poocommerce_order_status_processing',
 			static function ( $id, $order ) use ( &$totals ) {
 				unset( $id );
 				$totals[] = (float) $order->get_total();
@@ -3755,7 +3755,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'regular_price' => '10' ) );
 
 		$response = $this->run_ability_response(
-			'woocommerce/order-create',
+			'poocommerce/order-create',
 			array(
 				'status'     => OrderStatus::PENDING,
 				'line_items' => array( array( 'product_id' => $product->get_id() ) ),
@@ -3773,7 +3773,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_order_update_adds_a_line_with_the_order_class_and_keeps_its_fields(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -3808,12 +3808,12 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				}
 			}
 		);
-		$this->add_test_filter( 'woocommerce_order_class', static fn() => $order_class, 100 );
+		$this->add_test_filter( 'poocommerce_order_class', static fn() => $order_class, 100 );
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'regular_price' => '10' ) );
 		$order   = wc_create_order();
 
 		$response = $this->run_ability_response(
-			'woocommerce/order-update',
+			'poocommerce/order-update',
 			array(
 				'id'         => $order->get_id(),
 				'line_items' => array(
@@ -3842,7 +3842,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_order_refund_create_writes_fields_and_refuses_before_the_gateway(): void {
 		$after_save = array();
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -3921,7 +3921,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order->set_payment_method( 'field_test_gateway' );
 		$order->set_status( OrderStatus::PROCESSING );
 		$order->save();
-		$refund = static fn( string $note, string $amount = '5' ) => wp_get_ability( 'woocommerce/order-refund-create' )->execute(
+		$refund = static fn( string $note, string $amount = '5' ) => wp_get_ability( 'poocommerce/order-refund-create' )->execute(
 			array(
 				'id'             => $order->get_id(),
 				'amount'         => $amount,
@@ -3938,9 +3938,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$calls  = $gateway->calls;
 			$count  = count( wc_get_order( $order->get_id() )->get_refunds() );
 			$failed = $refund( 'throws', '3' );
-			$this->add_test_action( 'woocommerce_create_refund', static function () {} );
+			$this->add_test_action( 'poocommerce_create_refund', static function () {} );
 			$warned = $refund( 'late', '2' );
-			$this->add_test_action( 'woocommerce_create_refund', static fn( $refund ) => $refund->set_refunded_payment( true ) );
+			$this->add_test_action( 'poocommerce_create_refund', static fn( $refund ) => $refund->set_refunded_payment( true ) );
 			$paid = array( $refund( 'late', '1' ), $refund( 'unwritten', '1' ) );
 		} finally {
 			$gateways->payment_gateways = $original_gateways;
@@ -3954,7 +3954,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->assertSame( 1, $count );
 		$this->assertSame( 1, $calls, 'Only the accepted refund reaches the gateway.' );
 		$this->assertSame( array( $saved['refund']['id'], false ), $after_save[0], 'The after-save callback runs before the gateway.' );
-		$this->assertSame( 'woocommerce_ability_after_complete_failed', $failed->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_after_complete_failed', $failed->get_error_code() );
 		$this->assertTrue( $failed->get_error_data()['refunded_payment'] );
 		$this->assertSame( 'Refused after the save.', $late->get_error_message() );
 		$this->assertSame( 'test_late', $warned->get_error_code() );
@@ -3970,7 +3970,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_order_refund_lines_carry_order_item_fields(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -3988,7 +3988,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order->save();
 		$line = current( $order->get_items() );
 
-		$created = wp_get_ability( 'woocommerce/order-refund-create' )->execute(
+		$created = wp_get_ability( 'poocommerce/order-refund-create' )->execute(
 			array(
 				'id'         => $order->get_id(),
 				'line_items' => array(
@@ -3999,7 +3999,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				),
 			)
 		);
-		$listed  = wp_get_ability( 'woocommerce/order-refunds-query' )->execute( array( 'id' => $order->get_id() ) );
+		$listed  = wp_get_ability( 'poocommerce/order-refunds-query' )->execute( array( 'id' => $order->get_id() ) );
 
 		$this->assertNotWPError( $created );
 		$this->assertSame( 'line-line_item', $created['refund']['line_items'][0]['extensions']['test-ext']['tag'] ?? null );
@@ -4021,7 +4021,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 		$this->add_test_action(
-			'woocommerce_order_status_changed',
+			'poocommerce_order_status_changed',
 			static function ( $id, $from, $to ) use ( &$log ) {
 				unset( $id );
 				$log[] = "hook:$from:$to";
@@ -4031,7 +4031,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$order = wc_create_order();
 		$run   = fn( string $status ) => $this->run_ability_response(
-			'woocommerce/order-update-status',
+			'poocommerce/order-update-status',
 			array(
 				'id'     => $order->get_id(),
 				'status' => $status,
@@ -4062,7 +4062,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				return null;
 			}
 		);
-		$this->add_test_filter( 'woocommerce_order_get_status', static fn( $status ) => OrderStatus::ON_HOLD === $status ? OrderStatus::PROCESSING : $status );
+		$this->add_test_filter( 'poocommerce_order_get_status', static fn( $status ) => OrderStatus::ON_HOLD === $status ? OrderStatus::PROCESSING : $status );
 		$order = wc_create_order();
 		$order->set_status( OrderStatus::COMPLETED );
 		$order->set_date_completed( '2020-01-02T00:00:00' );
@@ -4070,7 +4070,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$before = $order->get_date_completed()->getTimestamp();
 
 		$response = $this->run_ability_response(
-			'woocommerce/order-update-status',
+			'poocommerce/order-update-status',
 			array(
 				'id'         => $order->get_id(),
 				'status'     => OrderStatus::CANCELLED,
@@ -4090,7 +4090,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_status_field(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -4110,7 +4110,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_product_create_keeps_backslashes_in_post_fields(): void {
 		$created = $this->run_ability(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'              => 'Cable 1\\2" it\'s',
 				'description'       => 'Path C:\\temp',
@@ -4138,7 +4138,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		foreach ( $rejected as $extensions ) {
 			$response = $this->run_ability_response(
-				'woocommerce/product-update',
+				'poocommerce/product-update',
 				array(
 					'id'         => $product->get_id(),
 					'name'       => 'Pencil',
@@ -4171,7 +4171,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_a_bad_extension_field_is_refused_by_name( array $extensions, string $message ): void {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->validate_input(
+		$result = wp_get_ability( 'poocommerce/product-update' )->validate_input(
 			array(
 				'id'         => $product->get_id(),
 				'name'       => 'Pencil',
@@ -4180,7 +4180,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( array( 'woocommerce_ability_invalid_fields' ), $result->get_error_codes() );
+		$this->assertSame( array( 'poocommerce_ability_invalid_fields' ), $result->get_error_codes() );
 		$this->assertSame( $message, $result->get_error_message() );
 		$this->assertSame( 400, $result->get_error_data()['status'] );
 		$this->assertSame( 'Pen', wc_get_product( $product->get_id() )->get_name() );
@@ -4191,7 +4191,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_an_unknown_field_in_a_read_only_namespace_is_refused(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -4208,7 +4208,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		ExtensibleAbilitiesLoader::init_extensions();
 		$product = \WC_Helper_Product::create_simple_product();
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->validate_input(
+		$result = wp_get_ability( 'poocommerce/product-update' )->validate_input(
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'read_only_ext' => array( 'cdoe' => 'A2' ) ),
@@ -4224,7 +4224,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_every_bad_extension_field_is_in_the_first_message(): void {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'         => $product->get_id(),
 				'name'       => 'Pencil',
@@ -4258,8 +4258,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 	/**
 	 * @testdox Should name the bad fields of the product and of its variations in one message on $ability, and run no validator.
-	 * @testWith ["woocommerce/product-create"]
-	 *           ["woocommerce/product-update"]
+	 * @testWith ["poocommerce/product-create"]
+	 *           ["poocommerce/product-update"]
 	 *
 	 * @param string $ability Ability name.
 	 */
@@ -4274,7 +4274,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 		$input = $this->get_shirt_input();
-		if ( 'woocommerce/product-update' === $ability ) {
+		if ( 'poocommerce/product-update' === $ability ) {
 			$input['id'] = \WC_Helper_Product::create_variation_product()->get_id();
 		}
 		$input['extensions']                  = array( 'other_ext' => array( 'size' => 'huge' ) );
@@ -4296,7 +4296,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_an_unknown_field_on_a_variation_suggests_only_variation_fields(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				$fields = array(
 					'simple_only'    => 'simple',
@@ -4324,7 +4324,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		$input['variations'][0]['extensions'] = array( 'typed-ext' => array( 'typo' => 'x' ) );
 
-		$result = wp_get_ability( 'woocommerce/product-create' )->execute( $input );
+		$result = wp_get_ability( 'poocommerce/product-create' )->execute( $input );
 
 		$this->assertSame(
 			'variations[0]: The extension namespace "typed-ext" has no field "typo". The fields you can write in this namespace are: variation_only. Use one of them, or remove "typed-ext.typo" from the input.',
@@ -4343,7 +4343,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_the_schema_error_stands_without_a_bad_extension_field( array $bad_input ): void {
 		$product = \WC_Helper_Product::create_simple_product();
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->validate_input( array( 'id' => $product->get_id() ) + $bad_input );
+		$result = wp_get_ability( 'poocommerce/product-update' )->validate_input( array( 'id' => $product->get_id() ) + $bad_input );
 
 		$this->assertSame( 'ability_invalid_input', $result->get_error_code() );
 	}
@@ -4352,7 +4352,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should keep the extensions input schema closed.
 	 */
 	public function test_the_extensions_input_schema_stays_closed(): void {
-		$extensions = $this->get_ability( 'woocommerce/product-update' )['input_schema']['properties']['extensions'];
+		$extensions = $this->get_ability( 'poocommerce/product-update' )['input_schema']['properties']['extensions'];
 
 		$this->assertFalse( $extensions['additionalProperties'] );
 		$this->assertFalse( $extensions['properties']['test-ext']['additionalProperties'] );
@@ -4367,7 +4367,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$input['extensions']                  = array( 'test-ext' => array( 'color' => 'red' ) );
 		$input['variations'][0]['extensions'] = array( 'other_ext' => array( 'count' => 3 ) );
 
-		$this->run_ability( 'woocommerce/product-create', $input );
+		$this->run_ability( 'poocommerce/product-create', $input );
 
 		$this->assertSame( 'red', self::$received['color'] ?? null );
 		$this->assertSame( 3, self::$received['count'] ?? null );
@@ -4381,12 +4381,12 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product  = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 		$expected = array(
 			'throw' => array( 400, 'test-ext:test_thrown' ),
-			'crash' => array( 500, 'test-ext:woocommerce_ability_extension_failed' ),
+			'crash' => array( 500, 'test-ext:poocommerce_ability_extension_failed' ),
 		);
 
 		foreach ( $expected as $value => list( $status, $code ) ) {
 			$response = $this->run_ability_response(
-				'woocommerce/product-update',
+				'poocommerce/product-update',
 				array(
 					'id'         => $product->get_id(),
 					'name'       => 'Pencil',
@@ -4407,7 +4407,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'name'       => 'Pencil',
@@ -4432,7 +4432,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product->save();
 
 		$output = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'test-ext' => array( 'color' => null ) ),
@@ -4468,7 +4468,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$this->assertCount( 1, $calls );
 		$this->assertSame( array( 'WC_Product_Variable', 'WC_Product_Variation', 'WC_Product_Variation' ), $calls[0][0] );
@@ -4495,7 +4495,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$input   = array(
 			'id'         => $created['product']['id'],
 			'variations' => array(
@@ -4505,17 +4505,17 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				),
 			),
 		);
-		$this->run_ability( 'woocommerce/product-update', $input );
+		$this->run_ability( 'poocommerce/product-update', $input );
 		$this->run_ability(
-			'woocommerce/product-delete',
+			'poocommerce/product-delete',
 			array(
 				'id'    => $created['product']['variation_ids'][0],
 				'force' => true,
 			)
 		);
-		$this->run_ability( 'woocommerce/product-delete', array( 'id' => $created['product']['id'] ) );
+		$this->run_ability( 'poocommerce/product-delete', array( 'id' => $created['product']['id'] ) );
 		$this->run_ability(
-			'woocommerce/product-delete',
+			'poocommerce/product-delete',
 			array(
 				'id'    => $created['product']['id'],
 				'force' => true,
@@ -4567,7 +4567,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$input['extensions']                  = array( 'test-ext' => array( 'vendor' => 'acme' ) );
 		$input['variations'][0]['extensions'] = array( 'test-ext' => array( 'vendor' => null ) );
 
-		$this->run_ability( 'woocommerce/product-create', $input );
+		$this->run_ability( 'poocommerce/product-create', $input );
 
 		$expected = array(
 			array( 'validate', 'shirt', false, 'acme' ),
@@ -4599,7 +4599,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$input['sku']        = 'shirt';
 		$input['extensions'] = array( 'test-ext' => array( 'vendor' => 'bad' ) );
 
-		$response = $this->run_ability_response( 'woocommerce/product-create', $input );
+		$response = $this->run_ability_response( 'poocommerce/product-create', $input );
 
 		$this->assertSame( 400, $response->get_status() );
 		$this->assertSame( 'test-ext:test_bad_vendor', $response->get_data()['code'] );
@@ -4619,7 +4619,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$input['sku']        = 'shirt';
 		$input['extensions'] = array( 'test-ext' => array( 'vendor' => 'acme' ) );
 
-		$response = $this->run_ability_response( 'woocommerce/product-create', $input );
+		$response = $this->run_ability_response( 'poocommerce/product-create', $input );
 
 		$this->assertSame( 500, $response->get_status() );
 		$this->assertSame( 'test_write_failed', $response->get_data()['code'] );
@@ -4635,7 +4635,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_vendor_field( string $resource_name, array $callbacks = array() ): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name, $callbacks ) {
 				ExtensibleAbilities::register_field(
 					array(
@@ -4677,7 +4677,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$input['variations'][0]['extensions'] = array( 'test-ext' => array( 'vendor' => null ) );
 
-		$this->run_ability( 'woocommerce/product-create', $input );
+		$this->run_ability( 'poocommerce/product-create', $input );
 
 		$expected = array(
 			'shirt'   => array(
@@ -4715,7 +4715,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array(
@@ -4777,7 +4777,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_a_deleted_object_leaves_out_only_its_own_resource_in_the_after_save_callbacks(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilitiesRuntime::register_resource( 'ticket', self::get_ticket_resource_args() );
 				ExtensibleAbilitiesRuntime::register_resource( 'gadget', self::get_ticket_resource_args() );
@@ -4802,7 +4802,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			array(
 				'label'               => 'Delete ticket',
 				'description'         => 'Deletes a ticket and saves a gadget with the same ID.',
-				'category'            => 'woocommerce',
+				'category'            => 'poocommerce',
 				'output_schema'       => array( 'type' => 'object' ),
 				'permission_callback' => '__return_true',
 			)
@@ -4973,7 +4973,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$result = $ability->execute_change( array() );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_resource_unknown', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_resource_unknown', $result->get_error_code() );
 		$this->assertSame( 'test_unregistered', $result->get_error_data()['resource'] );
 		$this->assertFalse( $ability->saved );
 	}
@@ -4992,10 +4992,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				return null;
 			}
 		);
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'            => $created['product']['variation_ids'][0],
 				'regular_price' => '8.00',
@@ -5026,7 +5026,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$input['variations'][0]['extensions'] = array( 'test-ext' => array( 'color' => 'red' ) );
 		$input['variations'][1]['extensions'] = array( 'test-ext' => array( 'color' => 'blue' ) );
 
-		$this->run_ability( 'woocommerce/product-create', $input );
+		$this->run_ability( 'poocommerce/product-create', $input );
 
 		$this->assertSame( array( '', 'red', 'blue' ), $seen['shirt-s'], 'The first variation sees the color of the second one.' );
 		$this->assertSame( array( '', 'red', 'blue' ), $seen['shirt-m'] );
@@ -5042,7 +5042,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$cleaned[] = (int) $id;
 		};
 		$this->add_test_action(
-			'woocommerce_delete_product',
+			'poocommerce_delete_product',
 			static function () use ( $record ) {
 				add_action( 'clean_post_cache', $record );
 				throw new \RuntimeException( 'Delete hook failed.' );
@@ -5050,7 +5050,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		try {
-			$result = wp_get_ability( 'woocommerce/product-delete' )->execute(
+			$result = wp_get_ability( 'poocommerce/product-delete' )->execute(
 				array(
 					'id'    => $product->get_id(),
 					'force' => true,
@@ -5077,10 +5077,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 
-		$response = $this->run_ability_response( 'woocommerce/product-delete', array( 'id' => $product->get_id() ) );
+		$response = $this->run_ability_response( 'poocommerce/product-delete', array( 'id' => $product->get_id() ) );
 
 		$this->assertSame( 409, $response->get_status() );
-		$this->assertSame( 'woocommerce_transaction_rolled_back', $response->get_data()['code'] );
+		$this->assertSame( 'poocommerce_transaction_rolled_back', $response->get_data()['code'] );
 		$this->assertSame( ProductStatus::PUBLISH, get_post_status( $product->get_id() ) );
 	}
 
@@ -5138,7 +5138,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'test-ext' => array( 'color' => 'green' ) ),
@@ -5169,7 +5169,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/coupon-update',
+			'poocommerce/coupon-update',
 			array(
 				'id'     => $coupon->get_id(),
 				'amount' => '20',
@@ -5219,14 +5219,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$line     = current( $order->get_items() );
 		$quantity = null;
 		$this->add_test_action(
-			'woocommerce_update_order_item',
+			'poocommerce_update_order_item',
 			static function ( $item_id ) use ( &$quantity ) {
 				$quantity = ( new \WC_Order_Item_Product( $item_id ) )->get_quantity();
 				throw new \RuntimeException( 'Item hook failed.' );
 			}
 		);
 
-		$result = wp_get_ability( 'woocommerce/order-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/order-update' )->execute(
 			array(
 				'id'         => $order->get_id(),
 				'line_items' => array(
@@ -5253,7 +5253,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			throw new \RuntimeException( 'Cache server is down.' );
 		};
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static fn() => ExtensibleAbilitiesRuntime::register_resource(
 				'ticket',
 				array(
@@ -5265,14 +5265,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			0
 		);
 		$this->register_after_save( 'ticket', 'test-ext', static fn() => new \WP_Error( 'test_refused', 'Refused.' ) );
-		$this->get_ability( 'woocommerce/products-query' );
+		$this->get_ability( 'poocommerce/products-query' );
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 		$ability = new class(
 			'test-ext/ticket-rename',
 			array(
 				'label'               => 'Rename ticket',
 				'description'         => 'Renames a ticket product.',
-				'category'            => 'woocommerce',
+				'category'            => 'poocommerce',
 				'output_schema'       => array( 'type' => 'object' ),
 				'permission_callback' => '__return_true',
 			)
@@ -5314,18 +5314,18 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 					: null;
 			}
 		);
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$kept    = \WC_Helper_Product::create_simple_product( true, array( 'sku' => 'keep' ) );
 
 		$refused = $this->run_ability_response(
-			'woocommerce/product-delete',
+			'poocommerce/product-delete',
 			array(
 				'id'    => $kept->get_id(),
 				'force' => true,
 			)
 		);
 		$deleted = $this->run_ability(
-			'woocommerce/product-delete',
+			'poocommerce/product-delete',
 			array(
 				'id'    => $created['product']['id'],
 				'force' => true,
@@ -5358,7 +5358,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 
-		$this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$this->assertSame(
 			array(
@@ -5373,7 +5373,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should run validators on a variation that a parent update deletes, and delete nothing when one refuses.
 	 */
 	public function test_a_validator_can_refuse_deleting_a_variation_in_an_update(): void {
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$kept    = $created['product']['variation_ids'][0];
 		$other   = $created['product']['variation_ids'][1];
 		$seen    = array();
@@ -5392,7 +5392,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		ExtensibleAbilitiesLoader::init_extensions();
 
 		$refused = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $created['product']['id'],
 				'name'       => 'Renamed',
@@ -5405,7 +5405,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 		$deleted = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $created['product']['id'],
 				'variations' => array(
@@ -5431,7 +5431,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should run validators on the variations that a type change deletes, and give them to the after-save callbacks as deleted.
 	 */
 	public function test_a_type_change_reports_the_variations_it_deletes(): void {
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$ids     = $created['product']['variation_ids'];
 		$refuse  = true;
 		$seen    = array();
@@ -5460,10 +5460,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'type' => 'simple',
 		);
 
-		$refused = $this->run_ability_response( 'woocommerce/product-update', $input );
+		$refused = $this->run_ability_response( 'poocommerce/product-update', $input );
 		$kept    = wc_get_product( $created['product']['id'] )->get_children();
 		$refuse  = false;
-		$changed = $this->run_ability( 'woocommerce/product-update', $input );
+		$changed = $this->run_ability( 'poocommerce/product-update', $input );
 
 		$this->assertSame( 400, $refused->get_status() );
 		$this->assertEqualsCanonicalizing( $ids, $kept );
@@ -5479,7 +5479,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should run validators on the variations of a deleted parent, and delete nothing when one refuses.
 	 */
 	public function test_a_validator_can_refuse_deleting_a_variable_parent(): void {
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$kept    = $created['product']['variation_ids'][1];
 		$seen    = array();
 		$refuse  = true;
@@ -5501,10 +5501,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'force' => true,
 		);
 
-		$refused = $this->run_ability_response( 'woocommerce/product-delete', $input );
+		$refused = $this->run_ability_response( 'poocommerce/product-delete', $input );
 		$after   = wc_get_product( $created['product']['id'] );
 		$refuse  = false;
-		$deleted = $this->run_ability( 'woocommerce/product-delete', $input );
+		$deleted = $this->run_ability( 'poocommerce/product-delete', $input );
 
 		$this->assertSame( 400, $refused->get_status() );
 		$this->assertSame( 'Keep it.', $refused->get_data()['message'] );
@@ -5549,9 +5549,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->reset_registries();
 		ExtensibleAbilitiesLoader::init_extensions();
 
-		$refused_trash  = $this->run_ability_response( 'woocommerce/order-delete', array( 'id' => $order_id ) );
+		$refused_trash  = $this->run_ability_response( 'poocommerce/order-delete', array( 'id' => $order_id ) );
 		$refused_delete = $this->run_ability_response(
-			'woocommerce/order-delete',
+			'poocommerce/order-delete',
 			array(
 				'id'    => $order_id,
 				'force' => true,
@@ -5559,9 +5559,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$after_refusals = wc_get_order( $order_id )->get_status();
 		$refuse         = false;
-		$trashed        = $this->run_ability( 'woocommerce/order-delete', array( 'id' => $order_id ) );
+		$trashed        = $this->run_ability( 'poocommerce/order-delete', array( 'id' => $order_id ) );
 		$deleted        = $this->run_ability(
-			'woocommerce/order-delete',
+			'poocommerce/order-delete',
 			array(
 				'id'    => $order_id,
 				'force' => true,
@@ -5625,10 +5625,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'force' => true,
 		);
 
-		$refused = $this->run_ability_response( 'woocommerce/order-delete', $input );
+		$refused = $this->run_ability_response( 'poocommerce/order-delete', $input );
 		$kept    = array( wc_get_order( $order_id ), wc_get_order( $refund_id ) );
 		$refuse  = false;
-		$result  = $this->run_ability( 'woocommerce/order-delete', $input );
+		$result  = $this->run_ability( 'poocommerce/order-delete', $input );
 
 		$this->assertSame( 400, $refused->get_status() );
 		$this->assertSame( 'test-ext:test_keep_refund', $refused->get_data()['code'] );
@@ -5685,10 +5685,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				'force' => true,
 			);
 
-			$refused = $this->run_ability_response( 'woocommerce/order-delete', $input );
+			$refused = $this->run_ability_response( 'poocommerce/order-delete', $input );
 			$kept    = array( wc_get_order( $order_id ), wc_get_order( $child_id ), wc_get_order( $grandchild_id ) );
 			$refuse  = false;
-			$result  = $this->run_ability( 'woocommerce/order-delete', $input );
+			$result  = $this->run_ability( 'poocommerce/order-delete', $input );
 
 			$this->assertSame( 400, $refused->get_status() );
 			$this->assertSame( 'test-ext:test_keep_child', $refused->get_data()['code'] );
@@ -5742,7 +5742,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			ExtensibleAbilitiesLoader::init_extensions();
 
 			$result = $this->run_ability_response(
-				'woocommerce/order-delete',
+				'poocommerce/order-delete',
 				array(
 					'id'    => $order_id,
 					'force' => true,
@@ -5750,7 +5750,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			);
 
 			$this->assertSame( 409, $result->get_status() );
-			$this->assertSame( 'woocommerce_order_children_changed', $result->get_data()['code'] );
+			$this->assertSame( 'poocommerce_order_children_changed', $result->get_data()['code'] );
 			$this->assertInstanceOf( \WC_Order::class, wc_get_order( $order_id ) );
 			$this->assertInstanceOf( \WC_Order_Refund::class, wc_get_order( $refund_id ) );
 		} finally {
@@ -5822,7 +5822,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$deleted = array();
 			$items   = array();
 			add_action(
-				'woocommerce_delete_order',
+				'poocommerce_delete_order',
 				static function ( $deleted_id ) use ( $order_id, $other_id, $with_store ) {
 					$other = wc_get_order( $other_id );
 					if ( $order_id !== (int) $deleted_id || ! $other ) {
@@ -5849,7 +5849,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			ExtensibleAbilitiesLoader::init_extensions();
 
 			$result = $this->run_ability(
-				'woocommerce/order-delete',
+				'poocommerce/order-delete',
 				array(
 					'id'    => $order_id,
 					'force' => true,
@@ -5868,7 +5868,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 	/**
 	 * Order storage, sync, how the plugin deletes the other order, and whether it is gone afterwards.
-	 * Under HPOS, WooCommerce blocks wp_delete_post() while the order is still in the orders table.
+	 * Under HPOS, PooCommerce blocks wp_delete_post() while the order is still in the orders table.
 	 *
 	 * @return array<string, array{0: bool, 1: bool, 2: bool, 3: bool}>
 	 */
@@ -5907,7 +5907,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			);
 			$reads          = 0;
 			add_action(
-				'woocommerce_delete_order',
+				'poocommerce_delete_order',
 				static function ( $deleted_id ) use ( $order_id, $other_id ) {
 					$other = wc_get_order( $other_id );
 					if ( $order_id === (int) $deleted_id && $other ) {
@@ -5916,7 +5916,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				}
 			);
 			$this->add_test_filter(
-				'woocommerce_order_get_items',
+				'poocommerce_order_get_items',
 				static function ( $items, $order ) use ( $other_id, &$reads ) {
 					if ( $order->get_id() === $other_id && wc_get_order( $other_id ) ) {
 						if ( ++$reads > 5 ) {
@@ -5955,7 +5955,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			ExtensibleAbilitiesLoader::init_extensions();
 
 			$result = $this->run_ability(
-				'woocommerce/order-delete',
+				'poocommerce/order-delete',
 				array(
 					'id'    => $order_id,
 					'force' => true,
@@ -5994,18 +5994,18 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order_id = wc_create_order()->get_id();
 		if ( $throws ) {
 			add_action(
-				'woocommerce_delete_order',
+				'poocommerce_delete_order',
 				static function () {
 					throw new \RuntimeException( 'A plugin failed.' );
 				}
 			);
 		}
 		$listeners = static fn( string $hook ): array => isset( $wp_filter[ $hook ] ) ? ( $wp_filter[ $hook ]->callbacks[ PHP_INT_MIN ] ?? array() ) : array();
-		$before    = array( $listeners( 'woocommerce_before_delete_order' ), $listeners( 'before_delete_post' ) );
+		$before    = array( $listeners( 'poocommerce_before_delete_order' ), $listeners( 'before_delete_post' ) );
 
 		$thrown = null;
 		try {
-			$result = wp_get_ability( 'woocommerce/order-delete' )->execute(
+			$result = wp_get_ability( 'poocommerce/order-delete' )->execute(
 				array(
 					'id'    => $order_id,
 					'force' => true,
@@ -6024,7 +6024,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$this->assertSame( 'deleted', $result['status'] ?? null );
 		}
 
-		$this->assertSame( $before, array( $listeners( 'woocommerce_before_delete_order' ), $listeners( 'before_delete_post' ) ) );
+		$this->assertSame( $before, array( $listeners( 'poocommerce_before_delete_order' ), $listeners( 'before_delete_post' ) ) );
 	}
 
 	/**
@@ -6037,26 +6037,26 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order_id   = \WC_Helper_Order::create_order()->get_id();
 		$listeners  = static fn(): array => array_map(
 			static fn( string $hook ): array => isset( $wp_filter[ $hook ] ) ? ( $wp_filter[ $hook ]->callbacks[ PHP_INT_MIN ] ?? array() ) : array(),
-			array( 'woocommerce_before_delete_order', 'before_delete_post' )
+			array( 'poocommerce_before_delete_order', 'before_delete_post' )
 		);
 		$before     = $listeners();
 		$during     = null;
 		$item_reads = 0;
 		add_action(
-			'woocommerce_delete_order',
+			'poocommerce_delete_order',
 			static function () use ( &$during, $listeners ) {
 				$during = $listeners();
 			}
 		);
 		add_filter(
-			'woocommerce_order_get_items',
+			'poocommerce_order_get_items',
 			static function ( $items ) use ( &$item_reads ) {
 				++$item_reads;
 				return $items;
 			}
 		);
 
-		$result = wp_get_ability( 'woocommerce/order-delete' )->execute(
+		$result = wp_get_ability( 'poocommerce/order-delete' )->execute(
 			array(
 				'id'    => $order_id,
 				'force' => true,
@@ -6166,10 +6166,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$this->reset_registries();
 			ExtensibleAbilitiesLoader::init_extensions();
 
-			$trash = $this->run_ability_response( 'woocommerce/order-delete', array( 'id' => $order->get_id() ) );
+			$trash = $this->run_ability_response( 'poocommerce/order-delete', array( 'id' => $order->get_id() ) );
 			$after = wc_get_order( $order->get_id() );
 			$force = $this->run_ability_response(
-				'woocommerce/order-delete',
+				'poocommerce/order-delete',
 				array(
 					'id'    => $order->get_id(),
 					'force' => true,
@@ -6193,7 +6193,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_product_create_returns_the_stored_slug(): void {
 		$created = $this->run_ability(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array_merge( $this->get_shirt_input(), array( 'status' => 'publish' ) )
 		);
 
@@ -6216,7 +6216,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 
-		$response = $this->run_ability_response( 'woocommerce/product-create', $this->get_shirt_input() );
+		$response = $this->run_ability_response( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$this->assertSame( 409, $response->get_status() );
 		$this->assertStringEndsWith( 'test_range_refused', $response->get_data()['code'] );
@@ -6250,7 +6250,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 
 		$output = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -6276,7 +6276,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 
-		$this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$this->assertSame( 0, $fired );
 	}
@@ -6299,15 +6299,15 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 		$order   = wc_create_order();
 
-		$this->run_ability( 'woocommerce/product-delete', array( 'id' => $product->get_id() ) );
-		$this->run_ability( 'woocommerce/order-delete', array( 'id' => $order->get_id() ) );
-		$product_again = $this->run_ability_response( 'woocommerce/product-delete', array( 'id' => $product->get_id() ) );
-		$order_again   = $this->run_ability_response( 'woocommerce/order-delete', array( 'id' => $order->get_id() ) );
+		$this->run_ability( 'poocommerce/product-delete', array( 'id' => $product->get_id() ) );
+		$this->run_ability( 'poocommerce/order-delete', array( 'id' => $order->get_id() ) );
+		$product_again = $this->run_ability_response( 'poocommerce/product-delete', array( 'id' => $product->get_id() ) );
+		$order_again   = $this->run_ability_response( 'poocommerce/order-delete', array( 'id' => $order->get_id() ) );
 
 		$this->assertSame( 409, $product_again->get_status() );
-		$this->assertSame( 'woocommerce_product_already_trashed', $product_again->get_data()['code'] );
+		$this->assertSame( 'poocommerce_product_already_trashed', $product_again->get_data()['code'] );
 		$this->assertSame( 409, $order_again->get_status() );
-		$this->assertSame( 'woocommerce_order_already_trashed', $order_again->get_data()['code'] );
+		$this->assertSame( 'poocommerce_order_already_trashed', $order_again->get_data()['code'] );
 		$this->assertSame(
 			array(
 				array( 'product', array( $product->get_id() ) ),
@@ -6350,7 +6350,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 
 		$output = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -6377,7 +6377,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -6411,14 +6411,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
 			)
 		);
 
-		$this->assertSame( 'woocommerce_ability_after_complete_failed', $response->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_after_complete_failed', $response->get_data()['code'] );
 		$this->assertStringContainsString( '"test-ext" for "product" failed.', $response->get_data()['message'] );
 		$this->assertStringNotContainsString( 'Charge failed.', $response->get_data()['message'] );
 		$this->assertSame( 1, $fired );
@@ -6426,9 +6426,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->assertSame( $product->get_id(), $response->get_data()['data']['id'] );
 		$this->assertSame( 'Pencil', wc_get_product( $product->get_id() )->get_name() );
 
-		$response = $this->run_ability_response( 'woocommerce/product-delete', array( 'id' => $product->get_id() ) );
+		$response = $this->run_ability_response( 'poocommerce/product-delete', array( 'id' => $product->get_id() ) );
 
-		$this->assertSame( 'woocommerce_ability_after_complete_failed', $response->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_after_complete_failed', $response->get_data()['code'] );
 		$this->assertSame( $product->get_id(), $response->get_data()['data']['id'] );
 	}
 
@@ -6493,7 +6493,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		}
 
 		$this->assertSame( 500, $response->get_status() );
-		$this->assertSame( 'woocommerce_ability_resource_unknown', $response->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_resource_unknown', $response->get_data()['code'] );
 		$this->assertSame( 'refund', $response->get_data()['data']['resource'] );
 		$this->assertSame( 'test-ext/product-with-item', $response->get_data()['data']['ability'] );
 		$this->assertSame( 'Pen', wc_get_product( $product->get_id() )->get_name() );
@@ -6511,7 +6511,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 					array(
 						'label'               => 'Rename product with an item',
 						'description'         => 'Renames a product and changes an order item.',
-						'category'            => 'woocommerce',
+						'category'            => 'poocommerce',
 						'input_schema'        => array(
 							'type'       => 'object',
 							'properties' => array(
@@ -6616,8 +6616,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			),
 		);
 
-		$schema  = wp_get_ability( 'woocommerce/product-create' )->get_input_schema();
-		$refused = $this->run_ability_response( 'woocommerce/product-create', $input );
+		$schema  = wp_get_ability( 'poocommerce/product-create' )->get_input_schema();
+		$refused = $this->run_ability_response( 'poocommerce/product-create', $input );
 		$saved   = get_posts(
 			array(
 				'post_type'   => array( 'product', 'product_variation' ),
@@ -6627,7 +6627,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$input['variations'][1]['extensions']['test-ext']['color'] = 'green';
-		$created = $this->run_ability( 'woocommerce/product-create', $input );
+		$created = $this->run_ability( 'poocommerce/product-create', $input );
 
 		$this->assertArrayHasKey( 'color', $schema['properties']['variations']['items']['properties']['extensions']['properties']['test-ext']['properties'] );
 		$this->assertSame( 400, $refused->get_status() );
@@ -6672,7 +6672,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 		$filter_class = static fn() => $order_class;
-		add_filter( 'woocommerce_order_class', $filter_class, 100 );
+		add_filter( 'poocommerce_order_class', $filter_class, 100 );
 
 		foreach ( array( false, true ) as $enabled ) {
 			$this->set_feature( $enabled );
@@ -6681,7 +6681,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$order               = wc_create_order();
 
 			$response = $this->run_ability_response(
-				'woocommerce/order-update-status',
+				'poocommerce/order-update-status',
 				array(
 					'id'     => $order->get_id(),
 					'status' => 'completed',
@@ -6702,16 +6702,16 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product->update_meta_data( '_test_size', 'small' );
 		$product->save();
 
-		$schema   = $this->get_ability( 'woocommerce/product-update' )['input_schema']['properties']['extensions']['properties']['other_ext']['properties']['size'];
+		$schema   = $this->get_ability( 'poocommerce/product-update' )['input_schema']['properties']['extensions']['properties']['other_ext']['properties']['size'];
 		$rejected = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'other_ext' => array( 'size' => 'medium' ) ),
 			)
 		);
 		$this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'other_ext' => array( 'size' => null ) ),
@@ -6758,7 +6758,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				array(
 					'label'               => 'Rename product',
 					'description'         => 'Renames a product.',
-					'category'            => 'woocommerce',
+					'category'            => 'poocommerce',
 					'input_schema'        => array(
 						'type'       => 'object',
 						'properties' => array(
@@ -6777,7 +6777,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			throw new \RuntimeException( 'Storage text.' );
 		};
 		add_action( 'wp_abilities_api_init', $register, 20 );
-		add_action( 'woocommerce_before_product_object_save', $throw );
+		add_action( 'poocommerce_before_product_object_save', $throw );
 
 		$response = $this->run_ability_response(
 			'test-ext/product-rename',
@@ -6787,10 +6787,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 
-		remove_action( 'woocommerce_before_product_object_save', $throw );
+		remove_action( 'poocommerce_before_product_object_save', $throw );
 		remove_action( 'wp_abilities_api_init', $register, 20 );
 		$this->assertSame( 500, $response->get_status() );
-		$this->assertSame( 'woocommerce_ability_save_failed', $response->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_save_failed', $response->get_data()['code'] );
 		$this->assertStringNotContainsString( 'Storage text.', wp_json_encode( $response->get_data() ) );
 		$this->assertSame( 'Pen', wc_get_product( $product->get_id() )->get_name() );
 	}
@@ -6806,7 +6806,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			array(
 				'label'               => 'Rename ticket',
 				'description'         => 'Renames a ticket product.',
-				'category'            => 'woocommerce',
+				'category'            => 'poocommerce',
 				'output_schema'       => array( 'type' => 'object' ),
 				'permission_callback' => '__return_true',
 			)
@@ -6831,7 +6831,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_resource_unknown', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_resource_unknown', $result->get_error_code() );
 		$this->assertSame( 'ticket', $result->get_error_data()['resource'] );
 		$this->assertSame( 'Pen', wc_get_product( $product->get_id() )->get_name() );
 	}
@@ -6847,7 +6847,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			array(
 				'label'               => 'Rename product',
 				'description'         => 'Renames a product.',
-				'category'            => 'woocommerce',
+				'category'            => 'poocommerce',
 				'output_schema'       => array( 'type' => 'object' ),
 				'permission_callback' => '__return_true',
 			)
@@ -6887,7 +6887,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			array(
 				'label'               => 'Rename product',
 				'description'         => 'Renames a product.',
-				'category'            => 'woocommerce',
+				'category'            => 'poocommerce',
 				'output_schema'       => array( 'type' => 'object' ),
 				'permission_callback' => '__return_true',
 			)
@@ -6912,7 +6912,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_response_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_response_failed', $result->get_error_code() );
 		$this->assertStringNotContainsString( 'Type lookup failed.', $result->get_error_message() );
 		$this->assertSame( 500, $result->get_error_data()['status'] );
 		$this->assertTrue( $result->get_error_data()['saved'] );
@@ -6950,17 +6950,17 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$logger = $this->getMockBuilder( \WC_Logger_Interface::class )->getMock();
 		$log    = $logger->expects( $this->once() )->method( 'error' )->with(
 			'Ability "test-ext/order-status" failed during change: ' . $failure->getMessage(),
-			array( 'source' => 'woocommerce-abilities' )
+			array( 'source' => 'poocommerce-abilities' )
 		);
 		if ( $logger_fails ) {
 			$log->willThrowException( new \RuntimeException( 'Logger broke' ) );
 		}
-		add_filter( 'woocommerce_logging_class', static fn() => $logger );
+		add_filter( 'poocommerce_logging_class', static fn() => $logger );
 
 		$response = $this->run_ability_response( 'test-ext/order-status', array( 'id' => $order->get_id() ) );
 
 		$this->assertSame( 500, $response->get_status() );
-		$this->assertSame( 'woocommerce_ability_save_failed', $response->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_save_failed', $response->get_data()['code'] );
 		$this->assertSame( 'The change could not be saved.', $response->get_data()['message'] );
 		$data = wp_json_encode( $response->get_data() );
 		$this->assertStringNotContainsString( $failure->getMessage(), $data );
@@ -6978,7 +6978,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$throw = static function () {
 			throw new \RuntimeException( 'Storage text.' );
 		};
-		add_action( 'woocommerce_before_order_object_save', $throw );
+		add_action( 'poocommerce_before_order_object_save', $throw );
 
 		$response = $this->run_ability_response(
 			'test-ext/order-status',
@@ -6988,9 +6988,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 
-		remove_action( 'woocommerce_before_order_object_save', $throw );
+		remove_action( 'poocommerce_before_order_object_save', $throw );
 		$this->assertSame( 500, $response->get_status() );
-		$this->assertSame( 'woocommerce_ability_save_failed', $response->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_save_failed', $response->get_data()['code'] );
 		$this->assertStringNotContainsString( 'Storage text.', wp_json_encode( $response->get_data() ) );
 		$this->assertSame( 'pending', wc_get_order( $order->get_id() )->get_status() );
 	}
@@ -7016,7 +7016,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 					array(
 						'label'               => 'Rename product',
 						'description'         => 'Renames a product.',
-						'category'            => 'woocommerce',
+						'category'            => 'poocommerce',
 						'input_schema'        => array(
 							'type'   => 'object',
 							$keyword => array( $branch ),
@@ -7054,7 +7054,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should list the writable fields one time at the top level of the product input schemas, plus one time for the variations.
 	 */
 	public function test_input_schemas_list_writable_fields_one_time(): void {
-		foreach ( array( 'woocommerce/product-create', 'woocommerce/product-update' ) as $name ) {
+		foreach ( array( 'poocommerce/product-create', 'poocommerce/product-update' ) as $name ) {
 			$schema     = $this->get_ability( $name )['input_schema'];
 			$extensions = $schema['properties']['extensions']['properties'];
 
@@ -7064,7 +7064,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			$this->assertSame( 2, substr_count( wp_json_encode( $schema ), '"color"' ) );
 			$this->assertArrayNotHasKey( 'oneOf', $schema );
 		}
-		$delete = $this->get_ability( 'woocommerce/product-delete' )['input_schema'];
+		$delete = $this->get_ability( 'poocommerce/product-delete' )['input_schema'];
 		$this->assertArrayNotHasKey( 'extensions', $delete['properties'], 'A delete writes no extension fields.' );
 	}
 
@@ -7111,35 +7111,35 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				)
 			);
 		};
-		add_action( 'woocommerce_extensible_abilities_init', $register );
+		add_action( 'poocommerce_extensible_abilities_init', $register );
 		$simple  = \WC_Helper_Product::create_simple_product();
 		$grouped = \WC_Helper_Product::create_grouped_product();
 
 		try {
-			$schema   = $this->get_ability( 'woocommerce/product-create' )['input_schema'];
+			$schema   = $this->get_ability( 'poocommerce/product-create' )['input_schema'];
 			$rejected = $this->run_ability_response(
-				'woocommerce/product-update',
+				'poocommerce/product-update',
 				array(
 					'id'         => $grouped->get_id(),
 					'extensions' => array( 'test-ext' => array( 'plan' => 'yearly' ) ),
 				)
 			);
 			$updated  = $this->run_ability(
-				'woocommerce/product-update',
+				'poocommerce/product-update',
 				array(
 					'id'         => $simple->get_id(),
 					'extensions' => array( 'test-ext' => array( 'plan' => 'yearly' ) ),
 				)
 			);
-			$read     = $this->run_ability( 'woocommerce/products-query', array( 'id' => $grouped->get_id() ) );
+			$read     = $this->run_ability( 'poocommerce/products-query', array( 'id' => $grouped->get_id() ) );
 		} finally {
-			remove_action( 'woocommerce_extensible_abilities_init', $register );
+			remove_action( 'poocommerce_extensible_abilities_init', $register );
 		}
 
 		$this->assertSame( $applies_to, $schema['properties']['extensions']['properties']['test-ext']['properties']['plan']['description'] );
 		$this->assertArrayHasKey( 'plan', $schema['properties']['extensions']['properties']['test-ext']['properties'] );
 		$this->assertSame( 400, $rejected->get_status() );
-		$this->assertSame( 'test-ext:woocommerce_ability_field_object_type', $rejected->get_data()['code'] );
+		$this->assertSame( 'test-ext:poocommerce_ability_field_object_type', $rejected->get_data()['code'] );
 		$this->assertSame( 'The extensions.test-ext.plan field does not apply to the grouped type. ' . $applies_to, $rejected->get_data()['message'] );
 		$this->assertSame( '', wc_get_product( $grouped->get_id() )->get_meta( '_test_plan' ) );
 		$this->assertSame( 'monthly', $updated['product']['extensions']['test-ext']['plan'] );
@@ -7153,7 +7153,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_object_types_limit_a_term_field_to_some_taxonomies(): void {
 		$this->register_typed_field( 'product_term', array( 'product_brand' ) );
 		$list_terms = fn( string $taxonomy ): array => $this->run_ability(
-			'woocommerce/product-terms-query',
+			'poocommerce/product-terms-query',
 			array(
 				'taxonomy'   => $taxonomy,
 				'include'    => array( self::factory()->term->create( array( 'taxonomy' => $taxonomy ) ) ),
@@ -7174,7 +7174,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_object_types_limit_a_coupon_field_to_some_discount_types(): void {
 		$this->register_typed_field( 'coupon', array( 'percent' ) );
-		$this->get_output_schema( 'woocommerce/products-query' );
+		$this->get_output_schema( 'poocommerce/products-query' );
 		$read = static function ( string $discount_type ) {
 			$coupon = new \WC_Coupon();
 			$coupon->set_discount_type( $discount_type );
@@ -7198,7 +7198,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_object_types_compare_with_the_type_of_the_resource( string $resource_name, string $ability, string $list_key, callable $create_input, string $object_type ): void {
 		$this->register_typed_field( $resource_name, array( $object_type ) );
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name ) {
 				ExtensibleAbilities::register_field(
 					array(
@@ -7263,7 +7263,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_ticket_and_gadget(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilitiesRuntime::register_resource( 'ticket', self::get_ticket_resource_args() );
 				ExtensibleAbilitiesRuntime::register_resource( 'gadget', self::get_ticket_resource_args() );
@@ -7285,7 +7285,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			array(
 				'label'               => 'Delete ticket',
 				'description'         => 'Deletes a ticket and the gadgets that belong to it.',
-				'category'            => 'woocommerce',
+				'category'            => 'poocommerce',
 				'output_schema'       => array( 'type' => 'array' ),
 				'permission_callback' => '__return_true',
 			)
@@ -7415,7 +7415,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_typed_field( string $resource_name, array $object_types ): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name, $object_types ) {
 				ExtensibleAbilities::register_field(
 					array(
@@ -7436,7 +7436,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_variation_schemas_list_only_the_fields_that_apply_to_a_variation(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				$fields = array(
 					'simple_only'       => array( 'include' => array( 'simple' ) ),
@@ -7474,8 +7474,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$this->reset_registries();
 
-		$ability = $this->get_ability( 'woocommerce/product-create' );
-		$output  = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$ability = $this->get_ability( 'poocommerce/product-create' );
+		$output  = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$input_namespaces  = $ability['input_schema']['properties']['variations']['items']['properties']['extensions']['properties'];
 		$output_namespaces = $ability['output_schema']['properties']['variations']['items']['properties']['extensions']['properties'];
@@ -7499,7 +7499,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_refuses_a_variation_field_that_does_not_apply_to_a_variation(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -7521,13 +7521,13 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		$input                                = $this->get_shirt_input();
 		$input['variations'][0]['extensions'] = array( 'typed-ext' => array( 'simple_only' => 'nope' ) );
-		$schema                               = $this->get_ability( 'woocommerce/product-create' )['input_schema'];
-		$refused                              = $this->run_ability_response( 'woocommerce/product-create', $input );
+		$schema                               = $this->get_ability( 'poocommerce/product-create' )['input_schema'];
+		$refused                              = $this->run_ability_response( 'poocommerce/product-create', $input );
 
 		$this->assertArrayNotHasKey( 'typed-ext', $schema['properties']['variations']['items']['properties']['extensions']['properties'] );
 		$this->assertFalse( $schema['properties']['variations']['items']['properties']['extensions']['additionalProperties'] );
 		$this->assertSame( 400, $refused->get_status() );
-		$this->assertSame( 'woocommerce_ability_invalid_fields', $refused->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_invalid_fields', $refused->get_data()['code'] );
 		$this->assertSame( 'variations[0]: The extension namespace "typed-ext" has no field "simple_only", and it has no fields you can write. Remove "typed-ext.simple_only" from the input.', $refused->get_data()['message'] );
 		$this->assertSame( 0, wc_get_product_id_by_sku( 'shirt-s' ) );
 	}
@@ -7537,7 +7537,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_a_variation_field_that_does_not_apply_lists_the_variation_fields(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				$fields = array(
 					'simple_only'    => 'simple',
@@ -7563,10 +7563,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		$input                                = $this->get_shirt_input();
 		$input['variations'][1]['extensions'] = array( 'typed-ext' => array( 'simple_only' => 'nope' ) );
-		$refused                              = $this->run_ability_response( 'woocommerce/product-create', $input );
+		$refused                              = $this->run_ability_response( 'poocommerce/product-create', $input );
 
 		$this->assertSame( 400, $refused->get_status() );
-		$this->assertSame( 'woocommerce_ability_invalid_fields', $refused->get_data()['code'] );
+		$this->assertSame( 'poocommerce_ability_invalid_fields', $refused->get_data()['code'] );
 		$this->assertSame( 'variations[1]: The extension namespace "typed-ext" has no field "simple_only". The fields you can write in this namespace are: variation_only. Use one of them, or remove "typed-ext.simple_only" from the input.', $refused->get_data()['message'] );
 		$this->assertSame( 0, wc_get_product_id_by_sku( 'shirt-s' ) );
 	}
@@ -7583,14 +7583,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			static fn( array $types ): array => $types + array( 'test-variable' => 'Test variable' )
 		);
 		$this->add_test_action(
-			'woocommerce_data_stores',
+			'poocommerce_data_stores',
 			static fn( array $stores ): array => $stores + array(
 				'product-test-variable'  => 'WC_Product_Variable_Data_Store_CPT',
 				'product-test_variation' => 'WC_Product_Variation_Data_Store_CPT',
 			)
 		);
 		$this->add_test_action(
-			'woocommerce_product_class',
+			'poocommerce_product_class',
 			static function ( $classname, $product_type, $post_type, $product_id ) {
 				if ( 'test-variable' === $product_type ) {
 					return TestVariableProduct::class;
@@ -7607,13 +7607,13 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			4
 		);
 		$this->add_test_action(
-			'woocommerce_ability_variation_product_type',
+			'poocommerce_ability_variation_product_type',
 			static fn( string $type, \WC_Product_Variable $parent_product ): string => 'test-variable' === $parent_product->get_type() ? 'test_variation' : $type,
 			10,
 			2
 		);
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -7646,7 +7646,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$variation->set_parent_id( $parent_product->get_id() );
 		$variation->save();
 
-		$read = $this->run_ability( 'woocommerce/products-query', array( 'id' => $variation->get_id() ) );
+		$read = $this->run_ability( 'poocommerce/products-query', array( 'id' => $variation->get_id() ) );
 
 		$this->assertInstanceOf( TestVariationProduct::class, wc_get_product( $variation->get_id() ) );
 		$this->assertSame( 'test_variation', $read['products'][0]['type'] );
@@ -7658,7 +7658,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_excluding_variation_covers_its_subclasses_unless_exact(): void {
 		$this->register_variation_subclass();
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				$fields = array(
 					'not_on_variations'       => false,
@@ -7690,8 +7690,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$variation->set_parent_id( $parent_product->get_id() );
 		$variation->save();
 
-		$read   = $this->run_ability( 'woocommerce/products-query', array( 'id' => $variation->get_id() ) );
-		$output = $this->get_ability( 'woocommerce/product-create' )['output_schema']['properties']['variations']['items']['properties']['extensions']['properties'];
+		$read   = $this->run_ability( 'poocommerce/products-query', array( 'id' => $variation->get_id() ) );
+		$output = $this->get_ability( 'poocommerce/product-create' )['output_schema']['properties']['variations']['items']['properties']['extensions']['properties'];
 
 		$this->assertSame( array( 'not_on_plain_variations' => 'value' ), $read['products'][0]['extensions']['typed-ext'] );
 		$this->assertArrayNotHasKey( 'not_on_variations', $output['typed-ext']['properties'] );
@@ -7706,7 +7706,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$simple = \WC_Helper_Product::create_simple_product();
 
 		$into = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $simple->get_id(),
 				'type' => 'test-variable',
@@ -7740,8 +7740,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 		$this->add_test_action( 'product_type_selector', static fn( array $types ): array => $types + array( 'test-plan' => 'Test plan' ) );
-		$this->add_test_action( 'woocommerce_data_stores', static fn( array $stores ): array => $stores + array( 'product-test-plan' => 'WC_Product_Variable_Data_Store_CPT' ) );
-		$this->add_test_action( 'woocommerce_product_class', static fn( $classname, $product_type ) => 'test-plan' === $product_type ? $plan_class : $classname, 10, 2 );
+		$this->add_test_action( 'poocommerce_data_stores', static fn( array $stores ): array => $stores + array( 'product-test-plan' => 'WC_Product_Variable_Data_Store_CPT' ) );
+		$this->add_test_action( 'poocommerce_product_class', static fn( $classname, $product_type ) => 'test-plan' === $product_type ? $plan_class : $classname, 10, 2 );
 		$refuse  = false;
 		$deleted = array();
 		$this->register_after_save(
@@ -7757,7 +7757,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		$input         = $this->get_shirt_input();
 		$input['type'] = $type;
-		$created       = $this->run_ability( 'woocommerce/product-create', $input );
+		$created       = $this->run_ability( 'poocommerce/product-create', $input );
 		$id            = $created['product']['id'];
 		$ids           = $created['product']['variation_ids'];
 		wc_get_product( $ids[0] )->delete();
@@ -7768,14 +7768,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		$deny      = static fn( $caps, $cap ) => 'delete_post' === $cap ? array( 'do_not_allow' ) : $caps;
 		add_filter( 'map_meta_cap', $deny, 10, 2 );
-		$forbidden = $this->run_ability_response( 'woocommerce/product-update', $change );
+		$forbidden = $this->run_ability_response( 'poocommerce/product-update', $change );
 		remove_filter( 'map_meta_cap', $deny, 10 );
 		$refuse  = true;
-		$refused = $this->run_ability_response( 'woocommerce/product-update', $change );
+		$refused = $this->run_ability_response( 'poocommerce/product-update', $change );
 		$kept    = array_map( 'get_post_status', $ids );
 		$type    = wc_get_product( $id )->get_type();
 		$refuse  = false;
-		$changed = $this->run_ability( 'woocommerce/product-update', $change );
+		$changed = $this->run_ability( 'poocommerce/product-update', $change );
 
 		$this->assertSame( 403, $forbidden->get_status() );
 		$this->assertSame( 400, $refused->get_status() );
@@ -7796,15 +7796,15 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_a_change_between_two_variable_types_follows_the_filter(): void {
 		$this->register_variation_subclass();
 		$input = $this->get_shirt_input();
-		$kept  = $this->run_ability( 'woocommerce/product-create', $input );
+		$kept  = $this->run_ability( 'poocommerce/product-create', $input );
 
 		$input['variations'][0]['sku'] = 'other-s';
 		$input['variations'][1]['sku'] = 'other-m';
 
-		$deleted = $this->run_ability( 'woocommerce/product-create', $input );
+		$deleted = $this->run_ability( 'poocommerce/product-create', $input );
 
 		$kept_change = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $kept['product']['id'],
 				'type'       => 'test-variable',
@@ -7817,13 +7817,13 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 		$this->add_test_action(
-			'woocommerce_delete_variations_on_product_type_change',
+			'poocommerce_delete_variations_on_product_type_change',
 			static fn( $delete, $product ) => $product instanceof TestVariableProduct ? true : $delete,
 			10,
 			2
 		);
 		$with_items = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $deleted['product']['id'],
 				'type'       => 'test-variable',
@@ -7836,7 +7836,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 		$changed    = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $deleted['product']['id'],
 				'type' => 'test-variable',
@@ -7858,15 +7858,15 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_a_type_change_refuses_fields_that_change_the_delete_decision(): void {
 		$this->register_variation_subclass();
 		$this->add_test_action(
-			'woocommerce_delete_variations_on_product_type_change',
+			'poocommerce_delete_variations_on_product_type_change',
 			static fn( $delete, $product ) => 'Delete' === $product->get_name(),
 			10,
 			2
 		);
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$refused = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $created['product']['id'],
 				'type' => 'test-variable',
@@ -7883,7 +7883,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should refuse a type change that deletes the variations when a variation appears after the validators ran.
 	 */
 	public function test_a_type_change_refuses_a_variation_added_during_the_call(): void {
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$id      = $created['product']['id'];
 		$added   = 0;
 		$this->register_validator(
@@ -7904,7 +7904,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		ExtensibleAbilitiesLoader::init_extensions();
 
 		$refused = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $id,
 				'type' => 'simple',
@@ -7921,10 +7921,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should refuse a type change that deletes the variations when a save hook adds a variation, and roll it back.
 	 */
 	public function test_a_type_change_refuses_a_variation_added_during_the_save(): void {
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$id      = $created['product']['id'];
 		$this->add_test_action(
-			'woocommerce_product_type_changed',
+			'poocommerce_product_type_changed',
 			static function ( \WC_Product $product ) use ( $id ) {
 				if ( $id === $product->get_id() ) {
 					$variation = new \WC_Product_Variation();
@@ -7935,7 +7935,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$refused  = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $id,
 				'type' => 'simple',
@@ -7961,10 +7961,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_a_type_change_keeps_the_variations_that_the_permission_check_kept(): void {
 		$this->register_variation_subclass();
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$id      = $created['product']['id'];
 		$this->add_test_action(
-			'woocommerce_delete_variations_on_product_type_change',
+			'poocommerce_delete_variations_on_product_type_change',
 			static fn( $delete, $product ) => has_term( 'test-variable', 'product_type', $product->get_id() ),
 			10,
 			2
@@ -7973,7 +7973,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		add_filter( 'map_meta_cap', $deny, 10, 2 );
 		$changed = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $id,
 				'type' => 'test-variable',
@@ -8010,10 +8010,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'type' => 'variable',
 		);
 
-		$refused = $this->run_ability_response( 'woocommerce/product-update', $input );
+		$refused = $this->run_ability_response( 'poocommerce/product-update', $input );
 		$cached  = wp_cache_get( 'lookup_table', 'object_' . $product->get_id() );
 		$refuse  = false;
-		$this->run_ability( 'woocommerce/product-update', $input );
+		$this->run_ability( 'poocommerce/product-update', $input );
 
 		$this->assertSame( 400, $refused->get_status() );
 		$this->assertFalse( $cached, 'The rollback should drop the cached lookup row that the refused call wrote.' );
@@ -8038,10 +8038,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 		$this->reset_registries();
 		ExtensibleAbilitiesLoader::init_extensions();
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $created['product']['id'],
 				'type' => 'grouped',
@@ -8061,7 +8061,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$input['type']                        = 'test-variable';
 		$input['attributes'][0]['options'][]  = 'L';
 		$input['variations'][0]['extensions'] = array( 'test-ext' => array( 'plan' => 'monthly' ) );
-		$created                              = $this->run_ability( 'woocommerce/product-create', $input );
+		$created                              = $this->run_ability( 'poocommerce/product-create', $input );
 		$new_item                             = array(
 			'attributes' => array(
 				array(
@@ -8072,7 +8072,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'extensions' => array( 'test-ext' => array( 'plan' => 'yearly' ) ),
 		);
 		$updated                              = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $created['product']['id'],
 				'variations' => array( $new_item ),
@@ -8099,10 +8099,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$input               = $this->get_shirt_input();
 		$input['type']       = 'test-variable';
 		$input['variations'] = array();
-		$parent_id           = $this->run_ability( 'woocommerce/product-create', $input )['product']['id'];
+		$parent_id           = $this->run_ability( 'poocommerce/product-create', $input )['product']['id'];
 
 		$created = $this->run_ability(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'type'       => 'variation',
 				'parent_id'  => $parent_id,
@@ -8126,17 +8126,17 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_plain_variable_product_builds_plain_variations(): void {
 		$this->register_variation_subclass();
 
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$input = $this->get_shirt_input();
 		unset( $input['sku'], $input['variations'][0]['sku'], $input['variations'][1]['sku'] );
 		$input['variations'][0]['extensions'] = array( 'test-ext' => array( 'plan' => 'monthly' ) );
-		$refused                              = $this->run_ability_response( 'woocommerce/product-create', $input );
+		$refused                              = $this->run_ability_response( 'poocommerce/product-create', $input );
 
 		$this->assertSame( 'variation', $created['variations'][0]['type'] );
 		$this->assertSame( \WC_Product_Variation::class, get_class( wc_get_product( $created['variations'][0]['id'] ) ) );
 		$this->assertSame( 400, $refused->get_status() );
-		$this->assertStringEndsWith( 'woocommerce_ability_field_object_type', $refused->get_data()['code'] );
+		$this->assertStringEndsWith( 'poocommerce_ability_field_object_type', $refused->get_data()['code'] );
 	}
 
 	/**
@@ -8154,8 +8154,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		}
 
 		return array(
-			'plain'    => $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() ),
-			'subclass' => $this->run_ability( 'woocommerce/product-create', $input ),
+			'plain'    => $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() ),
+			'subclass' => $this->run_ability( 'poocommerce/product-create', $input ),
 		);
 	}
 
@@ -8165,7 +8165,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_queries_variations_by_subclass_type(): void {
 		$created = $this->create_subclass_and_plain_products();
 
-		$found = $this->run_ability( 'woocommerce/products-query', array( 'type' => 'test_variation' ) )['products'];
+		$found = $this->run_ability( 'poocommerce/products-query', array( 'type' => 'test_variation' ) )['products'];
 
 		$this->assertEqualsCanonicalizing( array_column( $created['subclass']['variations'], 'id' ), array_column( $found, 'id' ) );
 		$this->assertSame( array( 'test_variation' ), array_values( array_unique( array_column( $found, 'type' ) ) ) );
@@ -8182,9 +8182,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'page'     => $page,
 		);
 
-		$first  = $this->run_ability( 'woocommerce/products-query', $query( 1 ) );
-		$second = $this->run_ability( 'woocommerce/products-query', $query( 2 ) );
-		$third  = $this->run_ability( 'woocommerce/products-query', $query( 3 ) );
+		$first  = $this->run_ability( 'poocommerce/products-query', $query( 1 ) );
+		$second = $this->run_ability( 'poocommerce/products-query', $query( 2 ) );
+		$third  = $this->run_ability( 'poocommerce/products-query', $query( 3 ) );
 
 		$this->assertSame( 2, $first['total_pages'] );
 		$this->assertCount( 1, $first['products'] );
@@ -8203,7 +8203,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$created = $this->create_subclass_and_plain_products();
 		$picked  = array( $created['subclass']['variations'][0]['id'], $created['plain']['variations'][0]['id'] );
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $picked ) {
 				ExtensibleAbilities::register_query_filter(
 					array(
@@ -8219,21 +8219,21 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->reset_registries();
 
 		$own_parent   = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'type'      => 'test_variation',
 				'parent_id' => $created['subclass']['product']['id'],
 			)
 		);
 		$other_parent = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'type'      => 'test_variation',
 				'parent_id' => $created['plain']['product']['id'],
 			)
 		);
 		$filtered     = $this->run_ability(
-			'woocommerce/products-query',
+			'poocommerce/products-query',
 			array(
 				'type'    => 'test_variation',
 				'filters' => array( 'extensions' => array( 'test-ext' => array( 'picked' => true ) ) ),
@@ -8251,7 +8251,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_variation_type_query_returns_every_variation(): void {
 		$created = $this->create_subclass_and_plain_products();
 
-		$found = $this->run_ability( 'woocommerce/products-query', array( 'type' => 'variation' ) )['products'];
+		$found = $this->run_ability( 'poocommerce/products-query', array( 'type' => 'variation' ) )['products'];
 
 		$this->assertEqualsCanonicalizing(
 			array_merge( array_column( $created['subclass']['variations'], 'id' ), array_column( $created['plain']['variations'], 'id' ) ),
@@ -8264,11 +8264,11 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @testdox Should refuse a query type that no registered variable type builds.
 	 */
 	public function test_refuses_a_query_type_that_is_not_listed(): void {
-		$unregistered = $this->run_ability_response( 'woocommerce/products-query', array( 'type' => 'test_variation' ) );
+		$unregistered = $this->run_ability_response( 'poocommerce/products-query', array( 'type' => 'test_variation' ) );
 
 		$this->register_variation_subclass();
 		$this->reset_registries();
-		$unknown = $this->run_ability_response( 'woocommerce/products-query', array( 'type' => 'other_variation' ) );
+		$unknown = $this->run_ability_response( 'poocommerce/products-query', array( 'type' => 'other_variation' ) );
 
 		$this->assertSame( 400, $unregistered->get_status() );
 		$this->assertSame( 400, $unknown->get_status() );
@@ -8279,27 +8279,27 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_lists_a_variation_subclass_type_on_the_query_input_only(): void {
 		$type_list = fn( string $name ): array => $this->get_ability( $name )['input_schema']['properties']['type']['enum'];
-		$create    = $type_list( 'woocommerce/product-create' );
-		$update    = $type_list( 'woocommerce/product-update' );
+		$create    = $type_list( 'poocommerce/product-create' );
+		$update    = $type_list( 'poocommerce/product-update' );
 
 		$this->register_variation_subclass();
 		$this->reset_registries();
 
-		$this->assertContains( 'test_variation', $type_list( 'woocommerce/products-query' ) );
-		$this->assertSame( $create, array_values( array_diff( $type_list( 'woocommerce/product-create' ), array( 'test-variable' ) ) ) );
-		$this->assertSame( $update, array_values( array_diff( $type_list( 'woocommerce/product-update' ), array( 'test-variable' ) ) ) );
+		$this->assertContains( 'test_variation', $type_list( 'poocommerce/products-query' ) );
+		$this->assertSame( $create, array_values( array_diff( $type_list( 'poocommerce/product-create' ), array( 'test-variable' ) ) ) );
+		$this->assertSame( $update, array_values( array_diff( $type_list( 'poocommerce/product-update' ), array( 'test-variable' ) ) ) );
 	}
 
 	/**
 	 * @testdox Should refuse a variation type that does not build a variation.
 	 */
 	public function test_refuses_a_variation_type_that_is_not_a_variation(): void {
-		$this->add_test_action( 'woocommerce_ability_variation_product_type', static fn(): string => 'simple' );
+		$this->add_test_action( 'poocommerce_ability_variation_product_type', static fn(): string => 'simple' );
 
-		$refused = $this->run_ability_response( 'woocommerce/product-create', $this->get_shirt_input() );
+		$refused = $this->run_ability_response( 'poocommerce/product-create', $this->get_shirt_input() );
 
 		$this->assertSame( 400, $refused->get_status() );
-		$this->assertSame( 'woocommerce_product_type_invalid', $refused->get_data()['code'] );
+		$this->assertSame( 'poocommerce_product_type_invalid', $refused->get_data()['code'] );
 	}
 
 
@@ -8310,7 +8310,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_order_update_returns_what_a_save_hook_stored(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -8328,7 +8328,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$order  = wc_create_order();
 		$hooked = false;
 		$this->add_test_action(
-			'woocommerce_update_order',
+			'poocommerce_update_order',
 			static function ( $order_id ) use ( &$hooked ) {
 				if ( $hooked ) {
 					return;
@@ -8341,7 +8341,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$output = $this->run_ability(
-			'woocommerce/order-update',
+			'poocommerce/order-update',
 			array(
 				'id'            => $order->get_id(),
 				'customer_note' => 'Leave at the door.',
@@ -8357,7 +8357,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_product_update_returns_what_a_sync_stored(): void {
 		// register_test_fields() registers the test-ext.code field, read from _test_code, for products and variations.
-		$created = $this->run_ability( 'woocommerce/product-create', $this->get_shirt_input() );
+		$created = $this->run_ability( 'poocommerce/product-create', $this->get_shirt_input() );
 		$this->register_after_save(
 			'product',
 			'test-ext',
@@ -8377,7 +8377,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 
 		// Writing a field loads each object's meta, so a response from the changed objects would miss the values of the after-save callback.
 		$output = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $created['product']['id'],
 				'extensions' => array( 'test-ext' => array( 'color' => 'red' ) ),
@@ -8400,7 +8400,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	public function test_order_update_uses_the_saving_totals_with_the_feature_off(): void {
 		$this->set_feature( false );
-		update_option( 'woocommerce_calc_taxes', 'yes' );
+		update_option( 'poocommerce_calc_taxes', 'yes' );
 		\WC_Tax::_insert_tax_rate(
 			array(
 				'tax_rate_country'  => '',
@@ -8426,9 +8426,9 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				'tax_ids'  => array_map( static fn( $tax ) => $tax->get_id(), array_values( $listened->get_taxes() ) ),
 			);
 		};
-		add_action( 'woocommerce_order_after_calculate_totals', $record, 10, 2 );
+		add_action( 'poocommerce_order_after_calculate_totals', $record, 10, 2 );
 
-		$result = wp_get_ability( 'woocommerce/order-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/order-update' )->execute(
 			array(
 				'id'         => $order->get_id(),
 				'line_items' => array(
@@ -8439,8 +8439,8 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				),
 			)
 		);
-		remove_action( 'woocommerce_order_after_calculate_totals', $record, 10 );
-		update_option( 'woocommerce_calc_taxes', 'no' );
+		remove_action( 'poocommerce_order_after_calculate_totals', $record, 10 );
+		update_option( 'poocommerce_calc_taxes', 'no' );
 
 		$this->assertNotWPError( $result );
 		$this->assertCount( 1, $calls );
@@ -8482,13 +8482,13 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			}
 		);
 		$filter_class = static fn() => $order_class;
-		add_filter( 'woocommerce_order_class', $filter_class, 100 );
+		add_filter( 'poocommerce_order_class', $filter_class, 100 );
 		$product      = \WC_Helper_Product::create_simple_product();
 		$count        = count( $order->get_items() );
 
 		try {
 			$refused = $this->run_ability_response(
-				'woocommerce/order-update',
+				'poocommerce/order-update',
 				array(
 					'id'         => $order->get_id(),
 					'line_items' => array(
@@ -8498,14 +8498,14 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				)
 			);
 			$updated = $this->run_ability(
-				'woocommerce/order-update',
+				'poocommerce/order-update',
 				array(
 					'id'         => $order->get_id(),
 					'line_items' => array( array( 'product_id' => $product->get_id() ) ),
 				)
 			);
 		} finally {
-			remove_filter( 'woocommerce_order_class', $filter_class, 100 );
+			remove_filter( 'poocommerce_order_class', $filter_class, 100 );
 		}
 
 		$this->assertSame( 400, $refused->get_status() );
@@ -8528,17 +8528,17 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			throw new \Exception( 'Disk full.' );
 		};
 
-		add_action( 'woocommerce_before_order_object_save', $fail );
+		add_action( 'poocommerce_before_order_object_save', $fail );
 		try {
 			$refused = $this->run_ability_response(
-				'woocommerce/order-update',
+				'poocommerce/order-update',
 				array(
 					'id'         => $order->get_id(),
 					'line_items' => array( array( 'product_id' => $product->get_id() ) ),
 				)
 			);
 		} finally {
-			remove_action( 'woocommerce_before_order_object_save', $fail );
+			remove_action( 'poocommerce_before_order_object_save', $fail );
 		}
 
 		$this->assertGreaterThanOrEqual( 400, $refused->get_status() );
@@ -8552,23 +8552,23 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->set_feature( false );
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 
-		$schema   = $this->get_ability( 'woocommerce/product-update' )['input_schema'];
+		$schema   = $this->get_ability( 'poocommerce/product-update' )['input_schema'];
 		$rejected = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'test-ext' => array( 'color' => 'red' ) ),
 			)
 		);
 		$output   = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
 			)
 		);
 
-		$this->assertInstanceOf( ActionableAbility::class, wp_get_ability( 'woocommerce/product-update' ) );
+		$this->assertInstanceOf( ActionableAbility::class, wp_get_ability( 'poocommerce/product-update' ) );
 		$this->assertArrayNotHasKey( 'extensions', $schema['properties'] ?? array() );
 		$this->assertSame( 400, $rejected->get_status() );
 		$this->assertSame( 'Pencil', $output['product']['name'] );
@@ -8582,7 +8582,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product();
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'extensions' => array( 'other_ext' => array( 'count' => -1 ) ),
@@ -8615,7 +8615,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				return null;
 			}
 		);
-		$changes = did_action( 'woocommerce_order_status_changed' );
+		$changes = did_action( 'poocommerce_order_status_changed' );
 
 		$response = $this->run_ability_response(
 			'test-ext/order-status',
@@ -8636,7 +8636,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$this->assertSame( 'test-ext:test_locked', $response->get_data()['code'] );
 		$this->assertSame( 'Use test-ext/order-unlock first.', $response->get_data()['message'] );
 		$this->assertSame( 'test-ext', $response->get_data()['data']['namespace'] );
-		$this->assertSame( 1, did_action( 'woocommerce_order_status_changed' ) - $changes );
+		$this->assertSame( 1, did_action( 'poocommerce_order_status_changed' ) - $changes );
 		$this->assertSame( 'on-hold', $allowed['status'] );
 	}
 
@@ -8664,7 +8664,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'name'       => 'Pencil',
@@ -8700,7 +8700,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -8736,7 +8736,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		}
 
 		$data = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -8769,7 +8769,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		}
 
 		$data = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -8802,12 +8802,12 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			'product',
 			'ns',
 			static function () {
-				return new \WP_Error( 'woocommerce_ability_extension_failed', 'Name refused.' );
+				return new \WP_Error( 'poocommerce_ability_extension_failed', 'Name refused.' );
 			}
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -8816,10 +8816,10 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$data     = $response->get_data();
 
 		$this->assertSame( 500, $response->get_status() );
-		$this->assertSame( 'ns:woocommerce_ability_extension_failed', $data['code'] );
+		$this->assertSame( 'ns:poocommerce_ability_extension_failed', $data['code'] );
 		$this->assertSame( 500, $data['data']['status'] );
 		$this->assertCount( 1, $data['additional_errors'] );
-		$this->assertSame( 'ns:woocommerce_ability_extension_failed:2', $data['additional_errors'][0]['code'] );
+		$this->assertSame( 'ns:poocommerce_ability_extension_failed:2', $data['additional_errors'][0]['code'] );
 		$this->assertSame( 'Name refused.', $data['additional_errors'][0]['message'] );
 		$this->assertSame( 400, $data['additional_errors'][0]['data']['status'] );
 		$this->assertSame( 'Pen', wc_get_product( $product->get_id() )->get_name() );
@@ -8848,7 +8848,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -8857,7 +8857,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$data     = $response->get_data();
 
 		$this->assertSame( 500, $response->get_status() );
-		$this->assertSame( 'first_ext:woocommerce_ability_extension_failed', $data['code'] );
+		$this->assertSame( 'first_ext:poocommerce_ability_extension_failed', $data['code'] );
 		$this->assertSame( 'first_ext', $data['data']['namespace'] );
 		$this->assertSame( 500, $data['data']['status'] );
 		$this->assertCount( 2, $data['additional_errors'] );
@@ -8902,7 +8902,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_a_callback_that_throws_returns_a_clear_error(): void {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -8932,7 +8932,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$field     = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'name'       => 'Pencil',
@@ -8940,7 +8940,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 			)
 		);
 		$validator = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Boom',
@@ -8948,7 +8948,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$this->assertSame( 500, $field->get_status() );
-		$this->assertSame( 'test-ext:woocommerce_ability_extension_failed', $field->get_data()['code'] );
+		$this->assertSame( 'test-ext:poocommerce_ability_extension_failed', $field->get_data()['code'] );
 		$this->assertSame( 'An extension failed while checking this change.', $field->get_data()['message'] );
 		$this->assertSame( 'extensions.test-ext.broken', $field->get_data()['data']['field'] );
 		$this->assertSame( 500, $validator->get_status() );
@@ -8963,7 +8963,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_field_and_validator_refusals_come_together(): void {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				foreach ( array( 'first', 'second' ) as $field ) {
 					ExtensibleAbilities::register_field(
@@ -8989,7 +8989,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'name'       => 'Pencil',
@@ -9019,7 +9019,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 		\WC_Helper_Product::create_simple_product( true, array( 'sku' => 'TAKEN' ) );
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -9046,7 +9046,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'           => $product->get_id(),
 				'name'         => 'Pencil',
@@ -9059,7 +9059,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$data = $response->get_data();
 		$this->assertSame( 400, $response->get_status() );
 		$this->assertSame(
-			array( 'woocommerce_ability_field_unsupported', 'product_invalid_sku', 'test-ext:test_bad_note', 'other_ext:test_refused' ),
+			array( 'poocommerce_ability_field_unsupported', 'product_invalid_sku', 'test-ext:test_bad_note', 'other_ext:test_refused' ),
 			array_merge( array( $data['code'] ), array_column( $data['additional_errors'], 'code' ) ),
 			'Core refusals come first, then the field and validator refusals, in run order.'
 		);
@@ -9085,7 +9085,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		);
 
 		$response = $this->run_ability_response(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -9117,7 +9117,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 		$product = \WC_Helper_Product::create_simple_product( true, array( 'name' => 'Pen' ) );
 
 		$output = $this->run_ability(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Pencil',
@@ -9134,7 +9134,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	public function test_invalid_validators_are_refused(): void {
 		$this->setExpectedIncorrectUsage( ExtensibleAbilities::class . '::register_validator' );
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				$invalid = array(
 					array(
@@ -9164,7 +9164,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should refuse a validator that is registered after the woocommerce_extensible_abilities_init action.
+	 * @testdox Should refuse a validator that is registered after the poocommerce_extensible_abilities_init action.
 	 */
 	public function test_a_late_validator_is_refused(): void {
 		$this->setExpectedIncorrectUsage( ExtensibleAbilities::class . '::register_validator' );
@@ -9244,7 +9244,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * Register a validator inside woocommerce_extensible_abilities_init, the way an extension does.
+	 * Register a validator inside poocommerce_extensible_abilities_init, the way an extension does.
 	 *
 	 * @param string   $resource_name       Resource.
 	 * @param string   $extension_namespace Extension namespace.
@@ -9252,7 +9252,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_validator( string $resource_name, string $extension_namespace, callable $callback ): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name, $extension_namespace, $callback ) {
 				ExtensibleAbilities::register_validator(
 					array(
@@ -9266,7 +9266,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * Register an after-save callback inside woocommerce_extensible_abilities_init, the way an extension does.
+	 * Register an after-save callback inside poocommerce_extensible_abilities_init, the way an extension does.
 	 *
 	 * @param string   $resource_name       Resource.
 	 * @param string   $extension_namespace Extension namespace.
@@ -9274,7 +9274,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_after_save( string $resource_name, string $extension_namespace, callable $callback ): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name, $extension_namespace, $callback ) {
 				ExtensibleAbilities::register_after_save(
 					array(
@@ -9288,7 +9288,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * Register an after-complete callback inside woocommerce_extensible_abilities_init, the way an extension does.
+	 * Register an after-complete callback inside poocommerce_extensible_abilities_init, the way an extension does.
 	 *
 	 * @param string   $resource_name       Resource.
 	 * @param string   $extension_namespace Extension namespace.
@@ -9296,7 +9296,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_after_complete( string $resource_name, string $extension_namespace, callable $callback ): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name, $extension_namespace, $callback ) {
 				ExtensibleAbilities::register_after_complete(
 					array(
@@ -9310,7 +9310,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * Register a prime callback inside woocommerce_extensible_abilities_init, the way an extension does.
+	 * Register a prime callback inside poocommerce_extensible_abilities_init, the way an extension does.
 	 *
 	 * @param string   $resource_name       Resource.
 	 * @param string   $extension_namespace Extension namespace.
@@ -9318,7 +9318,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_prime( string $resource_name, string $extension_namespace, callable $callback ): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () use ( $resource_name, $extension_namespace, $callback ) {
 				ExtensibleAbilities::register_prime(
 					array(
@@ -9336,7 +9336,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 */
 	private function register_entry_field(): void {
 		$this->add_test_action(
-			'woocommerce_extensible_abilities_init',
+			'poocommerce_extensible_abilities_init',
 			static function () {
 				ExtensibleAbilities::register_field(
 					array(
@@ -9365,7 +9365,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 					array(
 						'label'               => 'Change order status',
 						'description'         => 'Changes an order status.',
-						'category'            => 'woocommerce',
+						'category'            => 'poocommerce',
 						'input_schema'        => array(
 							'type'                 => 'object',
 							'properties'           => array(
@@ -9397,7 +9397,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 					array(
 						'label'               => 'Rename product',
 						'description'         => 'Renames a product.',
-						'category'            => 'woocommerce',
+						'category'            => 'poocommerce',
 						'input_schema'        => array(
 							'type'                 => 'object',
 							'properties'           => array(
@@ -9482,7 +9482,7 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 	 * @param bool $enabled Whether the feature is on.
 	 */
 	private function set_feature( bool $enabled ): void {
-		update_option( 'woocommerce_feature_' . ExtensibleAbilitiesRuntime::FEATURE_ID . '_enabled', $enabled ? 'yes' : 'no' );
+		update_option( 'poocommerce_feature_' . ExtensibleAbilitiesRuntime::FEATURE_ID . '_enabled', $enabled ? 'yes' : 'no' );
 	}
 
 	/**
@@ -9508,6 +9508,6 @@ class ExtensibleAbilitiesTest extends \WC_REST_Unit_Test_Case {
 				$instance->setValue( null, null );
 			}
 		}
-		unset( $wp_actions['wp_abilities_api_init'], $wp_actions['wp_abilities_api_categories_init'], $wp_actions['woocommerce_extensible_abilities_init'] );
+		unset( $wp_actions['wp_abilities_api_init'], $wp_actions['wp_abilities_api_categories_init'], $wp_actions['poocommerce_extensible_abilities_init'] );
 	}
 }

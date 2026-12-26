@@ -8,23 +8,23 @@ import {
 	test as base,
 	guestFile,
 	WPTemplate,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
  */
 import { SIMPLE_PHYSICAL_PRODUCT_NAME } from '../checkout/constants';
 
-const PRODUCT_COLLECTION = `<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"perPage":9,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[]},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"queryContextIncludes":["collection"]} -->
-<div class="wp-block-woocommerce-product-collection"><!-- wp:woocommerce/product-template -->
-<!-- wp:post-title {"level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
-<!-- wp:woocommerce/product-button /-->
-<!-- /wp:woocommerce/product-template -->
+const PRODUCT_COLLECTION = `<!-- wp:poocommerce/product-collection {"queryId":0,"query":{"perPage":9,"pages":0,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"poocommerceOnSale":false,"poocommerceStockStatus":["instock","outofstock","onbackorder"],"poocommerceAttributes":[],"poocommerceHandPickedProducts":[]},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"queryContextIncludes":["collection"]} -->
+<div class="wp-block-poocommerce-product-collection"><!-- wp:poocommerce/product-template -->
+<!-- wp:post-title {"level":3,"isLink":true,"__poocommerceNamespace":"poocommerce/product-collection/product-title"} /-->
+<!-- wp:poocommerce/product-button /-->
+<!-- /wp:poocommerce/product-template -->
 <!-- wp:query-pagination -->
 <!-- wp:query-pagination-previous /-->
 <!-- wp:query-pagination-next /-->
 <!-- /wp:query-pagination --></div>
-<!-- /wp:woocommerce/product-collection -->`;
+<!-- /wp:poocommerce/product-collection -->`;
 
 /**
  * Mini-Cart tests that need their own block attributes or header colors. Each
@@ -93,7 +93,7 @@ test.describe( 'Mini-Cart Block with its own template', () => {
 	} ) => {
 		const checkMiniCartTitle = async ( itemCount: number ) => {
 			const miniCartTitleLabelBlock = guestPage.locator(
-				'[data-block-name="woocommerce/mini-cart-title-label-block"]'
+				'[data-block-name="poocommerce/mini-cart-title-label-block"]'
 			);
 
 			// `count()` samples the DOM once and never waits, so a title block
@@ -111,7 +111,7 @@ test.describe( 'Mini-Cart Block with its own template', () => {
 			if ( usesIapiMiniCart ) {
 				// iAPI Mini Cart.
 				const miniCartTitleItemsCounterBlock = guestPage.locator(
-					'[data-block-name="woocommerce/mini-cart-title-items-counter-block"]'
+					'[data-block-name="poocommerce/mini-cart-title-items-counter-block"]'
 				);
 				await expect( miniCartTitleLabelBlock ).toHaveText(
 					'Your cart'
@@ -134,14 +134,14 @@ test.describe( 'Mini-Cart Block with its own template', () => {
 		};
 
 		const { link, template } = await createMiniCartPost(
-			'<!-- wp:woocommerce/mini-cart /-->'
+			'<!-- wp:poocommerce/mini-cart /-->'
 		);
 		await admin.visitSiteEditor( {
 			postId: template.id,
 			postType: 'wp_template',
 			canvas: 'edit',
 		} );
-		const miniCart = await editor.getBlockByName( 'woocommerce/mini-cart' );
+		const miniCart = await editor.getBlockByName( 'poocommerce/mini-cart' );
 		await editor.selectBlocks( miniCart );
 		await editor.openDocumentSettingsSidebar();
 		await editor.page.getByLabel( 'Open drawer when adding' ).check();
@@ -174,14 +174,14 @@ test.describe( 'Mini-Cart Block with its own template', () => {
 		).toBeHidden();
 	} );
 
-	// Regression coverage for https://github.com/woocommerce/woocommerce/pull/63014.
+	// Regression coverage for https://github.com/poocommerce/poocommerce/pull/63014.
 	test( 'badge uses the inverted header colors and keeps them after client-side navigation', async ( {
 		createMiniCartPost,
 		guestPage,
 	} ) => {
 		const { link } = await createMiniCartPost(
 			`<!-- wp:group {"className":"e2e-header","style":{"color":{"background":"#112233","text":"#ddeeff"}}} -->
-<div class="wp-block-group e2e-header has-text-color has-background" style="color:#ddeeff;background-color:#112233"><!-- wp:woocommerce/mini-cart /--></div>
+<div class="wp-block-group e2e-header has-text-color has-background" style="color:#ddeeff;background-color:#112233"><!-- wp:poocommerce/mini-cart /--></div>
 <!-- /wp:group -->`
 		);
 		await guestPage.goto( link );

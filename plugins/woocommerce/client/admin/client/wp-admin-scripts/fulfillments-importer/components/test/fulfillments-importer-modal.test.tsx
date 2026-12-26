@@ -49,7 +49,7 @@ jest.mock(
 	'../steps/upload-step',
 	() =>
 		( { dispatch }: StepComponentProps ) => (
-			<div className="woocommerce-fulfillment-importer-step">
+			<div className="poocommerce-fulfillment-importer-step">
 				<h2 tabIndex={ -1 }>Upload stub</h2>
 				<button
 					onClick={ () =>
@@ -65,7 +65,7 @@ jest.mock(
 	'../steps/mapping-step',
 	() =>
 		( { dispatch }: StepComponentProps ) => (
-			<div className="woocommerce-fulfillment-importer-step">
+			<div className="poocommerce-fulfillment-importer-step">
 				<h2 tabIndex={ -1 }>Mapping stub</h2>
 				<button onClick={ () => dispatch( { type: 'GO_IMPORT' } ) }>
 					Go to import
@@ -77,7 +77,7 @@ jest.mock(
 	'../steps/import-step',
 	() =>
 		( { dispatch }: StepComponentProps ) => (
-			<div className="woocommerce-fulfillment-importer-step">
+			<div className="poocommerce-fulfillment-importer-step">
 				<h2 tabIndex={ -1 }>Import stub</h2>
 				<button
 					onClick={ () =>
@@ -123,7 +123,7 @@ jest.mock(
 	'../steps/summary-step',
 	() =>
 		( { dispatch, onClose }: StepComponentProps ) => (
-			<div className="woocommerce-fulfillment-importer-step">
+			<div className="poocommerce-fulfillment-importer-step">
 				<h2 tabIndex={ -1 }>Summary stub</h2>
 				<button onClick={ () => dispatch( { type: 'RESET' } ) }>
 					Import another file

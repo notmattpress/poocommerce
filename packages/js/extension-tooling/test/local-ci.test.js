@@ -185,7 +185,7 @@ for ( const { plugin: slug, file, php, frontend } of routingCases ) {
 					fs.readFileSync(
 						path.join(
 							swwRepos,
-							`woocommerce-${ slug }`,
+							`poocommerce-${ slug }`,
 							'.github',
 							name
 						),
@@ -273,7 +273,7 @@ test( 'gates private stubs and disabled suites while keeping ordinary PHP matche
 			repositories: [
 				{
 					type: 'vcs',
-					url: 'https://github.com/woocommerce/all-plugins',
+					url: 'https://github.com/poocommerce/all-plugins',
 				},
 			],
 		} )

@@ -7,7 +7,7 @@ import {
 	expect,
 	guestFile,
 	overrideOptions,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -61,7 +61,7 @@ test.describe( 'Shopper (guest) → Order Confirmation → Create Account', () =
 		// If delayed account creation is off, no form is shown.
 		await overrideOptions( context, {
 			...options,
-			woocommerce_enable_delayed_account_creation: 'no',
+			poocommerce_enable_delayed_account_creation: 'no',
 		} );
 
 		const { id: productId } = await createHiddenProduct( {
@@ -89,8 +89,8 @@ test.describe( 'Shopper (guest) → Order Confirmation → Create Account', () =
 		// Turn on delayed account creation.
 		await overrideOptions( context, {
 			...options,
-			woocommerce_enable_delayed_account_creation: 'yes',
-			woocommerce_registration_generate_password: 'yes',
+			poocommerce_enable_delayed_account_creation: 'yes',
+			poocommerce_registration_generate_password: 'yes',
 		} );
 		await page.reload();
 		await expect(
@@ -100,8 +100,8 @@ test.describe( 'Shopper (guest) → Order Confirmation → Create Account', () =
 		// Configure so password field is visible.
 		await overrideOptions( context, {
 			...options,
-			woocommerce_enable_delayed_account_creation: 'yes',
-			woocommerce_registration_generate_password: 'no',
+			poocommerce_enable_delayed_account_creation: 'yes',
+			poocommerce_registration_generate_password: 'no',
 		} );
 		await page.reload();
 

@@ -2,7 +2,7 @@
 /**
  * Tests for Order_Reference.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -68,7 +68,7 @@ class Order_Reference_Test extends BaseTestCase {
 		$this->assertLessThanOrEqual( Order_Reference::MAX, $reference );
 		$this->assertSame( (string) $reference, $order->get_meta( Order_Reference::META_KEY ) );
 		$this->assertSame( array( true ), $order->meta_saves_skipping_order_save, 'Only the meta is saved, not the whole order.' );
-		$this->assertFalse( has_filter( 'woocommerce_orders_table_datastore_should_save_after_meta_change' ) );
+		$this->assertFalse( has_filter( 'poocommerce_orders_table_datastore_should_save_after_meta_change' ) );
 
 		$this->assertSame( $reference, Order_Reference::for_order( $order ) );
 		$this->assertSame( 1, $order->meta_saves, 'An existing reference must not be saved again.' );
@@ -78,14 +78,14 @@ class Order_Reference_Test extends BaseTestCase {
 	 * Another plugin's `__return_false` on the same filter is still registered after the save.
 	 */
 	public function test_for_order_keeps_another_plugins_identical_filter_callback(): void {
-		add_filter( 'woocommerce_orders_table_datastore_should_save_after_meta_change', '__return_false' );
+		add_filter( 'poocommerce_orders_table_datastore_should_save_after_meta_change', '__return_false' );
 
 		try {
 			Order_Reference::for_order( $this->order( 10 ) );
 
-			$this->assertSame( 10, has_filter( 'woocommerce_orders_table_datastore_should_save_after_meta_change', '__return_false' ) );
+			$this->assertSame( 10, has_filter( 'poocommerce_orders_table_datastore_should_save_after_meta_change', '__return_false' ) );
 		} finally {
-			remove_filter( 'woocommerce_orders_table_datastore_should_save_after_meta_change', '__return_false' );
+			remove_filter( 'poocommerce_orders_table_datastore_should_save_after_meta_change', '__return_false' );
 		}
 	}
 
@@ -94,13 +94,13 @@ class Order_Reference_Test extends BaseTestCase {
 	 */
 	public function test_for_order_reuses_a_reference_hidden_by_a_view_filter(): void {
 		$order = $this->order( 10, array( Order_Reference::META_KEY => '11' ) );
-		add_filter( 'woocommerce_order_get_' . Order_Reference::META_KEY, '__return_empty_string' );
+		add_filter( 'poocommerce_order_get_' . Order_Reference::META_KEY, '__return_empty_string' );
 
 		try {
 			$this->assertSame( 11, Order_Reference::for_order( $order ) );
 			$this->assertSame( 0, $order->meta_saves );
 		} finally {
-			remove_filter( 'woocommerce_order_get_' . Order_Reference::META_KEY, '__return_empty_string' );
+			remove_filter( 'poocommerce_order_get_' . Order_Reference::META_KEY, '__return_empty_string' );
 		}
 	}
 
@@ -174,13 +174,13 @@ class Order_Reference_Test extends BaseTestCase {
 	}
 
 	/**
-	 * Forgetting marks the order modified only on WooCommerce 10.4 to 11.3, so posts-to-HPOS sync deletes the reference there.
+	 * Forgetting marks the order modified only on PooCommerce 10.4 to 11.3, so posts-to-HPOS sync deletes the reference there.
 	 *
 	 * @runInSeparateProcess
 	 * @preserveGlobalState disabled
-	 * @dataProvider woocommerce_versions
+	 * @dataProvider poocommerce_versions
 	 *
-	 * @param string $version       WooCommerce version.
+	 * @param string $version       PooCommerce version.
 	 * @param bool   $marks_modified Whether the save writes a new modified date.
 	 */
 	public function test_forget_marks_the_order_modified_only_where_sync_needs_it( string $version, bool $marks_modified ): void {
@@ -208,11 +208,11 @@ class Order_Reference_Test extends BaseTestCase {
 	}
 
 	/**
-	 * WooCommerce versions on each side of the range where forgetting marks the order modified.
+	 * PooCommerce versions on each side of the range where forgetting marks the order modified.
 	 *
 	 * @return array
 	 */
-	public function woocommerce_versions(): array {
+	public function poocommerce_versions(): array {
 		return array(
 			'10.3, whose sync never deletes meta'                               => array( '10.3.2', false ),
 			'10.4'                                                              => array( '10.4.0', true ),
@@ -229,7 +229,7 @@ class Order_Reference_Test extends BaseTestCase {
 	 */
 	public function test_forget_leaves_the_posts_copy_alone_when_hpos_is_authoritative(): void {
 		define( 'WC_VERSION', '11.3.1' );
-		\Automattic\WooCommerce\Utilities\OrderUtil::$hpos_enabled = true;
+		\Automattic\PooCommerce\Utilities\OrderUtil::$hpos_enabled = true;
 		$order   = $this->order( 1, array( Order_Reference::META_KEY => '11' ) );
 		$updates = $this->record_posts_updates();
 
@@ -288,13 +288,13 @@ class Order_Reference_Test extends BaseTestCase {
 	public function test_forget_removes_the_key_whatever_its_value_reads_as(): void {
 		$filtered = $this->order( 1, array( Order_Reference::META_KEY => '11' ) );
 		$invalid  = $this->order( 2, array( Order_Reference::META_KEY => 'garbage' ) );
-		add_filter( 'woocommerce_order_get_' . Order_Reference::META_KEY, '__return_empty_string' );
+		add_filter( 'poocommerce_order_get_' . Order_Reference::META_KEY, '__return_empty_string' );
 
 		try {
 			$this->assertTrue( Order_Reference::forget( $filtered ) );
 			$this->assertTrue( Order_Reference::forget( $invalid ) );
 		} finally {
-			remove_filter( 'woocommerce_order_get_' . Order_Reference::META_KEY, '__return_empty_string' );
+			remove_filter( 'poocommerce_order_get_' . Order_Reference::META_KEY, '__return_empty_string' );
 		}
 		$this->assertFalse( $filtered->meta_exists( Order_Reference::META_KEY ) );
 		$this->assertFalse( $invalid->meta_exists( Order_Reference::META_KEY ) );
@@ -307,7 +307,7 @@ class Order_Reference_Test extends BaseTestCase {
 		$hooks = $this->hooks_after_loading_the_package( 'require ' . var_export( ABSPATH . WPINC . '/plugin.php', true ) . ';' );
 
 		$this->assertContains( array( Order_Reference::class, 'register_eraser' ), $hooks['wp_privacy_personal_data_erasers'] ?? array() );
-		$this->assertContains( array( Order_Reference::class, 'forget' ), $hooks['woocommerce_privacy_before_remove_order_personal_data'] ?? array() );
+		$this->assertContains( array( Order_Reference::class, 'forget' ), $hooks['poocommerce_privacy_before_remove_order_personal_data'] ?? array() );
 		$this->assertContains( array( Order_Reference::class, 'exclude_from_copy' ), $hooks['wc_subscriptions_object_data'] ?? array() );
 	}
 
@@ -371,7 +371,7 @@ class Order_Reference_Test extends BaseTestCase {
 		$erasers = apply_filters( 'wp_privacy_personal_data_erasers', array( 'other' => array() ) );
 
 		$this->assertArrayHasKey( 'other', $erasers );
-		$this->assertSame( array( Order_Reference::class, 'erase' ), $erasers['woocommerce-analytics-order-reference']['callback'] );
+		$this->assertSame( array( Order_Reference::class, 'erase' ), $erasers['poocommerce-analytics-order-reference']['callback'] );
 		$this->assertSame( 'not an array', Order_Reference::register_eraser( 'not an array' ) );
 	}
 

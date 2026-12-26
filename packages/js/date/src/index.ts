@@ -78,27 +78,27 @@ export type DateParams = {
 };
 
 export const presetValues = [
-	{ value: 'today', label: __( 'Today', 'woocommerce' ) },
-	{ value: 'yesterday', label: __( 'Yesterday', 'woocommerce' ) },
-	{ value: 'week', label: __( 'Week to date', 'woocommerce' ) },
-	{ value: 'last_week', label: __( 'Last week', 'woocommerce' ) },
-	{ value: 'month', label: __( 'Month to date', 'woocommerce' ) },
-	{ value: 'last_month', label: __( 'Last month', 'woocommerce' ) },
-	{ value: 'quarter', label: __( 'Quarter to date', 'woocommerce' ) },
-	{ value: 'last_quarter', label: __( 'Last quarter', 'woocommerce' ) },
-	{ value: 'year', label: __( 'Year to date', 'woocommerce' ) },
-	{ value: 'last_year', label: __( 'Last year', 'woocommerce' ) },
-	{ value: 'custom', label: __( 'Custom', 'woocommerce' ) },
+	{ value: 'today', label: __( 'Today', 'poocommerce' ) },
+	{ value: 'yesterday', label: __( 'Yesterday', 'poocommerce' ) },
+	{ value: 'week', label: __( 'Week to date', 'poocommerce' ) },
+	{ value: 'last_week', label: __( 'Last week', 'poocommerce' ) },
+	{ value: 'month', label: __( 'Month to date', 'poocommerce' ) },
+	{ value: 'last_month', label: __( 'Last month', 'poocommerce' ) },
+	{ value: 'quarter', label: __( 'Quarter to date', 'poocommerce' ) },
+	{ value: 'last_quarter', label: __( 'Last quarter', 'poocommerce' ) },
+	{ value: 'year', label: __( 'Year to date', 'poocommerce' ) },
+	{ value: 'last_year', label: __( 'Last year', 'poocommerce' ) },
+	{ value: 'custom', label: __( 'Custom', 'poocommerce' ) },
 ];
 
 export const periods = [
 	{
 		value: 'previous_period',
-		label: __( 'Previous period', 'woocommerce' ),
+		label: __( 'Previous period', 'poocommerce' ),
 	},
 	{
 		value: 'previous_year',
-		label: __( 'Previous year', 'woocommerce' ),
+		label: __( 'Previous year', 'poocommerce' ),
 	},
 ];
 
@@ -136,70 +136,70 @@ const compareOptions: Record<
 	day: [
 		{
 			value: 'previous_period',
-			label: __( 'Previous day', 'woocommerce' ),
+			label: __( 'Previous day', 'poocommerce' ),
 		},
 		{
 			value: 'previous_week',
-			label: __( 'Same day last week', 'woocommerce' ),
+			label: __( 'Same day last week', 'poocommerce' ),
 		},
 		{
 			// "Date", not "day": this keeps the calendar date, so the weekday changes.
 			value: 'previous_month',
-			label: __( 'Same date last month', 'woocommerce' ),
+			label: __( 'Same date last month', 'poocommerce' ),
 		},
 		{
 			value: 'previous_year',
-			label: __( 'Same date last year', 'woocommerce' ),
+			label: __( 'Same date last year', 'poocommerce' ),
 		},
 		{
 			value: 'previous_year_match_day_of_week',
 			/* translators: Compares one day with the same weekday 52 weeks earlier. Singular, for a single-day range. */
-			label: __( 'Same weekday last year', 'woocommerce' ),
+			label: __( 'Same weekday last year', 'poocommerce' ),
 		},
 	],
 	week: [
 		{
 			value: 'previous_period',
-			label: __( 'Previous week', 'woocommerce' ),
+			label: __( 'Previous week', 'poocommerce' ),
 		},
 		{
 			// Not "Same week last year": these are the same calendar dates, which
 			// start on a different weekday, so they are not a week of the store's.
 			value: 'previous_year',
-			label: __( 'Same dates last year', 'woocommerce' ),
+			label: __( 'Same dates last year', 'poocommerce' ),
 		},
 		{
 			value: 'previous_year_match_day_of_week',
 			/* translators: Compares a week with the seven days 52 weeks earlier, which start on the same weekday. Plural, for a multi-day range. */
-			label: __( 'Same weekdays last year', 'woocommerce' ),
+			label: __( 'Same weekdays last year', 'poocommerce' ),
 		},
 	],
 	month: [
 		{
 			// Not "Previous month": for Last month this is the same number of days before it, not the calendar month.
 			value: 'previous_period',
-			label: __( 'Previous period', 'woocommerce' ),
+			label: __( 'Previous period', 'poocommerce' ),
 		},
 		{
 			value: 'previous_year',
-			label: __( 'Same month last year', 'woocommerce' ),
+			label: __( 'Same month last year', 'poocommerce' ),
 		},
 	],
 	quarter: [
 		{
 			// Not "Previous quarter": for Last quarter this is the same number of days before it, not the calendar quarter.
 			value: 'previous_period',
-			label: __( 'Previous period', 'woocommerce' ),
+			label: __( 'Previous period', 'poocommerce' ),
 		},
 		{
 			value: 'previous_year',
-			label: __( 'Same quarter last year', 'woocommerce' ),
+			label: __( 'Same quarter last year', 'poocommerce' ),
 		},
 	],
 	year: [
 		{
 			value: 'previous_period',
-			label: __( 'Previous year', 'woocommerce' ),
+			label: __( 'Previous year', 'poocommerce' ),
 		},
 	],
 };
@@ -453,7 +453,7 @@ export function getRangeLabel( after: moment.Moment, before: moment.Moment ) {
 	const isSameMonth = isSameYear && after.month() === before.month();
 	const isSameDay =
 		isSameYear && isSameMonth && after.isSame( before, 'day' );
-	const fullDateFormat = __( 'MMM D, YYYY', 'woocommerce' );
+	const fullDateFormat = __( 'MMM D, YYYY', 'poocommerce' );
 
 	if ( isSameDay ) {
 		return after.format( fullDateFormat );
@@ -482,7 +482,7 @@ export function getRangeLabel( after: moment.Moment, before: moment.Moment ) {
 
 		return after.format( dayRangeFormat );
 	} else if ( isSameYear ) {
-		const monthDayFormat = __( 'MMM D', 'woocommerce' );
+		const monthDayFormat = __( 'MMM D', 'poocommerce' );
 		return `${ after.format( monthDayFormat ) } - ${ before.format(
 			fullDateFormat
 		) }`;
@@ -1305,9 +1305,9 @@ export function getDateFormatsForIntervalD3( interval: string, ticks = 0 ) {
 				x2Format = '%Y';
 			}
 			// eslint-disable-next-line @wordpress/i18n-translator-comments
-			screenReaderFormat = __( 'Week of %B %-d, %Y', 'woocommerce' );
+			screenReaderFormat = __( 'Week of %B %-d, %Y', 'poocommerce' );
 			// eslint-disable-next-line @wordpress/i18n-translator-comments
-			tooltipLabelFormat = __( 'Week of %B %-d, %Y', 'woocommerce' );
+			tooltipLabelFormat = __( 'Week of %B %-d, %Y', 'poocommerce' );
 			break;
 		case 'quarter':
 		case 'month':
@@ -1373,7 +1373,7 @@ export function getDateFormatsForIntervalPhp( interval: string, ticks = 0 ) {
 			}
 
 			// Since some alphabet letters have php associated formats, we need to escape them first.
-			const escapedWeekOfStr = __( 'Week of', 'woocommerce' ).replace(
+			const escapedWeekOfStr = __( 'Week of', 'poocommerce' ).replace(
 				/(\w)/g,
 				'\\$1'
 			);
@@ -1457,7 +1457,7 @@ function padShortDateTokens( format: string ) {
 export function getShortDateFormat() {
 	const format = padShortDateTokens(
 		/* translators: Moment.js date format for typed dates. Keep the DD, MM and YYYY tokens. */
-		__( 'MM/DD/YYYY', 'woocommerce' )
+		__( 'MM/DD/YYYY', 'poocommerce' )
 	);
 	// Localized tokens ("L", "l", "LT", ...) round-trip, but loadLocaleData()
 	// would then define "L" in terms of itself.
@@ -1491,10 +1491,10 @@ export function loadLocaleData( {
 		moment.updateLocale( userLocale, {
 			longDateFormat: {
 				L: getShortDateFormat(),
-				LL: __( 'MMMM D, YYYY', 'woocommerce' ),
-				LLL: __( 'D MMMM YYYY LT', 'woocommerce' ),
-				LLLL: __( 'dddd, D MMMM YYYY LT', 'woocommerce' ),
-				LT: __( 'HH:mm', 'woocommerce' ),
+				LL: __( 'MMMM D, YYYY', 'poocommerce' ),
+				LLL: __( 'D MMMM YYYY LT', 'poocommerce' ),
+				LLLL: __( 'dddd, D MMMM YYYY LT', 'poocommerce' ),
+				LT: __( 'HH:mm', 'poocommerce' ),
 				// Set LTS to default LTS locale format because we don't have a specific format for it.
 				// Reference https://github.com/moment/moment/blob/develop/dist/moment.js
 				LTS: 'h:mm:ss A',
@@ -1505,10 +1505,10 @@ export function loadLocaleData( {
 }
 
 export const dateValidationMessages = {
-	invalid: __( 'Invalid date', 'woocommerce' ),
-	future: __( 'Select a date in the past', 'woocommerce' ),
-	startAfterEnd: __( 'Start date must be before end date', 'woocommerce' ),
-	endBeforeStart: __( 'Start date must be before end date', 'woocommerce' ),
+	invalid: __( 'Invalid date', 'poocommerce' ),
+	future: __( 'Select a date in the past', 'poocommerce' ),
+	startAfterEnd: __( 'Start date must be before end date', 'poocommerce' ),
+	endBeforeStart: __( 'Start date must be before end date', 'poocommerce' ),
 };
 
 /**

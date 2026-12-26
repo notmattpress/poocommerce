@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductAttributeAbilityTrait;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductAttributeWriteTrait;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductAttributeAbilityTrait;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductAttributeWriteTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ class ProductAttributeCreate extends ActionableAbility {
 	use DomainAbilityHelpers;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/product-attribute-create';
+	public const ABILITY_NAME = 'poocommerce/product-attribute-create';
 
 	/**
 	 * Get the ability registration arguments.
@@ -34,9 +34,9 @@ class ProductAttributeCreate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Create product attribute', 'woocommerce' ),
-			'description'         => __( 'Create a global product attribute, such as Color or Size. Product writes then use it by ID or name, with global set to true, and create its terms from the options they send.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Create product attribute', 'poocommerce' ),
+			'description'         => __( 'Create a global product attribute, such as Color or Size. Product writes then use it by ID or name, with global set to true, and create its terms from the options they send.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => self::build_input_schema(),
 			'output_schema'       => self::get_entity_output_schema( 'attribute', self::get_product_attribute_schema() ),
 			'permission_callback' => array( __CLASS__, 'can_create_attribute' ),
@@ -95,7 +95,7 @@ class ProductAttributeCreate extends ActionableAbility {
 	protected function change( $subject, array $input ) {
 		$name = sanitize_text_field( $input['name'] );
 		if ( '' === $name ) {
-			return new \WP_Error( 'woocommerce_product_attribute_name_empty', __( 'The attribute name is empty.', 'woocommerce' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'poocommerce_product_attribute_name_empty', __( 'The attribute name is empty.', 'poocommerce' ), array( 'status' => 400 ) );
 		}
 
 		// A slug of only punctuation sanitizes to nothing, and wc_create_attribute() then makes one from the name.
@@ -147,13 +147,13 @@ class ProductAttributeCreate extends ActionableAbility {
 			'type'                 => 'object',
 			'properties'           => array(
 				'name'         => array(
-					'description' => __( 'Label shown to shoppers, such as Color. At most 200 characters.', 'woocommerce' ),
+					'description' => __( 'Label shown to shoppers, such as Color. At most 200 characters.', 'poocommerce' ),
 					'type'        => 'string',
 					'minLength'   => 1,
 					'maxLength'   => 200,
 				),
 				'slug'         => array(
-					'description' => __( 'Slug, with or without the pa_ prefix. Defaults to one made from the name.', 'woocommerce' ),
+					'description' => __( 'Slug, with or without the pa_ prefix. Defaults to one made from the name.', 'poocommerce' ),
 					'type'        => 'string',
 					'minLength'   => 1,
 				),
@@ -163,13 +163,13 @@ class ProductAttributeCreate extends ActionableAbility {
 					'default' => 'select',
 				),
 				'order_by'     => array(
-					'description' => __( 'Default sort order of the terms. name_num sorts names as numbers.', 'woocommerce' ),
+					'description' => __( 'Default sort order of the terms. name_num sorts names as numbers.', 'poocommerce' ),
 					'type'        => 'string',
 					'enum'        => array( 'menu_order', 'name', 'name_num', 'id' ),
 					'default'     => 'menu_order',
 				),
 				'has_archives' => array(
-					'description' => __( 'Give each term a public archive page.', 'woocommerce' ),
+					'description' => __( 'Give each term a public archive page.', 'poocommerce' ),
 					'type'        => 'boolean',
 					'default'     => false,
 				),

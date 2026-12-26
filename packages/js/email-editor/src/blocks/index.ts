@@ -28,7 +28,7 @@ import { enhanceSiteLogoBlock } from './core/site-logo';
 import { enhanceSiteTitleBlock } from './core/site-title';
 import { enableFullWidthBlocks } from './core/full-width';
 import { enableTemplateAreaTools } from './core/template-area';
-import { enableProductImageAlignment } from './woocommerce/product-image';
+import { enableProductImageAlignment } from './poocommerce/product-image';
 
 export { getAllowedBlockNames } from './utils';
 

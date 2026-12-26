@@ -1,11 +1,11 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
 /**
  * Records every hook WordPress fires while Store API cart requests are served, with the route, the kind and the cart
- * of the request, and the WooCommerce functions that were running when each hook fired.
+ * of the request, and the PooCommerce functions that were running when each hook fired.
  */
 class TraceRecorder {
 
@@ -46,14 +46,14 @@ class TraceRecorder {
 	public $contexts = array();
 
 	/**
-	 * WooCommerce functions running when hooks fired: function id => context key => true.
+	 * PooCommerce functions running when hooks fired: function id => context key => true.
 	 *
 	 * @var array
 	 */
 	public $functions = array();
 
 	/**
-	 * Calls of hook and setting functions that ran in WooCommerce's files: "file:line:function" => true, by the line
+	 * Calls of hook and setting functions that ran in PooCommerce's files: "file:line:function" => true, by the line
 	 * the call starts on.
 	 *
 	 * @var array
@@ -77,11 +77,11 @@ class TraceRecorder {
 	private $scanner;
 
 	/**
-	 * Whether a file is WooCommerce's: path => bool.
+	 * Whether a file is PooCommerce's: path => bool.
 	 *
 	 * @var array
 	 */
-	private $woocommerce_files = array();
+	private $poocommerce_files = array();
 
 	/**
 	 * The request being traced, or null between requests.
@@ -166,7 +166,7 @@ class TraceRecorder {
 		if ( 'rest_dispatch_request' === $hook ) {
 			$this->request['ran'][ $part ] = true;
 		}
-		if ( 'woocommerce_load_cart_from_session' === $hook ) {
+		if ( 'poocommerce_load_cart_from_session' === $hook ) {
 			$this->request['loaded'][ $part ] = true;
 		}
 
@@ -176,10 +176,10 @@ class TraceRecorder {
 				continue;
 			}
 			$file = $frame['file'];
-			if ( ! isset( $this->woocommerce_files[ $file ] ) ) {
-				$this->woocommerce_files[ $file ] = $this->scanner->is_woocommerce_file( $file );
+			if ( ! isset( $this->poocommerce_files[ $file ] ) ) {
+				$this->poocommerce_files[ $file ] = $this->scanner->is_poocommerce_file( $file );
 			}
-			if ( ! $this->woocommerce_files[ $file ] ) {
+			if ( ! $this->poocommerce_files[ $file ] ) {
 				continue;
 			}
 			// A method of the same name, such as a settings API object's get_option(), is not the function.

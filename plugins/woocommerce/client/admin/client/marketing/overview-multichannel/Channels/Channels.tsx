@@ -104,7 +104,7 @@ export const Channels = forwardRef< ChannelsRef, ChannelsProps >(
 
 		return (
 			<Card
-				className="woocommerce-marketing-channels-card"
+				className="poocommerce-marketing-channels-card"
 				data-section={ section }
 			>
 				<CardHeader>
@@ -113,7 +113,7 @@ export const Channels = forwardRef< ChannelsRef, ChannelsProps >(
 						<CardHeaderDescription>
 							{ __(
 								'Start by adding a channel to your store',
-								'woocommerce'
+								'poocommerce'
 							) }
 						</CardHeaderDescription>
 					) }
@@ -149,9 +149,9 @@ export const Channels = forwardRef< ChannelsRef, ChannelsProps >(
 										{ isChannelsSection
 											? __(
 													'Add channels',
-													'woocommerce'
+													'poocommerce'
 												)
-											: __( 'Add tools', 'woocommerce' ) }
+											: __( 'Add tools', 'poocommerce' ) }
 										<Icon
 											icon={
 												expanded

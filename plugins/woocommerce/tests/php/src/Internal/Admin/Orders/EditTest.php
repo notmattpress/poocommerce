@@ -1,13 +1,13 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Admin\Orders;
+namespace Automattic\PooCommerce\Tests\Internal\Admin\Orders;
 
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Internal\Admin\Orders\Edit;
-use Automattic\WooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
-use Automattic\WooCommerce\RestApi\UnitTests\HPOSToggleTrait;
-use Automattic\WooCommerce\RestApi\UnitTests\LoggerSpyTrait;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\Admin\Orders\Edit;
+use Automattic\PooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
+use Automattic\PooCommerce\RestApi\UnitTests\HPOSToggleTrait;
+use Automattic\PooCommerce\RestApi\UnitTests\LoggerSpyTrait;
 
 require_once WC_ABSPATH . 'includes/admin/wc-meta-box-functions.php';
 
@@ -61,7 +61,7 @@ class EditTest extends \WC_Unit_Test_Case {
 
 		$later_steps = 0;
 		add_action(
-			'woocommerce_process_shop_order_meta',
+			'poocommerce_process_shop_order_meta',
 			function () use ( &$later_steps ) {
 				++$later_steps;
 			},
@@ -69,14 +69,14 @@ class EditTest extends \WC_Unit_Test_Case {
 		);
 
 		add_filter(
-			'woocommerce_redirect_order_location',
+			'poocommerce_redirect_order_location',
 			function () {
 				return 'https://example.com/order-updated';
 			}
 		);
 
 		add_filter(
-			'woocommerce_order_number',
+			'poocommerce_order_number',
 			function () {
 				return 'A-100';
 			}
@@ -156,7 +156,7 @@ class EditTest extends \WC_Unit_Test_Case {
 		$request = array(
 			'action'                 => 'edit_order',
 			'post_ID'                => $order->get_id(),
-			'woocommerce_meta_nonce' => wp_create_nonce( 'woocommerce_save_data' ),
+			'poocommerce_meta_nonce' => wp_create_nonce( 'poocommerce_save_data' ),
 			'_wpnonce'               => wp_create_nonce( 'update-order_' . $order->get_id() ),
 			'order_status'           => 'wc-processing',
 			'_payment_method'        => '',
@@ -184,7 +184,7 @@ class EditTest extends \WC_Unit_Test_Case {
 
 		try {
 			if ( $hpos ) {
-				set_current_screen( 'woocommerce_page_wc-orders' );
+				set_current_screen( 'poocommerce_page_wc-orders' );
 				( new Edit() )->setup( $order );
 			} else {
 				( new \WC_Admin_Meta_Boxes() )->save_meta_boxes( $order->get_id(), get_post( $order->get_id() ) );

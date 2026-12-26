@@ -46,10 +46,10 @@ const FormTokenField = ( {
 		null
 	);
 	const messagesWithDefaults = messages && {
-		added: __( 'Item added.', 'woocommerce' ),
-		removed: __( 'Item removed.', 'woocommerce' ),
-		remove: __( 'Remove item', 'woocommerce' ),
-		__experimentalInvalid: __( 'Invalid item', 'woocommerce' ),
+		added: __( 'Item added.', 'poocommerce' ),
+		removed: __( 'Item removed.', 'poocommerce' ),
+		remove: __( 'Remove item', 'poocommerce' ),
+		__experimentalInvalid: __( 'Invalid item', 'poocommerce' ),
 		...messages,
 	};
 

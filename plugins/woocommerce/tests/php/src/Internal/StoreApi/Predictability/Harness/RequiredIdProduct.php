@@ -1,11 +1,11 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
 /**
  * A product class whose constructor needs the product, as WC_Product_Factory always passes it: the product-class check
- * reads it among WooCommerce's classes in its tests.
+ * reads it among PooCommerce's classes in its tests.
  */
 class RequiredIdProduct extends \WC_Product_Simple {
 

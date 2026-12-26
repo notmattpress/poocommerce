@@ -1,6 +1,6 @@
 /**
  * Client logic for cart lines and quantities: what the Store API cart routes
- * return for each kind of change when only WooCommerce's own callbacks run on
+ * return for each kind of change when only PooCommerce's own callbacks run on
  * the cart's hooks, and the replay of the changes the server hasn't answered.
  * Which cases it covers is stated in `test/README.md`.
  */

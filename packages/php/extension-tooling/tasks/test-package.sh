@@ -22,7 +22,7 @@ cat > composer.json <<JSON
 			"url": "../$mirror",
 			"options": {
 				"symlink": false,
-				"versions": { "woocommerce/extension-changelogger": "dev-local" }
+				"versions": { "poocommerce/extension-changelogger": "dev-local" }
 			}
 		},
 		{
@@ -31,7 +31,7 @@ cat > composer.json <<JSON
 		},
 		{ "packagist.org": false }
 	],
-	"require": { "woocommerce/extension-changelogger": "dev-local" }
+	"require": { "poocommerce/extension-changelogger": "dev-local" }
 }
 JSON
 composer install --no-interaction --no-dev --no-plugins --no-scripts --prefer-dist
@@ -39,9 +39,9 @@ php <<'PHP'
 <?php
 require "vendor/autoload.php";
 foreach ( [
-	Automattic\WooCommerce\ExtensionTools\Changelogger\Changelog_Entry::class,
-	Automattic\WooCommerce\ExtensionTools\Changelogger\Changelog_Formatter::class,
-	Automattic\WooCommerce\ExtensionTools\Testing\Test_Bootstrap::class,
+	Automattic\PooCommerce\ExtensionTools\Changelogger\Changelog_Entry::class,
+	Automattic\PooCommerce\ExtensionTools\Changelogger\Changelog_Formatter::class,
+	Automattic\PooCommerce\ExtensionTools\Testing\Test_Bootstrap::class,
 ] as $class ) {
 	if ( ! class_exists( $class ) ) {
 		throw new RuntimeException( "Missing $class in distribution" );

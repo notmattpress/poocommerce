@@ -5,9 +5,9 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,7 +26,7 @@ trait ProductTermAbilityTrait {
 		return array(
 			'description' => sprintf(
 				/* translators: %s: list of taxonomy names. */
-				__( 'Product taxonomy: %s, or the slug of a global attribute from product-attributes-query, such as pa_color.', 'woocommerce' ),
+				__( 'Product taxonomy: %s, or the slug of a global attribute from product-attributes-query, such as pa_color.', 'poocommerce' ),
 				implode( ', ', self::get_product_taxonomies() )
 			),
 			'type'        => 'string',
@@ -54,10 +54,10 @@ trait ProductTermAbilityTrait {
 		 *
 		 * @param string[] $taxonomies Taxonomy names.
 		 */
-		$taxonomies = apply_filters( 'woocommerce_ability_product_term_taxonomies', $core_taxonomies );
+		$taxonomies = apply_filters( 'poocommerce_ability_product_term_taxonomies', $core_taxonomies );
 
 		if ( ! is_array( $taxonomies ) ) {
-			wc_doing_it_wrong( 'woocommerce_ability_product_term_taxonomies', 'The filter must return a list of taxonomy names.', '11.5.0' );
+			wc_doing_it_wrong( 'poocommerce_ability_product_term_taxonomies', 'The filter must return a list of taxonomy names.', '11.5.0' );
 			$taxonomies = $core_taxonomies;
 		}
 
@@ -107,10 +107,10 @@ trait ProductTermAbilityTrait {
 	 */
 	private static function get_unavailable_taxonomy_error( string $taxonomy ): \WP_Error {
 		return new \WP_Error(
-			'woocommerce_ability_taxonomy_unknown',
+			'poocommerce_ability_taxonomy_unknown',
 			sprintf(
 				/* translators: 1: taxonomy name, 2: list of taxonomy names. */
-				__( 'The taxonomy "%1$s" is not available. Use %2$s, or the slug of a global attribute from product-attributes-query.', 'woocommerce' ),
+				__( 'The taxonomy "%1$s" is not available. Use %2$s, or the slug of a global attribute from product-attributes-query.', 'poocommerce' ),
 				$taxonomy,
 				implode( ', ', self::get_product_taxonomies() )
 			),
@@ -134,7 +134,7 @@ trait ProductTermAbilityTrait {
 				'minLength' => 1,
 			),
 			'parent'      => array(
-				'description' => __( 'Parent term ID, for taxonomies with a hierarchy, such as categories and brands. Zero makes a top-level term.', 'woocommerce' ),
+				'description' => __( 'Parent term ID, for taxonomies with a hierarchy, such as categories and brands. Zero makes a top-level term.', 'poocommerce' ),
 				'type'        => 'integer',
 				'minimum'     => 0,
 			),
@@ -157,32 +157,32 @@ trait ProductTermAbilityTrait {
 	 */
 	private static function check_term_write( string $taxonomy, ?string $name, ?string $slug, int $parent_id, int $term_id = 0 ): ?\WP_Error {
 		if ( '' === $name ) {
-			return new \WP_Error( 'woocommerce_product_term_name_empty', __( 'The term name is empty.', 'woocommerce' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'poocommerce_product_term_name_empty', __( 'The term name is empty.', 'poocommerce' ), array( 'status' => 400 ) );
 		}
 		// WordPress treats a "0" slug as missing and generates one from the name instead.
 		if ( '' === $slug || '0' === $slug ) {
-			return new \WP_Error( 'woocommerce_product_term_slug_empty', __( 'The term needs a slug with letters or numbers, other than "0". Send one, or leave slug out to make one from the name.', 'woocommerce' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'poocommerce_product_term_slug_empty', __( 'The term needs a slug with letters or numbers, other than "0". Send one, or leave slug out to make one from the name.', 'poocommerce' ), array( 'status' => 400 ) );
 		}
 
 		if ( $parent_id > 0 ) {
 			if ( ! is_taxonomy_hierarchical( $taxonomy ) ) {
 				return new \WP_Error(
-					'woocommerce_product_term_parent_unsupported',
+					'poocommerce_product_term_parent_unsupported',
 					/* translators: %s: taxonomy name. */
-					sprintf( __( 'Terms of "%s" have no parent. Leave parent out.', 'woocommerce' ), $taxonomy ),
+					sprintf( __( 'Terms of "%s" have no parent. Leave parent out.', 'poocommerce' ), $taxonomy ),
 					array( 'status' => 400 )
 				);
 			}
 			if ( ! get_term( $parent_id, $taxonomy ) instanceof \WP_Term ) {
 				return new \WP_Error(
-					'woocommerce_product_term_parent_not_found',
+					'poocommerce_product_term_parent_not_found',
 					/* translators: 1: term ID, 2: taxonomy name. */
-					sprintf( __( 'There is no term %1$d in "%2$s" to use as the parent.', 'woocommerce' ), $parent_id, $taxonomy ),
+					sprintf( __( 'There is no term %1$d in "%2$s" to use as the parent.', 'poocommerce' ), $parent_id, $taxonomy ),
 					array( 'status' => 400 )
 				);
 			}
 			if ( $term_id > 0 && ( $parent_id === $term_id || in_array( $term_id, get_ancestors( $parent_id, $taxonomy, 'taxonomy' ), true ) ) ) {
-				return new \WP_Error( 'woocommerce_product_term_parent_loop', __( 'A term cannot be its own parent or the parent of one of its ancestors.', 'woocommerce' ), array( 'status' => 400 ) );
+				return new \WP_Error( 'poocommerce_product_term_parent_loop', __( 'A term cannot be its own parent or the parent of one of its ancestors.', 'poocommerce' ), array( 'status' => 400 ) );
 			}
 		}
 
@@ -190,9 +190,9 @@ trait ProductTermAbilityTrait {
 			$existing = get_term_by( 'slug', $slug, $taxonomy );
 			if ( $existing instanceof \WP_Term && $existing->term_id !== $term_id ) {
 				return new \WP_Error(
-					'woocommerce_product_term_slug_exists',
+					'poocommerce_product_term_slug_exists',
 					/* translators: %s: term slug. */
-					sprintf( __( 'Slug "%s" is already in use. Change it, please.', 'woocommerce' ), $slug ),
+					sprintf( __( 'Slug "%s" is already in use. Change it, please.', 'poocommerce' ), $slug ),
 					array(
 						'status' => 400,
 						'id'     => $existing->term_id,
@@ -218,9 +218,9 @@ trait ProductTermAbilityTrait {
 		foreach ( is_array( $matches ) ? $matches : array() as $match ) {
 			if ( $match->term_id !== $term_id && 0 === strcasecmp( wp_specialchars_decode( $match->name, ENT_QUOTES ), $name ) ) {
 				return new \WP_Error(
-					'woocommerce_product_term_name_exists',
+					'poocommerce_product_term_name_exists',
 					/* translators: %s: term name. */
-					sprintf( __( 'A term named "%s" already exists here.', 'woocommerce' ), $name ),
+					sprintf( __( 'A term named "%s" already exists here.', 'poocommerce' ), $name ),
 					array(
 						'status' => 400,
 						'id'     => $match->term_id,
@@ -258,7 +258,7 @@ trait ProductTermAbilityTrait {
 	}
 
 	/**
-	 * Format a term with the fields of the WooCommerce term reads.
+	 * Format a term with the fields of the PooCommerce term reads.
 	 *
 	 * @param \WP_Term $term Term to format.
 	 * @return array|\WP_Error A WP_Error when an extension field value does not match its schema.
@@ -327,7 +327,7 @@ trait ProductTermAbilityTrait {
 				'description' => array( 'type' => 'string' ),
 				'count'       => array(
 					'type'        => 'integer',
-					'description' => __( 'Number of published, catalog-visible products. hide_empty uses stored counts and also retains parents with non-empty children, so a returned term can have count zero.', 'woocommerce' ),
+					'description' => __( 'Number of published, catalog-visible products. hide_empty uses stored counts and also retains parents with non-empty children, so a returned term can have count zero.', 'poocommerce' ),
 				),
 				'parent'      => array( 'type' => 'integer' ),
 				'display'     => array( 'type' => 'string' ),

@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { test, expect } from '@woocommerce/e2e-utils';
+import { test, expect } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -22,7 +22,7 @@ test.describe(
 				// A template for one category, so no other page changes.
 				const template = await createCategoryTemplate(
 					'music',
-					'<!-- wp:woocommerce/legacy-template {"template":"taxonomy-product_cat"} /-->'
+					'<!-- wp:poocommerce/legacy-template {"template":"taxonomy-product_cat"} /-->'
 				);
 				await admin.visitSiteEditor( {
 					postId: template.id,
@@ -31,7 +31,7 @@ test.describe(
 				} );
 
 				await editor.insertBlock( {
-					name: 'woocommerce/filter-wrapper',
+					name: 'poocommerce/filter-wrapper',
 					attributes: {
 						filterType: 'price-filter',
 						heading: 'Filter By Price',
@@ -49,10 +49,10 @@ test.describe(
 			frontendUtils,
 		} ) => {
 			const legacyTemplate = await frontendUtils.getBlockByName(
-				'woocommerce/legacy-template'
+				'poocommerce/legacy-template'
 			);
 			const productTitles = legacyTemplate.locator(
-				'.woocommerce-loop-product__title'
+				'.poocommerce-loop-product__title'
 			);
 
 			await expect( productTitles.first() ).toBeVisible();

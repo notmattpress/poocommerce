@@ -37,7 +37,7 @@ export async function enableTestPlugin(
 ) {
 	await context.addCookies( [
 		{
-			name: `woocommerce-blocks-test-${ plugin }`,
+			name: `poocommerce-blocks-test-${ plugin }`,
 			value: '1',
 			url: BASE_URL,
 		},
@@ -56,7 +56,7 @@ export async function overrideOptions(
 ) {
 	await context.addCookies( [
 		{
-			name: 'woocommerce-blocks-test-option-override',
+			name: 'poocommerce-blocks-test-option-override',
 			value: encodeURIComponent( JSON.stringify( options ) ),
 			url: BASE_URL,
 		},

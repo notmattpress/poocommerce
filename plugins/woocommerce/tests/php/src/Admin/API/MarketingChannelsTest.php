@@ -2,15 +2,15 @@
 /**
  * Test the API controller class that handles the marketing channels REST response.
  *
- * @package WooCommerce\Admin\Tests\Admin\API
+ * @package PooCommerce\Admin\Tests\Admin\API
  */
 
-namespace Automattic\WooCommerce\Tests\Admin\API;
+namespace Automattic\PooCommerce\Tests\Admin\API;
 
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannelInterface;
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannels as MarketingChannelsService;
-use Automattic\WooCommerce\Tests\Admin\API\Fixtures\MarketingChannelWithProtectedSection;
-use Automattic\WooCommerce\Tests\Admin\API\Fixtures\MarketingChannelWithProtectedLearnMoreUrl;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannelInterface;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannels as MarketingChannelsService;
+use Automattic\PooCommerce\Tests\Admin\API\Fixtures\MarketingChannelWithProtectedSection;
+use Automattic\PooCommerce\Tests\Admin\API\Fixtures\MarketingChannelWithProtectedLearnMoreUrl;
 use WC_Logger_Interface;
 use WC_REST_Unit_Test_Case;
 use WP_REST_Request;
@@ -124,7 +124,7 @@ class MarketingChannelsTest extends WC_REST_Unit_Test_Case {
 		$logger = $this->createMock( WC_Logger_Interface::class );
 		$logger->expects( $this->never() )->method( 'debug' );
 		add_filter(
-			'woocommerce_logging_class',
+			'poocommerce_logging_class',
 			static function () use ( $logger ) {
 				return $logger;
 			}
@@ -188,7 +188,7 @@ class MarketingChannelsTest extends WC_REST_Unit_Test_Case {
 		$logger = $this->createMock( WC_Logger_Interface::class );
 		$logger->expects( $this->never() )->method( 'debug' );
 		add_filter(
-			'woocommerce_logging_class',
+			'poocommerce_logging_class',
 			static function () use ( $logger ) {
 				return $logger;
 			}

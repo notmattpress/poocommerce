@@ -1,4 +1,4 @@
-# WooCommerce abilities API
+# PooCommerce abilities API
 
 This directory holds the API that extensions call: `ExtensibleAbilities`, the context classes its callbacks receive, and `AbilityDefinition`. `ExtensibleAbilitiesResource`, in [Enums](../Enums/), names the resources and belongs to the same API. The runtime behind it, `ExtensibleAbilitiesRuntime` and `ActionableAbility`, is internal and lives in [Internal/Abilities](../Internal/Abilities/), with the Core abilities in [Internal/Abilities/Domain](../Internal/Abilities/Domain/). See the [internal abilities guide](../Internal/Abilities/AGENTS.md) when working on them.
 

@@ -3,7 +3,7 @@ declare( strict_types = 1 );
 
 // phpcs:disable Squiz.Classes.ClassFileName.NoMatch, Squiz.Classes.ValidClassName.NotCamelCaps -- backcompat nomenclature.
 
-use Automattic\WooCommerce\Enums\ProductTaxStatus;
+use Automattic\PooCommerce\Enums\ProductTaxStatus;
 
 /**
  * Test for WC_Shipping_Flat_Rate class.
@@ -39,8 +39,8 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 		$this->call_sanitize_cost = function ( $value ) {
 			return $this->sanitize_cost( $value );
 		};
-		update_option( 'woocommerce_price_decimal_sep', ',' );
-		update_option( 'woocommerce_price_thousand_sep', '.' );
+		update_option( 'poocommerce_price_decimal_sep', ',' );
+		update_option( 'poocommerce_price_thousand_sep', '.' );
 	}
 
 	/**
@@ -49,8 +49,8 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 	 * @return void
 	 */
 	public function tearDown(): void {
-		update_option( 'woocommerce_price_decimal_sep', '.' );
-		update_option( 'woocommerce_price_thousand_sep', ',' );
+		update_option( 'poocommerce_price_decimal_sep', '.' );
+		update_option( 'poocommerce_price_thousand_sep', ',' );
 		parent::tearDown();
 	}
 
@@ -112,7 +112,7 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 	 * @param float $expected Fee rounded half up at the store's price decimals.
 	 */
 	public function test_evaluate_cost_percent_fee_rounds_half_up( int $decimals, float $cost, float $expected ): void {
-		update_option( 'woocommerce_price_num_decimals', $decimals );
+		update_option( 'poocommerce_price_num_decimals', $decimals );
 
 		$val = $this->call_evaluate_cost->call(
 			$this->sut,
@@ -236,8 +236,8 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 	 * @param string $thousand_sep    Thousand separator to use.
 	 */
 	public function test_sanitize_cost_accepts_math_expressions( string $value, string $decimal_sep, string $thousand_sep ): void {
-		update_option( 'woocommerce_price_decimal_sep', $decimal_sep );
-		update_option( 'woocommerce_price_thousand_sep', $thousand_sep );
+		update_option( 'poocommerce_price_decimal_sep', $decimal_sep );
+		update_option( 'poocommerce_price_thousand_sep', $thousand_sep );
 
 		$result = $this->call_sanitize_cost->call( $this->sut, $value );
 		$this->assertEquals( $value, trim( $result ) );
@@ -253,8 +253,8 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 	 * @param string $thousand_sep Thousand separator to use.
 	 */
 	public function test_sanitize_cost_rejects_invalid_expressions( string $value, string $decimal_sep, string $thousand_sep ): void {
-		update_option( 'woocommerce_price_decimal_sep', $decimal_sep );
-		update_option( 'woocommerce_price_thousand_sep', $thousand_sep );
+		update_option( 'poocommerce_price_decimal_sep', $decimal_sep );
+		update_option( 'poocommerce_price_thousand_sep', $thousand_sep );
 
 		$this->expectException( Exception::class );
 		$this->call_sanitize_cost->call( $this->sut, $value );
@@ -401,7 +401,7 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 			$args['weight'] = 'not-a-number';
 			return $args;
 		};
-		add_filter( 'woocommerce_evaluate_shipping_cost_args', $callback );
+		add_filter( 'poocommerce_evaluate_shipping_cost_args', $callback );
 
 		try {
 			$val = $this->call_evaluate_cost->call(
@@ -414,7 +414,7 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 				)
 			);
 		} finally {
-			remove_filter( 'woocommerce_evaluate_shipping_cost_args', $callback );
+			remove_filter( 'poocommerce_evaluate_shipping_cost_args', $callback );
 		}
 
 		$this->assertFloatEquals( 5.0, (float) $val, null, 'A non-numeric weight from a filter should fall back to zero.' );
@@ -537,8 +537,8 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 	 * @param float  $evaluated    Amount evaluate_cost() should yield for the sanitized cost.
 	 */
 	public function test_sanitize_cost_delocalises_thousand_separated_value( string $value, string $decimal_sep, string $thousand_sep, string $expected, float $evaluated ): void {
-		update_option( 'woocommerce_price_decimal_sep', $decimal_sep );
-		update_option( 'woocommerce_price_thousand_sep', $thousand_sep );
+		update_option( 'poocommerce_price_decimal_sep', $decimal_sep );
+		update_option( 'poocommerce_price_thousand_sep', $thousand_sep );
 
 		$sanitized = $this->call_sanitize_cost->call( $this->sut, $value );
 		$this->assertSame( $expected, $sanitized, 'sanitize_cost() should delocalise the thousand-separated value.' );
@@ -582,8 +582,8 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 	 * @param string $thousand_sep Thousand separator for the locale.
 	 */
 	public function test_sanitize_cost_rejects_two_decimal_separators( string $value, string $decimal_sep, string $thousand_sep ): void {
-		update_option( 'woocommerce_price_decimal_sep', $decimal_sep );
-		update_option( 'woocommerce_price_thousand_sep', $thousand_sep );
+		update_option( 'poocommerce_price_decimal_sep', $decimal_sep );
+		update_option( 'poocommerce_price_thousand_sep', $thousand_sep );
 
 		$this->expectException( InvalidArgumentException::class );
 		$this->call_sanitize_cost->call( $this->sut, $value );
@@ -608,8 +608,8 @@ class WC_Shipping_Flat_Rate_Test extends WC_Unit_Test_Case {
 		);
 
 		// Taxes are off here and get_option() skips instance_form_fields, so set both or add_rate() skips tax.
-		update_option( 'woocommerce_calc_taxes', 'yes' );
-		update_option( 'woocommerce_shipping_tax_class', 'inherit' );
+		update_option( 'poocommerce_calc_taxes', 'yes' );
+		update_option( 'poocommerce_shipping_tax_class', 'inherit' );
 		$this->sut->tax_status = ProductTaxStatus::TAXABLE;
 
 		// WC()->cart is null outside front-end requests (WP-Cron, REST API, non-AJAX admin).

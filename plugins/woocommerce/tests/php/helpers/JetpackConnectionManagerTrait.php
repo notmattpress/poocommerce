@@ -5,10 +5,10 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Helpers;
+namespace Automattic\PooCommerce\Tests\Helpers;
 
 use Automattic\Jetpack\Connection\Manager;
-use Automattic\WooCommerce\Internal\Jetpack\JetpackConnection;
+use Automattic\PooCommerce\Internal\Jetpack\JetpackConnection;
 
 /**
  * Replaces the connection manager JetpackConnection caches with a mock that records registration attempts.

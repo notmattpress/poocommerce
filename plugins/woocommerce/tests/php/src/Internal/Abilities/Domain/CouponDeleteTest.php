@@ -1,11 +1,11 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Abilities\ValidationContext;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Abilities\ValidationContext;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 use WC_Unit_Test_Case;
 
 /**
@@ -49,7 +49,7 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 
 		$first   = $this->execute( array( 'id' => $coupon->get_id() ) );
 		$trashed = get_post_status( $coupon->get_id() );
-		$second  = wp_get_ability( 'woocommerce/coupon-delete' )->execute( array( 'id' => $coupon->get_id() ) );
+		$second  = wp_get_ability( 'poocommerce/coupon-delete' )->execute( array( 'id' => $coupon->get_id() ) );
 		$deleted = $this->execute(
 			array(
 				'id'    => $coupon->get_id(),
@@ -63,7 +63,7 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 		$this->assertSame( 'trash', $first['status'] );
 		$this->assertSame( 'trash', $trashed );
 		$this->assertWPError( $second );
-		$this->assertSame( 'woocommerce_coupon_already_trashed', $second->get_error_code() );
+		$this->assertSame( 'poocommerce_coupon_already_trashed', $second->get_error_code() );
 		$this->assertSame( 409, $second->get_error_data()['status'] );
 		$this->assertSame( 'deleted', $deleted['status'] );
 		$this->assertNull( get_post( $coupon->get_id() ) );
@@ -92,9 +92,9 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 	 */
 	public function test_refuses_trash_when_trash_is_disabled(): void {
 		$coupon = $this->create_coupon( 'notrash' );
-		add_filter( 'woocommerce_coupon_object_trashable', '__return_false' );
+		add_filter( 'poocommerce_coupon_object_trashable', '__return_false' );
 
-		$refused = wp_get_ability( 'woocommerce/coupon-delete' )->execute( array( 'id' => $coupon->get_id() ) );
+		$refused = wp_get_ability( 'poocommerce/coupon-delete' )->execute( array( 'id' => $coupon->get_id() ) );
 		$deleted = $this->execute(
 			array(
 				'id'    => $coupon->get_id(),
@@ -103,7 +103,7 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_coupon_trash_not_supported', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_coupon_trash_not_supported', $refused->get_error_code() );
 		$this->assertSame( 'deleted', $deleted['status'] );
 	}
 
@@ -112,12 +112,12 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 	 */
 	public function test_refuses_trash_when_the_trash_filter_returns_a_non_boolean(): void {
 		$coupon = $this->create_coupon( 'filtererror' );
-		add_filter( 'woocommerce_coupon_object_trashable', static fn() => new \WP_Error( 'nope' ) );
+		add_filter( 'poocommerce_coupon_object_trashable', static fn() => new \WP_Error( 'nope' ) );
 
-		$refused = wp_get_ability( 'woocommerce/coupon-delete' )->execute( array( 'id' => $coupon->get_id() ) );
+		$refused = wp_get_ability( 'poocommerce/coupon-delete' )->execute( array( 'id' => $coupon->get_id() ) );
 
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_coupon_trash_not_supported', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_coupon_trash_not_supported', $refused->get_error_code() );
 		$this->assertSame( 'publish', get_post_status( $coupon->get_id() ) );
 	}
 
@@ -127,10 +127,10 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 	public function test_returns_not_found_for_an_unknown_id(): void {
 		$product = \WC_Helper_Product::create_simple_product();
 
-		$result = wp_get_ability( 'woocommerce/coupon-delete' )->execute( array( 'id' => $product->get_id() ) );
+		$result = wp_get_ability( 'poocommerce/coupon-delete' )->execute( array( 'id' => $product->get_id() ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_coupon_not_found', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_coupon_not_found', $result->get_error_code() );
 		$this->assertInstanceOf( \WC_Product::class, wc_get_product( $product->get_id() ), 'A non-coupon ID should be left alone.' );
 	}
 
@@ -156,7 +156,7 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 	 */
 	public function test_checks_the_delete_capability(): void {
 		$coupon  = $this->create_coupon( 'roles' );
-		$ability = wp_get_ability( 'woocommerce/coupon-delete' );
+		$ability = wp_get_ability( 'poocommerce/coupon-delete' );
 
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'customer' ) ) );
 		$refused = $ability->execute( array( 'id' => $coupon->get_id() ) );
@@ -173,7 +173,7 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 	 */
 	public function test_checks_delete_access_for_an_unknown_coupon_id(): void {
 		$coupon  = $this->create_coupon( 'probe' );
-		$ability = wp_get_ability( 'woocommerce/coupon-delete' );
+		$ability = wp_get_ability( 'poocommerce/coupon-delete' );
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'subscriber' ) ) );
 		wp_get_current_user()->add_cap( 'edit_shop_coupons' );
 		wp_get_current_user()->add_cap( 'edit_others_shop_coupons' );
@@ -195,10 +195,10 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 		$coupon = $this->create_coupon( 'stuck' );
 		add_filter( 'pre_trash_post', '__return_false' );
 
-		$result = wp_get_ability( 'woocommerce/coupon-delete' )->execute( array( 'id' => $coupon->get_id() ) );
+		$result = wp_get_ability( 'poocommerce/coupon-delete' )->execute( array( 'id' => $coupon->get_id() ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_coupon_delete_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_coupon_delete_failed', $result->get_error_code() );
 		$this->assertSame( 'publish', get_post_status( $coupon->get_id() ) );
 	}
 
@@ -221,7 +221,7 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 		);
 		$kept = $this->create_coupon( 'keep' );
 
-		$result = wp_get_ability( 'woocommerce/coupon-delete' )->execute(
+		$result = wp_get_ability( 'poocommerce/coupon-delete' )->execute(
 			array(
 				'id'    => $kept->get_id(),
 				'force' => true,
@@ -255,7 +255,7 @@ class CouponDeleteTest extends WC_Unit_Test_Case {
 	 * @return array
 	 */
 	private function execute( array $input ): array {
-		$result = wp_get_ability( 'woocommerce/coupon-delete' )->execute( $input );
+		$result = wp_get_ability( 'poocommerce/coupon-delete' )->execute( $input );
 
 		$this->assertIsArray( $result, is_wp_error( $result ) ? $result->get_error_message() : '' );
 

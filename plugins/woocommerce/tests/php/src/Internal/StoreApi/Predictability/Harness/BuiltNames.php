@@ -1,7 +1,7 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
 /**
  * Code the static check reads in its tests: hook and setting names written as a class constant, also with a fully
@@ -16,14 +16,14 @@ class BuiltNames {
 	 *
 	 * @var string
 	 */
-	const SETTING = 'woocommerce_traced_constant_setting';
+	const SETTING = 'poocommerce_traced_constant_setting';
 
 	/**
 	 * A setting's name, held in a class constant that the code reads through its fully qualified class name.
 	 *
 	 * @var string
 	 */
-	const QUALIFIED_SETTING = 'woocommerce_traced_qualified_setting';
+	const QUALIFIED_SETTING = 'poocommerce_traced_qualified_setting';
 
 	/**
 	 * Reads settings and fires a hook whose names the source gives in different ways.
@@ -37,15 +37,15 @@ class BuiltNames {
 		}
 		if ( 'qualified' === $type ) {
 			// phpcs:ignore Squiz.Classes.SelfMemberReference.NotUsed -- The static check's tests read a name written with a fully qualified class name.
-			return get_option( \Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness\BuiltNames::QUALIFIED_SETTING );
+			return get_option( \Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness\BuiltNames::QUALIFIED_SETTING );
 		}
 		if ( 'concatenated' === $type ) {
-			return get_option( 'woocommerce_traced_' . $type . '_setting' );
+			return get_option( 'poocommerce_traced_' . $type . '_setting' );
 		}
 		if ( 'unknown' === $type ) {
 			return get_option( $type );
 		}
-		return apply_filters( "woocommerce_traced_{$type}_filter", 1 );
+		return apply_filters( "poocommerce_traced_{$type}_filter", 1 );
 	}
 
 	/**
@@ -56,9 +56,9 @@ class BuiltNames {
 	 */
 	public function nested( bool $legacy ) {
 		return get_option(
-			'woocommerce_manage_stock',
+			'poocommerce_manage_stock',
 			$legacy ? get_option(
-				'woocommerce_traced_legacy_setting'
+				'poocommerce_traced_legacy_setting'
 			) : 'yes'
 		);
 	}
@@ -69,7 +69,7 @@ class BuiltNames {
 	 * @return bool
 	 */
 	public function either(): bool {
-		return 'yes' === get_option( 'woocommerce_manage_stock' ) || 'yes' === get_option( 'woocommerce_traced_second_setting' );
+		return 'yes' === get_option( 'poocommerce_manage_stock' ) || 'yes' === get_option( 'poocommerce_traced_second_setting' );
 	}
 
 	/**
@@ -78,7 +78,7 @@ class BuiltNames {
 	 * @return bool
 	 */
 	public function either_network(): bool {
-		return 'yes' === get_option( 'woocommerce_manage_stock' ) || 'yes' === get_site_option( 'woocommerce_traced_network_setting' );
+		return 'yes' === get_option( 'poocommerce_manage_stock' ) || 'yes' === get_site_option( 'poocommerce_traced_network_setting' );
 	}
 
 	/**
@@ -99,7 +99,7 @@ class BuiltNames {
 	 * @return mixed
 	 */
 	public function get_option( string $key ) {
-		return apply_filters( 'woocommerce_traced_object_option', 'Traced title', $key );
+		return apply_filters( 'poocommerce_traced_object_option', 'Traced title', $key );
 	}
 
 	/**
@@ -108,7 +108,7 @@ class BuiltNames {
 	 * @return bool
 	 */
 	public function titled(): bool {
-		return (bool) $this->get_option( 'title' ) || (bool) get_option( 'woocommerce_traced_fallback_setting' );
+		return (bool) $this->get_option( 'title' ) || (bool) get_option( 'poocommerce_traced_fallback_setting' );
 	}
 
 	/**
@@ -121,13 +121,13 @@ class BuiltNames {
 	 */
 	public function quoted( string $type ): array {
 		return array(
-			get_option( 'woocommerce_traced\kept_setting' ),
-			get_option( "woocommerce_traced\x5Fescaped_setting" ),
-			get_option( "woocommerce_traced\X5Fupper_setting" ), // phpcs:ignore Squiz.Strings.DoubleQuoteUsage.NotRequired -- PHP reads \X5F in double quotes as "_".
-			get_option( "woocommerce_traced\\limit_{$type}_enabled" ),
-			get_option( "woocommerce_traced\u{5F}unicode_setting" ),
-			get_option( 'woocommerce_traced  ' . $type ),
-			get_option( 'woocommerce_traced ' . $type ),
+			get_option( 'poocommerce_traced\kept_setting' ),
+			get_option( "poocommerce_traced\x5Fescaped_setting" ),
+			get_option( "poocommerce_traced\X5Fupper_setting" ), // phpcs:ignore Squiz.Strings.DoubleQuoteUsage.NotRequired -- PHP reads \X5F in double quotes as "_".
+			get_option( "poocommerce_traced\\limit_{$type}_enabled" ),
+			get_option( "poocommerce_traced\u{5F}unicode_setting" ),
+			get_option( 'poocommerce_traced  ' . $type ),
+			get_option( 'poocommerce_traced ' . $type ),
 		);
 	}
 
@@ -138,7 +138,7 @@ class BuiltNames {
 	 */
 	public function spread() {
 		return apply_filters(
-			'woocommerce_traced_spread_filter',
+			'poocommerce_traced_spread_filter',
 			array(
 				'part' => 1,
 			)

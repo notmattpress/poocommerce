@@ -16,7 +16,7 @@ const DEFAULT_VALUE = 'GB123456789';
 
 let mockDefaultFields = {};
 
-jest.mock( '@woocommerce/base-context', () => ( {
+jest.mock( '@poocommerce/base-context', () => ( {
 	useCheckoutAddress: () => ( { defaultFields: mockDefaultFields } ),
 } ) );
 jest.mock( '../use-form-fields' );

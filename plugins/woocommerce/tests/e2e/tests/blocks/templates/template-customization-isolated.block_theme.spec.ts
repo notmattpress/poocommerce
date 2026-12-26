@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { test } from '@woocommerce/e2e-utils';
+import { test } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -78,7 +78,7 @@ test.describe( 'Template customization', () => {
 						'wordpress-pennant',
 						{
 							content:
-								'<!-- wp:woocommerce/add-to-cart-with-options /-->',
+								'<!-- wp:poocommerce/add-to-cart-with-options /-->',
 						}
 					);
 					visitPage = () => page.goto( productUrl );

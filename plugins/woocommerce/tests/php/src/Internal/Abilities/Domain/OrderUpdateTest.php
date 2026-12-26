@@ -1,14 +1,14 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Internal\Tax\EnteredLinePrice;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\Tax\EnteredLinePrice;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 use WC_Helper_Order;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
@@ -149,10 +149,10 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 
 		$this->assertEqualsCanonicalizing(
 			array(
-				'woocommerce_order_billing_email_invalid',
-				'woocommerce_order_billing_state_invalid',
-				'woocommerce_order_billing_postcode_invalid',
-				'woocommerce_order_shipping_country_invalid',
+				'poocommerce_order_billing_email_invalid',
+				'poocommerce_order_billing_state_invalid',
+				'poocommerce_order_billing_postcode_invalid',
+				'poocommerce_order_shipping_country_invalid',
 			),
 			$error->get_error_codes(),
 			'A bad country should skip the postcode check, which depends on the country.'
@@ -243,9 +243,9 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 
 		$this->assertEqualsCanonicalizing(
 			array(
-				'woocommerce_ability_shipping_line_method_title_required',
-				'woocommerce_order_shipping_line_total_invalid',
-				'woocommerce_order_line_not_found',
+				'poocommerce_ability_shipping_line_method_title_required',
+				'poocommerce_order_shipping_line_total_invalid',
+				'poocommerce_order_line_not_found',
 			),
 			$error->get_error_codes()
 		);
@@ -325,7 +325,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 		$product = WC_Helper_Product::create_simple_product();
 		$saves   = 0;
 		add_action(
-			'woocommerce_before_order_object_save',
+			'poocommerce_before_order_object_save',
 			static function () use ( &$saves ): void {
 				if ( ++$saves > 1 ) {
 					throw new \Exception( 'Forced recalculation save failure' );
@@ -340,7 +340,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 			)
 		);
 
-		$this->assertSame( 'woocommerce_ability_save_failed', $error->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_save_failed', $error->get_error_code() );
 		$this->assertCount( 1, wc_get_order( $order->get_id() )->get_items() );
 	}
 
@@ -348,11 +348,11 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 	 * @testdox Should split a line priced including tax again at a new quantity, so the customer pays the price × quantity.
 	 */
 	public function test_splits_a_tax_inclusive_line_at_a_new_quantity(): void {
-		update_option( 'woocommerce_prices_include_tax', 'yes' );
-		update_option( 'woocommerce_calc_taxes', 'yes' );
-		update_option( 'woocommerce_tax_round_at_subtotal', 'no' );
-		update_option( 'woocommerce_default_country', 'GB' );
-		update_option( 'woocommerce_tax_based_on', 'billing' );
+		update_option( 'poocommerce_prices_include_tax', 'yes' );
+		update_option( 'poocommerce_calc_taxes', 'yes' );
+		update_option( 'poocommerce_tax_round_at_subtotal', 'no' );
+		update_option( 'poocommerce_default_country', 'GB' );
+		update_option( 'poocommerce_tax_based_on', 'billing' );
 		\WC_Tax::_insert_tax_rate(
 			array(
 				'tax_rate_country'  => 'GB',
@@ -397,7 +397,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 		$order    = WC_Helper_Order::create_order();
 		$variable = $this->create_variable_product()[0];
 		$simple   = WC_Helper_Product::create_simple_product();
-		add_filter( 'woocommerce_quantity_input_min_admin', static fn() => 5 );
+		add_filter( 'poocommerce_quantity_input_min_admin', static fn() => 5 );
 
 		$error = $this->execute_error(
 			array(
@@ -419,10 +419,10 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 
 		$this->assertEqualsCanonicalizing(
 			array(
-				'woocommerce_order_product_not_found',
-				'woocommerce_order_product_variable',
-				'woocommerce_order_line_item_quantity_invalid',
-				'woocommerce_ability_line_item_target_invalid',
+				'poocommerce_order_product_not_found',
+				'poocommerce_order_product_variable',
+				'poocommerce_order_line_item_quantity_invalid',
+				'poocommerce_ability_line_item_target_invalid',
 			),
 			$error->get_error_codes()
 		);
@@ -508,7 +508,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 			)
 		);
 
-		$this->assertSame( array( 'woocommerce_order_payment_method_invalid' ), $error->get_error_codes() );
+		$this->assertSame( array( 'poocommerce_order_payment_method_invalid' ), $error->get_error_codes() );
 		$this->assertStringEndsWith( 'Send one of: bacs.', $error->get_error_message(), 'Only enabled gateways should be offered.' );
 		$order = wc_get_order( $order->get_id() );
 		$this->assertSame( 'bacs', $order->get_payment_method() );
@@ -541,7 +541,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 	 * @return array
 	 */
 	private function execute( array $input ): array {
-		$result = wp_get_ability( 'woocommerce/order-update' )->execute( $input );
+		$result = wp_get_ability( 'poocommerce/order-update' )->execute( $input );
 
 		$this->assertIsArray( $result, is_wp_error( $result ) ? $result->get_error_message() : '' );
 
@@ -665,7 +665,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$product = WC_Helper_Product::create_simple_product();
 		$order   = wc_create_order();
 		$order->add_product( $product, 1 );
@@ -734,7 +734,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$order = WC_Helper_Order::create_order();
 		$order->set_status( OrderStatus::ON_HOLD );
 		$order->save();
@@ -782,7 +782,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$product = WC_Helper_Product::create_simple_product();
 		$product->set_manage_stock( true );
 		$product->set_stock_quantity( 10 );
@@ -838,7 +838,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$order    = WC_Helper_Order::create_order();
 		$item     = current( $order->get_items() );
 		$shipping = current( $order->get_items( 'shipping' ) );
@@ -958,7 +958,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				self::register_status_field();
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$order = WC_Helper_Order::create_order();
 		$order->set_status( OrderStatus::PROCESSING );
 		$order->save();
@@ -1013,7 +1013,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 
 		$error = $this->execute_error( array( 'id' => $order->get_id() ) + $inputs[ $change ] );
 
-		$this->assertSame( 'woocommerce_order_not_editable', $error->get_error_code() );
+		$this->assertSame( 'poocommerce_order_not_editable', $error->get_error_code() );
 		$order = wc_get_order( $order->get_id() );
 		$this->assertSame( $total, $order->get_total() );
 		$this->assertSame( array( $item->get_id() ), array_keys( $order->get_items() ) );
@@ -1059,7 +1059,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$order = WC_Helper_Order::create_order();
 		$order->set_status( OrderStatus::ON_HOLD );
 		$order->save();
@@ -1115,7 +1115,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$order = WC_Helper_Order::create_order();
 		$order->add_product( WC_Helper_Product::create_simple_product(), 1 );
 		$order->set_status( OrderStatus::ON_HOLD );
@@ -1141,7 +1141,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 
 		$this->assertSame( "line $second: Too many.", $other->get_error_message() );
 		$this->assertSame( 1, wc_get_order( $order->get_id() )->get_item( $second )->get_quantity() );
-		$this->assertSame( 'woocommerce_ability_line_repeated', $repeated->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_line_repeated', $repeated->get_error_code() );
 	}
 
 	/**
@@ -1173,7 +1173,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 	}
 
 	/**
@@ -1183,7 +1183,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 	 * @return \WP_Error
 	 */
 	private function execute_error( array $input ): \WP_Error {
-		$result = wp_get_ability( 'woocommerce/order-update' )->execute( $input );
+		$result = wp_get_ability( 'poocommerce/order-update' )->execute( $input );
 
 		$this->assertWPError( $result );
 
@@ -1200,7 +1200,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 			$this->enable_extensible_abilities();
 			return;
 		}
-		update_option( 'woocommerce_feature_' . ExtensibleAbilitiesRuntime::FEATURE_ID . '_enabled', 'no' );
+		update_option( 'poocommerce_feature_' . ExtensibleAbilitiesRuntime::FEATURE_ID . '_enabled', 'no' );
 	}
 
 	/**
@@ -1224,7 +1224,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 	 */
 	private function enable_gateway( string $id, string $title ): void {
 		update_option(
-			'woocommerce_' . $id . '_settings',
+			'poocommerce_' . $id . '_settings',
 			array(
 				'enabled' => 'yes',
 				'title'   => $title,
@@ -1243,7 +1243,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				self::register_status_field();
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$product = WC_Helper_Product::create_simple_product(
 			true,
 			array(
@@ -1258,7 +1258,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 		$hook    = static function ( $order_id, $changed ) use ( &$seen ) {
 			$seen[] = (float) $changed->get_total();
 		};
-		add_action( 'woocommerce_order_status_on-hold', $hook, 10, 2 );
+		add_action( 'poocommerce_order_status_on-hold', $hook, 10, 2 );
 
 		$result = $this->execute(
 			array(
@@ -1322,7 +1322,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 		$order    = wc_create_order();
 		$products = array( WC_Helper_Product::create_simple_product(), WC_Helper_Product::create_simple_product() );
 		add_action(
-			'woocommerce_new_order_item',
+			'poocommerce_new_order_item',
 			static function ( $item_id, $item ) {
 				if ( $item instanceof \WC_Order_Item_Product ) {
 					$item->get_order()->save();
@@ -1389,7 +1389,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		\WC_Helper_Coupon::create_coupon(
 			'tenoff',
 			'publish',
@@ -1413,7 +1413,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 		$out    = array( 10.0, 0 );
 
 		$error = $this->execute_error( $toggle( 'toggle_line' ) );
-		$this->assertSame( 'woocommerce_ability_coupon_line_changed', $error->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_coupon_line_changed', $error->get_error_code() );
 		$this->assertSame( '' === $applied ? $out : $with, $state() );
 
 		$this->execute( $toggle( 'toggle_coupon' ) );
@@ -1431,7 +1431,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 		$order = WC_Helper_Order::create_order();
 		$order->set_status( OrderStatus::PROCESSING );
 		$order->save();
-		add_filter( 'woocommerce_order_get_items', 'array_values' );
+		add_filter( 'poocommerce_order_get_items', 'array_values' );
 
 		$this->execute(
 			array(
@@ -1465,7 +1465,7 @@ class OrderUpdateTest extends WC_Unit_Test_Case {
 				);
 			}
 		);
-		$this->register_abilities_again( 'woocommerce/order-update' );
+		$this->register_abilities_again( 'poocommerce/order-update' );
 		$order = wc_create_order();
 		$order->add_product( WC_Helper_Product::create_simple_product( true, array( 'regular_price' => '10' ) ), 1 );
 		$order->set_total( '99' );

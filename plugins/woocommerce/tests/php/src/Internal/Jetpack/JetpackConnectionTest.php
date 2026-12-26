@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Jetpack;
+namespace Automattic\PooCommerce\Tests\Internal\Jetpack;
 
-use Automattic\WooCommerce\Internal\Jetpack\JetpackConnection;
-use Automattic\WooCommerce\Tests\Helpers\JetpackConnectionManagerTrait;
+use Automattic\PooCommerce\Internal\Jetpack\JetpackConnection;
+use Automattic\PooCommerce\Tests\Helpers\JetpackConnectionManagerTrait;
 use WC_Unit_Test_Case;
 
 /**
@@ -36,7 +36,7 @@ class JetpackConnectionTest extends WC_Unit_Test_Case {
 	public function test_get_authorization_url_forces_registration_only_when_asked( array $force_arg, bool $expected ): void {
 		$calls = $this->use_recording_jetpack_connection_manager();
 
-		JetpackConnection::get_authorization_url( 'https://example.com/wp-admin/', 'woocommerce-core-profiler', ...$force_arg );
+		JetpackConnection::get_authorization_url( 'https://example.com/wp-admin/', 'poocommerce-core-profiler', ...$force_arg );
 
 		$this->assertSame( array( array( true, $expected ) ), $calls->getArrayCopy(), 'Registration should be attempted once with the expected force flag.' );
 	}

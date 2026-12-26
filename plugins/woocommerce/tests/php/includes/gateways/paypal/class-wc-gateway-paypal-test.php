@@ -2,12 +2,12 @@
 /**
  * Unit tests for WC_Gateway_Paypal class.
  *
- * @package WooCommerce\Tests\Paypal.
+ * @package PooCommerce\Tests\Paypal.
  */
 
 declare(strict_types=1);
 
-use Automattic\WooCommerce\Gateways\PayPal\Constants as PayPalConstants;
+use Automattic\PooCommerce\Gateways\PayPal\Constants as PayPalConstants;
 
 /**
  * Class WC_Gateway_Paypal_Test.
@@ -27,7 +27,7 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 	/**
 	 * Test do_capture when API returns error.
 	 *
-	 * see @link https://github.com/woocommerce/woocommerce/issues/26960
+	 * see @link https://github.com/poocommerce/poocommerce/issues/26960
 	 */
 	public function test_do_capture_when_api_return_error() {
 		$order = WC_Helper_Order::create_order();
@@ -54,7 +54,7 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 	/**
 	 * Test do_capture when API returns error.
 	 *
-	 * see @link https://github.com/woocommerce/woocommerce/issues/26960
+	 * see @link https://github.com/poocommerce/poocommerce/issues/26960
 	 */
 	public function test_refund_transaction_when_api_return_error() {
 		$order = WC_Helper_Order::create_order();
@@ -265,7 +265,7 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 	 */
 	public function test_correct_settings_is_displayed_when_orders_v2_is_enabled() {
 		// Enable the gateway.
-		update_option( 'woocommerce_paypal_settings', array( 'enabled' => 'yes' ) );
+		update_option( 'poocommerce_paypal_settings', array( 'enabled' => 'yes' ) );
 
 		// Mock Orders v2 to be enabled.
 		$mock_gateway = $this->getMockBuilder( WC_Gateway_Paypal::class )
@@ -300,7 +300,7 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 		$all_form_fields = include WC_ABSPATH . 'includes/gateways/paypal/includes/settings-paypal.php';
 
 		// Enable the gateway.
-		update_option( 'woocommerce_paypal_settings', array( 'enabled' => 'yes' ) );
+		update_option( 'poocommerce_paypal_settings', array( 'enabled' => 'yes' ) );
 
 		$gateway     = new WC_Gateway_Paypal();
 		$form_fields = $gateway->get_form_fields();
@@ -320,7 +320,7 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 	 */
 	public function test_is_available_with_legacy_mode() {
 		// Enable the gateway.
-		update_option( 'woocommerce_paypal_settings', array( 'enabled' => 'yes' ) );
+		update_option( 'poocommerce_paypal_settings', array( 'enabled' => 'yes' ) );
 
 		// Mock Orders v2 to be disabled.
 		$mock_gateway = $this->getMockBuilder( WC_Gateway_Paypal::class )
@@ -348,12 +348,12 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 			$new_settings['email'] = $email;
 		} else {
 			// Remove the email field from the settings to test the case where the email field is not set.
-			$current_settings = get_option( 'woocommerce_paypal_settings', array() );
+			$current_settings = get_option( 'poocommerce_paypal_settings', array() );
 			unset( $current_settings['email'] );
 			$new_settings = array_merge( $new_settings, $current_settings );
 		}
 
-		update_option( 'woocommerce_paypal_settings', $new_settings );
+		update_option( 'poocommerce_paypal_settings', $new_settings );
 
 		// Mock Orders v2 to be enabled.
 		$mock_gateway = $this->getMockBuilder( WC_Gateway_Paypal::class )
@@ -400,10 +400,10 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 	 * @param array      $expected The arguments of each registration attempt.
 	 */
 	public function test_transact_onboarding_registration( array $stored, ?array $posted, array $expected ): void {
-		update_option( 'woocommerce_paypal_settings', array_merge( array( 'invoice_prefix' => 'WC-' ), $stored ) );
-		add_filter( 'woocommerce_paypal_use_orders_v2', '__return_true' );
+		update_option( 'poocommerce_paypal_settings', array_merge( array( 'invoice_prefix' => 'WC-' ), $stored ) );
+		add_filter( 'poocommerce_paypal_use_orders_v2', '__return_true' );
 		wp_set_current_user( $this->factory->user->create( array( 'role' => 'administrator' ) ) );
-		set_current_screen( 'woocommerce_page_wc-settings' );
+		set_current_screen( 'poocommerce_page_wc-settings' );
 
 		$calls   = new \ArrayObject();
 		$manager = $this->createMock( \Automattic\Jetpack\Connection\Manager::class );
@@ -422,9 +422,9 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 
 		try {
 			if ( null !== $posted ) {
-				$gateway->set_post_data( array_merge( array( 'woocommerce_paypal_invoice_prefix' => 'WCB-' ), $posted ) );
+				$gateway->set_post_data( array_merge( array( 'poocommerce_paypal_invoice_prefix' => 'WCB-' ), $posted ) );
 				$this->assertTrue( $gateway->process_admin_options(), 'The changed settings should be saved.' );
-				$this->assertSame( isset( $posted['woocommerce_paypal_testmode'] ), $gateway->testmode, 'Onboarding should use the saved test mode.' );
+				$this->assertSame( isset( $posted['poocommerce_paypal_testmode'] ), $gateway->testmode, 'Onboarding should use the saved test mode.' );
 			} else {
 				$gateway->maybe_onboard_with_transact();
 			}
@@ -451,15 +451,15 @@ class WC_Gateway_Paypal_Test extends \WC_Unit_Test_Case {
 			'email'   => '',
 		);
 		$save     = array(
-			'woocommerce_paypal_enabled'  => '1',
-			'woocommerce_paypal_email'    => 'merchant@example.com',
-			'woocommerce_paypal_testmode' => '1',
+			'poocommerce_paypal_enabled'  => '1',
+			'poocommerce_paypal_email'    => 'merchant@example.com',
+			'poocommerce_paypal_testmode' => '1',
 		);
 
 		return array(
 			'saving while enabled'           => array( $enabled, $save, array( array( true, true ) ) ),
 			'enabling with a new email'      => array( $disabled, $save, array( array( true, true ) ) ),
-			'disabling'                      => array( $enabled, array( 'woocommerce_paypal_email' => 'merchant@example.com' ), array() ),
+			'disabling'                      => array( $enabled, array( 'poocommerce_paypal_email' => 'merchant@example.com' ), array() ),
 			'the onboarding after an update' => array( $enabled, null, array( array( true, false ) ) ),
 		);
 	}

@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { expect, test, guestFile } from '@woocommerce/e2e-utils';
+import { expect, test, guestFile } from '@poocommerce/e2e-utils';
 
 test.describe( 'Shopper → Notices', () => {
 	// A guest cart, because all workers share the admin cart.
@@ -58,7 +58,7 @@ test.describe( 'Shopper → Notices', () => {
 			// Note: The notice text content contains HTML and is rendered client-side via
 			// data-wp-init callback, so we only verify the banner structure exists in SSR.
 			const miniCartNotice = noJsPage.locator(
-				'.wp-block-woocommerce-filled-mini-cart-contents-block .wc-block-components-notice-banner'
+				'.wp-block-poocommerce-filled-mini-cart-contents-block .wc-block-components-notice-banner'
 			);
 			await expect( miniCartNotice ).toBeVisible();
 		} finally {
@@ -70,7 +70,7 @@ test.describe( 'Shopper → Notices', () => {
 		await miniCartUtils.openMiniCart();
 
 		const miniCartNoticeContent = page.locator(
-			'.wp-block-woocommerce-filled-mini-cart-contents-block .wc-block-components-notice-banner__content'
+			'.wp-block-poocommerce-filled-mini-cart-contents-block .wc-block-components-notice-banner__content'
 		);
 		await expect( miniCartNoticeContent ).toContainText( productName );
 		await expect( miniCartNoticeContent ).toContainText( 'out of stock' );

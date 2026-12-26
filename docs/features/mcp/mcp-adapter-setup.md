@@ -12,23 +12,23 @@ Choose a connection method based on where the WordPress site is running. For a d
 
 ### Enabling MCP Integration
 
-WooCommerce always registers its abilities through the WordPress Abilities API; there is no WooCommerce setting to turn on. To make them available to MCP clients, install and activate the [MCP Adapter plugin](https://wordpress.org/plugins/mcp-adapter/):
+PooCommerce always registers its abilities through the WordPress Abilities API; there is no PooCommerce setting to turn on. To make them available to MCP clients, install and activate the [MCP Adapter plugin](https://wordpress.org/plugins/mcp-adapter/):
 
 ```bash
 wp plugin install mcp-adapter --activate
 ```
 
-WooCommerce does not bundle the MCP adapter.
+PooCommerce does not bundle the MCP adapter.
 
 ### Server Endpoint
 
-WooCommerce abilities are available through the WordPress MCP Adapter's default server:
+PooCommerce abilities are available through the WordPress MCP Adapter's default server:
 
 ```text
 https://yourstore.com/wp-json/mcp/mcp-adapter-default-server
 ```
 
-The WooCommerce-specific `/wp-json/woocommerce/mcp` endpoint was removed in WooCommerce 11.3. See [Removed in WooCommerce 11.3](#removed-in-woocommerce-113).
+The PooCommerce-specific `/wp-json/poocommerce/mcp` endpoint was removed in PooCommerce 11.3. See [Removed in PooCommerce 11.3](#removed-in-poocommerce-113).
 
 ### Local Sites Using STDIO
 
@@ -41,7 +41,7 @@ Add the following server to your MCP client configuration. Replace the WordPress
 ```json
 {
   "mcpServers": {
-    "woocommerce_store": {
+    "poocommerce_store": {
       "command": "wp",
       "args": [
         "--path=/path/to/your/wordpress/site",
@@ -84,7 +84,7 @@ Add the following server to your MCP client configuration. Replace the example U
 ```json
 {
   "mcpServers": {
-    "woocommerce_store": {
+    "poocommerce_store": {
       "command": "npx",
       "args": [
         "-y",
@@ -106,7 +106,7 @@ Claude Desktop, Claude Code, and Cursor use the `mcpServers` property shown abov
 
 ### WordPress Application Password Requirements
 
-Remote HTTP connections authenticate using a WordPress username and an [Application Password](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/#basic-authentication-with-application-passwords). Do not use your account password or a WooCommerce REST API key.
+Remote HTTP connections authenticate using a WordPress username and an [Application Password](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/#basic-authentication-with-application-passwords). Do not use your account password or a PooCommerce REST API key.
 
 To create an Application Password:
 
@@ -123,7 +123,7 @@ Use HTTPS for remote HTTP connections so credentials are encrypted in transit. L
 
 ### Permission Validation
 
-The MCP Adapter authenticates requests as the WordPress user associated with the Application Password. The default server requires an authenticated user with the `read` capability, and each WooCommerce ability also enforces its own permission callback. Use a dedicated WordPress user with only the capabilities the MCP client needs.
+The MCP Adapter authenticates requests as the WordPress user associated with the Application Password. The default server requires an authenticated user with the `read` capability, and each PooCommerce ability also enforces its own permission callback. Use a dedicated WordPress user with only the capabilities the MCP client needs.
 
 ## Command-Line Configuration
 
@@ -132,7 +132,7 @@ The MCP Adapter authenticates requests as the WordPress user associated with the
 Claude Code users can add the same server from the command line:
 
 ```bash
-claude mcp add woocommerce_store -- \
+claude mcp add poocommerce_store -- \
   wp --path=/path/to/your/wordpress/site \
   mcp-adapter serve \
   --server=mcp-adapter-default-server \
@@ -148,15 +148,15 @@ claude mcp add \
   --env WP_API_URL=https://yourstore.com/wp-json/mcp/mcp-adapter-default-server \
   --env WP_API_USERNAME=your-username \
   --env WP_API_PASSWORD='your-application-password' \
-  woocommerce_store \
+  poocommerce_store \
   -- npx -y @automattic/mcp-wordpress-remote@latest
 ```
 
 **Troubleshooting**: For common setup issues with npx versions or SSL in local environments, see the [mcp-wordpress-remote troubleshooting guide](https://github.com/Automattic/mcp-wordpress-remote/blob/trunk/Docs/troubleshooting.md).
 
-## Discover WooCommerce Abilities
+## Discover PooCommerce Abilities
 
-The default MCP server exposes three tools: `mcp-adapter-discover-abilities`, `mcp-adapter-get-ability-info`, and `mcp-adapter-execute-ability`. A `tools/list` response shows these adapter tools, not a separate tool for each WooCommerce ability. Use the discovery tool to list available abilities, then get an ability's schema before executing it.
+The default MCP server exposes three tools: `mcp-adapter-discover-abilities`, `mcp-adapter-get-ability-info`, and `mcp-adapter-execute-ability`. A `tools/list` response shows these adapter tools, not a separate tool for each PooCommerce ability. Use the discovery tool to list available abilities, then get an ability's schema before executing it.
 
 For a local site, you can check discovery with WP-CLI:
 
@@ -168,18 +168,18 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"mcp-adapte
   --user=admin
 ```
 
-The response should include abilities such as `woocommerce/products-query` and `woocommerce/order-notes-query`. Each ability checks permissions when it runs. See the [MCP Adapter default server guide](https://github.com/WordPress/mcp-adapter/blob/trunk/docs/guides/default-server.md) for the discovery and execution flow.
+The response should include abilities such as `poocommerce/products-query` and `poocommerce/order-notes-query`. Each ability checks permissions when it runs. See the [MCP Adapter default server guide](https://github.com/WordPress/mcp-adapter/blob/trunk/docs/guides/default-server.md) for the discovery and execution flow.
 
-## Removed in WooCommerce 11.3
+## Removed in PooCommerce 11.3
 
-WooCommerce 11.3 removed the deprecated WooCommerce MCP endpoint and everything that only existed to support it:
+PooCommerce 11.3 removed the deprecated PooCommerce MCP endpoint and everything that only existed to support it:
 
-- The `/wp-json/woocommerce/mcp` endpoint and its WooCommerce REST API key authentication (`X-MCP-API-Key`). Requests to the endpoint now return HTTP 410 with a JSON-RPC error that explains how to connect through the MCP Adapter.
-- The REST-derived product and order abilities (`woocommerce/products-list`, `woocommerce/orders-get`, and similar), along with the `woocommerce_mcp_include_ability`, `woocommerce_mcp_allow_insecure_transport`, and `woocommerce_check_rest_ability_permissions_for_method` filters and the `expose_in_deprecated_woocommerce_mcp` ability metadata.
+- The `/wp-json/poocommerce/mcp` endpoint and its PooCommerce REST API key authentication (`X-MCP-API-Key`). Requests to the endpoint now return HTTP 410 with a JSON-RPC error that explains how to connect through the MCP Adapter.
+- The REST-derived product and order abilities (`poocommerce/products-list`, `poocommerce/orders-get`, and similar), along with the `poocommerce_mcp_include_ability`, `poocommerce_mcp_allow_insecure_transport`, and `poocommerce_check_rest_ability_permissions_for_method` filters and the `expose_in_deprecated_poocommerce_mcp` ability metadata.
 
-Custom abilities registered by extensions or custom code that appeared in the removed endpoint don't carry over automatically. Before WooCommerce 10.9, the endpoint included abilities in the `woocommerce/` namespace; from 10.9, it included abilities with `expose_in_deprecated_woocommerce_mcp` set to `true`; and the `woocommerce_mcp_include_ability` filter could add or remove abilities in either version. The MCP Adapter's default server ignores all of these. It only exposes an ability when its `meta.mcp.public` is `true` (if `meta.mcp.public` is not set, the adapter falls back to the top-level `meta.public`). To keep a custom ability available to MCP clients, set that metadata as shown in [Adding Custom Abilities](./register-and-extend-abilities.md#adding-custom-abilities).
+Custom abilities registered by extensions or custom code that appeared in the removed endpoint don't carry over automatically. Before PooCommerce 10.9, the endpoint included abilities in the `poocommerce/` namespace; from 10.9, it included abilities with `expose_in_deprecated_poocommerce_mcp` set to `true`; and the `poocommerce_mcp_include_ability` filter could add or remove abilities in either version. The MCP Adapter's default server ignores all of these. It only exposes an ability when its `meta.mcp.public` is `true` (if `meta.mcp.public` is not set, the adapter falls back to the top-level `meta.public`). To keep a custom ability available to MCP clients, set that metadata as shown in [Adding Custom Abilities](./register-and-extend-abilities.md#adding-custom-abilities).
 
-To keep using WooCommerce with MCP, install the [MCP Adapter plugin](https://wordpress.org/plugins/mcp-adapter/) and connect your MCP client to its default server, as described in [Connecting to the MCP Server](#connecting-to-the-mcp-server). Stores that had the WooCommerce MCP feature enabled see an admin notice about the change.
+To keep using PooCommerce with MCP, install the [MCP Adapter plugin](https://wordpress.org/plugins/mcp-adapter/) and connect your MCP client to its default server, as described in [Connecting to the MCP Server](#connecting-to-the-mcp-server). Stores that had the PooCommerce MCP feature enabled see an admin notice about the change.
 
 :::warning
 
@@ -193,12 +193,12 @@ Order and customer operations may expose personally identifiable information (PI
 ### MCP Server Not Available
 
 - Verify the MCP Adapter plugin is installed and active
-- Confirm the client connects to `/wp-json/mcp/mcp-adapter-default-server`, not the removed `/wp-json/woocommerce/mcp` endpoint
+- Confirm the client connects to `/wp-json/mcp/mcp-adapter-default-server`, not the removed `/wp-json/poocommerce/mcp` endpoint
 
 ### Authentication Failures
 
 - Confirm `WP_API_USERNAME` matches the WordPress user that created the Application Password
-- Confirm `WP_API_PASSWORD` contains an active Application Password, not the user's account password or a WooCommerce REST API key
+- Confirm `WP_API_PASSWORD` contains an active Application Password, not the user's account password or a PooCommerce REST API key
 - Verify the WordPress user has the capabilities required by the ability
 - Ensure HTTPS is used for remote HTTP connections
 
@@ -209,4 +209,4 @@ Order and customer operations may expose personally identifiable information (PI
 - Verify ability callbacks are accessible
 - Confirm the ability's `meta` sets `mcp.public` to `true`, or the top-level `public` to `true` when `mcp.public` is not set
 
-Check **WooCommerce → Status → Logs** for entries with source `woocommerce-abilities`.
+Check **PooCommerce → Status → Logs** for entries with source `poocommerce-abilities`.

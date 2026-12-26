@@ -7,7 +7,7 @@ import {
 	overrideOptions,
 	test as base,
 	wpCLI,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -84,8 +84,8 @@ test.describe( 'Shopper → Shipping', { lock: locks.SHIPPING_ZONES }, () => {
 		await createOtherZone();
 		await overrideOptions( context, {
 			...LOCAL_PICKUP_ENABLED,
-			woocommerce_default_customer_address: '',
-			woocommerce_shipping_cost_requires_address: 'no',
+			poocommerce_default_customer_address: '',
+			poocommerce_shipping_cost_requires_address: 'no',
 		} );
 		await goToCheckoutWithProduct();
 
@@ -106,8 +106,8 @@ test.describe( 'Shopper → Shipping', { lock: locks.SHIPPING_ZONES }, () => {
 		await createOtherZone();
 		await overrideOptions( context, {
 			...LOCAL_PICKUP_DISABLED,
-			woocommerce_default_customer_address: '',
-			woocommerce_shipping_cost_requires_address: 'no',
+			poocommerce_default_customer_address: '',
+			poocommerce_shipping_cost_requires_address: 'no',
 		} );
 		await goToCheckoutWithProduct();
 
@@ -126,8 +126,8 @@ test.describe( 'Shopper → Shipping', { lock: locks.SHIPPING_ZONES }, () => {
 	} ) => {
 		await overrideOptions( context, {
 			...LOCAL_PICKUP_DISABLED,
-			woocommerce_default_customer_address: '',
-			woocommerce_shipping_cost_requires_address: 'no',
+			poocommerce_default_customer_address: '',
+			poocommerce_shipping_cost_requires_address: 'no',
 		} );
 		await goToCheckoutWithProduct();
 
@@ -151,8 +151,8 @@ test.describe( 'Shopper → Shipping', { lock: locks.SHIPPING_ZONES }, () => {
 		await createOtherZone();
 		await overrideOptions( context, {
 			...LOCAL_PICKUP_DISABLED,
-			woocommerce_default_customer_address: '',
-			woocommerce_shipping_cost_requires_address: 'yes',
+			poocommerce_default_customer_address: '',
+			poocommerce_shipping_cost_requires_address: 'yes',
 		} );
 		await goToCheckoutWithProduct();
 
@@ -185,8 +185,8 @@ test.describe( 'Shopper → Shipping', { lock: locks.SHIPPING_ZONES }, () => {
 	} ) => {
 		await overrideOptions( context, {
 			...LOCAL_PICKUP_DISABLED,
-			woocommerce_default_customer_address: '',
-			woocommerce_shipping_cost_requires_address: 'yes',
+			poocommerce_default_customer_address: '',
+			poocommerce_shipping_cost_requires_address: 'yes',
 		} );
 		await goToCheckoutWithProduct();
 
@@ -212,8 +212,8 @@ test.describe( 'Shopper → Shipping', { lock: locks.SHIPPING_ZONES }, () => {
 		await createOtherZone();
 		await overrideOptions( context, {
 			...LOCAL_PICKUP_DISABLED,
-			woocommerce_default_customer_address: '',
-			woocommerce_shipping_cost_requires_address: 'yes',
+			poocommerce_default_customer_address: '',
+			poocommerce_shipping_cost_requires_address: 'yes',
 		} );
 		await goToCheckoutWithProduct();
 

@@ -9,7 +9,7 @@ describe( 'Dependency Detection entry point', () => {
 	beforeEach( () => {
 		globals.__WC_GLOBAL_EXPORTS_PLACEHOLDER__ = {};
 		globals.__WC_PLUGIN_URL_PLACEHOLDER__ =
-			'https://example.com/wp-content/plugins/woocommerce/';
+			'https://example.com/wp-content/plugins/poocommerce/';
 		delete win.wc;
 	} );
 

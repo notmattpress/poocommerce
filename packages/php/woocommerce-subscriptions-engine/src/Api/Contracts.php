@@ -19,30 +19,30 @@
  * history entry ({@see self::add_history_entry()}) is fenced by the caller's lock when one is
  * passed, and is otherwise a plain owner-scoped insert that no held lock refuses.
  *
- * @package Automattic\WooCommerce\SubscriptionsEngine\Api
+ * @package Automattic\PooCommerce\SubscriptionsEngine\Api
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\SubscriptionsEngine\Api;
+namespace Automattic\PooCommerce\SubscriptionsEngine\Api;
 
 use InvalidArgumentException;
-use Automattic\WooCommerce\SubscriptionsEngine\Api\View\ContractView;
-use Automattic\WooCommerce\SubscriptionsEngine\Api\View\CycleView;
-use Automattic\WooCommerce\SubscriptionsEngine\Api\View\HistoryEntryView;
-use Automattic\WooCommerce\SubscriptionsEngine\Api\View\SnapshotView;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Entity\Contract;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Entity\Cycle;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Entity\HistoryEntry;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Entity\Snapshot;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Entity\SnapshotType;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Support\ArgumentValidator;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Support\InvalidInputException;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Support\ValidationErrorCode;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\ValueObject\PaymentInstrumentRef;
-use Automattic\WooCommerce\SubscriptionsEngine\Integration\Storage\ContractRepository;
-use Automattic\WooCommerce\SubscriptionsEngine\Integration\Storage\DuplicateCycleException;
-use Automattic\WooCommerce\SubscriptionsEngine\Integration\Support\ArgumentFilter;
+use Automattic\PooCommerce\SubscriptionsEngine\Api\View\ContractView;
+use Automattic\PooCommerce\SubscriptionsEngine\Api\View\CycleView;
+use Automattic\PooCommerce\SubscriptionsEngine\Api\View\HistoryEntryView;
+use Automattic\PooCommerce\SubscriptionsEngine\Api\View\SnapshotView;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Entity\Contract;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Entity\Cycle;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Entity\HistoryEntry;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Entity\Snapshot;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Entity\SnapshotType;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Support\ArgumentValidator;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Support\InvalidInputException;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Support\ValidationErrorCode;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\ValueObject\PaymentInstrumentRef;
+use Automattic\PooCommerce\SubscriptionsEngine\Integration\Storage\ContractRepository;
+use Automattic\PooCommerce\SubscriptionsEngine\Integration\Storage\DuplicateCycleException;
+use Automattic\PooCommerce\SubscriptionsEngine\Integration\Support\ArgumentFilter;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -690,7 +690,7 @@ final class Contracts {
 
 	/**
 	 * List contracts for an admin list screen - newest first by default, or
-	 * filtered / sorted / paged / searched via a WooCommerce-style args array (cf.
+	 * filtered / sorted / paged / searched via a PooCommerce-style args array (cf.
 	 * `wc_get_orders()`). The status + search filter matches {@see self::count()}, so a page
 	 * and its total describe the same set. Unknown keys raise a `_doing_it_wrong()` notice and are ignored.
 	 *
@@ -716,7 +716,7 @@ final class Contracts {
 
 	/**
 	 * The contract count per status - the read behind an admin list's status views bar.
-	 * Keyed by every {@see \Automattic\WooCommerce\SubscriptionsEngine\Core\Entity\ContractStatus} value (absent statuses are 0); the `All` total
+	 * Keyed by every {@see \Automattic\PooCommerce\SubscriptionsEngine\Core\Entity\ContractStatus} value (absent statuses are 0); the `All` total
 	 * is the caller's `array_sum()`. Independent of any search or paging.
 	 *
 	 * @return array<string, int> Status => count, every known status present.

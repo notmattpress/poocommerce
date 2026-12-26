@@ -33,7 +33,7 @@ if ( implode( ' ', $args ) === getenv( 'STUB_FAIL' ) ) {
 $state_path = getenv( 'STUB_STATE' );
 $state      = json_decode( (string) file_get_contents( $state_path ), true );
 if ( 'package:publish' === $args[0] ) {
-	$id = 'woocommerce/' . basename( $args[1], '.zip' ) . ':' . $args[2];
+	$id = 'poocommerce/' . basename( $args[1], '.zip' ) . ':' . $args[2];
 	if ( ! in_array( $id, explode( ',', (string) getenv( 'STUB_IGNORED' ) ), true ) ) {
 		$state[ $id ] = hash_file( 'sha256', $args[1] );
 		file_put_contents( $state_path, json_encode( $state ) );
@@ -126,7 +126,7 @@ const callsFor = ( label ) => [
 	] ),
 	...NAMES.map( ( name ) => [
 		'package:show',
-		`woocommerce/${ name }:${ label }`,
+		`poocommerce/${ name }:${ label }`,
 		'--json',
 	] ),
 ];
@@ -139,7 +139,7 @@ test( 'publishes both zips, then confirms both, for each label in order', () => 
 	assert.match(
 		result.stdout,
 		new RegExp(
-			`Published woocommerce/core-api-tests:11\\.6 \\(sha256 ${ sha256(
+			`Published poocommerce/core-api-tests:11\\.6 \\(sha256 ${ sha256(
 				'new core-api-tests'
 			) }\\)`
 		)
@@ -148,8 +148,8 @@ test( 'publishes both zips, then confirms both, for each label in order', () => 
 
 test( 'confirms an overwritten label serves the new zip', () => {
 	alreadyPublished( [
-		'woocommerce/core-e2e-tests:nightly',
-		'woocommerce/core-api-tests:nightly',
+		'poocommerce/core-e2e-tests:nightly',
+		'poocommerce/core-api-tests:nightly',
 	] );
 
 	const result = publish( { labels: [ 'nightly' ] } );
@@ -159,10 +159,10 @@ test( 'confirms an overwritten label serves the new zip', () => {
 } );
 
 test( 'a publish that leaves the old zip in place stops the run before the next label', () => {
-	alreadyPublished( [ 'woocommerce/core-api-tests:11.6-rc-0123abc' ] );
+	alreadyPublished( [ 'poocommerce/core-api-tests:11.6-rc-0123abc' ] );
 
 	const result = publish( {
-		ignored: [ 'woocommerce/core-api-tests:11.6-rc-0123abc' ],
+		ignored: [ 'poocommerce/core-api-tests:11.6-rc-0123abc' ],
 	} );
 
 	assert.equal( result.status, 1 );
@@ -170,7 +170,7 @@ test( 'a publish that leaves the old zip in place stops the run before the next 
 	assert.match(
 		result.stderr,
 		new RegExp(
-			`woocommerce/core-api-tests:11\\.6-rc-0123abc: expected checksum ${ sha256(
+			`poocommerce/core-api-tests:11\\.6-rc-0123abc: expected checksum ${ sha256(
 				'new core-api-tests'
 			) }, got ${ sha256( 'old' ) }`
 		)
@@ -178,7 +178,7 @@ test( 'a publish that leaves the old zip in place stops the run before the next 
 } );
 
 test( 'a package shown under another id stops the run', () => {
-	const result = publish( { shownAs: 'woocommerce/core-e2e-tests:latest' } );
+	const result = publish( { shownAs: 'poocommerce/core-e2e-tests:latest' } );
 
 	assert.equal( result.status, 1 );
 	assert.deepEqual(
@@ -187,7 +187,7 @@ test( 'a package shown under another id stops the run', () => {
 	);
 	assert.match(
 		result.stderr,
-		/does not serve the zip just published as woocommerce\/core-e2e-tests:11\.6-rc-0123abc: .* under woocommerce\/core-e2e-tests:latest/
+		/does not serve the zip just published as poocommerce\/core-e2e-tests:11\.6-rc-0123abc: .* under poocommerce\/core-e2e-tests:latest/
 	);
 } );
 
@@ -212,7 +212,7 @@ test( 'a failed publish stops the run before the next label', () => {
 
 test( 'a package QIT cannot show stops the run before the next label', () => {
 	const result = publish( {
-		ignored: [ 'woocommerce/core-e2e-tests:11.6-rc-0123abc' ],
+		ignored: [ 'poocommerce/core-e2e-tests:11.6-rc-0123abc' ],
 	} );
 
 	assert.equal( result.status, 1 );
@@ -222,7 +222,7 @@ test( 'a package QIT cannot show stops the run before the next label', () => {
 	);
 	assert.match(
 		result.stderr,
-		/package:show woocommerce\/core-e2e-tests:11\.6-rc-0123abc --json exited with 1/
+		/package:show poocommerce\/core-e2e-tests:11\.6-rc-0123abc --json exited with 1/
 	);
 } );
 

@@ -2,12 +2,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\CLI\ImportExport\Product;
+namespace Automattic\PooCommerce\Internal\CLI\ImportExport\Product;
 
-use Automattic\WooCommerce\Internal\Admin\ImportExport\ImportLockedException;
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\MappingResolver;
-use Automattic\WooCommerce\Internal\Admin\ImportExport\Product\ProductImporter;
-use Automattic\WooCommerce\Internal\CLI\ImportExport\Support\StdinSpooler;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\ImportLockedException;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\MappingResolver;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\Product\ProductImporter;
+use Automattic\PooCommerce\Internal\CLI\ImportExport\Support\StdinSpooler;
 use InvalidArgumentException;
 use RuntimeException;
 use WP_CLI;
@@ -59,7 +59,7 @@ final class ImportCommand {
 	 * @param MappingResolver $mapping_resolver The mapping resolver.
 	 * @param StdinSpooler    $stdin_spooler    The STDIN spooler.
 	 */
-	final public function init( ProductImporter $importer, MappingResolver $mapping_resolver, StdinSpooler $stdin_spooler ): void { // phpcs:ignore Generic.CodeAnalysis.UnnecessaryFinalModifier.Found -- Required by WooCommerce injection method rules
+	final public function init( ProductImporter $importer, MappingResolver $mapping_resolver, StdinSpooler $stdin_spooler ): void { // phpcs:ignore Generic.CodeAnalysis.UnnecessaryFinalModifier.Found -- Required by PooCommerce injection method rules
 		$this->importer         = $importer;
 		$this->mapping_resolver = $mapping_resolver;
 		$this->stdin_spooler    = $stdin_spooler;
@@ -106,7 +106,7 @@ final class ImportCommand {
 	 * : Print how each CSV column will be mapped, with a sample row, then exit without importing.
 	 *
 	 * [--batch-size=<n>]
-	 * : Number of rows to process per batch, between 1 and 1000. Defaults to 100, or to the value set with the `woocommerce_product_import_batch_size` filter.
+	 * : Number of rows to process per batch, between 1 and 1000. Defaults to 100, or to the value set with the `poocommerce_product_import_batch_size` filter.
 	 *
 	 * [--format=<format>]
 	 * : Format of the mapping preview, and of the report of rows that failed, were skipped, or raised a warning. After an import, with anything but `table` and without `--porcelain`, the report is always printed and the summary goes to standard error.
@@ -275,7 +275,7 @@ final class ImportCommand {
 		 *
 		 * @since 3.1.0
 		 */
-		return min( self::MAX_BATCH_SIZE, (int) apply_filters( 'woocommerce_product_import_batch_size', self::DEFAULT_BATCH_SIZE ) );
+		return min( self::MAX_BATCH_SIZE, (int) apply_filters( 'poocommerce_product_import_batch_size', self::DEFAULT_BATCH_SIZE ) );
 	}
 
 	/**

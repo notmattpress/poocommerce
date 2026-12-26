@@ -12,7 +12,7 @@
 import { readFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 
-// The oldest WooCommerce line CI publishes for. Raise it when QIT stops running an older line from these packages.
+// The oldest PooCommerce line CI publishes for. Raise it when QIT stops running an older line from these packages.
 export const VERSION_FLOOR = '11.5';
 
 const PACKAGE_JSON_PATH = path.resolve(
@@ -60,8 +60,8 @@ const isBelow = ( line, floor ) =>
  * @param {Object} input
  * @param {string} input.ref            The Git ref the run is on.
  * @param {string} input.sha            The commit the packages were built from.
- * @param {string} input.packageVersion The `version` in plugins/woocommerce/package.json.
- * @param {string} input.stableVersion  WooCommerce's stable version on WordPress.org; only release tags read it.
+ * @param {string} input.packageVersion The `version` in plugins/poocommerce/package.json.
+ * @param {string} input.stableVersion  PooCommerce's stable version on WordPress.org; only release tags read it.
  * @param {string} input.lineRelease    The newest final `x.y.z` tag of the branch's line, or empty when it has none;
  *                                      only release branches read it.
  * @return {string[]} The labels.

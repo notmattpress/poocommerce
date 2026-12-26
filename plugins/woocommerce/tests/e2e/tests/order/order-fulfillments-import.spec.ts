@@ -2,7 +2,7 @@
  * External dependencies
  */
 import type { Locator, Page } from '@playwright/test';
-import { ApiClient, WC_API_PATH } from '@woocommerce/e2e-utils-playwright';
+import { ApiClient, WC_API_PATH } from '@poocommerce/e2e-utils-playwright';
 
 /**
  * Internal dependencies
@@ -11,7 +11,7 @@ import { tags, expect, request, test } from '../../fixtures/fixtures';
 import { ADMIN_STATE_PATH } from '../../playwright.config';
 import { setOption, deleteOption } from '../../utils/options';
 
-const FEATURE_OPTION = 'woocommerce_feature_fulfillments_enabled';
+const FEATURE_OPTION = 'poocommerce_feature_fulfillments_enabled';
 
 const ORDERS_LIST_PATH =
 	process.env.DISABLE_HPOS === '1'
@@ -49,7 +49,7 @@ const COUNTERS = [
 
 const counter = ( dialog: Locator, name: ( typeof COUNTERS )[ number ] ) =>
 	dialog
-		.locator( '.woocommerce-fulfillment-importer-counts dd' )
+		.locator( '.poocommerce-fulfillment-importer-counts dd' )
 		.nth( COUNTERS.indexOf( name ) );
 
 const uploadCsv = async (

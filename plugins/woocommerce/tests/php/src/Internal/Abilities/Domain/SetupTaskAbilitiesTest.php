@@ -5,14 +5,14 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Admin\Features\OnboardingTasks\Task;
-use Automattic\WooCommerce\Admin\Features\OnboardingTasks\TaskList;
-use Automattic\WooCommerce\Admin\Features\OnboardingTasks\TaskLists;
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Abilities\Domain\SetupTaskDismiss;
-use Automattic\WooCommerce\Internal\Abilities\Domain\SetupTasksQuery;
+use Automattic\PooCommerce\Admin\Features\OnboardingTasks\Task;
+use Automattic\PooCommerce\Admin\Features\OnboardingTasks\TaskList;
+use Automattic\PooCommerce\Admin\Features\OnboardingTasks\TaskLists;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Abilities\Domain\SetupTaskDismiss;
+use Automattic\PooCommerce\Internal\Abilities\Domain\SetupTasksQuery;
 
 /**
  * Tests for the setup-tasks-query and setup-task-dismiss abilities.
@@ -203,7 +203,7 @@ class SetupTaskAbilitiesTest extends \WC_Unit_Test_Case {
 		$result = $this->query->execute();
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_setup_task_list_unavailable', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_setup_task_list_unavailable', $result->get_error_code() );
 	}
 
 	/**
@@ -238,7 +238,7 @@ class SetupTaskAbilitiesTest extends \WC_Unit_Test_Case {
 		$result = $this->dismiss->execute( array( 'id' => 'tax' ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_setup_task_not_dismissable', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_setup_task_not_dismissable', $result->get_error_code() );
 		$this->assertSame( 400, $result->get_error_data()['status'] );
 		$this->assertNotContains( 'tax', get_option( Task::DISMISSED_OPTION, array() ) );
 	}
@@ -250,7 +250,7 @@ class SetupTaskAbilitiesTest extends \WC_Unit_Test_Case {
 		$result = $this->dismiss->execute( array( 'id' => 'not-a-task' ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_setup_task_not_found', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_setup_task_not_found', $result->get_error_code() );
 		$this->assertSame( array(), get_option( Task::DISMISSED_OPTION, array() ) );
 	}
 

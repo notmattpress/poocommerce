@@ -5,19 +5,19 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities;
+namespace Automattic\PooCommerce\Internal\Abilities;
 
-use Automattic\WooCommerce\Internal\Abilities\Resources\CouponResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\CustomerResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\OrderItemResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\OrderRefundResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\OrderResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\ProductAttributeResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\ProductResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\ProductReviewResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\ProductTermResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\ShippingMethodResource;
-use Automattic\WooCommerce\Internal\Abilities\Resources\ShippingZoneResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\CouponResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\CustomerResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\OrderItemResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\OrderRefundResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\OrderResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\ProductAttributeResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\ProductResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\ProductReviewResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\ProductTermResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\ShippingMethodResource;
+use Automattic\PooCommerce\Internal\Abilities\Resources\ShippingZoneResource;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -36,7 +36,7 @@ class ExtensibleAbilitiesLoader {
 	 *
 	 * @internal
 	 */
-	public const EXTENSION_QUERY_VAR = 'woocommerce_extensible_abilities_query_args';
+	public const EXTENSION_QUERY_VAR = 'poocommerce_extensible_abilities_query_args';
 
 	/**
 	 * Add the hooks. AbilitiesLoader calls this once.
@@ -47,8 +47,8 @@ class ExtensibleAbilitiesLoader {
 	 */
 	final public static function init(): void {
 		add_action( 'wp_abilities_api_init', array( __CLASS__, 'init_extensions' ), 0 );
-		add_filter( 'woocommerce_product_data_store_cpt_get_products_query', array( __CLASS__, 'add_extension_query_args' ), 10, 2 );
-		add_filter( 'woocommerce_order_data_store_cpt_get_orders_query', array( __CLASS__, 'add_extension_query_args' ), 10, 2 );
+		add_filter( 'poocommerce_product_data_store_cpt_get_products_query', array( __CLASS__, 'add_extension_query_args' ), 10, 2 );
+		add_filter( 'poocommerce_order_data_store_cpt_get_orders_query', array( __CLASS__, 'add_extension_query_args' ), 10, 2 );
 	}
 
 	/**
@@ -110,7 +110,7 @@ class ExtensibleAbilitiesLoader {
 	public static function init_extensions(): void {
 		self::register_core_resources();
 
-		if ( did_action( 'woocommerce_extensible_abilities_init' ) || ! ExtensibleAbilitiesRuntime::is_enabled() ) {
+		if ( did_action( 'poocommerce_extensible_abilities_init' ) || ! ExtensibleAbilitiesRuntime::is_enabled() ) {
 			return;
 		}
 
@@ -121,6 +121,6 @@ class ExtensibleAbilitiesLoader {
 		 *
 		 * @since 11.3.0
 		 */
-		do_action( 'woocommerce_extensible_abilities_init' );
+		do_action( 'poocommerce_extensible_abilities_init' );
 	}
 }

@@ -35,19 +35,19 @@ const ONE_DECIMAL = { maximumFractionDigits: 1 };
 function formatBytes( bytes: number ): string {
 	if ( bytes < 1024 ) {
 		/* translators: %s: file size in bytes. */
-		return sprintf( __( '%s B', 'woocommerce' ), bytes.toLocaleString() );
+		return sprintf( __( '%s B', 'poocommerce' ), bytes.toLocaleString() );
 	}
 	const kb = bytes / 1024;
 	if ( kb < 1024 ) {
 		return sprintf(
 			/* translators: %s: file size in kilobytes. */
-			__( '%s KB', 'woocommerce' ),
+			__( '%s KB', 'poocommerce' ),
 			kb.toLocaleString( undefined, ONE_DECIMAL )
 		);
 	}
 	return sprintf(
 		/* translators: %s: file size in megabytes. */
-		__( '%s MB', 'woocommerce' ),
+		__( '%s MB', 'poocommerce' ),
 		( kb / 1024 ).toLocaleString( undefined, ONE_DECIMAL )
 	);
 }
@@ -84,7 +84,7 @@ function isValidDelimiter( value: string ): boolean {
 function delimiterError(): string {
 	return __(
 		'Enter one character, such as a comma or a semicolon, or enter "tab".',
-		'woocommerce'
+		'poocommerce'
 	);
 }
 
@@ -145,7 +145,7 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 				setLocalError(
 					__(
 						'Invalid file type. The importer supports CSV and TXT file formats.',
-						'woocommerce'
+						'poocommerce'
 					)
 				);
 				return;
@@ -158,7 +158,7 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 	const onContinue = useCallback( async () => {
 		if ( ! state.file ) {
 			setLocalError(
-				__( 'Choose a CSV file to upload.', 'woocommerce' )
+				__( 'Choose a CSV file to upload.', 'poocommerce' )
 			);
 			return;
 		}
@@ -234,24 +234,24 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 		refusedDelimiter !== null && refusedDelimiter === state.delimiter;
 
 	return (
-		<div className="woocommerce-fulfillment-importer-step woocommerce-fulfillment-importer-step--upload">
-			<Card.Root className="woocommerce-fulfillment-importer-step__card">
+		<div className="poocommerce-fulfillment-importer-step poocommerce-fulfillment-importer-step--upload">
+			<Card.Root className="poocommerce-fulfillment-importer-step__card">
 				<Card.Content>
 					<Stack
 						direction="column"
 						gap="lg"
-						className="woocommerce-fulfillment-importer-step__card-body"
+						className="poocommerce-fulfillment-importer-step__card-body"
 					>
 						<Text
 							variant="heading-md"
 							render={ <h2 ref={ headingRef } tabIndex={ -1 } /> }
 						>
-							{ __( 'Upload a CSV file', 'woocommerce' ) }
+							{ __( 'Upload a CSV file', 'poocommerce' ) }
 						</Text>
 						<Text render={ <p /> }>
 							{ __(
 								'Upload the CSV file from your warehouse or shipping partner. You can check how its columns are matched in the next step.',
-								'woocommerce'
+								'poocommerce'
 							) }
 						</Text>
 
@@ -270,18 +270,18 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 							</Notice>
 						) : null }
 
-						<div className="woocommerce-fulfillment-importer-dropzone">
+						<div className="poocommerce-fulfillment-importer-dropzone">
 							<DropZone
 								label={ __(
 									'Drop your CSV file here',
-									'woocommerce'
+									'poocommerce'
 								) }
 								onFilesDrop={ ( files: File[] ) =>
 									acceptFile( files[ 0 ] ?? null )
 								}
 							/>
-							<Text className="woocommerce-fulfillment-importer-dropzone__hint">
-								{ __( 'Drag a CSV file here', 'woocommerce' ) }
+							<Text className="poocommerce-fulfillment-importer-dropzone__hint">
+								{ __( 'Drag a CSV file here', 'poocommerce' ) }
 							</Text>
 							<FormFileUpload
 								accept=".csv,text/csv,text/plain"
@@ -297,7 +297,7 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 									>
 										{ __(
 											'Choose CSV file',
-											'woocommerce'
+											'poocommerce'
 										) }
 									</Button>
 								) }
@@ -308,17 +308,17 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 							{ state.file
 								? sprintf(
 										/* translators: 1: file name, 2: file size */
-										__( '%1$s (%2$s)', 'woocommerce' ),
+										__( '%1$s (%2$s)', 'poocommerce' ),
 										state.file.name,
 										formatBytes( state.file.size )
 									)
-								: __( 'No file selected.', 'woocommerce' ) }
+								: __( 'No file selected.', 'poocommerce' ) }
 						</Text>
 
 						<Text render={ <p /> } variant="body-sm">
 							{ __(
 								'Required columns: order number, tracking number, carrier. Optional: tracking URL, items.',
-								'woocommerce'
+								'poocommerce'
 							) }
 						</Text>
 
@@ -339,7 +339,7 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 							>
 								{ __(
 									'Download a sample CSV file',
-									'woocommerce'
+									'poocommerce'
 								) }
 							</Button>
 							<Text variant="body-sm">
@@ -349,7 +349,7 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 										'Up to %s row per file',
 										'Up to %s rows per file',
 										maxRows,
-										'woocommerce'
+										'poocommerce'
 									),
 									maxRows.toLocaleString()
 								) }
@@ -360,7 +360,7 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Update existing fulfillments when the tracking number matches.',
-								'woocommerce'
+								'poocommerce'
 							) }
 							checked={ state.updateExisting }
 							onChange={ ( value: boolean ) =>
@@ -374,23 +374,23 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 				</Card.Content>
 			</Card.Root>
 
-			<CollapsibleCard.Root className="woocommerce-fulfillment-importer-step__card">
+			<CollapsibleCard.Root className="poocommerce-fulfillment-importer-step__card">
 				<CollapsibleCard.Header render={ <h2 /> }>
 					<Text variant="heading-sm">
-						{ __( 'Advanced options', 'woocommerce' ) }
+						{ __( 'Advanced options', 'poocommerce' ) }
 					</Text>
 				</CollapsibleCard.Header>
 				<CollapsibleCard.Content>
 					<TextControl
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
-						label={ __( 'CSV delimiter', 'woocommerce' ) }
+						label={ __( 'CSV delimiter', 'poocommerce' ) }
 						help={
 							isDelimiterInvalid
 								? delimiterError()
 								: __(
 										'The character between the columns. Comma is the default. Enter "tab" for a tab-separated file.',
-										'woocommerce'
+										'poocommerce'
 									)
 						}
 						aria-invalid={ isDelimiterInvalid || undefined }
@@ -426,7 +426,7 @@ const UploadStep: React.FC< StepComponentProps > = ( { state, dispatch } ) => {
 					// Keeps focus on the button while the file is checked.
 					accessibleWhenDisabled
 				>
-					{ __( 'Continue', 'woocommerce' ) }
+					{ __( 'Continue', 'poocommerce' ) }
 				</Button>
 			</Stack>
 		</div>

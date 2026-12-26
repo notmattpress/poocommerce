@@ -5,27 +5,27 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Abilities;
+namespace Automattic\PooCommerce\Abilities;
 
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Lets an extension take part in WooCommerce's abilities.
+ * Lets an extension take part in PooCommerce's abilities.
  *
  * An extension adds its own fields to the objects that abilities read and write, such as products and orders,
  * adds filters to the list abilities, and hooks into the writes: to refuse a change, to save related data with
- * it, or to act once it is final. Register everything inside the `woocommerce_extensible_abilities_init`
+ * it, or to act once it is final. Register everything inside the `poocommerce_extensible_abilities_init`
  * action, which fires only when the experimental `extensible_abilities` feature is on. To check the feature
  * elsewhere, call `FeaturesUtil::feature_is_enabled( 'extensible_abilities' )`.
  *
  * Every registration names a `resource`, the kind of object it applies to, as a constant of
- * `Automattic\WooCommerce\Enums\ExtensibleAbilitiesResource`, such as `ExtensibleAbilitiesResource::PRODUCT`. Its
+ * `Automattic\PooCommerce\Enums\ExtensibleAbilitiesResource`, such as `ExtensibleAbilitiesResource::PRODUCT`. Its
  * constants also say, for each resource, what the ID and the type of an object are, and which query clauses
  * its list ability runs.
  *
- * The registrations apply to the abilities that WooCommerce registers. An ability that another extension registers,
+ * The registrations apply to the abilities that PooCommerce registers. An ability that another extension registers,
  * such as one for subscriptions, does not return or write the fields.
  *
  * The API is experimental while the `extensible_abilities` feature exists.
@@ -42,7 +42,7 @@ class ExtensibleAbilities {
 	 *
 	 * A writable field sets its value on the object in `stage_callback`, such as with a setter of the extension's
 	 * own product type. Core then saves the object with the value, so the validators and the save hooks of
-	 * WooCommerce see it.
+	 * PooCommerce see it.
 	 *
 	 * Set the meta of a WC_Data object, such as a product or an order, in `stage_callback` too, not in
 	 * `after_save_callback`, for the same reason. Use `after_save_callback` for what cannot be set on the object in
@@ -254,7 +254,7 @@ class ExtensibleAbilities {
 	 * run even when the call sends none of the extension's fields, so stored data that breaks the rule also
 	 * refuses unrelated changes.
 	 *
-	 * A validator sees what the call and the fields set. A value that WooCommerce or an extension calculates during
+	 * A validator sees what the call and the fields set. A value that PooCommerce or an extension calculates during
 	 * the save, such as the active price of a product or the total of an order, still has its old value. Check a
 	 * rule on a calculated value in a register_after_save() callback, which can still refuse the change.
 	 *
@@ -309,14 +309,14 @@ class ExtensibleAbilities {
 	 * The saved objects have their final values, so a rule on a calculated value, such as "a deposit is not more than
 	 * the order total", goes here.
 	 * Put every other rule in a validator, because a refusal here cannot undo the side effects of
-	 * the WooCommerce hooks that ran during the save. The caches of other objects that those hooks changed can also keep
+	 * the PooCommerce hooks that ran during the save. The caches of other objects that those hooks changed can also keep
 	 * the refused data, such as the stock of a product when an order changes status.
 	 *
-	 * When a WooCommerce hook loads its own copy of an object during the save and saves it, the object that the callback
+	 * When a PooCommerce hook loads its own copy of an object during the save and saves it, the object that the callback
 	 * gets does not have that change. Load the object again by its ID to read it.
 	 *
 	 * On a refund, it runs before the payment gateway. When the gateway then refuses the refund, Core deletes it, and the
-	 * extension removes what the callback wrote, such as in a `woocommerce_delete_order_refund` listener.
+	 * extension removes what the callback wrote, such as in a `poocommerce_delete_order_refund` listener.
 	 *
 	 * Example that keeps a lookup table of the extension in step with the products of the call, and refuses the
 	 * change when the table cannot be written, so the products are not saved without it:
@@ -363,9 +363,9 @@ class ExtensibleAbilities {
 	 * payment, once the change is final.
 	 *
 	 * It runs once for each call that saves, deletes or trashes an object of the resource, after the save is
-	 * committed, and cannot refuse the change. Cause side effects from here, not from a WooCommerce hook that fires
+	 * committed, and cannot refuse the change. Cause side effects from here, not from a PooCommerce hook that fires
 	 * during the save, because a rollback does not undo them. This includes the stock hooks, such as
-	 * `woocommerce_low_stock`, which Core's own stock changes fire during the save, such as when an order's status
+	 * `poocommerce_low_stock`, which Core's own stock changes fire during the save, such as when an order's status
 	 * reduces stock.
 	 *
 	 * When the callback throws, the change stays saved and the other callbacks still run. The client is told the

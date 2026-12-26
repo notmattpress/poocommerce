@@ -8,8 +8,8 @@ import { test, expect } from '@playwright/test';
  */
 import { ADMIN_STATE_PATH } from '../../playwright.config';
 
-// On PHP below 8.1, WooCommerce shows the PHP 8.1 requirement admin notice, which
-// enqueues wc-admin-notices.js. Remove this once that notice is removed in WooCommerce 11.6.
+// On PHP below 8.1, PooCommerce shows the PHP 8.1 requirement admin notice, which
+// enqueues wc-admin-notices.js. Remove this once that notice is removed in PooCommerce 11.6.
 const phpVersion = process.env.WP_ENV_PHP_VERSION;
 const php81NoticeScripts = phpVersion && parseFloat( phpVersion ) < 8.1 ? 1 : 0;
 

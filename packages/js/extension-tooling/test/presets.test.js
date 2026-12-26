@@ -35,7 +35,7 @@ test( 'the npm tarball includes the extension lint presets', ( context ) => {
 	);
 	const load = createRequire( path.join( root, 'package.json' ) );
 	assert.deepEqual(
-		load( '@woocommerce/extension-tooling/stylelint/legacy-scss' ),
+		load( '@poocommerce/extension-tooling/stylelint/legacy-scss' ),
 		{
 			rules: { 'selector-class-pattern': null },
 		}

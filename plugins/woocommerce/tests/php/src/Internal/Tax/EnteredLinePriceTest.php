@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Tax;
+namespace Automattic\PooCommerce\Tests\Internal\Tax;
 
-use Automattic\WooCommerce\Internal\Tax\EnteredLinePrice;
+use Automattic\PooCommerce\Internal\Tax\EnteredLinePrice;
 use WC_Helper_Coupon;
 use WC_Helper_Product;
 use WC_Order;
@@ -31,11 +31,11 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 	public function setUp(): void {
 		parent::setUp();
 
-		update_option( 'woocommerce_prices_include_tax', 'yes' );
-		update_option( 'woocommerce_calc_taxes', 'yes' );
-		update_option( 'woocommerce_tax_round_at_subtotal', 'no' );
-		update_option( 'woocommerce_default_country', 'GB' );
-		update_option( 'woocommerce_tax_based_on', 'billing' );
+		update_option( 'poocommerce_prices_include_tax', 'yes' );
+		update_option( 'poocommerce_calc_taxes', 'yes' );
+		update_option( 'poocommerce_tax_round_at_subtotal', 'no' );
+		update_option( 'poocommerce_default_country', 'GB' );
+		update_option( 'poocommerce_tax_based_on', 'billing' );
 
 		WC_Tax::_insert_tax_rate(
 			array(
@@ -320,12 +320,12 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 	 * @testdox Should keep a price before tax that a filter set when the line was added, instead of splitting the product price.
 	 */
 	public function test_keeps_a_filtered_price_before_tax(): void {
-		add_filter( 'woocommerce_get_price_excluding_tax', fn() => 4.0 );
+		add_filter( 'poocommerce_get_price_excluding_tax', fn() => 4.0 );
 		$order = wc_create_order();
 		$order->set_billing_country( 'GB' );
 		$order->save();
 		$order->add_product( $this->product, 1, array( 'order' => $order ) );
-		remove_all_filters( 'woocommerce_get_price_excluding_tax' );
+		remove_all_filters( 'poocommerce_get_price_excluding_tax' );
 
 		wc_get_order( $order->get_id() )->calculate_totals( true );
 		$item = $this->get_line( wc_get_order( $order->get_id() ) );
@@ -392,7 +392,7 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 	 * @testdox Should cap a negative fee against a line's new price before tax when splitting raises it.
 	 */
 	public function test_caps_a_negative_fee_against_the_split_price(): void {
-		add_filter( 'woocommerce_adjust_non_base_location_prices', '__return_false' );
+		add_filter( 'poocommerce_adjust_non_base_location_prices', '__return_false' );
 		WC_Tax::_insert_tax_rate(
 			array(
 				'tax_rate_country'  => 'FR',
@@ -429,7 +429,7 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should give coupons only their own discount when woocommerce_get_discounted_price changes a line's price.
+	 * @testdox Should give coupons only their own discount when poocommerce_get_discounted_price changes a line's price.
 	 */
 	public function test_keeps_a_discounted_price_filter_out_of_coupon_records(): void {
 		$coupon = WC_Helper_Coupon::create_coupon(
@@ -444,11 +444,11 @@ class EnteredLinePriceTest extends WC_Unit_Test_Case {
 		WC()->cart->empty_cart();
 		WC()->cart->add_to_cart( $this->product->get_id() );
 		WC()->cart->apply_coupon( $coupon->get_code() );
-		add_filter( 'woocommerce_get_discounted_price', fn( $price ) => $price - 0.5 );
+		add_filter( 'poocommerce_get_discounted_price', fn( $price ) => $price - 0.5 );
 
 		WC()->cart->calculate_totals();
 		$coupon_discount = WC()->cart->get_coupon_discount_amount( $coupon->get_code(), false );
-		remove_all_filters( 'woocommerce_get_discounted_price' );
+		remove_all_filters( 'poocommerce_get_discounted_price' );
 		WC()->cart->empty_cart();
 		WC()->cart->remove_coupons();
 

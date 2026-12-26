@@ -1,13 +1,13 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Admin\Orders;
+namespace Automattic\PooCommerce\Tests\Internal\Admin\Orders;
 
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Internal\Admin\Orders\ListTable;
-use Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
-use Automattic\WooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
-use Automattic\WooCommerce\Utilities\OrderUtil;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\Admin\Orders\ListTable;
+use Automattic\PooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
+use Automattic\PooCommerce\RestApi\UnitTests\Helpers\OrderHelper;
+use Automattic\PooCommerce\Utilities\OrderUtil;
 
 /**
  * Tests related to order list table in admin.
@@ -17,7 +17,7 @@ class ListTableTest extends \WC_Unit_Test_Case {
 	/**
 	 * Message of the exception used to trap the terminal redirect in handle_bulk_actions().
 	 */
-	private const REDIRECT_SENTINEL = 'woocommerce_list_table_test_redirected';
+	private const REDIRECT_SENTINEL = 'poocommerce_list_table_test_redirected';
 
 	/**
 	 * @var ListTable
@@ -484,7 +484,7 @@ class ListTableTest extends \WC_Unit_Test_Case {
 
 			return $ids;
 		};
-		add_filter( 'woocommerce_bulk_action_ids', $inject_post_id );
+		add_filter( 'poocommerce_bulk_action_ids', $inject_post_id );
 
 		$_REQUEST['action']   = 'trash';
 		$_REQUEST['id']       = array( $order->get_id() );
@@ -493,7 +493,7 @@ class ListTableTest extends \WC_Unit_Test_Case {
 		try {
 			$this->invoke_handle_bulk_actions();
 		} finally {
-			remove_filter( 'woocommerce_bulk_action_ids', $inject_post_id );
+			remove_filter( 'poocommerce_bulk_action_ids', $inject_post_id );
 			unset( $_REQUEST['action'], $_REQUEST['id'], $_REQUEST['_wpnonce'] );
 		}
 
@@ -605,7 +605,7 @@ class ListTableTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox When a filter modifies the query args via woocommerce_order_list_table_prepare_items_query_args, the cache fast path is not used.
+	 * @testdox When a filter modifies the query args via poocommerce_order_list_table_prepare_items_query_args, the cache fast path is not used.
 	 */
 	public function test_filter_modifying_query_args_disables_no_found_rows(): void {
 		\WC_Helper_Order::create_order();
@@ -621,12 +621,12 @@ class ListTableTest extends \WC_Unit_Test_Case {
 			);
 			return $args;
 		};
-		add_filter( 'woocommerce_order_list_table_prepare_items_query_args', $callback );
+		add_filter( 'poocommerce_order_list_table_prepare_items_query_args', $callback );
 
 		$this->sut->prepare_items();
 		$query_args = $this->get_order_query_args();
 
-		remove_filter( 'woocommerce_order_list_table_prepare_items_query_args', $callback );
+		remove_filter( 'poocommerce_order_list_table_prepare_items_query_args', $callback );
 
 		$this->assertTrue( $called, 'The filter should have been invoked' );
 		$this->assertArrayNotHasKey( 'no_found_rows', $query_args, 'When a filter modifies the query args, the cache fast path should not be used' );
@@ -790,13 +790,13 @@ class ListTableTest extends \WC_Unit_Test_Case {
 			$labels[ OrderStatus::PROCESSING ] = 'Paid" onmouseover="alert(1)';
 			return $labels;
 		};
-		add_filter( 'woocommerce_get_order_status_labels', $filter );
+		add_filter( 'poocommerce_get_order_status_labels', $filter );
 
 		ob_start();
 		$this->sut->render_order_status_column( $order );
 		$output = ob_get_clean();
 
-		remove_filter( 'woocommerce_get_order_status_labels', $filter );
+		remove_filter( 'poocommerce_get_order_status_labels', $filter );
 
 		$this->assertStringContainsString( 'data-tip="Paid&quot; onmouseover=&quot;alert(1)"', $output );
 		$this->assertStringNotContainsString( 'onmouseover="', $output );

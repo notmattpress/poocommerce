@@ -3,7 +3,7 @@
  */
 import { Button } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
-import { recordEvent } from '@woocommerce/tracks';
+import { recordEvent } from '@poocommerce/tracks';
 
 /**
  * Internal dependencies
@@ -34,11 +34,11 @@ export const RegisteredChannelCardBody = ( {
 	const description = ! registeredChannel.isSetupCompleted ? (
 		registeredChannel.description
 	) : (
-		<div className="woocommerce-marketing-registered-channel-description">
+		<div className="poocommerce-marketing-registered-channel-description">
 			{ !! registeredChannel.syncStatus && (
 				<>
 					<SyncStatus status={ registeredChannel.syncStatus } />
-					<div className="woocommerce-marketing-registered-channel-description__separator" />
+					<div className="poocommerce-marketing-registered-channel-description__separator" />
 				</>
 			) }
 			<IssueStatus registeredChannel={ registeredChannel } />
@@ -64,7 +64,7 @@ export const RegisteredChannelCardBody = ( {
 				} )
 			}
 		>
-			{ __( 'Finish setup', 'woocommerce' ) }
+			{ __( 'Finish setup', 'poocommerce' ) }
 		</Button>
 	) : (
 		<Button
@@ -78,13 +78,13 @@ export const RegisteredChannelCardBody = ( {
 				} )
 			}
 		>
-			{ __( 'Manage', 'woocommerce' ) }
+			{ __( 'Manage', 'poocommerce' ) }
 		</Button>
 	);
 
 	return (
 		<PluginCardBody
-			className="woocommerce-marketing-registered-channel-card-body"
+			className="poocommerce-marketing-registered-channel-card-body"
 			icon={
 				<img
 					src={ registeredChannel.icon }

@@ -12,7 +12,7 @@ import {
 	BLOCK_THEME_SLUG,
 	FrontendUtils,
 	ProductTemplate,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 import type { Page } from '@playwright/test';
 
 /**
@@ -97,7 +97,7 @@ const test = base.extend< {
 				params: { context: 'edit' },
 			} );
 			const addToCartForm =
-				/<!-- wp:woocommerce\/add-to-cart-form (\{[^}]*\} )?\/-->/;
+				/<!-- wp:poocommerce\/add-to-cart-form (\{[^}]*\} )?\/-->/;
 			if ( ! addToCartForm.test( content.raw ) ) {
 				throw new Error(
 					'The Single Product template has no Add to Cart Form block.'
@@ -106,7 +106,7 @@ const test = base.extend< {
 			return createProductTemplate( sourceProductSlug, {
 				content: content.raw.replace(
 					addToCartForm,
-					'<!-- wp:woocommerce/add-to-cart-with-options /-->'
+					'<!-- wp:poocommerce/add-to-cart-with-options /-->'
 				),
 			} );
 		} );
@@ -123,7 +123,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 			createAddToCartTemplate,
 		} ) => {
 			await overrideOptions( context, {
-				woocommerce_enable_ajax_add_to_cart: 'no',
+				poocommerce_enable_ajax_add_to_cart: 'no',
 			} );
 
 			const { productUrl } = await createAddToCartTemplate( 't-shirt' );
@@ -142,7 +142,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		test.describe( "when the 'Redirect to cart after successful addition' setting is enabled", () => {
 			test.beforeEach( async ( { context } ) => {
 				await overrideOptions( context, {
-					woocommerce_cart_redirect_after_add: 'yes',
+					poocommerce_cart_redirect_after_add: 'yes',
 				} );
 			} );
 
@@ -507,15 +507,15 @@ test.describe( 'Add to Cart + Options Block', () => {
 		// We update to the Product Gallery block to test that it scrolls to the
 		// correct variation image.
 		const productImageGalleryBlock = await editor.getBlockByName(
-			'woocommerce/product-image-gallery'
+			'poocommerce/product-image-gallery'
 		);
 		await editor.selectBlocks( productImageGalleryBlock );
-		await editor.transformBlockTo( 'woocommerce/product-gallery' );
+		await editor.transformBlockTo( 'poocommerce/product-gallery' );
 
 		// We insert the blockified Product Details block to test that it updates
 		// with the correct variation data.
 		await editor.insertBlock( {
-			name: 'woocommerce/product-details',
+			name: 'poocommerce/product-details',
 		} );
 
 		await editor.saveSiteEditorEntities( {
@@ -581,7 +581,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 			.locator( '.wp-block-add-to-cart-with-options' )
 			.getByRole( 'button', { name: 'Add to cart' } );
 		const productPrice = page
-			.locator( '.wp-block-woocommerce-product-price' )
+			.locator( '.wp-block-poocommerce-product-price' )
 			.first();
 		const quantitySelector = page.getByLabel(
 			`${ product.name } quantity`,
@@ -603,7 +603,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		await test.step( 'takes the width of its column, with no margin above its first inner block', async () => {
 			const { width, columnContentWidth } = await page
 				.locator(
-					'[data-block-name="woocommerce/add-to-cart-with-options"]'
+					'[data-block-name="poocommerce/add-to-cart-with-options"]'
 				)
 				.evaluate( ( block ) => {
 					const px = ( element: Element, property: string ) =>
@@ -629,7 +629,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 			// The first inner block gets no flow margin while no notice is shown.
 			await expect(
 				addToCartBlock.locator(
-					'.wp-block-woocommerce-add-to-cart-with-options-variation-selector'
+					'.wp-block-poocommerce-add-to-cart-with-options-variation-selector'
 				)
 			).toHaveCSS( 'margin-block-start', '0px' );
 		} );
@@ -859,7 +859,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		await page.goto( productUrl );
 
 		const addToCartBlock = page.locator(
-			'[data-block-name="woocommerce/add-to-cart-with-options"]'
+			'[data-block-name="poocommerce/add-to-cart-with-options"]'
 		);
 		const addToCartButton = page
 			.getByRole( 'button', { name: 'Add to cart' } )
@@ -882,7 +882,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		await test.step( 'successfully adds to cart when child products are selected', async () => {
 			const increaseBeanieQuantityButton = page
 				.locator(
-					'[data-block-name="woocommerce/add-to-cart-with-options"]'
+					'[data-block-name="poocommerce/add-to-cart-with-options"]'
 				)
 				.getByLabel( 'Increase quantity of Beanie' );
 			await increaseBeanieQuantityButton.click();
@@ -891,7 +891,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 
 			const increaseTShirtQuantityButton = page
 				.locator(
-					'[data-block-name="woocommerce/add-to-cart-with-options"]'
+					'[data-block-name="poocommerce/add-to-cart-with-options"]'
 				)
 				.getByLabel( 'Increase quantity of T-Shirt' );
 			await increaseTShirtQuantityButton.click();
@@ -913,7 +913,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		await test.step( 'child simple product quantities can be decreased down to 0', async () => {
 			const reduceBeanieQuantityButton = page
 				.locator(
-					'[data-block-name="woocommerce/add-to-cart-with-options-grouped-product-item-selector"]'
+					'[data-block-name="poocommerce/add-to-cart-with-options-grouped-product-item-selector"]'
 				)
 				.getByLabel( 'Reduce quantity of Beanie' );
 			await reduceBeanieQuantityButton.click();
@@ -927,7 +927,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 
 			const reduceTShirtQuantityButton = page
 				.locator(
-					'[data-block-name="woocommerce/add-to-cart-with-options-grouped-product-item-selector"]'
+					'[data-block-name="poocommerce/add-to-cart-with-options-grouped-product-item-selector"]'
 				)
 				.getByLabel( 'Reduce quantity of T-Shirt' );
 			await reduceTShirtQuantityButton.click();
@@ -991,7 +991,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 			// Try to add another product to cart again (it will succeed).
 			const beanieIncreaseQuantityButton = page
 				.locator(
-					'[data-block-name="woocommerce/add-to-cart-with-options"]'
+					'[data-block-name="poocommerce/add-to-cart-with-options"]'
 				)
 				.getByLabel( 'Increase quantity of Beanie' );
 			await beanieIncreaseQuantityButton.click();
@@ -1036,13 +1036,13 @@ test.describe( 'Add to Cart + Options Block', () => {
 
 		const increaseBeanie = page
 			.locator(
-				'[data-block-name="woocommerce/add-to-cart-with-options"]'
+				'[data-block-name="poocommerce/add-to-cart-with-options"]'
 			)
 			.getByLabel( 'Increase quantity of Beanie' );
 
 		const increaseTShirt = page
 			.locator(
-				'[data-block-name="woocommerce/add-to-cart-with-options"]'
+				'[data-block-name="poocommerce/add-to-cart-with-options"]'
 			)
 			.getByLabel( 'Increase quantity of T-Shirt' );
 
@@ -1090,9 +1090,9 @@ test.describe( 'Add to Cart + Options Block', () => {
 				const { store } = await import( '@wordpress/interactivity' );
 				const unlockKey =
 					'I acknowledge that using a private store means my plugin will inevitably break on the next store release.';
-				await import( '@woocommerce/stores/woocommerce' );
+				await import( '@poocommerce/stores/poocommerce' );
 				const { actions } = store(
-					'woocommerce',
+					'poocommerce',
 					{},
 					{ lock: unlockKey }
 				);
@@ -1147,11 +1147,11 @@ test.describe( 'Add to Cart + Options Block', () => {
 		const singleProductBlocks = productIds
 			.map(
 				( productId, index ) =>
-					`<!-- wp:woocommerce/single-product {"productId":${ productId }} --><div class="wp-block-woocommerce-single-product woocommerce">${
+					`<!-- wp:poocommerce/single-product {"productId":${ productId }} --><div class="wp-block-poocommerce-single-product poocommerce">${
 						index === 0
-							? '<!-- wp:paragraph --><p>Before the block.</p><!-- /wp:paragraph --><!-- wp:woocommerce/add-to-cart-with-options /-->'
-							: '<!-- wp:woocommerce/add-to-cart-with-options /-->'
-					}</div><!-- /wp:woocommerce/single-product -->`
+							? '<!-- wp:paragraph --><p>Before the block.</p><!-- /wp:paragraph --><!-- wp:poocommerce/add-to-cart-with-options /-->'
+							: '<!-- wp:poocommerce/add-to-cart-with-options /-->'
+					}</div><!-- /wp:poocommerce/single-product -->`
 			)
 			.join( '' );
 		const testPage = await requestUtils.rest< {
@@ -1163,7 +1163,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 			data: {
 				status: 'publish',
 				title: 'Two Add to Cart + Options blocks',
-				content: `<!-- wp:woocommerce/store-notices /-->${ singleProductBlocks }`,
+				content: `<!-- wp:poocommerce/store-notices /-->${ singleProductBlocks }`,
 			},
 		} );
 
@@ -1178,7 +1178,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		await page.goto( testPage.link );
 
 		const addToCartBlocks = page.locator(
-			'[data-block-name="woocommerce/add-to-cart-with-options"]'
+			'[data-block-name="poocommerce/add-to-cart-with-options"]'
 		);
 		const firstBlock = addToCartBlocks.nth( 0 );
 
@@ -1621,7 +1621,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		createAddToCartTemplate,
 	} ) => {
 		await overrideOptions( context, {
-			woocommerce_product_wishlist_enabled: 'yes',
+			poocommerce_product_wishlist_enabled: 'yes',
 		} );
 
 		const { productUrl } = await createAddToCartTemplate( 'beanie' );
@@ -1632,7 +1632,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 				? route.fulfill( {
 						status: 500,
 						json: {
-							code: 'woocommerce_rest_wishlist_error',
+							code: 'poocommerce_rest_wishlist_error',
 							message: errorMessage,
 							data: { status: 500 },
 						},
@@ -1643,7 +1643,7 @@ test.describe( 'Add to Cart + Options Block', () => {
 		await page.goto( productUrl );
 
 		const addToCartBlock = page.locator(
-			'[data-block-name="woocommerce/add-to-cart-with-options"]'
+			'[data-block-name="poocommerce/add-to-cart-with-options"]'
 		);
 
 		// There is the chance the button might be clicked before the iAPI

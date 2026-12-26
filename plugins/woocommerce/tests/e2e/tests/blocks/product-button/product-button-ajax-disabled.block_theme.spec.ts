@@ -6,7 +6,7 @@ import {
 	guestFile,
 	overrideOptions,
 	test,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -23,7 +23,7 @@ test.describe( `${ blockData.name } Block with AJAX add to cart disabled`, () =>
 		context,
 	} ) => {
 		await overrideOptions( context, {
-			woocommerce_enable_ajax_add_to_cart: 'no',
+			poocommerce_enable_ajax_add_to_cart: 'no',
 		} );
 		await frontendUtils.goToShop();
 

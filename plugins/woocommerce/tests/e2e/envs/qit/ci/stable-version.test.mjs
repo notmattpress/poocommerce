@@ -20,7 +20,7 @@ import { promisify } from 'node:util';
 const STABLE_VERSION = path.join( import.meta.dirname, 'stable-version.sh' );
 const LABELS_CLI = path.join( import.meta.dirname, 'labels.mjs' );
 const README_URL =
-	'https://plugins.svn.wordpress.org/woocommerce/trunk/readme.txt';
+	'https://plugins.svn.wordpress.org/poocommerce/trunk/readme.txt';
 
 let workPath;
 
@@ -71,7 +71,7 @@ const assertFails = ( result, message ) => {
 };
 
 const readme = ( stableTagLine ) =>
-	`=== WooCommerce ===\nContributors: automattic\nTested up to: 6.9\n${ stableTagLine }\nLicense: GPLv3\n\n== Description ==\nA store.\n`;
+	`=== PooCommerce ===\nContributors: automattic\nTested up to: 6.9\n${ stableTagLine }\nLicense: GPLv3\n\n== Description ==\nA store.\n`;
 
 test( 'prints the stable tag of the SVN trunk readme and nothing else', () => {
 	serveReadme( readme( 'Stable tag: 11.4.1' ) );
@@ -116,7 +116,7 @@ test( 'tolerates CRLF line endings and whitespace around the value', () => {
 
 test( 'takes the first Stable tag line and ignores mentions inside other lines', () => {
 	serveReadme(
-		`=== WooCommerce ===\n* Fix the Stable tag: 9.9.9 line\nStable tag: 11.4.1\nStable tag: 12.0.0\n`
+		`=== PooCommerce ===\n* Fix the Stable tag: 9.9.9 line\nStable tag: 11.4.1\nStable tag: 12.0.0\n`
 	);
 
 	assert.equal( stableVersion().stdout, '11.4.1\n' );
@@ -129,7 +129,7 @@ test( 'fails with no output when the download fails', () => {
 } );
 
 test( 'fails when the download is cut short, even at a valid version', () => {
-	serveReadme( '=== WooCommerce ===\nStable tag: 11.1', 18 );
+	serveReadme( '=== PooCommerce ===\nStable tag: 11.1', 18 );
 
 	assertFails( stableVersion(), /^::error::Could not download/m );
 } );
@@ -180,7 +180,7 @@ PATH="\${PATH#*:}" exec curl "\${@:1:$#-1}" --max-time 2 --noproxy '*' "http://1
 
 test( 'fails with no output when the readme has no usable stable tag', () => {
 	for ( const content of [
-		'=== WooCommerce ===\nLicense: GPLv3\n',
+		'=== PooCommerce ===\nLicense: GPLv3\n',
 		readme( 'Stable tag: trunk' ),
 		readme( 'Stable tag:' ),
 		readme( 'Stable tag:   \r' ),

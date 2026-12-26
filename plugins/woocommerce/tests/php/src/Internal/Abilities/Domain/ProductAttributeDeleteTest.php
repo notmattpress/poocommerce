@@ -5,14 +5,14 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AfterCompleteContext;
-use Automattic\WooCommerce\Abilities\AfterSaveContext;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Abilities\ValidationContext;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductAttributeDelete;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Abilities\AfterCompleteContext;
+use Automattic\PooCommerce\Abilities\AfterSaveContext;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Abilities\ValidationContext;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductAttributeDelete;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 use WC_Unit_Test_Case;
 
 /**
@@ -59,7 +59,7 @@ class ProductAttributeDeleteTest extends WC_Unit_Test_Case {
 		parent::setUp();
 		$this->taxonomies_before = get_taxonomies();
 		$this->isolate_extensible_abilities();
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'no' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'no' );
 		$this->sut = new ProductAttributeDelete( ProductAttributeDelete::ABILITY_NAME, ProductAttributeDelete::get_registration_args() );
 		wp_set_current_user( self::$administrator_id );
 	}
@@ -111,7 +111,7 @@ class ProductAttributeDeleteTest extends WC_Unit_Test_Case {
 		$wpdb->suppress_errors( $suppress );
 		remove_filter( 'query', $break_count );
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_attribute_usage_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_attribute_usage_failed', $result->get_error_code() );
 		$this->assertNotNull( wc_get_attribute( $id ) );
 	}
 
@@ -125,7 +125,7 @@ class ProductAttributeDeleteTest extends WC_Unit_Test_Case {
 		$result = $this->sut->execute( array( 'id' => $id ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_attribute_in_use', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_attribute_in_use', $result->get_error_code() );
 		$this->assertSame( 409, $result->get_error_data()['status'] );
 		$this->assertSame( 1, $result->get_error_data()['usage']['products'] );
 		$this->assertSame( 3, $result->get_error_data()['usage']['variations'] );
@@ -152,7 +152,7 @@ class ProductAttributeDeleteTest extends WC_Unit_Test_Case {
 		$result = $this->sut->execute( array( 'id' => $id ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_attribute_in_use', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_attribute_in_use', $result->get_error_code() );
 		$this->assertSame( 1, $result->get_error_data()['usage']['products'] );
 		$this->assertSame( 0, $result->get_error_data()['usage']['variations'] );
 	}
@@ -179,7 +179,7 @@ class ProductAttributeDeleteTest extends WC_Unit_Test_Case {
 		$repeat = $this->sut->execute( $input );
 
 		$this->assertWPError( $repeat );
-		$this->assertSame( 'woocommerce_product_attribute_not_found', $repeat->get_error_code() );
+		$this->assertSame( 'poocommerce_product_attribute_not_found', $repeat->get_error_code() );
 		$this->assertSame( 404, $repeat->get_error_data()['status'] );
 
 		$this->create_attribute( 'Size', 'size' );

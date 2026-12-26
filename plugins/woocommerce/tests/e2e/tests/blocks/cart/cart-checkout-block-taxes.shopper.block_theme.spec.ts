@@ -6,7 +6,7 @@ import {
 	guestFile,
 	overrideOptions,
 	test as base,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -40,28 +40,28 @@ test.describe( 'Shopper → Taxes', () => {
 			regular_price: '20',
 		} );
 		const cartTaxRow = page
-			.locator( '.wp-block-woocommerce-cart-totals-block' )
+			.locator( '.wp-block-poocommerce-cart-totals-block' )
 			.locator( '.wc-block-components-totals-taxes' )
 			.getByText( 'Tax' );
 		const checkoutTaxRow = page
-			.locator( '.wp-block-woocommerce-checkout-totals-block' )
+			.locator( '.wp-block-poocommerce-checkout-totals-block' )
 			.locator( '.wc-block-components-totals-taxes' )
 			.getByText( 'Tax' );
 		const orderTaxRow = page.getByText( 'Tax:' );
 
 		await test.step( 'tax is hidden when the option is off', async () => {
-			await overrideOptions( context, { woocommerce_calc_taxes: 'no' } );
+			await overrideOptions( context, { poocommerce_calc_taxes: 'no' } );
 			await page.goto( `/?add-to-cart=${ productId }` );
 
 			await frontendUtils.goToCart();
 			await expect(
-				page.locator( '.wp-block-woocommerce-cart-totals-block' )
+				page.locator( '.wp-block-poocommerce-cart-totals-block' )
 			).toBeVisible();
 			await expect( cartTaxRow ).toBeHidden();
 
 			await frontendUtils.goToCheckout();
 			await expect(
-				page.locator( '.wp-block-woocommerce-checkout-totals-block' )
+				page.locator( '.wp-block-poocommerce-checkout-totals-block' )
 			).toBeVisible();
 			await expect( checkoutTaxRow ).toBeHidden();
 
@@ -71,7 +71,7 @@ test.describe( 'Shopper → Taxes', () => {
 		} );
 
 		await test.step( 'tax is visible when the option is on', async () => {
-			await overrideOptions( context, { woocommerce_calc_taxes: 'yes' } );
+			await overrideOptions( context, { poocommerce_calc_taxes: 'yes' } );
 			await page.goto( `/?add-to-cart=${ productId }` );
 
 			await frontendUtils.goToCart();

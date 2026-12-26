@@ -2,11 +2,11 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\StockNotifications\Admin;
+namespace Automattic\PooCommerce\Internal\StockNotifications\Admin;
 
-use Automattic\WooCommerce\Internal\StockNotifications\Config;
-use Automattic\WooCommerce\Internal\StockNotifications\Frontend\MyAccountEndpoint;
-use Automattic\WooCommerce\Internal\StockNotifications\StockNotifications;
+use Automattic\PooCommerce\Internal\StockNotifications\Config;
+use Automattic\PooCommerce\Internal\StockNotifications\Frontend\MyAccountEndpoint;
+use Automattic\PooCommerce\Internal\StockNotifications\StockNotifications;
 
 /**
  * Settings controller for Customer Stock Notifications.
@@ -19,9 +19,9 @@ class SettingsController {
 	public function __construct() {
 
 		// Add the My Account endpoint setting to the Advanced tab.
-		add_filter( 'woocommerce_get_settings_advanced', array( $this, 'add_my_account_endpoint_setting' ), 100, 2 );
+		add_filter( 'poocommerce_get_settings_advanced', array( $this, 'add_my_account_endpoint_setting' ), 100, 2 );
 
-		add_filter( 'woocommerce_admin_settings_sanitize_option_woocommerce_customer_stock_notifications_unverified_deletions_days_threshold', array( $this, 'sanitize_unverified_deletion_days_threshold' ) );
+		add_filter( 'poocommerce_admin_settings_sanitize_option_poocommerce_customer_stock_notifications_unverified_deletions_days_threshold', array( $this, 'sanitize_unverified_deletion_days_threshold' ) );
 
 		// The product edit hooks stay admin-only: process_product_object() reads $_POST and
 		// checks an admin nonce, so it must not run for cron or CLI code that fires the hook.
@@ -33,8 +33,8 @@ class SettingsController {
 		add_action( 'admin_notices', array( $this, 'output_admin_notices' ) );
 
 		// Display and save product-level stock notifications option.
-		add_action( 'woocommerce_product_options_stock_status', array( $this, 'add_disable_stock_notifications_checkbox' ), 20 );
-		add_action( 'woocommerce_admin_process_product_object', array( $this, 'process_product_object' ) );
+		add_action( 'poocommerce_product_options_stock_status', array( $this, 'add_disable_stock_notifications_checkbox' ), 20 );
+		add_action( 'poocommerce_admin_process_product_object', array( $this, 'process_product_object' ) );
 	}
 
 	/**
@@ -59,8 +59,8 @@ class SettingsController {
 		}
 
 		$setting = array(
-			'title'    => __( 'Stock notifications', 'woocommerce' ),
-			'desc'     => __( 'Endpoint for the "My account &rarr; Stock notifications" page.', 'woocommerce' ),
+			'title'    => __( 'Stock notifications', 'poocommerce' ),
+			'desc'     => __( 'Endpoint for the "My account &rarr; Stock notifications" page.', 'poocommerce' ),
 			'id'       => MyAccountEndpoint::ENDPOINT_OPTION,
 			'type'     => 'text',
 			'default'  => MyAccountEndpoint::ENDPOINT,
@@ -74,11 +74,11 @@ class SettingsController {
 			if ( ! is_array( $field ) || ! isset( $field['id'] ) ) {
 				continue;
 			}
-			if ( 'woocommerce_myaccount_downloads_endpoint' === $field['id'] ) {
+			if ( 'poocommerce_myaccount_downloads_endpoint' === $field['id'] ) {
 				$position = $index + 1;
 				break;
 			}
-			if ( 'woocommerce_logout_endpoint' === $field['id'] || ( 'account_endpoint_options' === $field['id'] && 'sectionend' === ( $field['type'] ?? '' ) ) ) {
+			if ( 'poocommerce_logout_endpoint' === $field['id'] || ( 'account_endpoint_options' === $field['id'] && 'sectionend' === ( $field['type'] ?? '' ) ) ) {
 				$position = $index;
 				break;
 			}
@@ -113,18 +113,18 @@ class SettingsController {
 		 * @param array $default_customer_stock_notifications_settings The default Customer Stock Notifications settings.
 		 */
 		$stock_notification_settings = apply_filters(
-			'woocommerce_customer_stock_notifications_settings',
+			'poocommerce_customer_stock_notifications_settings',
 			array(
 				array(
-					'title' => __( 'Back in stock notifications', 'woocommerce' ),
+					'title' => __( 'Back in stock notifications', 'poocommerce' ),
 					'type'  => 'title',
 					'desc'  => '',
 					'id'    => 'product_customer_stock_notifications_options',
 				),
 
 				array(
-					'title'             => __( 'Enable notifications', 'woocommerce' ),
-					'desc'              => __( 'Enable back in stock notifications', 'woocommerce' ),
+					'title'             => __( 'Enable notifications', 'poocommerce' ),
+					'desc'              => __( 'Enable back in stock notifications', 'poocommerce' ),
 					'id'                => StockNotifications::ENABLE_OPTION_NAME,
 					'default'           => 'no',
 					'type'              => 'checkbox',
@@ -133,27 +133,27 @@ class SettingsController {
 				),
 
 				array(
-					'title'             => __( 'Allow sign-ups', 'woocommerce' ),
-					'desc'              => __( 'Let customers sign up to be notified when products in your store are restocked.', 'woocommerce' ),
-					'id'                => 'woocommerce_customer_stock_notifications_allow_signups',
+					'title'             => __( 'Allow sign-ups', 'poocommerce' ),
+					'desc'              => __( 'Let customers sign up to be notified when products in your store are restocked.', 'poocommerce' ),
+					'id'                => 'poocommerce_customer_stock_notifications_allow_signups',
 					'default'           => 'no',
 					'type'              => 'checkbox',
 					'skip_initial_save' => true,
 				),
 
 				array(
-					'title'             => __( 'Require double opt-in to sign up', 'woocommerce' ),
-					'desc'              => __( 'To complete the sign-up process, customers must follow a verification link sent to their email after submitting the sign-up form.', 'woocommerce' ),
-					'id'                => 'woocommerce_customer_stock_notifications_require_double_opt_in',
+					'title'             => __( 'Require double opt-in to sign up', 'poocommerce' ),
+					'desc'              => __( 'To complete the sign-up process, customers must follow a verification link sent to their email after submitting the sign-up form.', 'poocommerce' ),
+					'id'                => 'poocommerce_customer_stock_notifications_require_double_opt_in',
 					'default'           => 'yes',
 					'type'              => 'checkbox',
 					'skip_initial_save' => true,
 				),
 
 				array(
-					'title'             => __( 'Delete unverified sign-ups (days)', 'woocommerce' ),
-					'desc'              => __( 'Delete sign-ups that are not verified within x days. Leave blank or enter 0 to keep them.', 'woocommerce' ),
-					'id'                => 'woocommerce_customer_stock_notifications_unverified_deletions_days_threshold',
+					'title'             => __( 'Delete unverified sign-ups (days)', 'poocommerce' ),
+					'desc'              => __( 'Delete sign-ups that are not verified within x days. Leave blank or enter 0 to keep them.', 'poocommerce' ),
+					'id'                => 'poocommerce_customer_stock_notifications_unverified_deletions_days_threshold',
 					'default'           => Config::get_unverified_deletion_days_threshold(),
 					'value'             => Config::get_unverified_deletion_days_threshold(),
 					'type'              => 'number',
@@ -165,12 +165,12 @@ class SettingsController {
 				),
 
 				array(
-					'title'    => __( 'Require login', 'woocommerce' ),
-					'desc'     => __( 'Customers must be logged in to sign up for stock notifications.', 'woocommerce' ),
-					'id'       => 'woocommerce_customer_stock_notifications_require_account',
+					'title'    => __( 'Require login', 'poocommerce' ),
+					'desc'     => __( 'Customers must be logged in to sign up for stock notifications.', 'poocommerce' ),
+					'id'       => 'poocommerce_customer_stock_notifications_require_account',
 					'default'  => 'no',
 					'type'     => 'checkbox',
-					'desc_tip' => __( 'When enabled, guests see a login prompt instead of the sign-up form.', 'woocommerce' ),
+					'desc_tip' => __( 'When enabled, guests see a login prompt instead of the sign-up form.', 'poocommerce' ),
 				),
 
 				array(
@@ -252,16 +252,16 @@ class SettingsController {
 	public function output_admin_notices() {
 		// Only show notices on the Inventory settings page, where the stock notifications settings live.
 		$screen = get_current_screen();
-		if ( ! $screen || 'woocommerce_page_wc-settings' !== $screen->id || ! isset( $_GET['section'] ) || 'inventory' !== $_GET['section'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! $screen || 'poocommerce_page_wc-settings' !== $screen->id || ! isset( $_GET['section'] ) || 'inventory' !== $_GET['section'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
 		}
 
-		if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) && Config::allows_signups() ) {
+		if ( 'yes' === get_option( 'poocommerce_hide_out_of_stock_items' ) && Config::allows_signups() ) {
 			wp_admin_notice(
 				sprintf(
 					/* translators: %s: "Out of stock visibility" setting name. */
-					__( 'Customers can\'t sign up for back in stock notifications while "%s" hides out of stock products from your catalog.', 'woocommerce' ),
-					__( 'Out of stock visibility', 'woocommerce' )
+					__( 'Customers can\'t sign up for back in stock notifications while "%s" hides out of stock products from your catalog.', 'poocommerce' ),
+					__( 'Out of stock visibility', 'poocommerce' )
 				),
 				array(
 					'id'          => 'message',
@@ -290,11 +290,11 @@ class SettingsController {
 
 		$enable_signups = 'no' !== $product_object->get_meta( Config::get_product_signups_meta_key() ) ? 'yes' : 'no';
 
-		wp_nonce_field( 'woocommerce-customer-stock-notifications-edit-product', 'customer_stock_notifications_edit_product_security' );
-		woocommerce_wp_checkbox(
+		wp_nonce_field( 'poocommerce-customer-stock-notifications-edit-product', 'customer_stock_notifications_edit_product_security' );
+		poocommerce_wp_checkbox(
 			array(
 				'id'            => Config::get_product_signups_meta_key(),
-				'label'         => __( 'Stock notifications', 'woocommerce' ),
+				'label'         => __( 'Stock notifications', 'poocommerce' ),
 				'value'         => $enable_signups,
 				'wrapper_class' => implode(
 					' ',
@@ -305,7 +305,7 @@ class SettingsController {
 						Config::get_supported_product_types()
 					)
 				),
-				'description'   => __( 'Let customers sign up to be notified when this product is restocked', 'woocommerce' ),
+				'description'   => __( 'Let customers sign up to be notified when this product is restocked', 'poocommerce' ),
 			)
 		);
 	}
@@ -338,7 +338,7 @@ class SettingsController {
 		$posted_is_enabled = isset( $_POST[ Config::get_product_signups_meta_key() ] );
 		$current_enabled   = 'no' !== $product->get_meta( Config::get_product_signups_meta_key() );
 		if ( $posted_is_enabled !== $current_enabled ) {
-			check_admin_referer( 'woocommerce-customer-stock-notifications-edit-product', 'customer_stock_notifications_edit_product_security' );
+			check_admin_referer( 'poocommerce-customer-stock-notifications-edit-product', 'customer_stock_notifications_edit_product_security' );
 
 			$product->update_meta_data( Config::get_product_signups_meta_key(), $posted_is_enabled ? 'yes' : 'no' );
 		}

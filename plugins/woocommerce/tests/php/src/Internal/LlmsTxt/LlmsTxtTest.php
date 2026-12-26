@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\LlmsTxt;
+namespace Automattic\PooCommerce\Tests\Internal\LlmsTxt;
 
-use Automattic\WooCommerce\Internal\LlmsTxt\LlmsTxt;
+use Automattic\PooCommerce\Internal\LlmsTxt\LlmsTxt;
 
 /**
  * Tests for the llms.txt readiness check.
@@ -21,9 +21,9 @@ class LlmsTxtTest extends \WC_Unit_Test_Case {
 		$llms_txt = wc_get_container()->get( LlmsTxt::class );
 		$result   = $llms_txt->get_status();
 		$this->assertSame( 'unknown', $result['status'] );
-		$this->assertStringContainsString( 'WooCommerce Store API', $result['section'] );
+		$this->assertStringContainsString( 'PooCommerce Store API', $result['section'] );
 
-		add_filter( 'woocommerce_enable_llms_txt', '__return_false' );
+		add_filter( 'poocommerce_enable_llms_txt', '__return_false' );
 		$this->assertSame(
 			array(
 				'status'  => 'disabled',
@@ -37,7 +37,7 @@ class LlmsTxtTest extends \WC_Unit_Test_Case {
 	 * @testdox Lists every capability Core declares to UCP in plain words.
 	 */
 	public function test_ucp_line_labels_core_capabilities(): void {
-		update_option( 'woocommerce_feature_ucp_enabled', 'yes' );
+		update_option( 'poocommerce_feature_ucp_enabled', 'yes' );
 
 		$section = wc_get_container()->get( LlmsTxt::class )->get_status()['section'];
 

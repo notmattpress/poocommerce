@@ -5,7 +5,7 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -56,7 +56,7 @@ trait OrderStatusPreviewTrait {
 			$updated = $order->update_status( $status, $note, $manual );
 		} catch ( \Exception $e ) {
 			return new \WP_Error(
-				'woocommerce_order_status_update_failed',
+				'poocommerce_order_status_update_failed',
 				$e->getMessage(),
 				array( 'status' => 400 )
 			);
@@ -64,8 +64,8 @@ trait OrderStatusPreviewTrait {
 
 		if ( ! $updated ) {
 			return new \WP_Error(
-				'woocommerce_order_status_update_failed',
-				__( 'Failed to update order status.', 'woocommerce' ),
+				'poocommerce_order_status_update_failed',
+				__( 'Failed to update order status.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}

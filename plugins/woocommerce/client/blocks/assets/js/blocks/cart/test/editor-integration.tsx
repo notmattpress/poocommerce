@@ -8,13 +8,13 @@ import {
 	getAllByRole,
 	getByLabelText,
 } from '@testing-library/react';
-import { registerCheckoutFilters } from '@woocommerce/blocks-checkout';
+import { registerCheckoutFilters } from '@poocommerce/blocks-checkout';
 import { type BlockAttributes } from '@wordpress/blocks';
 import { userEvent } from '@testing-library/user-event';
-import { previewCart } from '@woocommerce/resource-previews';
+import { previewCart } from '@poocommerce/resource-previews';
 import { dispatch, select } from '@wordpress/data';
 import { store as blockEditorStore } from '@wordpress/block-editor';
-import { CART_STORE_KEY as storeKey } from '@woocommerce/block-data';
+import { CART_STORE_KEY as storeKey } from '@poocommerce/block-data';
 
 /**
  * Internal dependencies
@@ -39,14 +39,14 @@ async function setup(
 	attributes: BlockAttributes,
 	options: { useSubRegistry?: boolean } = {}
 ) {
-	const testBlock = [ { name: 'woocommerce/cart', attributes } ];
+	const testBlock = [ { name: 'poocommerce/cart', attributes } ];
 	return initializeEditor( testBlock, {}, options );
 }
 
 describe( 'Cart block editor integration', () => {
 	beforeAll( () => {
 		// Register a checkout filter to allow `core/table` block in all Cart inner blocks,
-		// add `core/audio` into the woocommerce/cart-order-summary-block specifically
+		// add `core/audio` into the poocommerce/cart-order-summary-block specifically
 		registerCheckoutFilters( 'woo-test-namespace', {
 			// @ts-expect-error - The types for the checkout filters are not defined.
 			additionalCartCheckoutInnerBlockTypes: (
@@ -55,7 +55,7 @@ describe( 'Cart block editor integration', () => {
 				{ block }: { block: string }
 			) => {
 				value.push( 'core/table' );
-				if ( block === 'woocommerce/cart-order-summary-block' ) {
+				if ( block === 'poocommerce/cart-order-summary-block' ) {
 					value.push( 'core/audio' );
 				}
 				return value;
@@ -290,13 +290,13 @@ describe( 'Cart block editor integration', () => {
 		const editor = select( blockEditorStore );
 		await waitFor( () => {
 			expect(
-				editor.getBlocksByName( 'woocommerce/filled-cart-block' )
+				editor.getBlocksByName( 'poocommerce/filled-cart-block' )
 			).toHaveLength( 1 );
 		} );
 
-		const [ cartClientId ] = editor.getBlocksByName( 'woocommerce/cart' );
+		const [ cartClientId ] = editor.getBlocksByName( 'poocommerce/cart' );
 		const [ filledCartClientId ] = editor.getBlocksByName(
-			'woocommerce/filled-cart-block'
+			'poocommerce/filled-cart-block'
 		);
 
 		expect( editor.canRemoveBlock( cartClientId ) ).toBe( true );

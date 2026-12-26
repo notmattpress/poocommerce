@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { expect, BLOCK_THEME_SLUG } from '@woocommerce/e2e-utils';
+import { expect, BLOCK_THEME_SLUG } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -17,7 +17,7 @@ export const getTemplateId = ( {
 	`${
 		templateType === 'wp_template'
 			? BLOCK_THEME_SLUG
-			: 'woocommerce/woocommerce'
+			: 'poocommerce/poocommerce'
 	}//${ templatePath }`;
 
 /**
@@ -56,7 +56,7 @@ export const modifyAndRevertTemplate = async (
 	} );
 
 	// Verify template name didn't change.
-	// See: https://github.com/woocommerce/woocommerce/issues/42221
+	// See: https://github.com/poocommerce/poocommerce/issues/42221
 	await expect(
 		page.getByRole( 'heading', {
 			name:

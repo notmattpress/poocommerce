@@ -71,7 +71,7 @@ describe( 'FulfillmentDrawer', () => {
 		);
 
 		const wrapper = container.querySelector(
-			'.woocommerce-fulfillment-drawer'
+			'.poocommerce-fulfillment-drawer'
 		);
 		expect( wrapper ).toBeInTheDocument();
 

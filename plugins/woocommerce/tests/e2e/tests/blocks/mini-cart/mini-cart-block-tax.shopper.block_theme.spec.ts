@@ -6,7 +6,7 @@ import {
 	guestFile,
 	overrideOptions,
 	test,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -76,11 +76,11 @@ test.describe( 'Shopper → Tax', () => {
 			page,
 		} ) => {
 			await overrideOptions( context, {
-				woocommerce_calc_taxes: taxesEnabled,
-				woocommerce_prices_include_tax: pricesIncludeTax,
-				woocommerce_tax_display_cart: displayCart,
+				poocommerce_calc_taxes: taxesEnabled,
+				poocommerce_prices_include_tax: pricesIncludeTax,
+				poocommerce_tax_display_cart: displayCart,
 				// Shop display must not override the cart display setting.
-				woocommerce_tax_display_shop:
+				poocommerce_tax_display_shop:
 					displayCart === 'incl' ? 'excl' : 'incl',
 			} );
 			await frontendUtils.goToShop();

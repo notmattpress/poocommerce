@@ -5,7 +5,7 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\StoreApi\Routes;
+namespace Automattic\PooCommerce\Tests\Blocks\StoreApi\Routes;
 
 /**
  * Tests for the /wc/ucp/v1/catalog/* endpoints.
@@ -66,7 +66,7 @@ class UcpCatalog extends ControllerTestCase {
 	/**
 	 * Option behind the `ucp` feature.
 	 */
-	private const FEATURE_OPTION = 'woocommerce_feature_ucp_enabled';
+	private const FEATURE_OPTION = 'poocommerce_feature_ucp_enabled';
 
 	/**
 	 * Enable the UCP routes before the REST server is built.
@@ -122,7 +122,7 @@ class UcpCatalog extends ControllerTestCase {
 
 		$this->assertSame( 'UCP Nebula Mug', $product['title'] );
 		$this->assertSame( 1450, $product['price_range']['min']['amount'] );
-		$this->assertSame( get_woocommerce_currency(), $product['price_range']['min']['currency'] );
+		$this->assertSame( get_poocommerce_currency(), $product['price_range']['min']['currency'] );
 		// The regular price survives as the strike-through comparison.
 		$this->assertSame( 1999, $product['list_price_range']['min']['amount'] );
 
@@ -145,8 +145,8 @@ class UcpCatalog extends ControllerTestCase {
 	 * @param string|null $expected Warning expected, or null for none.
 	 */
 	public function test_search_warns_when_decimals_differ_from_the_minor_unit( string $currency, int $decimals, int $amount, ?string $expected ): void {
-		update_option( 'woocommerce_currency', $currency );
-		update_option( 'woocommerce_price_num_decimals', $decimals );
+		update_option( 'poocommerce_currency', $currency );
+		update_option( 'poocommerce_price_num_decimals', $decimals );
 
 		$data     = $this->post( '/catalog/search', array( 'query' => 'Nebula Mug' ) )->get_data();
 		$warnings = array_values( wp_list_filter( $data['messages'] ?? array(), array( 'code' => 'amounts_not_in_minor_unit' ) ) );
@@ -217,9 +217,9 @@ class UcpCatalog extends ControllerTestCase {
 		$data = $this->post( '/catalog/lookup', $body )->get_data();
 		$this->assertFalse( $data['products'][0]['variants'][0]['availability']['available'] );
 
-		update_option( 'woocommerce_hide_out_of_stock_items', 'yes' );
+		update_option( 'poocommerce_hide_out_of_stock_items', 'yes' );
 		$data = $this->post( '/catalog/lookup', $body )->get_data();
-		update_option( 'woocommerce_hide_out_of_stock_items', 'no' );
+		update_option( 'poocommerce_hide_out_of_stock_items', 'no' );
 
 		$this->assertSame( array(), $data['products'] );
 		$this->assertSame( 'not_found', $data['messages'][0]['code'] );
@@ -288,9 +288,9 @@ class UcpCatalog extends ControllerTestCase {
 		$product->set_catalog_visibility( 'search' );
 		$product->save();
 
-		update_option( 'woocommerce_hide_out_of_stock_items', 'yes' );
+		update_option( 'poocommerce_hide_out_of_stock_items', 'yes' );
 		$data = $this->post( '/catalog/lookup', array( 'ids' => array( (string) $product->get_id() ) ) )->get_data();
-		update_option( 'woocommerce_hide_out_of_stock_items', 'no' );
+		update_option( 'poocommerce_hide_out_of_stock_items', 'no' );
 
 		$this->assertSame( array(), $data['products'] );
 	}
@@ -309,11 +309,11 @@ class UcpCatalog extends ControllerTestCase {
 			unset( $options['visible'] );
 			return $options;
 		};
-		add_filter( 'woocommerce_product_visibility_options', $filter );
+		add_filter( 'poocommerce_product_visibility_options', $filter );
 		try {
 			$data = $this->post( '/catalog/lookup', array( 'ids' => array( $id ) ) )->get_data();
 		} finally {
-			remove_filter( 'woocommerce_product_visibility_options', $filter );
+			remove_filter( 'poocommerce_product_visibility_options', $filter );
 		}
 
 		$this->assertSame( array( $id ), wp_list_pluck( $data['products'], 'id' ) );
@@ -474,7 +474,7 @@ class UcpCatalog extends ControllerTestCase {
 	 * @param int    $status  Expected HTTP status.
 	 */
 	public function test_versions_served_with_multi_version_on( string $version, int $status ): void {
-		update_option( 'woocommerce_feature_ucp_multi_version_enabled', 'yes' );
+		update_option( 'poocommerce_feature_ucp_multi_version_enabled', 'yes' );
 
 		$request = new \WP_REST_Request( 'POST', '/wc/ucp/v1/catalog/lookup' );
 		$request->set_header( 'content-type', 'application/json' );
@@ -754,9 +754,9 @@ class UcpCatalog extends ControllerTestCase {
 		$product = \WC_Helper_Product::create_variation_product();
 		$any     = \WC_Helper_Product::create_product_variation_object( $product->get_id(), 'ucp-any-everything', 10, array() );
 
-		add_filter( 'woocommerce_attribute_label', fn() => 'Option' );
+		add_filter( 'poocommerce_attribute_label', fn() => 'Option' );
 		$lookup = $this->post( '/catalog/lookup', array( 'ids' => array( (string) $any->get_id() ) ) )->get_data();
-		remove_all_filters( 'woocommerce_attribute_label' );
+		remove_all_filters( 'poocommerce_attribute_label' );
 
 		$this->assertSame(
 			array( $any->get_id() . ':pa_size=huge&pa_colour=red&pa_number=1' ),
@@ -781,7 +781,7 @@ class UcpCatalog extends ControllerTestCase {
 	 * @testdox The featured variant should take the default from the next match when an earlier variation has taken it from the first.
 	 */
 	public function test_featured_variant_keeps_the_default_an_earlier_variation_takes_from_the_first_match(): void {
-		$fixtures = new \Automattic\WooCommerce\Tests\Blocks\Helpers\FixtureData();
+		$fixtures = new \Automattic\PooCommerce\Tests\Blocks\Helpers\FixtureData();
 		$parent   = $fixtures->get_variable_product(
 			array( 'name' => 'UCP Default Tee' ),
 			array(
@@ -873,7 +873,7 @@ class UcpCatalog extends ControllerTestCase {
 
 		// Only the returned price moves; the cached price list still has the "Any" variation in range.
 		$raise = static fn( $price, $variation ) => $variation->get_id() === $any ? '50' : $price;
-		add_filter( 'woocommerce_product_variation_get_price', $raise, 10, 2 );
+		add_filter( 'poocommerce_product_variation_get_price', $raise, 10, 2 );
 
 		$detail = $this->post(
 			'/catalog/product',
@@ -883,7 +883,7 @@ class UcpCatalog extends ControllerTestCase {
 			)
 		)->get_data();
 
-		remove_filter( 'woocommerce_product_variation_get_price', $raise, 10 );
+		remove_filter( 'poocommerce_product_variation_get_price', $raise, 10 );
 
 		$this->assertSame( array( (string) $later ), array_column( $detail['product']['variants'], 'id' ) );
 	}

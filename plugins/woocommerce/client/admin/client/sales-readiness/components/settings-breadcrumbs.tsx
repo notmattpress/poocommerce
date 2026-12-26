@@ -22,7 +22,7 @@ export const SettingsBreadcrumbs = ( {
 	parent: ViewLink;
 	title: string;
 } ) => (
-	<nav aria-label={ __( 'Breadcrumbs', 'woocommerce' ) }>
+	<nav aria-label={ __( 'Breadcrumbs', 'poocommerce' ) }>
 		<Stack
 			render={ <ul /> }
 			direction="row"

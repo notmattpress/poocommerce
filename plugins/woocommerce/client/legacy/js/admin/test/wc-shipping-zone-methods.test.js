@@ -3,7 +3,7 @@ describe( 'Shipping zone method settings modal', () => {
 	let postSpy;
 	let shippingMethod;
 
-	// Mirrors @woocommerce/currency: drop thousands separators and use "." as the decimal separator.
+	// Mirrors @poocommerce/currency: drop thousands separators and use "." as the decimal separator.
 	const unformatLocalisedMonetaryValue = ( config, value ) =>
 		String( value )
 			.split( config.thousandSeparator )
@@ -125,9 +125,9 @@ describe( 'Shipping zone method settings modal', () => {
 	};
 
 	test.each( [
-		[ 'woocommerce_local_pickup_cost', '1.000', '1000' ],
-		[ 'woocommerce_flat_rate_cost', '1.000', '1000' ],
-		[ 'woocommerce_free_shipping_min_amount', '2.500', '2500' ],
+		[ 'poocommerce_local_pickup_cost', '1.000', '1000' ],
+		[ 'poocommerce_flat_rate_cost', '1.000', '1000' ],
+		[ 'poocommerce_free_shipping_min_amount', '2.500', '2500' ],
 	] )(
 		'converts %s from the localised format to a plain number before saving',
 		( field, localisedValue, expected ) => {

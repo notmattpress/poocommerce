@@ -65,7 +65,7 @@ describe( 'product filter checkbox list interactivity store', () => {
 		}
 
 		mockGetContext.mockReturnValue( {
-			storeNamespace: 'woocommerce/product-filters',
+			storeNamespace: 'poocommerce/product-filters',
 		} );
 
 		expect( mockRegisteredStore.state.items ).toEqual( [
@@ -96,7 +96,7 @@ describe( 'product filter checkbox list interactivity store', () => {
 		}
 
 		mockGetContext.mockReturnValue( {
-			storeNamespace: 'woocommerce/product-filters',
+			storeNamespace: 'poocommerce/product-filters',
 			displayLimit: -1,
 			isExpanded: false,
 		} );
@@ -118,7 +118,7 @@ describe( 'product filter checkbox list interactivity store', () => {
 		};
 
 		mockGetContext.mockReturnValue( {
-			storeNamespace: 'woocommerce/product-filters',
+			storeNamespace: 'poocommerce/product-filters',
 			item,
 		} );
 
@@ -133,7 +133,7 @@ describe( 'product filter checkbox list interactivity store', () => {
 		}
 
 		mockGetContext.mockReturnValue( {
-			storeNamespace: 'woocommerce/product-filters',
+			storeNamespace: 'poocommerce/product-filters',
 		} );
 
 		expect( mockRegisteredStore.state.hasNoSelection ).toBe( false );
@@ -162,7 +162,7 @@ describe( 'product filter checkbox list interactivity store', () => {
 		}
 
 		mockGetContext.mockReturnValue( {
-			storeNamespace: 'woocommerce/product-filters',
+			storeNamespace: 'poocommerce/product-filters',
 		} );
 
 		mockRegisteredStore.actions.toggle();

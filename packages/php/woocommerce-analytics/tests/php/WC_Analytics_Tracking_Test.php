@@ -2,7 +2,7 @@
 /**
  * Tests for WC_Analytics_Tracking::record_event() cookie-less skip behavior.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -38,7 +38,7 @@ class WC_Analytics_Tracking_Test extends BaseTestCase {
 	public function tear_down(): void {
 		$this->reset_tracking_static_state();
 		unset( $_COOKIE['tk_ai'], $_SERVER['REMOTE_ADDR'] );
-		remove_all_filters( 'woocommerce_analytics_experimental_proxy_tracking_enabled' );
+		remove_all_filters( 'poocommerce_analytics_experimental_proxy_tracking_enabled' );
 		parent::tear_down();
 	}
 
@@ -245,7 +245,7 @@ class WC_Analytics_Tracking_Test extends BaseTestCase {
 	 * No user agent: `User_Agent_Info::is_bot()` caches its first answer for the whole run.
 	 */
 	private function enable_proxy_tracking(): void {
-		add_filter( 'woocommerce_analytics_experimental_proxy_tracking_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_experimental_proxy_tracking_enabled', '__return_true' );
 		$_SERVER['REMOTE_ADDR'] = '8.8.8.8';
 	}
 

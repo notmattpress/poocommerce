@@ -5,11 +5,11 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\StoreApi\Routes;
+namespace Automattic\PooCommerce\Tests\Blocks\StoreApi\Routes;
 
-use Automattic\WooCommerce\Blocks\Domain\Services\CheckoutFields;
-use Automattic\WooCommerce\Blocks\Package;
-use Automattic\WooCommerce\Tests\Blocks\Helpers\FixtureData;
+use Automattic\PooCommerce\Blocks\Domain\Services\CheckoutFields;
+use Automattic\PooCommerce\Blocks\Package;
+use Automattic\PooCommerce\Tests\Blocks\Helpers\FixtureData;
 
 /**
  * Behavioural tests for POST /cart/update-customer.
@@ -101,7 +101,7 @@ class CartUpdateCustomer extends ControllerTestCase {
 	protected function tearDown(): void {
 		try {
 			foreach ( $this->registered_field_ids as $field_id ) {
-				__internal_woocommerce_blocks_deregister_checkout_field( $field_id );
+				__internal_poocommerce_blocks_deregister_checkout_field( $field_id );
 			}
 			$this->registered_field_ids = array();
 			WC()->session->set( 'customer', null );
@@ -162,7 +162,7 @@ class CartUpdateCustomer extends ControllerTestCase {
 
 		$captured_customer = null;
 		add_action(
-			'woocommerce_store_api_cart_update_customer_from_request',
+			'poocommerce_store_api_cart_update_customer_from_request',
 			function ( $customer ) use ( &$captured_customer ) {
 				$captured_customer = $customer;
 			}
@@ -233,10 +233,10 @@ class CartUpdateCustomer extends ControllerTestCase {
 	 * @testdox Updating additional checkout fields for both addresses in the same request persists and returns both values.
 	 */
 	public function test_updating_additional_checkout_fields_for_both_addresses_in_same_request(): void {
-		$billing_field_id  = 'woocommerce-test/billing-tax-identifier';
-		$shipping_field_id = 'woocommerce-test/shipping-delivery-dock';
+		$billing_field_id  = 'poocommerce-test/billing-tax-identifier';
+		$shipping_field_id = 'poocommerce-test/shipping-delivery-dock';
 
-		woocommerce_register_additional_checkout_field(
+		poocommerce_register_additional_checkout_field(
 			array(
 				'id'       => $billing_field_id,
 				'label'    => 'Billing Tax Identifier',
@@ -246,7 +246,7 @@ class CartUpdateCustomer extends ControllerTestCase {
 		);
 		$this->registered_field_ids[] = $billing_field_id;
 
-		woocommerce_register_additional_checkout_field(
+		poocommerce_register_additional_checkout_field(
 			array(
 				'id'       => $shipping_field_id,
 				'label'    => 'Shipping Delivery Dock',

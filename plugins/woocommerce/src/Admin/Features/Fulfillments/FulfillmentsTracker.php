@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Automattic\WooCommerce\Admin\Features\Fulfillments;
+namespace Automattic\PooCommerce\Admin\Features\Fulfillments;
 
 use WC_Tracks;
 
@@ -304,7 +304,7 @@ class FulfillmentsTracker {
 	/**
 	 * Track when a merchant saves changes to a fulfillment email template in settings.
 	 *
-	 * Tracked from: FulfillmentsManager (hooked to woocommerce_update_options_email_{id}).
+	 * Tracked from: FulfillmentsManager (hooked to poocommerce_update_options_email_{id}).
 	 * Measures: Whether merchants customize fulfillment email templates.
 	 *
 	 * @since 10.7.0
@@ -388,7 +388,7 @@ class FulfillmentsTracker {
 	 * Track when a fulfillments import processes its last row.
 	 *
 	 * Tracked from: FulfillmentsImporterRestController::complete_finished_import(), once per import,
-	 *               after the woocommerce_fulfillments_csv_import_completed action.
+	 *               after the poocommerce_fulfillments_csv_import_completed action.
 	 * Measures: How many rows imports create, update, skip and fail, and which run options merchants use.
 	 *
 	 * @since 11.5.0
@@ -430,7 +430,7 @@ class FulfillmentsTracker {
 	 *
 	 * @param string $source     Where the request came from ("import_wizard" or "api").
 	 * @param string $step       The request that failed ("prepare" or "run").
-	 * @param string $error_code The code of the REST error (e.g. "woocommerce_fulfillments_csv_parse_error").
+	 * @param string $error_code The code of the REST error (e.g. "poocommerce_fulfillments_csv_parse_error").
 	 * @param string $reason     The importer's code in the error data (e.g. "utf16_encoding"), or empty when there is none.
 	 *
 	 * @return void

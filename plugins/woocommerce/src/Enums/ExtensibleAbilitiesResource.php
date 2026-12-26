@@ -2,7 +2,7 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Enums;
+namespace Automattic\PooCommerce\Enums;
 
 /**
  * Enum class for the resources of the extensible abilities: the kinds of object that an extension's fields,
@@ -25,7 +25,7 @@ final class ExtensibleAbilitiesResource {
 	/**
 	 * Registered customers. The ID is the user ID, and the type is the role. The list ability runs `include_ids`
 	 * and `exclude_ids`. It lists the customers in the Analytics customer table, which adds a registered user only
-	 * when its role is in the `woocommerce_analytics_customer_roles` filter, `customer` by default. The customer
+	 * when its role is in the `poocommerce_analytics_customer_roles` filter, `customer` by default. The customer
 	 * data store does not save the role on an update, so a field that writes the role sets it in
 	 * `after_save_callback`.
 	 *
@@ -51,7 +51,7 @@ final class ExtensibleAbilitiesResource {
 	 * is the item type, such as `line_item` or `shipping`. No list ability runs query filters on it.
 	 *
 	 * A field that sets the price of a line item sets its subtotal and its total. When the coupons of the order are applied
-	 * again, such as after a product is added, WooCommerce calculates the total from the subtotal.
+	 * again, such as after a product is added, PooCommerce calculates the total from the subtotal.
 	 *
 	 * The lines of a refund only return the values of the fields. Validators and save callbacks do not run for them, and
 	 * `get_order()` returns the refund, a `WC_Order_Refund`, so a `get_callback` cannot expect a `WC_Order`.

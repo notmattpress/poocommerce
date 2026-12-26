@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\Features\Fulfillments;
+namespace Automattic\PooCommerce\Tests\Admin\Features\Fulfillments;
 
-use Automattic\WooCommerce\Admin\Features\Fulfillments\FulfillmentsTracker;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\FulfillmentsTracker;
 use WC_Unit_Test_Case;
 
 /**
@@ -23,7 +23,7 @@ class FulfillmentsTrackerTest extends WC_Unit_Test_Case {
 	 */
 	public function setUp(): void {
 		parent::setUp();
-		update_option( 'woocommerce_allow_tracking', 'yes' );
+		update_option( 'poocommerce_allow_tracking', 'yes' );
 		// WC_Tracks skips events for the users of the test suite.
 		wp_set_current_user( 0 );
 
@@ -31,7 +31,7 @@ class FulfillmentsTrackerTest extends WC_Unit_Test_Case {
 		$this->recorded = array();
 		// Runs first, so it sees the properties of the event before site-wide ones are added.
 		add_filter(
-			'woocommerce_tracks_event_properties',
+			'poocommerce_tracks_event_properties',
 			function ( $properties, $event_name ) {
 				$this->recorded[ $event_name ] = $properties;
 				return $properties;
@@ -98,12 +98,12 @@ class FulfillmentsTrackerTest extends WC_Unit_Test_Case {
 			),
 			'failed'    => array(
 				'track_fulfillment_import_failed',
-				array( 'import_wizard', 'run', 'woocommerce_fulfillments_import_chunk_failed', 'unexpected_eof' ),
+				array( 'import_wizard', 'run', 'poocommerce_fulfillments_import_chunk_failed', 'unexpected_eof' ),
 				'wcadmin_fulfillment_import_failed',
 				array(
 					'source'     => 'import_wizard',
 					'step'       => 'run',
-					'error_code' => 'woocommerce_fulfillments_import_chunk_failed',
+					'error_code' => 'poocommerce_fulfillments_import_chunk_failed',
 					'reason'     => 'unexpected_eof',
 				),
 			),
@@ -140,7 +140,7 @@ class FulfillmentsTrackerTest extends WC_Unit_Test_Case {
 	 * @param array<int, mixed> $args   Arguments of the call.
 	 */
 	public function test_import_event_is_not_recorded_while_tracking_is_off( string $method, array $args ): void {
-		update_option( 'woocommerce_allow_tracking', 'no' );
+		update_option( 'poocommerce_allow_tracking', 'no' );
 
 		call_user_func_array( array( FulfillmentsTracker::class, $method ), $args );
 

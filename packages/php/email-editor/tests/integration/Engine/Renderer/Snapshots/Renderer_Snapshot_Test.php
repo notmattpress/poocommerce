@@ -1,14 +1,14 @@
 <?php
 /**
- * This file is part of the WooCommerce Email Editor package
+ * This file is part of the PooCommerce Email Editor package
  *
- * @package Automattic\WooCommerce\EmailEditor
+ * @package Automattic\PooCommerce\EmailEditor
  */
 
 declare(strict_types = 1);
-namespace Automattic\WooCommerce\EmailEditor\Engine\Renderer;
+namespace Automattic\PooCommerce\EmailEditor\Engine\Renderer;
 
-use Automattic\WooCommerce\EmailEditor\Engine\Email_Editor;
+use Automattic\PooCommerce\EmailEditor\Engine\Email_Editor;
 
 require_once __DIR__ . '/../Wires_Core_Block_Renderers.php';
 
@@ -28,7 +28,7 @@ class Renderer_Snapshot_Test extends \Email_Editor_Integration_Test_Case {
 	public function setUp(): void {
 		parent::setUp();
 		// The site theme differs between WordPress versions, so it is kept out of the snapshots.
-		add_filter( 'woocommerce_email_editor_site_style_sync_enabled', '__return_false' );
+		add_filter( 'poocommerce_email_editor_site_style_sync_enabled', '__return_false' );
 		$this->di_container->get( Email_Editor::class )->initialize();
 		$this->wire_core_block_renderers();
 	}
@@ -38,7 +38,7 @@ class Renderer_Snapshot_Test extends \Email_Editor_Integration_Test_Case {
 	 */
 	public function tearDown(): void {
 		$this->unwire_core_block_renderers();
-		remove_filter( 'woocommerce_email_editor_site_style_sync_enabled', '__return_false' );
+		remove_filter( 'poocommerce_email_editor_site_style_sync_enabled', '__return_false' );
 		parent::tearDown();
 	}
 

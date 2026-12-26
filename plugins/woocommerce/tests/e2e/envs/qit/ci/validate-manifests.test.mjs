@@ -71,11 +71,11 @@ test( 'both manifests as the build lays them out pass', { skip }, () => {
 	assert.equal( result.status, 0, result.stderr );
 	assert.match(
 		result.stdout,
-		/core-e2e-tests: woocommerce\/core-e2e-tests, e2e/
+		/core-e2e-tests: poocommerce\/core-e2e-tests, e2e/
 	);
 	assert.match(
 		result.stdout,
-		/core-api-tests: woocommerce\/core-api-tests, api/
+		/core-api-tests: poocommerce\/core-api-tests, api/
 	);
 } );
 
@@ -103,7 +103,7 @@ test(
 	{ skip },
 	() => {
 		editManifest( 'core-api-tests', ( manifest ) => {
-			manifest.package = 'woocommerce/core-e2e-tests';
+			manifest.package = 'poocommerce/core-e2e-tests';
 		} );
 
 		const result = validate();
@@ -127,7 +127,7 @@ test( 'a manifest in another namespace fails the check', { skip }, () => {
 	assert.equal( result.status, 1 );
 	assert.match(
 		result.stderr,
-		/core-e2e-tests: namespace is "someone-else", expected "woocommerce"/
+		/core-e2e-tests: namespace is "someone-else", expected "poocommerce"/
 	);
 } );
 

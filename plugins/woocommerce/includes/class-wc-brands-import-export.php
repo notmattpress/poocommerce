@@ -7,7 +7,7 @@ declare( strict_types = 1);
  *
  * Adds the Brands column to the product CSV importer and exporter, in wp-admin and elsewhere (e.g. WP-CLI).
  *
- * Important: For internal use only by the Automattic\WooCommerce\Internal\Brands package.
+ * Important: For internal use only by the Automattic\PooCommerce\Internal\Brands package.
  *
  * @since 11.5.0
  */
@@ -17,13 +17,13 @@ class WC_Brands_Import_Export {
 	 * Register the product CSV import and export hooks.
 	 */
 	public static function init(): void {
-		add_filter( 'woocommerce_csv_product_import_mapping_options', array( __CLASS__, 'add_column_to_importer_exporter' ), 10 );
-		add_filter( 'woocommerce_csv_product_import_mapping_default_columns', array( __CLASS__, 'add_default_column_mapping' ), 10 );
-		add_filter( 'woocommerce_product_importer_formatting_callbacks', array( __CLASS__, 'add_formatting_callback' ), 10, 2 );
-		add_action( 'woocommerce_product_import_inserted_product_object', array( __CLASS__, 'process_import' ), 10, 2 );
-		add_filter( 'woocommerce_product_export_column_names', array( __CLASS__, 'add_column_to_importer_exporter' ), 10 );
-		add_filter( 'woocommerce_product_export_product_default_columns', array( __CLASS__, 'add_column_to_importer_exporter' ), 10 );
-		add_filter( 'woocommerce_product_export_product_column_brand_ids', array( __CLASS__, 'get_column_value_brand_ids' ), 10, 2 );
+		add_filter( 'poocommerce_csv_product_import_mapping_options', array( __CLASS__, 'add_column_to_importer_exporter' ), 10 );
+		add_filter( 'poocommerce_csv_product_import_mapping_default_columns', array( __CLASS__, 'add_default_column_mapping' ), 10 );
+		add_filter( 'poocommerce_product_importer_formatting_callbacks', array( __CLASS__, 'add_formatting_callback' ), 10, 2 );
+		add_action( 'poocommerce_product_import_inserted_product_object', array( __CLASS__, 'process_import' ), 10, 2 );
+		add_filter( 'poocommerce_product_export_column_names', array( __CLASS__, 'add_column_to_importer_exporter' ), 10 );
+		add_filter( 'poocommerce_product_export_product_default_columns', array( __CLASS__, 'add_column_to_importer_exporter' ), 10 );
+		add_filter( 'poocommerce_product_export_product_column_brand_ids', array( __CLASS__, 'get_column_value_brand_ids' ), 10, 2 );
 	}
 
 	/**
@@ -33,7 +33,7 @@ class WC_Brands_Import_Export {
 	 * @return array $options
 	 */
 	public static function add_column_to_importer_exporter( $options ) {
-		$options['brand_ids'] = __( 'Brands', 'woocommerce' );
+		$options['brand_ids'] = __( 'Brands', 'poocommerce' );
 		return $options;
 	}
 
@@ -44,7 +44,7 @@ class WC_Brands_Import_Export {
 	 * @return array $mappings
 	 */
 	public static function add_default_column_mapping( $mappings ) {
-		$new_mapping = array( __( 'Brands', 'woocommerce' ) => 'brand_ids' );
+		$new_mapping = array( __( 'Brands', 'poocommerce' ) => 'brand_ids' );
 		return array_merge( $mappings, $new_mapping );
 	}
 

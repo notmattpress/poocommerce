@@ -2,15 +2,15 @@
 /**
  * Integration tests for Site_Style_Sync_Controller class.
  *
- * @package Automattic\WooCommerce\EmailEditor
+ * @package Automattic\PooCommerce\EmailEditor
  */
 
 declare(strict_types = 1);
 
-namespace Automattic\WooCommerce\EmailEditor\Tests\Integration\Engine;
+namespace Automattic\PooCommerce\EmailEditor\Tests\Integration\Engine;
 
-use Automattic\WooCommerce\EmailEditor\Engine\Site_Style_Sync_Controller;
-use Automattic\WooCommerce\EmailEditor\Tests\Integration\Email_Editor_Integration_Test_Case;
+use Automattic\PooCommerce\EmailEditor\Engine\Site_Style_Sync_Controller;
+use Automattic\PooCommerce\EmailEditor\Tests\Integration\Email_Editor_Integration_Test_Case;
 use WP_Theme_JSON;
 use WP_Theme_JSON_Resolver;
 
@@ -78,12 +78,12 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 	 */
 	public function test_sync_can_be_disabled_via_filter(): void {
 		// Add filter to disable sync.
-		add_filter( 'woocommerce_email_editor_site_style_sync_enabled', '__return_false' );
+		add_filter( 'poocommerce_email_editor_site_style_sync_enabled', '__return_false' );
 
 		$this->assertFalse( $this->controller->is_sync_enabled() );
 
 		// Clean up.
-		remove_filter( 'woocommerce_email_editor_site_style_sync_enabled', '__return_false' );
+		remove_filter( 'poocommerce_email_editor_site_style_sync_enabled', '__return_false' );
 	}
 
 	/**
@@ -91,13 +91,13 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 	 */
 	public function test_get_theme_returns_null_when_disabled(): void {
 		// Disable sync.
-		add_filter( 'woocommerce_email_editor_site_style_sync_enabled', '__return_false' );
+		add_filter( 'poocommerce_email_editor_site_style_sync_enabled', '__return_false' );
 
 		$result = $this->controller->get_theme();
 		$this->assertNull( $result );
 
 		// Clean up.
-		remove_filter( 'woocommerce_email_editor_site_style_sync_enabled', '__return_false' );
+		remove_filter( 'poocommerce_email_editor_site_style_sync_enabled', '__return_false' );
 	}
 
 	/**
@@ -446,7 +446,7 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 
 		// Add filter to modify synced data.
 		add_filter(
-			'woocommerce_email_editor_synced_site_styles',
+			'poocommerce_email_editor_synced_site_styles',
 			function ( $synced_data ) use ( &$filter_applied ) {
 				$filter_applied                 = true;
 				$synced_data['custom_property'] = 'custom_value';
@@ -463,7 +463,7 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 		$this->assertEquals( 'custom_value', $synced_data['custom_property'] );
 
 		// Clean up.
-		remove_all_filters( 'woocommerce_email_editor_synced_site_styles' );
+		remove_all_filters( 'poocommerce_email_editor_synced_site_styles' );
 	}
 
 	/**
@@ -471,7 +471,7 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 	 */
 	public function test_invalidate_cache_when_sync_disabled(): void {
 		// Disable sync.
-		add_filter( 'woocommerce_email_editor_site_style_sync_enabled', '__return_false' );
+		add_filter( 'poocommerce_email_editor_site_style_sync_enabled', '__return_false' );
 
 		// This should return early without doing anything.
 		$this->controller->invalidate_site_theme_cache();
@@ -480,7 +480,7 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 		$this->assertFalse( $this->controller->is_sync_enabled() );
 
 		// Clean up.
-		remove_filter( 'woocommerce_email_editor_site_style_sync_enabled', '__return_false' );
+		remove_filter( 'poocommerce_email_editor_site_style_sync_enabled', '__return_false' );
 	}
 
 	/**
@@ -919,7 +919,7 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 	public function test_site_theme_filter_is_applied(): void {
 		// Add filter to override site theme.
 		add_filter(
-			'woocommerce_email_editor_site_theme',
+			'poocommerce_email_editor_site_theme',
 			function ( $site_theme ) {
 				$new_site_theme = new WP_Theme_JSON(
 					array(
@@ -973,7 +973,7 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 		$this->assertEquals( 'Custom Color', $palette[ $custom_index ]['name'] );
 
 		// Clean up.
-		remove_all_filters( 'woocommerce_email_editor_site_theme' );
+		remove_all_filters( 'poocommerce_email_editor_site_theme' );
 	}
 
 	/**
@@ -1435,7 +1435,7 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 	public function test_get_theme_reuses_site_theme_for_same_site(): void {
 		$site_theme_loads = 0;
 		add_filter(
-			'woocommerce_email_editor_site_theme',
+			'poocommerce_email_editor_site_theme',
 			static function ( $site_theme ) use ( &$site_theme_loads ) {
 				++$site_theme_loads;
 				return $site_theme;
@@ -1525,7 +1525,7 @@ class Site_Style_Sync_Controller_Test extends \Email_Editor_Integration_Test_Cas
 	 */
 	private function use_site_theme( array $theme_data ): void {
 		add_filter(
-			'woocommerce_email_editor_site_theme',
+			'poocommerce_email_editor_site_theme',
 			static function () use ( $theme_data ) {
 				return new WP_Theme_JSON( $theme_data, 'theme' );
 			}

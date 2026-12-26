@@ -82,7 +82,7 @@ export const AgentConnect = ( { connect }: { connect: ConnectView } ) => {
 				<Card.Title className="wc-sales-readiness-card__title">
 					{ __(
 						'Manage your store from your own agent',
-						'woocommerce'
+						'poocommerce'
 					) }
 				</Card.Title>
 			</Card.Header>
@@ -90,12 +90,12 @@ export const AgentConnect = ( { connect }: { connect: ConnectView } ) => {
 				{ notice === 'connected' && (
 					<Notice status="success" onRemove={ dismissNotice }>
 						<strong>
-							{ __( 'Connection successful', 'woocommerce' ) }
+							{ __( 'Connection successful', 'poocommerce' ) }
 						</strong>
 						<br />
 						{ __(
 							'Your store is connected to WordPress.com.',
-							'woocommerce'
+							'poocommerce'
 						) }
 					</Notice>
 				) }
@@ -103,7 +103,7 @@ export const AgentConnect = ( { connect }: { connect: ConnectView } ) => {
 					<Notice status="error" onRemove={ dismissNotice }>
 						{ __(
 							'Your store couldn’t connect to WordPress.com. Try again.',
-							'woocommerce'
+							'poocommerce'
 						) }
 					</Notice>
 				) }
@@ -111,7 +111,7 @@ export const AgentConnect = ( { connect }: { connect: ConnectView } ) => {
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
 							'This store’s address changed since it connected to WordPress.com, so the connection is paused. Choose how to fix it in the Safe Mode notice at the top of the page, or from Safe Mode in the admin bar.',
-							'woocommerce'
+							'poocommerce'
 						) }
 					</Notice>
 				) }
@@ -122,7 +122,7 @@ export const AgentConnect = ( { connect }: { connect: ConnectView } ) => {
 					>
 						{ __(
 							'Add the WordPress connector in your AI app and ask it to find this store, then work with your products, orders, and store content from there.',
-							'woocommerce'
+							'poocommerce'
 						) }
 					</Text>
 				) }
@@ -133,8 +133,8 @@ export const AgentConnect = ( { connect }: { connect: ConnectView } ) => {
 							className="wc-sales-readiness__muted"
 						>
 							{ __(
-								'Connect this store to WordPress.com so supported AI apps can access your WooCommerce store.',
-								'woocommerce'
+								'Connect this store to WordPress.com so supported AI apps can access your PooCommerce store.',
+								'poocommerce'
 							) }
 						</Text>
 						<div className="wc-sales-readiness-card__actions">
@@ -145,7 +145,7 @@ export const AgentConnect = ( { connect }: { connect: ConnectView } ) => {
 							>
 								{ __(
 									'Connect to WordPress.com',
-									'woocommerce'
+									'poocommerce'
 								) }
 							</Button>
 						</div>

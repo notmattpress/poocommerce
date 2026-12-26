@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { createClient, WP_API_PATH } from '@woocommerce/e2e-utils-playwright';
+import { createClient, WP_API_PATH } from '@poocommerce/e2e-utils-playwright';
 
 /**
  * Internal dependencies
@@ -30,7 +30,7 @@ const getSiteTitle = async ( baseURL: string ): Promise< string > => {
 };
 
 test.describe(
-	'WooCommerce Email Editor site identity blocks',
+	'PooCommerce Email Editor site identity blocks',
 	{ tag: [ tags.GUTENBERG ], lock: locks.EMAIL_FEATURE_FLAGS },
 	() => {
 		test.use( { storageState: ADMIN_STATE_PATH } );

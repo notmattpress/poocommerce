@@ -23,8 +23,8 @@
 			}
 		}
 
-		// Override styles for woocommerce list items.
-		.woocommerce-list {
+		// Override styles for poocommerce list items.
+		.poocommerce-list {
 			&__item {
 				padding: 2 * $gap-smaller 4 * $gap-smaller;
 				border-color: $gray-100;
@@ -33,7 +33,7 @@
 				&:hover {
 					background-color: $white;
 
-					.woocommerce-list__item-title {
+					.poocommerce-list__item-title {
 						color: $gray-900;
 					}
 				}
@@ -76,7 +76,7 @@
 				line-height: 20px;
 				color: $gray-700;
 
-				.woocommerce-woopayments-payment-methods-logos {
+				.poocommerce-woopayments-payment-methods-logos {
 					flex-wrap: wrap;
 				}
 			}
@@ -98,7 +98,7 @@
 					// Required methods are locked on. The core disabled style greys out
 					// the whole toggle, which reads as "off", so keep the checked colours.
 					// The wrapper is also the tooltip anchor for the locked toggle.
-					.woocommerce-list__item-required-toggle {
+					.poocommerce-list__item-required-toggle {
 						display: inline-flex;
 						border-radius: 2px;
 
@@ -175,7 +175,7 @@
 		}
 	}
 
-	.woocommerce-recommended-payment-methods {
+	.poocommerce-recommended-payment-methods {
 		display: flex;
 		flex-direction: column;
 		height: 100%;
@@ -227,14 +227,14 @@
 				padding: $gap;
 			}
 
-			.woocommerce-settings-payments-header__title {
+			.poocommerce-settings-payments-header__title {
 				@media screen and (max-width: $break-medium) {
 					padding: 0 !important;
 				}
 			}
 		}
 
-		.woocommerce-recommended-payment-methods__error.components-notice {
+		.poocommerce-recommended-payment-methods__error.components-notice {
 			margin: $gap-small $gap-larger;
 
 			@media screen and (max-width: 1024px) {
@@ -250,7 +250,7 @@
 			}
 		}
 
-		.woocommerce-recommended-payment-methods__list {
+		.poocommerce-recommended-payment-methods__list {
 			flex: 1;
 			min-height: 0;
 			position: relative;
@@ -281,7 +281,7 @@
 			}
 		}
 
-		.woocommerce-recommended-payment-methods__list_footer {
+		.poocommerce-recommended-payment-methods__list_footer {
 			display: flex;
 			justify-content: flex-end;
 			padding: $gap-large calc($gap * 2);
@@ -299,7 +299,7 @@
 	}
 }
 
-.woocommerce-list__item-notice-badge {
+.poocommerce-list__item-notice-badge {
 	display: inline-flex;
 	align-items: center;
 	margin-inline-start: 8px;
@@ -313,7 +313,7 @@
 	vertical-align: middle;
 }
 
-.woocommerce-list__item-notice-info {
+.poocommerce-list__item-notice-info {
 	flex-basis: 100%;
 	margin: 20px 0 0;
 }

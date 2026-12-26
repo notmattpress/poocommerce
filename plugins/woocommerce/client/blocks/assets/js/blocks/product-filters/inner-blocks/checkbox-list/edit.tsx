@@ -4,10 +4,10 @@
 import clsx from 'clsx';
 import { __ } from '@wordpress/i18n';
 import { Icon, Disabled } from '@wordpress/components';
-import { checkMark } from '@woocommerce/icons';
+import { checkMark } from '@poocommerce/icons';
 import { useMemo } from '@wordpress/element';
 import { useInstanceId } from '@wordpress/compose';
-import { decodeHtmlEntities } from '@woocommerce/utils';
+import { decodeHtmlEntities } from '@poocommerce/utils';
 import {
 	useBlockProps,
 	withColors,
@@ -54,7 +54,7 @@ const CheckboxListEdit = ( props: EditProps ): JSX.Element => {
 		customOptionElement,
 		customLabelElement,
 	} = attributes;
-	const selectableItems = context?.[ 'woocommerce/selectableItems' ] ?? {};
+	const selectableItems = context?.[ 'poocommerce/selectableItems' ] ?? {};
 	const isLoading = selectableItems.isLoading ?? false;
 	const isSingle = selectableItems.selectionMode === 'single';
 	// Unique per block, so two lists in the editor don't repeat input IDs.
@@ -105,7 +105,7 @@ const CheckboxListEdit = ( props: EditProps ): JSX.Element => {
 								<label
 									htmlFor={ allInputId }
 									className="wc-block-product-filter-checkbox-list__label"
-									aria-label={ __( 'All', 'woocommerce' ) }
+									aria-label={ __( 'All', 'poocommerce' ) }
 								>
 									<span className="wc-block-product-filter-checkbox-list__input-wrapper">
 										<input
@@ -122,7 +122,7 @@ const CheckboxListEdit = ( props: EditProps ): JSX.Element => {
 									</span>
 									<span className="wc-block-product-filter-checkbox-list__text-wrapper">
 										<span className="wc-block-product-filter-checkbox-list__text">
-											{ __( 'All', 'woocommerce' ) }
+											{ __( 'All', 'poocommerce' ) }
 										</span>
 									</span>
 								</label>
@@ -209,7 +209,7 @@ const CheckboxListEdit = ( props: EditProps ): JSX.Element => {
 					</div>
 					{ ! isLoading && isLongList && (
 						<button className="wc-block-product-filter-checkbox-list__show-more">
-							{ __( 'Show more…', 'woocommerce' ) }
+							{ __( 'Show more…', 'poocommerce' ) }
 						</button>
 					) }
 				</Disabled>
@@ -220,7 +220,7 @@ const CheckboxListEdit = ( props: EditProps ): JSX.Element => {
 						__experimentalIsRenderedInSidebar
 						settings={ [
 							{
-								label: __( 'Label', 'woocommerce' ),
+								label: __( 'Label', 'poocommerce' ),
 								colorValue:
 									labelElement.color || customLabelElement,
 								isShownByDefault: true,
@@ -241,7 +241,7 @@ const CheckboxListEdit = ( props: EditProps ): JSX.Element => {
 							{
 								label: __(
 									'Option Element Border',
-									'woocommerce'
+									'poocommerce'
 								),
 								colorValue:
 									optionElementBorder.color ||
@@ -264,7 +264,7 @@ const CheckboxListEdit = ( props: EditProps ): JSX.Element => {
 							{
 								label: __(
 									'Option Element (Selected)',
-									'woocommerce'
+									'poocommerce'
 								),
 								colorValue:
 									optionElementSelected.color ||
@@ -285,7 +285,7 @@ const CheckboxListEdit = ( props: EditProps ): JSX.Element => {
 								},
 							},
 							{
-								label: __( 'Option Element', 'woocommerce' ),
+								label: __( 'Option Element', 'poocommerce' ),
 								colorValue:
 									optionElement.color || customOptionElement,
 								isShownByDefault: true,

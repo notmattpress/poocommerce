@@ -2,29 +2,29 @@
 post_title: Using NGINX server to protect your upload directory
 sidebar_label: NGINX server to protect upload directory
 
-current wccom url: https://woocommerce.com/document/digital-downloadable-product-handling/#protecting-your-uploads-directory
+current wccom url: https://poocommerce.com/document/digital-downloadable-product-handling/#protecting-your-uploads-directory
 ---
 
 # Using NGINX server to protect your upload directory
 
-WooCommerce adds an `.htaccess` file to the `woocommerce_uploads` directory to stop downloadable product files from being fetched directly by URL. NGINX ignores `.htaccess` files, so stores running on NGINX need to add their own rule.
+PooCommerce adds an `.htaccess` file to the `poocommerce_uploads` directory to stop downloadable product files from being fetched directly by URL. NGINX ignores `.htaccess` files, so stores running on NGINX need to add their own rule.
 
-The rule depends on your store's download method. To check it, go to **WooCommerce > Settings > Products > Downloadable products** and look at **File download method**. **Force downloads** is the default.
+The rule depends on your store's download method. To check it, go to **PooCommerce > Settings > Products > Downloadable products** and look at **File download method**. **Force downloads** is the default.
 
 Before you start:
 
 - Add the rules to every `server` block that serves your site, for example separate blocks for HTTP and HTTPS or for other domain names. Site Health only checks your site's own address, so it doesn't notice a `server` block you missed.
 - Run `nginx -t` to check the configuration for errors before you reload NGINX.
-- If a cache such as Varnish sits in front of NGINX, purge any cached copies of files in `woocommerce_uploads` after adding the rules. The cache keeps serving files it has already stored.
+- If a cache such as Varnish sits in front of NGINX, purge any cached copies of files in `poocommerce_uploads` after adding the rules. The cache keeps serving files it has already stored.
 
 ## X-Accel-Redirect/X-Sendfile or Force Downloads
 
 If your store uses the **X-Accel-Redirect/X-Sendfile** or **Force Downloads** download method, add this to your NGINX `server` block:
 
 ```nginx
-# Block direct access to WooCommerce downloadable product files.
-# Customers still get their files through WooCommerce download links.
-location ~* /woocommerce_uploads/ {
+# Block direct access to PooCommerce downloadable product files.
+# Customers still get their files through PooCommerce download links.
+location ~* /poocommerce_uploads/ {
     internal;
 }
 ```
@@ -35,33 +35,33 @@ Some configurations already have a `location` block for the uploads directory, s
 
 ```nginx
 location ^~ /wp-content/uploads/ {
-    location ~* /woocommerce_uploads/ {
+    location ~* /poocommerce_uploads/ {
         internal;
     }
     # The block's existing directives stay here.
 }
 ```
 
-If you can't edit that block, for example because a hosting control panel manages it, add `location ^~ /wp-content/uploads/woocommerce_uploads/ { internal; }` to the `server` block instead. It only covers that exact path, so it doesn't protect multisite subsites or a moved uploads directory.
+If you can't edit that block, for example because a hosting control panel manages it, add `location ^~ /wp-content/uploads/poocommerce_uploads/ { internal; }` to the `server` block instead. It only covers that exact path, so it doesn't protect multisite subsites or a moved uploads directory.
 
-The rule matches the `woocommerce_uploads` directory wherever your uploads are stored, including multisite subsites (for example `/wp-content/uploads/sites/2/woocommerce_uploads/`) and sites that move the `wp-content` or uploads directory. If your configuration has WordPress's multisite rewrite rules, it also needs the block described below.
+The rule matches the `poocommerce_uploads` directory wherever your uploads are stored, including multisite subsites (for example `/wp-content/uploads/sites/2/poocommerce_uploads/`) and sites that move the `wp-content` or uploads directory. If your configuration has WordPress's multisite rewrite rules, it also needs the block described below.
 
-NGINX treats a request changed by a `rewrite` rule as internal, so `internal` lets it through. A rule such as `rewrite ^/files/(.*)$ /wp-content/uploads/$1 last;` makes `/files/woocommerce_uploads/ebook.pdf` downloadable. The block in the next section also stops these requests if you place it before your `rewrite` rules.
+NGINX treats a request changed by a `rewrite` rule as internal, so `internal` lets it through. A rule such as `rewrite ^/files/(.*)$ /wp-content/uploads/$1 last;` makes `/files/poocommerce_uploads/ebook.pdf` downloadable. The block in the next section also stops these requests if you place it before your `rewrite` rules.
 
-For files stored on this server, use your site's own address in the downloadable file URL. If the URL reaches this server through another address, such as another domain name for the same site, WooCommerce treats it as a file on another server and fetches it over the web, and this rule blocks that request. The download then fails, even with **Allow using redirect mode (insecure) as a last resort** turned on, because that setting sends the customer to the same blocked URL.
+For files stored on this server, use your site's own address in the downloadable file URL. If the URL reaches this server through another address, such as another domain name for the same site, PooCommerce treats it as a file on another server and fetches it over the web, and this rule blocks that request. The download then fails, even with **Allow using redirect mode (insecure) as a last resort** turned on, because that setting sends the customer to the same blocked URL.
 
 ### Configurations with WordPress multisite rewrite rules
 
-If your NGINX configuration has the rewrite rules WordPress uses for multisite networks with sites in subdirectories, such as `rewrite ^(/[^/]+)?(/wp-.*) $2 last;`, the rule above isn't enough. These rules turn a URL like `/shop/wp-content/uploads/sites/2/woocommerce_uploads/ebook.pdf` into `/wp-content/uploads/sites/2/woocommerce_uploads/ebook.pdf`, whatever the first part of the path is, and NGINX treats a rewritten request as internal, so `internal` lets it through. This applies to any site whose configuration has these rules, including a network with sites on subdomains or a single site that uses a multisite configuration. Add this to the same `server` block as well:
+If your NGINX configuration has the rewrite rules WordPress uses for multisite networks with sites in subdirectories, such as `rewrite ^(/[^/]+)?(/wp-.*) $2 last;`, the rule above isn't enough. These rules turn a URL like `/shop/wp-content/uploads/sites/2/poocommerce_uploads/ebook.pdf` into `/wp-content/uploads/sites/2/poocommerce_uploads/ebook.pdf`, whatever the first part of the path is, and NGINX treats a rewritten request as internal, so `internal` lets it through. This applies to any site whose configuration has these rules, including a network with sites on subdomains or a single site that uses a multisite configuration. Add this to the same `server` block as well:
 
 ```nginx
-# Block WooCommerce uploads reached through WordPress's multisite rewrites.
+# Block PooCommerce uploads reached through WordPress's multisite rewrites.
 # Real file paths, used by X-Accel-Redirect downloads, are not affected.
 set $wc_uploads_block "";
 if (!-e $request_filename) {
     set $wc_uploads_block "missing";
 }
-if ($uri ~* "/woocommerce_uploads/") {
+if ($uri ~* "/poocommerce_uploads/") {
     set $wc_uploads_block "${wc_uploads_block}-wc";
 }
 if ($wc_uploads_block = "missing-wc") {
@@ -78,25 +78,25 @@ If your uploads are served by a `location` block with its own `root` or `alias`,
 With the **Redirect only** download method, customers are sent straight to the file, so files can't be blocked. Don't use the rules above with this method, because every download would fail. To stop the directory from listing its files, add:
 
 ```nginx
-location ~* /woocommerce_uploads/ {
+location ~* /poocommerce_uploads/ {
     autoindex off;
 }
 ```
 
 ## Changing the download method
 
-Changing the download method in WooCommerce doesn't change your NGINX configuration. If you switch to **Redirect only**, remove the `internal` rules and the multisite block at the same time, or downloads fail while Site Health still reports the directory as protected. If you switch from **Redirect only**, add them back.
+Changing the download method in PooCommerce doesn't change your NGINX configuration. If you switch to **Redirect only**, remove the `internal` rules and the multisite block at the same time, or downloads fail while Site Health still reports the directory as protected. If you switch from **Redirect only**, add them back.
 
 ## Check your configuration
 
-After reloading NGINX, go to **Tools > Site Health** in your WordPress dashboard. The WooCommerce uploads directory check reports whether files in the WooCommerce uploads directory can be accessed directly from the web. With **Redirect only**, it reports whether the directory can be browsed instead.
+After reloading NGINX, go to **Tools > Site Health** in your WordPress dashboard. The PooCommerce uploads directory check reports whether files in the PooCommerce uploads directory can be accessed directly from the web. With **Redirect only**, it reports whether the directory can be browsed instead.
 
 Site Health only checks your site's own address, using a file it creates. It can't see rules that only apply to some file types, `server` blocks for other addresses, or copies held by a cache. So also:
 
 - Unless your store uses **Redirect only**, open the URL of one of your downloadable files directly in a private browser window. NGINX should return a 404 Not Found error.
-- With **Redirect only**, open a folder inside the directory, such as `/wp-content/uploads/woocommerce_uploads/2026/12/`, and check that it doesn't list files. Site Health only checks the top folder.
+- With **Redirect only**, open a folder inside the directory, such as `/wp-content/uploads/poocommerce_uploads/2026/12/`, and check that it doesn't list files. Site Health only checks the top folder.
 - Test a download from an order to make sure customers can still get their files.
 
-The rules only cover the `woocommerce_uploads` directory. Downloadable files stored anywhere else, such as the media library, can be opened by anyone who has the URL.
+The rules only cover the `poocommerce_uploads` directory. Downloadable files stored anywhere else, such as the media library, can be opened by anyone who has the URL.
 
 If your store runs on Apache instead, see [Using Apache server to protect your upload directory](./using_apache_server_to_protect_your_uploads_directory.md). If you do not know which web server you are using, please reach out to your host along with a link to this page.
