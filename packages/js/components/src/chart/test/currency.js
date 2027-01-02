@@ -79,7 +79,7 @@ describe( 'Chart currency', () => {
 			</Fragment>
 		);
 		const [ usdChart, eurChart ] =
-			container.querySelectorAll( '.woocommerce-chart' );
+			container.querySelectorAll( '.poocommerce-chart' );
 		const usdLabels = getYAxisLabels( usdChart ).join( ' ' );
 		const eurLabels = getYAxisLabels( eurChart ).join( ' ' );
 		expect( usdLabels ).toContain( '$' );

@@ -11,7 +11,7 @@ let mockProductCollectionContext: Context | null;
 let mockRef: HTMLElement | null;
 
 const mockStore = jest.fn( ( namespace, definition ) => {
-	if ( namespace === 'woocommerce/store-notices' && definition?.state ) {
+	if ( namespace === 'poocommerce/store-notices' && definition?.state ) {
 		mockRegisteredStore = definition as Store;
 	}
 	return mockRegisteredStore ?? {};
@@ -23,7 +23,7 @@ jest.mock(
 		store: mockStore,
 		getContext: jest.fn( ( namespace?: string ) => {
 			const context =
-				namespace === 'woocommerce/product-collection'
+				namespace === 'poocommerce/product-collection'
 					? mockProductCollectionContext
 					: mockContext;
 			if ( ! context ) {

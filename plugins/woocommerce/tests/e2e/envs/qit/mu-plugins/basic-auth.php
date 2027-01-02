@@ -7,7 +7,7 @@
  * Version: 0.1
  * Plugin URI: https://github.com/WP-API/Basic-Auth
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare(strict_types=1);

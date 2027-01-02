@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\PaymentGatewayAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\PaymentGatewayAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 	 * @since 11.4.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/payment-gateways-query';
+		return 'poocommerce/payment-gateways-query';
 	}
 
 	/**
@@ -39,12 +39,12 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Query payment gateways', 'woocommerce' ),
+			'label'               => __( 'Query payment gateways', 'poocommerce' ),
 			'description'         => __(
 				'List the payment gateways in checkout order, enabled or not, or get one by ID.',
-				'woocommerce'
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => self::get_input_schema(),
 			'output_schema'       => self::get_output_schema(),
 			'execute_callback'    => array( __CLASS__, 'execute' ),
@@ -75,8 +75,8 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 	public static function execute( array $input ) {
 		if ( isset( $input['id'], $input['include'] ) ) {
 			return new \WP_Error(
-				'woocommerce_ability_include_with_id',
-				__( 'Send either an id or include, not both.', 'woocommerce' ),
+				'poocommerce_ability_include_with_id',
+				__( 'Send either an id or include, not both.', 'poocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -128,12 +128,12 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 			'properties'           => array(
 				'id'      => array(
 					'type'        => 'string',
-					'description' => __( 'Payment gateway ID, such as bacs or cod.', 'woocommerce' ),
+					'description' => __( 'Payment gateway ID, such as bacs or cod.', 'poocommerce' ),
 					'minLength'   => 1,
 				),
 				'include' => array(
 					'type'        => 'array',
-					'description' => __( 'Return only these payment gateway IDs, up to 100.', 'woocommerce' ),
+					'description' => __( 'Return only these payment gateway IDs, up to 100.', 'poocommerce' ),
 					'minItems'    => 1,
 					'maxItems'    => 100,
 					'items'       => array(
@@ -156,7 +156,7 @@ class PaymentGatewaysQuery extends AbstractDomainAbility implements AbilityDefin
 		$schema                        = self::get_collection_output_schema( 'gateways', self::get_payment_gateway_item_schema() );
 		$schema['properties']['total'] = array(
 			'type'        => 'integer',
-			'description' => __( 'Total number of matching payment gateways.', 'woocommerce' ),
+			'description' => __( 'Total number of matching payment gateways.', 'poocommerce' ),
 		);
 
 		return $schema;

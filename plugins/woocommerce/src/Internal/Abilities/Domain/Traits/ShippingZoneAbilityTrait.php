@@ -5,9 +5,9 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,14 +68,14 @@ trait ShippingZoneAbilityTrait {
 	private static function prepare_zone_name( string $name ) {
 		$name = sanitize_text_field( $name );
 		if ( '' === $name ) {
-			return new \WP_Error( 'woocommerce_shipping_zone_name_empty', __( 'The zone name is empty.', 'woocommerce' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'poocommerce_shipping_zone_name_empty', __( 'The zone name is empty.', 'poocommerce' ), array( 'status' => 400 ) );
 		}
 
 		return $name;
 	}
 
 	/**
-	 * Get the locations in the form WooCommerce stores, or one error that names every code it does not know.
+	 * Get the locations in the form PooCommerce stores, or one error that names every code it does not know.
 	 *
 	 * @param array $locations Locations input, each with a code and a type.
 	 * @return array|\WP_Error
@@ -98,9 +98,9 @@ trait ShippingZoneAbilityTrait {
 
 		if ( ! empty( $invalid ) ) {
 			return new \WP_Error(
-				'woocommerce_shipping_zone_location_invalid',
+				'poocommerce_shipping_zone_location_invalid',
 				/* translators: %s: location codes with their types, such as "UK (country), US:ZZ (state)". */
-				sprintf( __( 'WooCommerce does not know these location codes, they do not fit their type, or a postcode is empty or longer than 200 characters: %s. Use ISO country codes such as GB, COUNTRY:STATE codes WooCommerce lists for the country, and continent codes such as EU.', 'woocommerce' ), implode( ', ', $invalid ) ),
+				sprintf( __( 'PooCommerce does not know these location codes, they do not fit their type, or a postcode is empty or longer than 200 characters: %s. Use ISO country codes such as GB, COUNTRY:STATE codes PooCommerce lists for the country, and continent codes such as EU.', 'poocommerce' ), implode( ', ', $invalid ) ),
 				array( 'status' => 400 )
 			);
 		}
@@ -109,13 +109,13 @@ trait ShippingZoneAbilityTrait {
 	}
 
 	/**
-	 * Get the code as WooCommerce lists it, matched without case, so a saved zone matches addresses.
+	 * Get the code as PooCommerce lists it, matched without case, so a saved zone matches addresses.
 	 * A postcode pattern passes as given when it is not empty and, with each … stored as three dots, fits the
-	 * 200 characters WooCommerce stores. A state must be one WooCommerce lists for its country.
+	 * 200 characters PooCommerce stores. A state must be one PooCommerce lists for its country.
 	 *
 	 * @param string $code Location code.
 	 * @param string $type Location type.
-	 * @return string|null Null when WooCommerce does not know the code for the type.
+	 * @return string|null Null when PooCommerce does not know the code for the type.
 	 */
 	private static function get_known_location_code( string $code, string $type ): ?string {
 		$countries = WC()->countries;
@@ -154,7 +154,7 @@ trait ShippingZoneAbilityTrait {
 	private static function get_changeable_zone_or_error( int $zone_id, string $message ) {
 		$zone = self::get_zone_or_error( $zone_id );
 		if ( ! is_wp_error( $zone ) && 0 === $zone->get_id() ) {
-			return new \WP_Error( 'woocommerce_shipping_zone_rest_of_world', $message, array( 'status' => 403 ) );
+			return new \WP_Error( 'poocommerce_shipping_zone_rest_of_world', $message, array( 'status' => 403 ) );
 		}
 
 		return $zone;
@@ -177,7 +177,7 @@ trait ShippingZoneAbilityTrait {
 				'properties'           => array(
 					'code' => array(
 						'type'        => 'string',
-						'description' => __( 'ISO country code such as DE, COUNTRY:STATE such as US:CA, continent code such as EU, or a postcode, a range such as 10000...19999, or a wildcard such as 10*. Up to 200 characters.', 'woocommerce' ),
+						'description' => __( 'ISO country code such as DE, COUNTRY:STATE such as US:CA, continent code such as EU, or a postcode, a range such as 10000...19999, or a wildcard such as 10*. Up to 200 characters.', 'poocommerce' ),
 						'minLength'   => 1,
 						'maxLength'   => 200,
 					),
@@ -204,8 +204,8 @@ trait ShippingZoneAbilityTrait {
 		}
 
 		return new \WP_Error(
-			'woocommerce_shipping_disabled',
-			$message ?? __( 'Shipping is turned off, so checkout would offer no shipping method. Turn it on under WooCommerce > Settings > General > Shipping location(s) first.', 'woocommerce' ),
+			'poocommerce_shipping_disabled',
+			$message ?? __( 'Shipping is turned off, so checkout would offer no shipping method. Turn it on under PooCommerce > Settings > General > Shipping location(s) first.', 'poocommerce' ),
 			array( 'status' => 400 )
 		);
 	}
@@ -262,7 +262,7 @@ trait ShippingZoneAbilityTrait {
 
 		if ( self::is_core_method( $method ) ) {
 			$class = get_class( $method );
-			// A fresh instance, since a woocommerce_shipping_zone_shipping_methods callback can change the zone's one.
+			// A fresh instance, since a poocommerce_shipping_zone_shipping_methods callback can change the zone's one.
 			$core = new $class( $method->get_instance_id() );
 			$core->init_instance_settings();
 			$settings = array();
@@ -287,7 +287,7 @@ trait ShippingZoneAbilityTrait {
 	private static function get_saved_method_response( int $instance_id ) {
 		$method = \WC_Shipping_Zones::get_shipping_method( $instance_id );
 		if ( ! $method instanceof \WC_Shipping_Method ) {
-			return new \WP_Error( 'woocommerce_shipping_method_not_found', __( 'The shipping method was saved but could not be read back.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'poocommerce_shipping_method_not_found', __( 'The shipping method was saved but could not be read back.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 
 		$data = self::format_method( $method );
@@ -325,9 +325,9 @@ trait ShippingZoneAbilityTrait {
 		$unknown  = array_diff( array_keys( $settings ), $writable );
 		if ( ! empty( $unknown ) ) {
 			return new \WP_Error(
-				'woocommerce_ability_setting_unknown',
+				'poocommerce_ability_setting_unknown',
 				/* translators: 1: setting names, 2: shipping method ID, 3: setting names the method accepts. */
-				sprintf( __( 'The %2$s method has no setting %1$s. It accepts: %3$s.', 'woocommerce' ), implode( ', ', $unknown ), $method->id, implode( ', ', $writable ) ),
+				sprintf( __( 'The %2$s method has no setting %1$s. It accepts: %3$s.', 'poocommerce' ), implode( ', ', $unknown ), $method->id, implode( ', ', $writable ) ),
 				array( 'status' => 400 )
 			);
 		}
@@ -336,7 +336,7 @@ trait ShippingZoneAbilityTrait {
 		if ( isset( $settings['min_amount'] ) ) {
 			$min_amount = wc_format_decimal( $settings['min_amount'] );
 			if ( ! is_numeric( $min_amount ) || (float) $min_amount < 0 ) {
-				return new \WP_Error( 'woocommerce_shipping_method_setting_invalid', __( 'The minimum order amount must be a number of 0 or more.', 'woocommerce' ), array( 'status' => 400 ) );
+				return new \WP_Error( 'poocommerce_shipping_method_setting_invalid', __( 'The minimum order amount must be a number of 0 or more.', 'poocommerce' ), array( 'status' => 400 ) );
 			}
 		}
 
@@ -363,9 +363,9 @@ trait ShippingZoneAbilityTrait {
 		$zone = \WC_Shipping_Zones::get_zone( $zone_id );
 		if ( ! $zone instanceof \WC_Shipping_Zone || ( 0 !== $zone->get_id() && '' === $zone->get_zone_name() ) ) {
 			return new \WP_Error(
-				'woocommerce_shipping_zone_not_found',
+				'poocommerce_shipping_zone_not_found',
 				/* translators: %d: shipping zone ID. */
-				sprintf( __( 'There is no shipping zone with ID %d.', 'woocommerce' ), $zone_id ),
+				sprintf( __( 'There is no shipping zone with ID %d.', 'poocommerce' ), $zone_id ),
 				array( 'status' => 404 )
 			);
 		}
@@ -381,9 +381,9 @@ trait ShippingZoneAbilityTrait {
 	 */
 	private static function get_unsupported_settings_error( string $method_id ): \WP_Error {
 		return new \WP_Error(
-			'woocommerce_ability_settings_unsupported',
+			'poocommerce_ability_settings_unsupported',
 			/* translators: %s: shipping method ID. */
-			sprintf( __( 'The %s method takes no settings here. Only the flat rate, free shipping and local pickup methods take settings. Other methods take the enabled state, the order and extension fields.', 'woocommerce' ), $method_id ),
+			sprintf( __( 'The %s method takes no settings here. Only the flat rate, free shipping and local pickup methods take settings. Other methods take the enabled state, the order and extension fields.', 'poocommerce' ), $method_id ),
 			array( 'status' => 400 )
 		);
 	}
@@ -397,15 +397,15 @@ trait ShippingZoneAbilityTrait {
 	 */
 	private static function get_unsupported_method_error( string $method_id, array $available ): \WP_Error {
 		return new \WP_Error(
-			'woocommerce_shipping_method_unsupported',
+			'poocommerce_shipping_method_unsupported',
 			/* translators: 1: shipping method ID, 2: shipping method IDs. */
-			sprintf( __( 'There is no shipping method %1$s that can be added to a zone. The store has: %2$s.', 'woocommerce' ), $method_id, implode( ', ', $available ) ),
+			sprintf( __( 'There is no shipping method %1$s that can be added to a zone. The store has: %2$s.', 'poocommerce' ), $method_id, implode( ', ', $available ) ),
 			array( 'status' => 400 )
 		);
 	}
 
 	/**
-	 * Get the methods that can be added to a zone, keyed by method ID. A woocommerce_shipping_methods callback can add, remove or replace any of them.
+	 * Get the methods that can be added to a zone, keyed by method ID. A poocommerce_shipping_methods callback can add, remove or replace any of them.
 	 *
 	 * @return array<string, \WC_Shipping_Method>
 	 */
@@ -425,20 +425,20 @@ trait ShippingZoneAbilityTrait {
 		return array(
 			'enabled'  => array(
 				'type'        => 'boolean',
-				'description' => __( 'Whether customers can choose the method at checkout.', 'woocommerce' ),
+				'description' => __( 'Whether customers can choose the method at checkout.', 'poocommerce' ),
 			),
 			'order'    => array(
 				'type'        => 'integer',
-				'description' => __( 'Position of the method in its zone. Lower comes first.', 'woocommerce' ),
+				'description' => __( 'Position of the method in its zone. Lower comes first.', 'poocommerce' ),
 				'minimum'     => 0,
 			),
 			'settings' => array(
 				'type'                 => 'object',
-				'description'          => __( 'Settings to change. Flat rate and local pickup take title, tax_status and cost. Free shipping takes title, requires, min_amount and ignore_discounts.', 'woocommerce' ),
+				'description'          => __( 'Settings to change. Flat rate and local pickup take title, tax_status and cost. Free shipping takes title, requires, min_amount and ignore_discounts.', 'poocommerce' ),
 				'properties'           => array(
 					'title'            => array(
 						'type'        => 'string',
-						'description' => __( 'Name customers see at checkout.', 'woocommerce' ),
+						'description' => __( 'Name customers see at checkout.', 'poocommerce' ),
 					),
 					'tax_status'       => array(
 						'type' => 'string',
@@ -446,20 +446,20 @@ trait ShippingZoneAbilityTrait {
 					),
 					'cost'             => array(
 						'type'        => 'string',
-						'description' => __( 'Cost before tax, such as "5" or a formula like "10 + [qty] * 2". [qty] is the number of items, [cost] the order cost, and [fee percent="10" min_fee="2"] a percentage fee.', 'woocommerce' ),
+						'description' => __( 'Cost before tax, such as "5" or a formula like "10 + [qty] * 2". [qty] is the number of items, [cost] the order cost, and [fee percent="10" min_fee="2"] a percentage fee.', 'poocommerce' ),
 					),
 					'requires'         => array(
 						'type'        => 'string',
-						'description' => __( 'What earns free shipping: nothing, a free shipping coupon, the minimum amount, either one, or both. Sending min_amount alone on a method with no requirement sets this to min_amount.', 'woocommerce' ),
+						'description' => __( 'What earns free shipping: nothing, a free shipping coupon, the minimum amount, either one, or both. Sending min_amount alone on a method with no requirement sets this to min_amount.', 'poocommerce' ),
 						'enum'        => array( '', 'coupon', 'min_amount', 'either', 'both' ),
 					),
 					'min_amount'       => array(
 						'type'        => 'string',
-						'description' => __( 'Order amount that earns free shipping, as a decimal string without a currency symbol.', 'woocommerce' ),
+						'description' => __( 'Order amount that earns free shipping, as a decimal string without a currency symbol.', 'poocommerce' ),
 					),
 					'ignore_discounts' => array(
 						'type'        => 'boolean',
-						'description' => __( 'Whether the minimum applies to the order amount before coupon discounts.', 'woocommerce' ),
+						'description' => __( 'Whether the minimum applies to the order amount before coupon discounts.', 'poocommerce' ),
 					),
 				),
 				'additionalProperties' => false,
@@ -486,7 +486,7 @@ trait ShippingZoneAbilityTrait {
 						'properties'           => array(
 							'code' => array(
 								'type'        => 'string',
-								'description' => __( 'Country code, COUNTRY:STATE, postcode pattern or continent code, by type.', 'woocommerce' ),
+								'description' => __( 'Country code, COUNTRY:STATE, postcode pattern or continent code, by type.', 'poocommerce' ),
 							),
 							'type' => array(
 								'type' => 'string',
@@ -521,7 +521,7 @@ trait ShippingZoneAbilityTrait {
 				'order'       => array( 'type' => 'integer' ),
 				'settings'    => array(
 					'type'                 => 'object',
-					'description'          => __( 'Settings such as cost or min_amount, as stored. Only for the flat rate, free shipping and local pickup methods.', 'woocommerce' ),
+					'description'          => __( 'Settings such as cost or min_amount, as stored. Only for the flat rate, free shipping and local pickup methods.', 'poocommerce' ),
 					'additionalProperties' => array( 'type' => 'string' ),
 				),
 			),

@@ -6,14 +6,14 @@ import {
 	formatPrice,
 	getCurrency,
 	getCurrencyFromPriceResponse,
-} from '@woocommerce/price-format';
+} from '@poocommerce/price-format';
 import {
 	objectHasProp,
 	Currency,
 	isString,
 	type CurrencyResponse,
 	type WCStoreV1ProductsCollectionProps,
-} from '@woocommerce/types';
+} from '@poocommerce/types';
 
 function formatPriceInt( price: string | number, currency: Currency ) {
 	const priceInt = typeof price === 'number' ? price : parseInt( price, 10 );
@@ -175,20 +175,20 @@ export function getPriceRangeLabel( { min, max }: PriceRange ): string {
 	if ( ! min ) {
 		return sprintf(
 			/* translators: %s is the formatted maximum price. */
-			__( 'Up to %s', 'woocommerce' ),
+			__( 'Up to %s', 'poocommerce' ),
 			formatWholePrice( max )
 		);
 	}
 	if ( ! max ) {
 		return sprintf(
 			/* translators: %s is the formatted minimum price. */
-			__( '%s & up', 'woocommerce' ),
+			__( '%s & up', 'poocommerce' ),
 			formatWholePrice( min )
 		);
 	}
 	return sprintf(
 		/* translators: %1$s and %2$s are the formatted minimum and maximum prices respectively. */
-		__( '%1$s - %2$s', 'woocommerce' ),
+		__( '%1$s - %2$s', 'poocommerce' ),
 		formatWholePrice( min ),
 		formatWholePrice( max )
 	);

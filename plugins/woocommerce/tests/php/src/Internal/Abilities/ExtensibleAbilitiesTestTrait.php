@@ -1,11 +1,11 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities;
 
-use Automattic\WooCommerce\Internal\Abilities\AbilitiesLoader;
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesLoader;
+use Automattic\PooCommerce\Internal\Abilities\AbilitiesLoader;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesLoader;
 
 /**
  * Turns the extensible abilities feature on for one test, and puts the registries back after it.
@@ -47,17 +47,17 @@ trait ExtensibleAbilitiesTestTrait {
 	/**
 	 * Turn the feature on with Core's resources registered, as a request does that starts with the feature on.
 	 *
-	 * @param callable|null $register Registers fields, validators, save callbacks or filters inside woocommerce_extensible_abilities_init.
+	 * @param callable|null $register Registers fields, validators, save callbacks or filters inside poocommerce_extensible_abilities_init.
 	 */
 	private function enable_extensible_abilities( ?callable $register = null ): void {
 		$this->isolate_extensible_abilities();
-		update_option( 'woocommerce_feature_' . ExtensibleAbilitiesRuntime::FEATURE_ID . '_enabled', 'yes' );
+		update_option( 'poocommerce_feature_' . ExtensibleAbilitiesRuntime::FEATURE_ID . '_enabled', 'yes' );
 
 		if ( $register ) {
-			add_action( 'woocommerce_extensible_abilities_init', $register );
+			add_action( 'poocommerce_extensible_abilities_init', $register );
 		}
-		// phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- Documented in ExtensibleAbilitiesLoader::init_extensions().
-		do_action( 'woocommerce_extensible_abilities_init' );
+		// phpcs:ignore PooCommerce.Commenting.CommentHooks.MissingHookComment -- Documented in ExtensibleAbilitiesLoader::init_extensions().
+		do_action( 'poocommerce_extensible_abilities_init' );
 	}
 
 	/**
@@ -72,7 +72,7 @@ trait ExtensibleAbilitiesTestTrait {
 		$callback = array( AbilitiesLoader::class, 'register_abilities' );
 		$hooked   = false !== has_action( 'wp_abilities_api_init', $callback );
 		add_action( 'wp_abilities_api_init', $callback );
-		do_action( 'wp_abilities_api_init' ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- WordPress core action.
+		do_action( 'wp_abilities_api_init' ); // phpcs:ignore PooCommerce.Commenting.CommentHooks.MissingHookComment -- WordPress core action.
 		if ( ! $hooked ) {
 			remove_action( 'wp_abilities_api_init', $callback );
 		}

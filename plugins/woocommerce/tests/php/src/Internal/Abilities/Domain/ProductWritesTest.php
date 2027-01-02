@@ -1,11 +1,11 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Enums\ProductTaxStatus;
-use Automattic\WooCommerce\Enums\ProductType;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductUpdate;
+use Automattic\PooCommerce\Enums\ProductTaxStatus;
+use Automattic\PooCommerce\Enums\ProductType;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductUpdate;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
 
@@ -51,7 +51,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$back_image     = $this->create_image( 'back.jpg' );
 
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'               => 'Hoodie',
 				'regular_price'      => '60',
@@ -107,7 +107,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$image    = $this->create_image( 'gadget.jpg' );
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                 => $product->get_id(),
 				'categories'         => array( $category ),
@@ -135,7 +135,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->save();
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'categories' => array(),
@@ -158,12 +158,12 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->set_gallery_image_ids( array( $second, $first ) );
 		$product->save();
 
-		$read = $this->execute( 'woocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
+		$read = $this->execute( 'poocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
 
 		$this->assertArrayNotHasKey( 'featured_image', $read );
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $read['featured_image']['id'] ?? 0,
@@ -188,7 +188,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->save();
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $main,
@@ -199,7 +199,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( array( $gallery ), array_column( $updated['images'], 'id' ) );
 
 		$removed = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => 0,
@@ -215,14 +215,14 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 				'post_mime_type' => 'application/pdf',
 			)
 		);
-		$refused  = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$refused  = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $document,
 			)
 		);
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_product_image_invalid', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_product_image_invalid', $refused->get_error_code() );
 	}
 
 	/**
@@ -238,7 +238,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->save();
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'     => $product->get_id(),
 				'images' => array( $second, $first ),
@@ -264,7 +264,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->save();
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'images'            => array( $gallery, $old_main, $new_main ),
@@ -288,15 +288,15 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->save();
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $first,
 			)
 		);
-		$read = $this->execute( 'woocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
+		$read = $this->execute( 'poocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $read['featured_image']['id'] ?? 0,
@@ -309,7 +309,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( array( $second, $first ), array_map( 'intval', $stored->get_gallery_image_ids() ) );
 
 		$cleared = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => 0,
@@ -332,14 +332,14 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 
 		$hide_main_source = static fn( $image, $attachment_id ) => $main === (int) $attachment_id ? false : $image;
 		add_filter( 'wp_get_attachment_image_src', $hide_main_source, 10, 2 );
-		$read             = $this->execute( 'woocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
+		$read             = $this->execute( 'poocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
 		remove_filter( 'wp_get_attachment_image_src', $hide_main_source, 10 );
 
 		$this->assertSame( $main, $read['featured_image']['id'] );
 		$this->assertArrayNotHasKey( 'src', $read['featured_image'] );
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $read['featured_image']['id'] ?? 0,
@@ -365,9 +365,9 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 
 		$hide_first_source = static fn( $image, $attachment_id ) => $first === (int) $attachment_id ? false : $image;
 		add_filter( 'wp_get_attachment_image_src', $hide_first_source, 10, 2 );
-		$read              = $this->execute( 'woocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
+		$read              = $this->execute( 'poocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $read['featured_image']['id'] ?? 0,
@@ -396,9 +396,9 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->set_gallery_image_ids( array( $first, $second ) );
 		$product->save();
 
-		$read = $this->execute( 'woocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
+		$read = $this->execute( 'poocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $read['featured_image']['id'] ?? 0,
@@ -406,7 +406,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			)
 		);
 		$cleared = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => 0,
@@ -431,9 +431,9 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 
 		$hide_source = static fn( $image, $attachment_id ) => $hidden === (int) $attachment_id ? false : $image;
 		add_filter( 'wp_get_attachment_image_src', $hide_source, 10, 2 );
-		$read        = $this->execute( 'woocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
+		$read        = $this->execute( 'poocommerce/products-query', array( 'id' => $product->get_id() ) )['products'][0];
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $product->get_id(),
 				'featured_image_id' => $read['featured_image']['id'] ?? 0,
@@ -461,25 +461,25 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$own_list = static fn( $fields, $type ) => ProductType::SIMPLE === $type ? array( 'name', 'images' ) : $fields;
-		add_filter( 'woocommerce_ability_product_type_fields', $own_list, 10, 2 );
+		add_filter( 'poocommerce_ability_product_type_fields', $own_list, 10, 2 );
 		try {
-			$accepted = wp_get_ability( 'woocommerce/product-update' )->execute( $input );
+			$accepted = wp_get_ability( 'poocommerce/product-update' )->execute( $input );
 		} finally {
-			remove_filter( 'woocommerce_ability_product_type_fields', $own_list, 10 );
+			remove_filter( 'poocommerce_ability_product_type_fields', $own_list, 10 );
 		}
 
 		$no_images = static fn( $fields, $type ) => ProductType::SIMPLE === $type ? array_values( array_diff( $fields, array( 'images' ) ) ) : $fields;
-		add_filter( 'woocommerce_ability_product_type_fields', $no_images, 10, 2 );
+		add_filter( 'poocommerce_ability_product_type_fields', $no_images, 10, 2 );
 		try {
-			$refused = wp_get_ability( 'woocommerce/product-update' )->execute( array_merge( $input, array( 'featured_image_id' => 0 ) ) );
+			$refused = wp_get_ability( 'poocommerce/product-update' )->execute( array_merge( $input, array( 'featured_image_id' => 0 ) ) );
 		} finally {
-			remove_filter( 'woocommerce_ability_product_type_fields', $no_images, 10 );
+			remove_filter( 'poocommerce_ability_product_type_fields', $no_images, 10 );
 		}
 
 		$this->assertNotWPError( $accepted );
 		$this->assertSame( $image, $accepted['product']['featured_image']['id'] );
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_ability_field_unsupported', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_field_unsupported', $refused->get_error_code() );
 		$this->assertSame( $image, (int) wc_get_product( $product->get_id() )->get_image_id() );
 	}
 
@@ -498,7 +498,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'             => $product->get_id(),
 				'dimensions'     => array(
@@ -522,7 +522,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		update_option( 'timezone_string', 'Europe/Berlin' );
 
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'            => 'Sale tee',
 				'regular_price'   => '20',
@@ -541,7 +541,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		update_option( 'timezone_string', 'Europe/Berlin' );
 
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'              => 'Sale tee',
 				'regular_price'     => '20',
@@ -552,7 +552,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 		$queried = $this->query_product( $created['product']['id'] );
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $created['product']['id'],
 				'date_on_sale_from' => $queried['date_on_sale_from'],
@@ -571,7 +571,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 */
 	public function test_empty_sale_dates_remove_them(): void {
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'              => 'Sale tee',
 				'regular_price'     => '20',
@@ -581,7 +581,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			)
 		);
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $created['product']['id'],
 				'date_on_sale_from' => '',
@@ -603,7 +603,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$image          = $this->create_image( 'shirt.jpg' );
 
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'              => 'Shirt',
 				'type'              => 'variable',
@@ -655,7 +655,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$blue_image   = $this->create_image( 'blue.jpg' );
 		$gallery      = $this->create_image( 'back.jpg' );
 		$created      = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'type'              => 'variable',
 				'name'              => 'Shirt',
@@ -686,7 +686,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$variation->set_gallery_image_ids( array( $gallery ) );
 		$variation->save();
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'            => $variation_id,
 				'regular_price' => '10',
@@ -695,7 +695,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( $blue_image, $updated['product']['featured_image']['id'] );
 
 		$cleared = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $created['product']['id'],
 				'variations' => array(
@@ -711,7 +711,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( $parent_image, (int) wc_get_product( $variation_id )->get_image_id() );
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'                => $variation_id,
 				'featured_image_id' => $parent_image,
@@ -760,9 +760,9 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			$parent_input + array( 'images' => array( $featured, $private ) ),
 		);
 		foreach ( $inputs as $input ) {
-			$result = wp_get_ability( 'woocommerce/product-update' )->execute( $input );
+			$result = wp_get_ability( 'poocommerce/product-update' )->execute( $input );
 			$this->assertWPError( $result );
-			$this->assertSame( 'woocommerce_product_image_invalid', $result->get_error_code() );
+			$this->assertSame( 'poocommerce_product_image_invalid', $result->get_error_code() );
 		}
 		foreach ( array( $parent, $variation ) as $product ) {
 			$stored = wc_get_product( $product->get_id() );
@@ -770,9 +770,9 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			$this->assertSame( array( $gallery ), array_map( 'intval', $stored->get_gallery_image_ids( 'edit' ) ) );
 		}
 
-		$updated = $this->execute( 'woocommerce/product-update', $variation_input + array( 'featured_image_id' => $gallery ) );
+		$updated = $this->execute( 'poocommerce/product-update', $variation_input + array( 'featured_image_id' => $gallery ) );
 		$this->assertSame( $gallery, $updated['product']['featured_image']['id'] );
-		$cleared = $this->execute( 'woocommerce/product-update', $variation_input + array( 'featured_image_id' => 0 ) );
+		$cleared = $this->execute( 'poocommerce/product-update', $variation_input + array( 'featured_image_id' => 0 ) );
 		$this->assertArrayNotHasKey( 'featured_image', $cleared['product'] );
 		$this->assertSame( array( $gallery ), array_column( $cleared['product']['images'], 'id' ) );
 	}
@@ -809,7 +809,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product   = $this->query_product( $parent->get_id() );
 		$reordered = array_reverse( array_column( $product['images'], 'id' ) );
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			$input + array(
 				'featured_image_id' => $product['featured_image']['id'],
 				'images'            => $reordered,
@@ -831,13 +831,13 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			$child_input,
 			$input + array( 'variations' => array( $child_input ) ),
 		) as $update ) {
-			$result = wp_get_ability( 'woocommerce/product-update' )->execute( $update );
+			$result = wp_get_ability( 'poocommerce/product-update' )->execute( $update );
 			$this->assertWPError( $result );
-			$this->assertSame( 'woocommerce_product_image_invalid', $result->get_error_code() );
+			$this->assertSame( 'poocommerce_product_image_invalid', $result->get_error_code() );
 		}
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			$input + array(
 				'featured_image_id' => $gallery,
 				'images'            => array( $public, $featured ),
@@ -853,7 +853,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 */
 	public function test_global_unique_id_round_trips(): void {
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'             => 'Mug',
 				'global_unique_id' => '4006381333931',
@@ -863,7 +863,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( '4006381333931', $this->query_product( $created['id'] )['global_unique_id'] );
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'               => $created['id'],
 				'global_unique_id' => '978-3-16-148410-X',
@@ -873,7 +873,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( '978-3-16-148410-X', $updated['global_unique_id'] );
 
 		$variable = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'             => 'Cap',
 				'type'             => 'variable',
@@ -918,7 +918,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			$fields
 		);
 		$product   = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'       => 'Cap',
 				'type'       => 'variable',
@@ -945,7 +945,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		foreach ( array_slice( $ids, 0, 2 ) as $id ) {
 			foreach ( array( 'Cap/X-2', '' ) as $mpn ) {
 				$updated = $this->execute(
-					'woocommerce/product-update',
+					'poocommerce/product-update',
 					array(
 						'id'  => $id,
 						'mpn' => $mpn,
@@ -968,7 +968,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$taken->save();
 		$product = WC_Helper_Product::create_simple_product();
 
-		$duplicate = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$duplicate = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'               => $product->get_id(),
 				'global_unique_id' => '4006381333931',
@@ -979,7 +979,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( 'product_invalid_global_unique_id', $duplicate->get_error_code() );
 		$this->assertSame( '', wc_get_product( $product->get_id() )->get_global_unique_id() );
 
-		$letters = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$letters = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'               => $product->get_id(),
 				'global_unique_id' => 'ABC123',
@@ -988,7 +988,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 
 		$this->assertWPError( $letters );
 
-		$misplaced_x = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$misplaced_x = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'               => $product->get_id(),
 				'global_unique_id' => '08044X2957',
@@ -1001,7 +1001,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->set_global_unique_id( '5901234123457' );
 		$product->save();
 		foreach ( array( "\n", "5901234123464\n" ) as $newline ) {
-			$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+			$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 				array(
 					'id'               => $product->get_id(),
 					'global_unique_id' => $newline,
@@ -1018,7 +1018,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 				'option' => $option,
 			),
 		);
-		$repeating = wp_get_ability( 'woocommerce/product-create' )->execute(
+		$repeating = wp_get_ability( 'poocommerce/product-create' )->execute(
 			array(
 				'name'             => 'Cap',
 				'type'             => 'variable',
@@ -1043,9 +1043,9 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $repeating );
-		$this->assertSame( 'woocommerce_product_variation_global_unique_id_duplicate', $repeating->get_error_code() );
+		$this->assertSame( 'poocommerce_product_variation_global_unique_id_duplicate', $repeating->get_error_code() );
 
-		$mixed_case = wp_get_ability( 'woocommerce/product-create' )->execute(
+		$mixed_case = wp_get_ability( 'poocommerce/product-create' )->execute(
 			array(
 				'name'       => 'Book',
 				'type'       => 'variable',
@@ -1069,7 +1069,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $mixed_case, 'An ISBN-10 check digit X is the same in either case.' );
-		$this->assertSame( 'woocommerce_product_variation_global_unique_id_duplicate', $mixed_case->get_error_code() );
+		$this->assertSame( 'poocommerce_product_variation_global_unique_id_duplicate', $mixed_case->get_error_code() );
 	}
 
 	/**
@@ -1100,7 +1100,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		}
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'type'       => 'variable',
@@ -1142,7 +1142,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product = 'grouped' === $source ? WC_Helper_Product::create_grouped_product() : WC_Helper_Product::create_external_product();
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'type'       => 'variable',
@@ -1189,7 +1189,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'type' => 'variable',
@@ -1217,7 +1217,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$variations = $variable->get_children();
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'            => $variable->get_id(),
 				'type'          => 'simple',
@@ -1265,7 +1265,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			);
 		}
 		$created  = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'       => 'Shirt',
 				'type'       => 'variable',
@@ -1281,7 +1281,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$variable = wc_get_product( $created['product']['id'] );
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $variable->get_id(),
 				'type' => $type,
@@ -1305,7 +1305,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$prices  = array_map( static fn( int $id ) => (float) wc_get_product( $id )->get_price(), $grouped->get_children() );
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $grouped->get_id(),
 				'type'       => 'variable',
@@ -1329,7 +1329,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			)
 		);
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $grouped->get_id(),
 				'type' => 'grouped',
@@ -1377,7 +1377,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$deny     = static fn( $caps, $cap ) => 'delete_post' === $cap ? array( 'do_not_allow' ) : $caps;
 
 		add_filter( 'map_meta_cap', $deny, 10, 2 );
-		$refused = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$refused = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'   => $variable->get_id(),
 				'type' => 'simple',
@@ -1408,17 +1408,17 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			throw new \Exception( 'Save failed.' );
 		};
 
-		add_action( 'woocommerce_product_type_changed', $fail, 20 );
-		$failed = wp_get_ability( 'woocommerce/product-update' )->execute(
+		add_action( 'poocommerce_product_type_changed', $fail, 20 );
+		$failed = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'   => $variable->get_id(),
 				'type' => 'simple',
 			)
 		);
-		remove_action( 'woocommerce_product_type_changed', $fail, 20 );
+		remove_action( 'poocommerce_product_type_changed', $fail, 20 );
 
 		$this->assertWPError( $failed );
-		$this->assertSame( 'woocommerce_product_update_failed', $failed->get_error_code() );
+		$this->assertSame( 'poocommerce_product_update_failed', $failed->get_error_code() );
 		$this->assertSame( 'variable', wc_get_product( $variable->get_id() )->get_type() );
 		foreach ( $variations as $variation_id ) {
 			$this->assertInstanceOf( \WC_Product_Variation::class, wc_get_product( $variation_id ) );
@@ -1433,7 +1433,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$variations = $variable->get_children();
 		add_filter( 'pre_delete_post', '__return_false' );
 
-		$failed = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$failed = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'   => $variable->get_id(),
 				'type' => 'simple',
@@ -1441,7 +1441,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $failed );
-		$this->assertSame( 'woocommerce_product_update_failed', $failed->get_error_code() );
+		$this->assertSame( 'poocommerce_product_update_failed', $failed->get_error_code() );
 		$this->assertSame( 'variable', wc_get_product( $variable->get_id() )->get_type() );
 		$this->assertSame( $variations, wc_get_product( $variable->get_id() )->get_children() );
 	}
@@ -1452,7 +1452,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	public function test_update_refuses_type_changes_that_cannot_work(): void {
 		$variable = $this->create_single_variation_product();
 		$simple   = WC_Helper_Product::create_simple_product();
-		$ability  = wp_get_ability( 'woocommerce/product-update' );
+		$ability  = wp_get_ability( 'poocommerce/product-update' );
 
 		$from_variation = $ability->execute(
 			array(
@@ -1475,9 +1475,9 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 			)
 		);
 
-		$this->assertSame( 'woocommerce_product_type_unsupported', $from_variation->get_error_code() );
-		$this->assertSame( 'woocommerce_product_type_unsupported', $with_items->get_error_code() );
-		$this->assertSame( 'woocommerce_ability_field_unsupported', $price->get_error_code() );
+		$this->assertSame( 'poocommerce_product_type_unsupported', $from_variation->get_error_code() );
+		$this->assertSame( 'poocommerce_product_type_unsupported', $with_items->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_field_unsupported', $price->get_error_code() );
 		$this->assertSame( 'simple', wc_get_product( $simple->get_id() )->get_type() );
 		$this->assertNotEmpty( wc_get_product( $variable->get_id() )->get_children() );
 	}
@@ -1487,7 +1487,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 */
 	public function test_variable_product_stock_fields(): void {
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'           => 'Shirt',
 				'type'           => 'variable',
@@ -1517,7 +1517,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( 5, $created['stock_quantity'] );
 
 		$updated = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'             => $created['id'],
 				'stock_quantity' => 0,
@@ -1530,14 +1530,14 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( 0, $variation->get_stock_quantity(), 'A variation without its own stock uses the stock of the product.' );
 		$this->assertFalse( $variation->is_in_stock() );
 
-		$status = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$status = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'           => $created['id'],
 				'stock_status' => 'instock',
 			)
 		);
 		$this->assertWPError( $status );
-		$this->assertSame( 'woocommerce_ability_field_unsupported', $status->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_field_unsupported', $status->get_error_code() );
 	}
 
 	/**
@@ -1545,7 +1545,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 */
 	public function test_external_product_fields(): void {
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'              => 'Affiliate tee',
 				'type'              => 'external',
@@ -1559,7 +1559,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$this->assertArrayNotHasKey( 'date_on_sale_to', $created['product'], 'A sale without an end date should omit it.' );
 		$this->assertSame( ProductTaxStatus::NONE, $created['product']['tax_status'] );
 
-		$rejected = wp_get_ability( 'woocommerce/product-create' )->execute(
+		$rejected = wp_get_ability( 'poocommerce/product-create' )->execute(
 			array(
 				'name'              => 'Affiliate tee',
 				'type'              => 'external',
@@ -1568,7 +1568,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $rejected );
-		$this->assertSame( 'woocommerce_ability_field_unsupported', $rejected->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_field_unsupported', $rejected->get_error_code() );
 	}
 
 	/**
@@ -1581,7 +1581,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 * @param string $value Field value.
 	 */
 	public function test_external_product_rejects_shipping_fields( string $field, string $value ): void {
-		$result = wp_get_ability( 'woocommerce/product-create' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-create' )->execute(
 			array(
 				'name' => 'Affiliate tee',
 				'type' => 'external',
@@ -1590,7 +1590,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_field_unsupported', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_field_unsupported', $result->get_error_code() );
 	}
 
 	/**
@@ -1609,20 +1609,20 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$cases = array(
-			'woocommerce_product_term_not_found'           => array( 'tags' => array( 999999 ) ),
-			'woocommerce_product_image_invalid'            => array( 'images' => array( $document ) ),
-			'woocommerce_product_shipping_class_not_found' => array( 'shipping_class' => 'missing' ),
-			'woocommerce_product_date_invalid'             => array( 'date_on_sale_from' => '2030-02-30' ),
+			'poocommerce_product_term_not_found'           => array( 'tags' => array( 999999 ) ),
+			'poocommerce_product_image_invalid'            => array( 'images' => array( $document ) ),
+			'poocommerce_product_shipping_class_not_found' => array( 'shipping_class' => 'missing' ),
+			'poocommerce_product_date_invalid'             => array( 'date_on_sale_from' => '2030-02-30' ),
 		);
 
 		foreach ( $cases as $error_code => $input ) {
-			$result = wp_get_ability( 'woocommerce/product-update' )->execute( array( 'id' => $product->get_id() ) + $input );
+			$result = wp_get_ability( 'poocommerce/product-update' )->execute( array( 'id' => $product->get_id() ) + $input );
 
 			$this->assertWPError( $result );
 			$this->assertSame( $error_code, $result->get_error_code() );
 		}
 
-		$unknown_class = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$unknown_class = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'             => $product->get_id(),
 				'shipping_class' => 'missing',
@@ -1630,7 +1630,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 		$this->assertStringContainsString( '"missing"', $unknown_class->get_error_message() );
 
-		$out_of_range_time = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$out_of_range_time = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'              => $product->get_id(),
 				'date_on_sale_to' => '2030-01-31T24:00:00',
@@ -1657,7 +1657,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product_id = $this->create_product_on_permission_check();
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'delete_products', 'delete_others_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-delete' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-delete' )->execute(
 			array(
 				'id'    => $product_id,
 				'force' => $force,
@@ -1665,7 +1665,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_forbidden', $result->get_error_code() );
 		$this->assertSame( 'publish', get_post_status( $product_id ), 'The product should be neither trashed nor deleted.' );
 	}
 
@@ -1676,7 +1676,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product_id = $this->create_product_on_permission_check();
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'   => $product_id,
 				'name' => 'Changed',
@@ -1684,7 +1684,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_forbidden', $result->get_error_code() );
 		$this->assertSame( 'Raced', get_the_title( $product_id ), 'The product should not be changed.' );
 	}
 
@@ -1695,7 +1695,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product_id = $this->create_product_on_permission_check( 'variable' );
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'   => $product_id,
 				'type' => 'simple',
@@ -1703,7 +1703,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_forbidden', $result->get_error_code() );
 		$this->assertStringContainsString( 'delete', $result->get_error_message() );
 		$this->assertSame( 'variable', wc_get_product( $product_id )->get_type(), 'The product should keep its type.' );
 		$this->assertCount( 1, wc_get_product( $product_id )->get_children(), 'The variation should not be deleted.' );
@@ -1716,7 +1716,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product_id = $this->create_product_on_permission_check( 'variable' );
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products', 'delete_products', 'delete_others_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'         => $product_id,
 				'variations' => array(
@@ -1729,7 +1729,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_forbidden', $result->get_error_code() );
 		$this->assertStringContainsString( 'delete', $result->get_error_message() );
 		$this->assertCount( 1, wc_get_product( $product_id )->get_children(), 'The variation should not be deleted.' );
 	}
@@ -1741,7 +1741,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$parent_id = $this->create_product_on_permission_check( 'variable' );
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'publish_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-create' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-create' )->execute(
 			array(
 				'type'      => 'variation',
 				'parent_id' => $parent_id,
@@ -1749,7 +1749,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_forbidden', $result->get_error_code() );
 		$this->assertCount( 1, wc_get_product( $parent_id )->get_children(), 'The parent should get no new variation.' );
 	}
 
@@ -1775,7 +1775,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		wp_set_current_user( $user_id );
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'            => $variation,
 				'regular_price' => '12',
@@ -1809,7 +1809,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 		wp_set_current_user( $user_id );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'            => $variation,
 				'regular_price' => '12',
@@ -1817,7 +1817,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_forbidden', $result->get_error_code() );
 		$this->assertSame( '10', wc_get_product( $variation )->get_regular_price(), 'The variation should not be changed.' );
 	}
 
@@ -1897,7 +1897,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		}
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'   => $product->get_id(),
 				$field => $value,
@@ -1905,7 +1905,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $result->get_error_code() );
 		$this->assertSame( array( $field ), $result->get_error_data()['fields'], 'The error should name the refused field.' );
 		$this->assertSame( array( $term->term_id ), wp_get_object_terms( $product->get_id(), $taxonomy, array( 'fields' => 'ids' ) ), 'The product should keep its terms.' );
 	}
@@ -1918,7 +1918,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
 		$result = $this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'   => $product->get_id(),
 				'name' => 'Renamed',
@@ -1937,7 +1937,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products', 'assign_product_terms' ) ) );
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'categories' => array( $category ),
@@ -1957,14 +1957,14 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$restrict   = static fn( $caps, $cap, $user_id, $args ) => 'assign_term' === $cap && isset( $args[0] ) && $restricted === $args[0] ? array( 'do_not_allow' ) : $caps;
 		add_filter( 'map_meta_cap', $restrict, 10, 4 );
 
-		$refused = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$refused = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'         => $product->get_id(),
 				'categories' => array( $allowed, $restricted ),
 			)
 		);
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'categories' => array( $allowed ),
@@ -1972,7 +1972,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $refused->get_error_code() );
 		$this->assertSame( array( $allowed ), wc_get_product( $product->get_id() )->get_category_ids(), 'Only the call without the restricted term should save.' );
 	}
 
@@ -1986,14 +1986,14 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$restrict   = static fn( $caps, $cap, $user_id, $args ) => 'assign_term' === $cap && isset( $args[0] ) && $restricted->term_id === $args[0] ? array( 'do_not_allow' ) : $caps;
 		add_filter( 'map_meta_cap', $restrict, 10, 4 );
 
-		$refused = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$refused = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'             => $product->get_id(),
 				'shipping_class' => $restricted->slug,
 			)
 		);
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'             => $product->get_id(),
 				'shipping_class' => $allowed->slug,
@@ -2001,7 +2001,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $refused->get_error_code() );
 		$this->assertSame( $allowed->term_id, wc_get_product( $product->get_id() )->get_shipping_class_id(), 'Only the call with the allowed shipping class should save.' );
 	}
 
@@ -2012,7 +2012,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$category = wp_insert_term( 'Hoodies', 'product_cat' )['term_id'];
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'publish_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-create' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-create' )->execute(
 			array(
 				'name'       => 'Hoodie',
 				'categories' => array( $category ),
@@ -2020,7 +2020,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $result->get_error_code() );
 		$this->assertSame( 0, get_term( $category, 'product_cat' )->count, 'No product should get the category.' );
 	}
 
@@ -2031,7 +2031,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'publish_products' ) ) );
 
 		$created = $this->execute(
-			'woocommerce/product-create',
+			'poocommerce/product-create',
 			array(
 				'name'           => 'Hoodie',
 				'categories'     => array(),
@@ -2053,7 +2053,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$restrict   = static fn( $caps, $cap, $user_id, $args ) => 'assign_term' === $cap && isset( $args[0] ) && $restricted === $args[0] ? array( 'do_not_allow' ) : $caps;
 		add_filter( 'map_meta_cap', $restrict, 10, 4 );
 
-		$result = wp_get_ability( 'woocommerce/product-create' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-create' )->execute(
 			array(
 				'name'       => 'Tee',
 				'type'       => 'variable',
@@ -2078,7 +2078,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $result->get_error_code() );
 		$this->assertSame( array( 'attributes' ), $result->get_error_data()['fields'] );
 		$this->assertSame( 0, get_term( $restricted, 'pa_color' )->count, 'No product should get the restricted term.' );
 	}
@@ -2090,7 +2090,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product = WC_Helper_Product::create_simple_product();
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'         => $product->get_id(),
 				'categories' => array( 999999 ),
@@ -2098,7 +2098,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_term_not_found', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_not_found', $result->get_error_code() );
 	}
 
 	/**
@@ -2109,7 +2109,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$color   = WC_Helper_Product::create_attribute( 'color', array( 'red' ) );
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute(
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute(
 			array(
 				'id'         => $product->get_id(),
 				'type'       => 'variable',
@@ -2123,7 +2123,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $result->get_error_code() );
 		$this->assertFalse( get_term_by( 'slug', 'green', 'pa_color' ), 'The option should not become a term.' );
 	}
 
@@ -2134,10 +2134,10 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		list( $product, $term_ids ) = $this->create_variable_product_with_color();
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute( $this->get_drop_color_input( $product ) );
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute( $this->get_drop_color_input( $product ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $result->get_error_code() );
 		$this->assertSame( array( 'attributes' ), $result->get_error_data()['fields'] );
 		$this->assertSame( $term_ids, wp_get_object_terms( $product->get_id(), 'pa_color', array( 'fields' => 'ids' ) ) );
 	}
@@ -2149,7 +2149,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		list( $product ) = $this->create_variable_product_with_color();
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products', 'assign_product_terms' ) ) );
 
-		$this->execute( 'woocommerce/product-update', $this->get_drop_color_input( $product ) );
+		$this->execute( 'poocommerce/product-update', $this->get_drop_color_input( $product ) );
 
 		$this->assertSame( array(), wp_get_object_terms( $product->get_id(), 'pa_color', array( 'fields' => 'ids' ) ) );
 	}
@@ -2177,10 +2177,10 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		list( $product, $term_ids ) = $this->create_variable_product_with_local_attribute( $taxonomy );
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute( $this->get_drop_color_input( $product ) );
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute( $this->get_drop_color_input( $product ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $result->get_error_code() );
 		$this->assertSame( array( 'attributes' ), $result->get_error_data()['fields'] );
 		$this->assertEqualsCanonicalizing( $term_ids, wp_get_object_terms( $product->get_id(), $taxonomy, array( 'fields' => 'ids' ) ) );
 	}
@@ -2196,7 +2196,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'attributes' => array(
@@ -2224,7 +2224,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		$product->save();
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products', 'assign_product_terms' ) ) );
 
-		$this->execute( 'woocommerce/product-update', $this->get_drop_color_input( $product ) );
+		$this->execute( 'poocommerce/product-update', $this->get_drop_color_input( $product ) );
 
 		$this->assertSame( array( 'material' ), array_keys( wc_get_product( $product->get_id() )->get_attributes() ) );
 	}
@@ -2236,10 +2236,10 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		list( $product, $term_ids, $taxonomy ) = $this->create_variable_product_with_global_attribute( 'размер' );
 		wp_set_current_user( $this->create_user_with_caps( array( 'read_private_products', 'edit_products', 'edit_others_products', 'edit_published_products' ) ) );
 
-		$result = wp_get_ability( 'woocommerce/product-update' )->execute( $this->get_drop_color_input( $product ) );
+		$result = wp_get_ability( 'poocommerce/product-update' )->execute( $this->get_drop_color_input( $product ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_term_assign_forbidden', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_assign_forbidden', $result->get_error_code() );
 		$this->assertSame( $term_ids, wp_get_object_terms( $product->get_id(), $taxonomy, array( 'fields' => 'ids' ) ) );
 	}
 
@@ -2252,7 +2252,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 		add_filter( 'map_meta_cap', static fn( array $caps, string $cap ) => 'assign_term' === $cap ? array( 'exist' ) : $caps, 10, 2 );
 
 		$this->execute(
-			'woocommerce/product-update',
+			'poocommerce/product-update',
 			array(
 				'id'         => $product->get_id(),
 				'attributes' => array(
@@ -2405,7 +2405,7 @@ class ProductWritesTest extends WC_Unit_Test_Case {
 	 * @return array
 	 */
 	private function query_product( int $product_id ): array {
-		return $this->execute( 'woocommerce/products-query', array( 'id' => $product_id ) )['products'][0];
+		return $this->execute( 'poocommerce/products-query', array( 'id' => $product_id ) )['products'][0];
 	}
 
 	/**

@@ -5,14 +5,14 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Enums\ExtensibleAbilitiesResource;
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\AddressInputTrait;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Email\HeldEmails;
-use Automattic\WooCommerce\Internal\Utilities\DatabaseTransaction;
+use Automattic\PooCommerce\Enums\ExtensibleAbilitiesResource;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\AddressInputTrait;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Email\HeldEmails;
+use Automattic\PooCommerce\Internal\Utilities\DatabaseTransaction;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,7 +28,7 @@ class CustomerCreate extends ActionableAbility {
 	/**
 	 * Ability name.
 	 */
-	public const ABILITY_NAME = 'woocommerce/customer-create';
+	public const ABILITY_NAME = 'poocommerce/customer-create';
 
 	/**
 	 * Address field limits below the general one. Analytics drops a customer whose postcode, city, state or phone is
@@ -58,12 +58,12 @@ class CustomerCreate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Create customer', 'woocommerce' ),
+			'label'               => __( 'Create customer', 'poocommerce' ),
 			'description'         => __(
 				'Create a customer account. The store emails the customer a link to set a password, unless its "New account" email is turned off, so confirm the email address with the merchant first. Earlier guest orders with the same email are linked once the customer confirms the email, for example by setting a password through that link.',
-				'woocommerce'
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => self::build_input_schema(),
 			'output_schema'       => self::get_entity_output_schema(
 				'customer',
@@ -72,7 +72,7 @@ class CustomerCreate extends ActionableAbility {
 					'properties' => array(
 						'id'      => array(
 							'type'        => 'integer',
-							'description' => __( 'ID for the other customer abilities. Missing when Analytics does not record the customer.', 'woocommerce' ),
+							'description' => __( 'ID for the other customer abilities. Missing when Analytics does not record the customer.', 'poocommerce' ),
 						),
 						'user_id' => array( 'type' => 'integer' ),
 					),
@@ -219,7 +219,7 @@ class CustomerCreate extends ActionableAbility {
 		} catch ( \Exception $e ) {
 			wc_get_logger()->error(
 				sprintf( 'Ability "%s" failed to save: %s', $this->get_name(), $e->getMessage() ),
-				array( 'source' => 'woocommerce-abilities' )
+				array( 'source' => 'poocommerce-abilities' )
 			);
 			return self::save_failed();
 		} finally {
@@ -243,7 +243,7 @@ class CustomerCreate extends ActionableAbility {
 			return self::email_exists_error();
 		}
 
-		return new \WP_Error( 'woocommerce_customer_registration_refused', wp_strip_all_tags( $exception->getMessage() ), array( 'status' => 400 ) );
+		return new \WP_Error( 'poocommerce_customer_registration_refused', wp_strip_all_tags( $exception->getMessage() ), array( 'status' => 400 ) );
 	}
 
 	/**
@@ -284,8 +284,8 @@ class CustomerCreate extends ActionableAbility {
 	 */
 	private static function email_exists_error(): \WP_Error {
 		return new \WP_Error(
-			'woocommerce_customer_email_exists',
-			__( 'An account with this email already exists, so no customer was created. Search for the email with the woocommerce/customers-query ability, with search_by set to email and type set to registered, and offer the existing customer. An empty result means that the account is not a customer, or that Analytics has not recorded it yet.', 'woocommerce' ),
+			'poocommerce_customer_email_exists',
+			__( 'An account with this email already exists, so no customer was created. Search for the email with the poocommerce/customers-query ability, with search_by set to email and type set to registered, and offer the existing customer. An empty result means that the account is not a customer, or that Analytics has not recorded it yet.', 'poocommerce' ),
 			array( 'status' => 409 )
 		);
 	}
@@ -302,17 +302,17 @@ class CustomerCreate extends ActionableAbility {
 				'email'      => array(
 					'type'        => 'string',
 					'format'      => 'email',
-					'description' => __( 'Email the customer logs in with. Up to 100 characters.', 'woocommerce' ),
+					'description' => __( 'Email the customer logs in with. Up to 100 characters.', 'poocommerce' ),
 					'maxLength'   => 100,
 				),
 				'first_name' => array(
 					'type'        => 'string',
-					'description' => __( 'Up to 200 characters.', 'woocommerce' ),
+					'description' => __( 'Up to 200 characters.', 'poocommerce' ),
 					'maxLength'   => 200,
 				),
 				'last_name'  => array(
 					'type'        => 'string',
-					'description' => __( 'Up to 200 characters.', 'woocommerce' ),
+					'description' => __( 'Up to 200 characters.', 'poocommerce' ),
 					'maxLength'   => 200,
 				),
 				'billing'    => self::build_address_schema( array_merge( self::get_address_fields(), array( 'email' ) ) ),
@@ -331,7 +331,7 @@ class CustomerCreate extends ActionableAbility {
 	 */
 	private static function build_address_schema( array $fields ): array {
 		$schema                = self::get_address_input_schema( $fields );
-		$schema['description'] = __( 'Countries use ISO 3166-1 alpha-2 codes, and states use WooCommerce state codes. Up to 20 characters for the postcode, 100 for city, state, phone and email, and 200 for the other fields.', 'woocommerce' );
+		$schema['description'] = __( 'Countries use ISO 3166-1 alpha-2 codes, and states use PooCommerce state codes. Up to 20 characters for the postcode, 100 for city, state, phone and email, and 200 for the other fields.', 'poocommerce' );
 		foreach ( $fields as $field ) {
 			$schema['properties'][ $field ]['maxLength'] = self::ADDRESS_MAX_LENGTHS[ $field ] ?? 200;
 		}

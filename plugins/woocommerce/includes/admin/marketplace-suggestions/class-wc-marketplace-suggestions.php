@@ -4,11 +4,11 @@
  *
  * Behaviour for displaying in-context suggestions for marketplace extensions.
  *
- * @package WooCommerce\Classes
+ * @package PooCommerce\Classes
  * @since   3.6.0
  */
 
-use Automattic\WooCommerce\Internal\Utilities\SiteLocale;
+use Automattic\PooCommerce\Internal\Utilities\SiteLocale;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,7 +20,7 @@ class WC_Marketplace_Suggestions {
 	/**
 	 * ExPlat experiment for the product data tab label and layout.
 	 */
-	private const PRODUCT_TAB_EXPERIMENT = 'woocommerce_marketplace_product_edit_tab_202701';
+	private const PRODUCT_TAB_EXPERIMENT = 'poocommerce_marketplace_product_edit_tab_202701';
 
 	/**
 	 * No ExPlat request is made from this time (UTC) on, and everyone sees the control UI.
@@ -53,11 +53,11 @@ class WC_Marketplace_Suggestions {
 		}
 
 		// Add suggestions to the product tabs.
-		add_action( 'woocommerce_product_data_tabs', array( __CLASS__, 'product_data_tabs' ) );
-		add_action( 'woocommerce_product_data_panels', array( __CLASS__, 'product_data_panels' ) );
+		add_action( 'poocommerce_product_data_tabs', array( __CLASS__, 'product_data_tabs' ) );
+		add_action( 'poocommerce_product_data_panels', array( __CLASS__, 'product_data_panels' ) );
 
 		// Register ajax api handlers.
-		add_action( 'wp_ajax_woocommerce_add_dismissed_marketplace_suggestion', array( __CLASS__, 'post_add_dismissed_suggestion_handler' ) );
+		add_action( 'wp_ajax_poocommerce_add_dismissed_marketplace_suggestion', array( __CLASS__, 'post_add_dismissed_suggestion_handler' ) );
 
 		// Register hooks for rendering suggestions container markup.
 		add_action( 'wc_marketplace_suggestions_orders_empty_state', array( __CLASS__, 'render_orders_list_empty_state' ) );
@@ -66,7 +66,7 @@ class WC_Marketplace_Suggestions {
 		add_action( 'current_screen', array( __CLASS__, 'maybe_trigger_suggestions_fetch' ) );
 
 		// Suggestions for the add products task page, when reached from the empty products list.
-		add_filter( 'woocommerce_admin_shared_settings', array( __CLASS__, 'add_products_list_empty_suggestions_setting' ) );
+		add_filter( 'poocommerce_admin_shared_settings', array( __CLASS__, 'add_products_list_empty_suggestions_setting' ) );
 	}
 
 	/**
@@ -80,13 +80,13 @@ class WC_Marketplace_Suggestions {
 	 */
 	public static function product_data_tabs( $tabs ) {
 		$labels = array(
-			'add_features' => _x( 'Add features', 'Marketplace suggestions', 'woocommerce' ),
-			'extensions'   => _x( 'Extensions', 'Marketplace suggestions', 'woocommerce' ),
+			'add_features' => _x( 'Add features', 'Marketplace suggestions', 'poocommerce' ),
+			'extensions'   => _x( 'Extensions', 'Marketplace suggestions', 'poocommerce' ),
 		);
 		$label  = $labels[ self::get_product_tab_variation() ] ?? null;
 
 		$tabs['marketplace-suggestions'] = array(
-			'label'    => $label ?? _x( 'Get more options', 'Marketplace suggestions', 'woocommerce' ),
+			'label'    => $label ?? _x( 'Get more options', 'Marketplace suggestions', 'poocommerce' ),
 			'target'   => 'marketplace_suggestions',
 			'class'    => $label ? array( 'marketplace-suggestions-tab-test' ) : array(),
 			'priority' => 1000,
@@ -143,11 +143,11 @@ class WC_Marketplace_Suggestions {
 			$now >= strtotime( self::PRODUCT_TAB_EXPERIMENT_END )
 			|| ! $screen
 			|| 'product' !== $screen->id
-			|| 'yes' !== get_option( 'woocommerce_allow_tracking' )
+			|| 'yes' !== get_option( 'poocommerce_allow_tracking' )
 			|| 0 !== strpos( SiteLocale::get(), 'en_' )
 			|| 0 !== strpos( get_user_locale(), 'en_' )
 			|| ! self::allow_feed_suggestions()
-			|| ! class_exists( \WooCommerce\Admin\Experimental_Abtest::class )
+			|| ! class_exists( \PooCommerce\Admin\Experimental_Abtest::class )
 		) {
 			return 'none';
 		}
@@ -158,7 +158,7 @@ class WC_Marketplace_Suggestions {
 		}
 
 		try {
-			$variation = ( new \WooCommerce\Admin\Experimental_Abtest( $anon_id, 'woocommerce', true ) )->get_variation( self::PRODUCT_TAB_EXPERIMENT );
+			$variation = ( new \PooCommerce\Admin\Experimental_Abtest( $anon_id, 'poocommerce', true ) )->get_variation( self::PRODUCT_TAB_EXPERIMENT );
 		} catch ( \Throwable $e ) {
 			$variation = 'control';
 		}
@@ -261,7 +261,7 @@ class WC_Marketplace_Suggestions {
 		$screen    = get_current_screen();
 		$screen_id = $screen ? $screen->id : '';
 
-		if ( 'woocommerce_page_wc-admin' === $screen_id && self::allow_feed_suggestions() ) {
+		if ( 'poocommerce_page_wc-admin' === $screen_id && self::allow_feed_suggestions() ) {
 			self::get_suggestions_api_data();
 		}
 	}
@@ -303,12 +303,12 @@ class WC_Marketplace_Suggestions {
 		}
 
 		// Suggestions may be disabled via a setting under Accounts & Privacy.
-		if ( 'no' === get_option( 'woocommerce_show_marketplace_suggestions', 'yes' ) ) {
+		if ( 'no' === get_option( 'poocommerce_show_marketplace_suggestions', 'yes' ) ) {
 			return false;
 		}
 
 		// User can disabled all suggestions via filter.
-		return apply_filters( 'woocommerce_allow_marketplace_suggestions', true );
+		return apply_filters( 'poocommerce_allow_marketplace_suggestions', true );
 	}
 
 	/**
@@ -317,17 +317,17 @@ class WC_Marketplace_Suggestions {
 	 * @return array of json API data
 	 */
 	public static function get_suggestions_api_data() {
-		$data = get_option( 'woocommerce_marketplace_suggestions', array() );
+		$data = get_option( 'poocommerce_marketplace_suggestions', array() );
 
 		// The locale the feed was last requested in, also after a failed request. Feeds stored before it was recorded were requested in English.
 		$locale_changed = ( $data['locale'] ?? 'en_US' ) !== SiteLocale::get();
 
 		// A language change replaces a retry that is still in the future.
 		if ( $locale_changed || empty( $data['updated'] ) || ( time() - WEEK_IN_SECONDS ) > $data['updated'] ) {
-			$next = WC()->queue()->get_next( 'woocommerce_update_marketplace_suggestions' );
+			$next = WC()->queue()->get_next( 'poocommerce_update_marketplace_suggestions' );
 			if ( ! $next || ( $locale_changed && $next->getTimestamp() > time() ) ) {
-				WC()->queue()->cancel_all( 'woocommerce_update_marketplace_suggestions' );
-				WC()->queue()->schedule_single( time(), 'woocommerce_update_marketplace_suggestions' );
+				WC()->queue()->cancel_all( 'poocommerce_update_marketplace_suggestions' );
+				WC()->queue()->schedule_single( time(), 'poocommerce_update_marketplace_suggestions' );
 			}
 		}
 

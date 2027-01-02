@@ -26,15 +26,15 @@ jest.mock(
 
 // Imported for their side effects only; their own store registrations are not
 // part of what this suite exercises.
-jest.mock( '@woocommerce/stores/woocommerce', () => ( {} ) );
-jest.mock( '@woocommerce/stores/store-notices', () => ( {} ) );
+jest.mock( '@poocommerce/stores/poocommerce', () => ( {} ) );
+jest.mock( '@poocommerce/stores/store-notices', () => ( {} ) );
 
 const ITEMS_IN_CART_TEXT_TEMPLATE = '%d items in your cart';
 
 const serverCart = () => ( {
 	items: [ { quantity: 1 }, { quantity: 2 } ],
 	// Deliberately different from the sum of the quantities above: this is what
-	// a `woocommerce_cart_contents_count` filter on the server produces.
+	// a `poocommerce_cart_contents_count` filter on the server produces.
 	items_count: 999,
 	totals: {
 		total_items: '1000',
@@ -43,15 +43,15 @@ const serverCart = () => ( {
 } );
 
 const loadFrontend = ( nonOptimisticProperties: string[] ) => {
-	// The `woocommerce` store is server-hydrated before the Mini Cart module
+	// The `poocommerce` store is server-hydrated before the Mini Cart module
 	// runs, so seed it first.
-	mockStates.woocommerce = { cart: serverCart() };
+	mockStates.poocommerce = { cart: serverCart() };
 
 	mockGetConfig.mockImplementation( ( namespace: string ) => {
 		switch ( namespace ) {
-			case 'woocommerce':
+			case 'poocommerce':
 				return { nonOptimisticProperties };
-			case 'woocommerce/mini-cart-title-items-counter-block':
+			case 'poocommerce/mini-cart-title-items-counter-block':
 				return {
 					itemsInCartTextTemplate: ITEMS_IN_CART_TEXT_TEMPLATE,
 				};
@@ -63,9 +63,9 @@ const loadFrontend = ( nonOptimisticProperties: string[] ) => {
 	jest.requireActual( '../frontend' );
 
 	return {
-		miniCart: mockStates[ 'woocommerce/mini-cart' ],
+		miniCart: mockStates[ 'poocommerce/mini-cart' ],
 		titleCounter:
-			mockStates[ 'woocommerce/mini-cart-title-items-counter-block' ],
+			mockStates[ 'poocommerce/mini-cart-title-items-counter-block' ],
 	};
 };
 

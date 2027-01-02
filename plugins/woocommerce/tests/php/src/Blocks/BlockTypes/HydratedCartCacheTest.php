@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes;
 
-use Automattic\WooCommerce\Blocks\Assets\AssetDataRegistry;
-use Automattic\WooCommerce\Blocks\Package;
+use Automattic\PooCommerce\Blocks\Assets\AssetDataRegistry;
+use Automattic\PooCommerce\Blocks\Package;
 
 /**
  * Tests that pages with blocks that preload the Store API cart aren't cached with a customer's data.
@@ -58,8 +58,8 @@ class HydratedCartCacheTest extends \WC_Unit_Test_Case {
 		} elseif ( 'item-added' === $session ) {
 			WC()->cart->add_to_cart( \WC_Helper_Product::create_simple_product()->get_id() );
 		} elseif ( 'item-without-session' === $session ) {
-			// As when an item is added after the headers are sent, so WooCommerce can't set the session cookie.
-			remove_action( 'woocommerce_set_cart_cookies', array( WC()->session, 'set_customer_session_cookie' ) );
+			// As when an item is added after the headers are sent, so PooCommerce can't set the session cookie.
+			remove_action( 'poocommerce_set_cart_cookies', array( WC()->session, 'set_customer_session_cookie' ) );
 			WC()->cart->add_to_cart( \WC_Helper_Product::create_simple_product()->get_id() );
 		}
 		$had_session = WC()->session->has_session();
@@ -122,12 +122,12 @@ class HydratedCartCacheTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Render a WooCommerce block.
+	 * Render a PooCommerce block.
 	 *
 	 * @param string $block Block name, without the namespace.
 	 */
 	private function render( string $block ): void {
-		do_blocks( "<!-- wp:woocommerce/{$block} --><div class=\"wp-block-woocommerce-{$block}\"></div><!-- /wp:woocommerce/{$block} -->" );
+		do_blocks( "<!-- wp:poocommerce/{$block} --><div class=\"wp-block-poocommerce-{$block}\"></div><!-- /wp:poocommerce/{$block} -->" );
 	}
 
 	/**

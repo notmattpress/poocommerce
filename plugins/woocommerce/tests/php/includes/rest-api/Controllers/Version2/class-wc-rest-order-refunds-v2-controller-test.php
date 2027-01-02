@@ -4,8 +4,8 @@
  * Class WC_REST_Order_Refunds_Controller_Test.
  */
 
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Tests\Helpers\MetaDataAssertionTrait;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Tests\Helpers\MetaDataAssertionTrait;
 
 /**
  * Tests for the V2 Order Refunds REST API controller.
@@ -38,7 +38,7 @@ class WC_REST_Order_Refunds_V2_Controller_Test extends WC_REST_Unit_Test_Case {
 		$failure = static function () {
 			throw new Exception( 'Notification service failed' );
 		};
-		add_action( 'woocommerce_order_partially_refunded', $failure );
+		add_action( 'poocommerce_order_partially_refunded', $failure );
 
 		try {
 			$request = new WP_REST_Request( 'POST', '/wc/' . $version . '/orders/' . $order->get_id() . '/refunds' );
@@ -63,13 +63,13 @@ class WC_REST_Order_Refunds_V2_Controller_Test extends WC_REST_Unit_Test_Case {
 			}
 			$response = $this->server->dispatch( $request );
 		} finally {
-			remove_action( 'woocommerce_order_partially_refunded', $failure );
+			remove_action( 'poocommerce_order_partially_refunded', $failure );
 			$controller->payment_gateways = $original_gateways;
 		}
 
 		$this->assertSame( 500, $response->get_status(), wp_json_encode( $response->get_data() ) );
 		$data = $response->get_data();
-		$this->assertSame( 'woocommerce_refund_post_payment_error', $data['code'] );
+		$this->assertSame( 'poocommerce_refund_post_payment_error', $data['code'] );
 		$this->assertTrue( $data['data']['refunded_payment'] );
 		$refunds = wc_get_order( $order->get_id() )->get_refunds();
 		$this->assertCount( 1, $refunds );

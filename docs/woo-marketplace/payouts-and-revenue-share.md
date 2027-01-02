@@ -5,7 +5,7 @@ sidebar_label: 'Payouts and revenue share'
 
 # Payouts and revenue share
 
-This page explains how revenue share works on the Woo Marketplace, when you are paid, and how to get set up to receive payouts. The commercial terms are in the [Marketplace Vendor Agreement](https://woocommerce.com/woo-vendor-agreement/). If this page and the agreement differ, the agreement applies.
+This page explains how revenue share works on the Woo Marketplace, when you are paid, and how to get set up to receive payouts. The commercial terms are in the [Marketplace Vendor Agreement](https://poocommerce.com/woo-vendor-agreement/). If this page and the agreement differ, the agreement applies.
 
 ## How revenue share works
 
@@ -60,11 +60,11 @@ There is no fee to join the Marketplace or list a product.
 
 Woo's commission is the revenue share described in the agreement.
 
-WooCommerce.com accepts payments in multiple currencies, and each is converted to USD at the time of the transaction. This may affect the Product Net Revenue, and therefore your revenue share.
+PooCommerce.com accepts payments in multiple currencies, and each is converted to USD at the time of the transaction. This may affect the Product Net Revenue, and therefore your revenue share.
 
 ## Changes to your business details
 
-If you change your business name during the onboarding process, you'll be asked to sign the Marketplace Vendor Agreement again in your vendor dashboard. If the business changes to a new legal entity after you start selling, we set up a new accounting profile and payouts move to the new entity. Please [contact us](https://woocommerce.com/wp-admin/admin.php?page=wcpv-vendor-support) in this instance.
+If you change your business name during the onboarding process, you'll be asked to sign the Marketplace Vendor Agreement again in your vendor dashboard. If the business changes to a new legal entity after you start selling, we set up a new accounting profile and payouts move to the new entity. Please [contact us](https://poocommerce.com/wp-admin/admin.php?page=wcpv-vendor-support) in this instance.
 
 ## Questions about payouts
 

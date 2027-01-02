@@ -27,16 +27,16 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 		parent::setUp();
 		$this->original_get = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Snapshot for tearDown(), not form handling.
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
-		update_option( 'active_plugins', array( 'woocommerce/woocommerce.php', 'woocommerce-subscriptions/woocommerce-subscriptions.php' ) );
+		update_option( 'active_plugins', array( 'poocommerce/poocommerce.php', 'poocommerce-subscriptions/poocommerce-subscriptions.php' ) );
 		$this->set_feed(
 			array(
-				$this->item( 'bookings', 'woocommerce-bookings' ),
-				$this->item( 'subscriptions', 'woocommerce-subscriptions' ),
+				$this->item( 'bookings', 'poocommerce-bookings' ),
+				$this->item( 'subscriptions', 'poocommerce-subscriptions' ),
 				$this->item( 'dismissed', 'product-bundles' ),
 				array_merge( $this->item( 'orders', 'shipstation' ), array( 'context' => 'orders-list-empty-body' ) ),
-				array_merge( $this->item( 'memberships', 'woocommerce-memberships' ), array( 'context' => array( 'products-list-empty-body', 'product-edit-meta-tab-body' ) ) ),
-				array_merge( $this->item( 'deposits', 'woocommerce-deposits' ), array( 'show-if-active' => array( 'woocommerce-bookings' ) ) ),
-				array_merge( $this->item( 'gifting', 'gifting-for-subscriptions' ), array( 'show-if-active' => array( 'woocommerce-subscriptions' ) ) ),
+				array_merge( $this->item( 'memberships', 'poocommerce-memberships' ), array( 'context' => array( 'products-list-empty-body', 'product-edit-meta-tab-body' ) ) ),
+				array_merge( $this->item( 'deposits', 'poocommerce-deposits' ), array( 'show-if-active' => array( 'poocommerce-bookings' ) ) ),
+				array_merge( $this->item( 'gifting', 'gifting-for-subscriptions' ), array( 'show-if-active' => array( 'poocommerce-subscriptions' ) ) ),
 				array_merge( $this->item( 'untitled', 'plugin-untitled' ), array( 'title' => '' ) ),
 				array_merge( $this->item( 'bad-url', 'plugin-bad-url' ), array( 'url' => 'javascript:alert(1)' ) ),
 			)
@@ -77,7 +77,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 				set_current_screen( 'dashboard' );
 				break;
 			case 'tracking':
-				update_option( 'woocommerce_allow_tracking', 'no' );
+				update_option( 'poocommerce_allow_tracking', 'no' );
 				break;
 			case 'site_locale':
 				$this->set_site_language( 'de_DE' );
@@ -87,7 +87,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 				update_user_meta( get_current_user_id(), 'locale', 'de_DE' );
 				break;
 			case 'suggestions':
-				update_option( 'woocommerce_show_marketplace_suggestions', 'no' );
+				update_option( 'poocommerce_show_marketplace_suggestions', 'no' );
 				break;
 			case 'anon_id':
 				$_COOKIE['tk_ai'] = '';
@@ -186,7 +186,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 		}
 
 		$this->assertSame( admin_url( 'admin.php?page=wc-admin&tab=extensions&path=/extensions' ), $hrefs['product-edit-meta-tab-footer-browse-all'] ?? null );
-		$this->assertStringStartsWith( 'https://woocommerce.com/product-category/woocommerce-extensions/', $hrefs['product-edit-empty-footer-browse-all'] ?? '' );
+		$this->assertStringStartsWith( 'https://poocommerce.com/product-category/poocommerce-extensions/', $hrefs['product-edit-empty-footer-browse-all'] ?? '' );
 	}
 
 	/**
@@ -220,7 +220,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 	 */
 	private function set_up_product_tab_test( $result ): void {
 		set_current_screen( 'product' );
-		update_option( 'woocommerce_allow_tracking', 'yes' );
+		update_option( 'poocommerce_allow_tracking', 'yes' );
 		$_COOKIE['tk_ai'] = 'anon-id';
 
 		add_filter(
@@ -239,7 +239,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 				return array(
 					'body'     => wp_json_encode(
 						array(
-							'variations' => array( 'woocommerce_marketplace_product_edit_tab_202701' => $result[0] ),
+							'variations' => array( 'poocommerce_marketplace_product_edit_tab_202701' => $result[0] ),
 							'ttl'        => 7200,
 						)
 					),
@@ -268,10 +268,10 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 			}
 		);
 
-		remove_all_filters( 'woocommerce_product_data_tabs' );
+		remove_all_filters( 'poocommerce_product_data_tabs' );
 		WC_Marketplace_Suggestions::init();
 
-		$this->assertNotFalse( has_filter( 'woocommerce_product_data_tabs', array( WC_Marketplace_Suggestions::class, 'product_data_tabs' ) ) );
+		$this->assertNotFalse( has_filter( 'poocommerce_product_data_tabs', array( WC_Marketplace_Suggestions::class, 'product_data_tabs' ) ) );
 		$this->assertTrue( WC_Marketplace_Suggestions::show_suggestions_for_screen( 'product' ) );
 		$this->assertSame( $english_only, WC_Marketplace_Suggestions::allow_suggestions() );
 	}
@@ -296,7 +296,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 
 		parse_str( (string) wp_parse_url( $requested_url, PHP_URL_QUERY ), $query );
 		$this->assertSame( array( 'locale' => 'pt_PT' ), $query );
-		$this->assertSame( 'pt_PT', get_option( 'woocommerce_marketplace_suggestions' )['locale'] );
+		$this->assertSame( 'pt_PT', get_option( 'poocommerce_marketplace_suggestions' )['locale'] );
 	}
 
 	/**
@@ -321,7 +321,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 
 		WC_Marketplace_Suggestions::get_suggestions_api_data();
 
-		$next = WC()->queue()->get_next( 'woocommerce_update_marketplace_suggestions' );
+		$next = WC()->queue()->get_next( 'poocommerce_update_marketplace_suggestions' );
 		$when = $next ? ( $next->getTimestamp() > time() ? 'later' : 'now' ) : null;
 		$this->assertSame( $next_update, $when );
 	}
@@ -339,7 +339,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 	 * @testdox Should treat network-activated plugins as active.
 	 */
 	public function test_treats_network_activated_plugins_as_active(): void {
-		update_site_option( 'active_sitewide_plugins', array( 'woocommerce-bookings/woocommerce-bookings.php' => time() ) );
+		update_site_option( 'active_sitewide_plugins', array( 'poocommerce-bookings/poocommerce-bookings.php' => time() ) );
 
 		$slugs = array_column( $this->get_products_list_suggestions(), 'slug' );
 
@@ -372,11 +372,11 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 		$this->assertSame(
 			array(
 				'slug'     => 'bookings',
-				'product'  => 'woocommerce-bookings',
+				'product'  => 'poocommerce-bookings',
 				'title'    => 'bookings',
 				'copy'     => 'Copy.',
-				'icon'     => 'https://woocommerce.com/icon.png',
-				'url'      => 'https://woocommerce.com/products/woocommerce-bookings/',
+				'icon'     => 'https://poocommerce.com/icon.png',
+				'url'      => 'https://poocommerce.com/products/poocommerce-bookings/',
 				'promoted' => '',
 			),
 			$this->get_products_list_suggestions()[0]
@@ -425,7 +425,7 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 		if ( $locale ) {
 			$data['locale'] = $locale;
 		}
-		update_option( 'woocommerce_marketplace_suggestions', $data );
+		update_option( 'poocommerce_marketplace_suggestions', $data );
 	}
 
 	/**
@@ -451,8 +451,8 @@ class WC_Marketplace_Suggestions_Test extends WC_Unit_Test_Case {
 			'product' => $product,
 			'title'   => $slug,
 			'copy'    => 'Copy.',
-			'icon'    => 'https://woocommerce.com/icon.png',
-			'url'     => 'https://woocommerce.com/products/' . $product . '/',
+			'icon'    => 'https://poocommerce.com/icon.png',
+			'url'     => 'https://poocommerce.com/products/' . $product . '/',
 		);
 	}
 

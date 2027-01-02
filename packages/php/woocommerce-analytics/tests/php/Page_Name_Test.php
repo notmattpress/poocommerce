@@ -2,7 +2,7 @@
 /**
  * Tests for the page names sent with analytics events.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -48,7 +48,7 @@ class Page_Name_Test extends BaseTestCase {
 		foreach ( self::READING_OPTIONS as $option ) {
 			delete_option( $option );
 		}
-		remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+		remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 		parent::tear_down();
 	}
 
@@ -106,7 +106,7 @@ class Page_Name_Test extends BaseTestCase {
 		$this->show( array( 'is_single', 'is_singular' ), new WP_Post( (object) array( 'ID' => 12, 'post_type' => 'product' ) ), array() );
 
 		$without_clickhouse = $this->render_analytics_data();
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 		$with_clickhouse = $this->render_analytics_data();
 
 		$this->assertStringNotContainsString( 'wcAnalytics.page =', $without_clickhouse );
@@ -121,7 +121,7 @@ class Page_Name_Test extends BaseTestCase {
 	 */
 	public function test_page_output_carries_the_pagination_base(): void {
 		global $wp_rewrite;
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 		$original_base               = $wp_rewrite->pagination_base;
 		$wp_rewrite->pagination_base = 'pagina';
 		$output                      = $this->render_analytics_data();
@@ -161,7 +161,7 @@ class Page_Name_Test extends BaseTestCase {
 		add_filter( 'pre_option_home', $home_option );
 
 		$without_clickhouse = $this->render_analytics_data();
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 		$with_clickhouse = $this->render_analytics_data();
 		remove_filter( 'pre_option_home', $home_option );
 

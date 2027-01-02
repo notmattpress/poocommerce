@@ -11,8 +11,8 @@
 	},
 	{
 		"plugin": "box-office",
-		"file": "tools/php-stubs/woocommerce-permissions.stub",
-		"php": "tools/php-stubs/woocommerce-permissions.stub"
+		"file": "tools/php-stubs/poocommerce-permissions.stub",
+		"php": "tools/php-stubs/poocommerce-permissions.stub"
 	},
 	{
 		"plugin": "product-addons",
@@ -28,8 +28,8 @@
 	},
 	{
 		"plugin": "product-bundles",
-		"file": "tools/php-stubs/woocommerce-permissions.stub",
-		"php": "tools/php-stubs/woocommerce-permissions.stub"
+		"file": "tools/php-stubs/poocommerce-permissions.stub",
+		"php": "tools/php-stubs/poocommerce-permissions.stub"
 	},
 	{
 		"plugin": "product-csv-import-suite",

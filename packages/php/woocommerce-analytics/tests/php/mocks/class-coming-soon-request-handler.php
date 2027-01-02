@@ -2,10 +2,10 @@
 /**
  * Mock ComingSoonRequestHandler class for testing.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
-namespace Automattic\WooCommerce\Internal\ComingSoon;
+namespace Automattic\PooCommerce\Internal\ComingSoon;
 
 if ( ! class_exists( ComingSoonRequestHandler::class, false ) ) {
 	/**

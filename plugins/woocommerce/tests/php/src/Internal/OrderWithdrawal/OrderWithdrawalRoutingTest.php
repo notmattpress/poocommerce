@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\OrderWithdrawal;
+namespace Automattic\PooCommerce\Tests\Internal\OrderWithdrawal;
 
-use Automattic\WooCommerce\Internal\OrderWithdrawal\OrderWithdrawalController;
-use Automattic\WooCommerce\Internal\OrderWithdrawal\OrderWithdrawalEndpoint;
+use Automattic\PooCommerce\Internal\OrderWithdrawal\OrderWithdrawalController;
+use Automattic\PooCommerce\Internal\OrderWithdrawal\OrderWithdrawalEndpoint;
 use WC_Unit_Test_Case;
 
 /**
@@ -34,7 +34,7 @@ class OrderWithdrawalRoutingTest extends WC_Unit_Test_Case {
 	private $status_code = 0;
 
 	/**
-	 * Ensure WooCommerce pages exist and register a test endpoint.
+	 * Ensure PooCommerce pages exist and register a test endpoint.
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -44,7 +44,7 @@ class OrderWithdrawalRoutingTest extends WC_Unit_Test_Case {
 
 		\WC_Install::create_pages();
 
-		update_option( 'woocommerce_feature_order_withdrawal_enabled', 'yes' );
+		update_option( 'poocommerce_feature_order_withdrawal_enabled', 'yes' );
 		update_option( OrderWithdrawalEndpoint::ENDPOINT_OPTION, 'test-route' );
 		$this->sut->register_feature_hooks();
 		$this->refresh_endpoint_rewrites();

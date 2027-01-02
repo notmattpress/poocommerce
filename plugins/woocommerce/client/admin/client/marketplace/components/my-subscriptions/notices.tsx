@@ -38,7 +38,7 @@ const toNoticeAction = ( {
 	return { ...common, onClick: () => onClick?.() };
 };
 
-const SUBSCRIPTIONS_TABLE = '.woocommerce-marketplace__my-subscriptions__table';
+const SUBSCRIPTIONS_TABLE = '.poocommerce-marketplace__my-subscriptions__table';
 
 const opensInNewTab = (
 	action: NoticeAction
@@ -71,7 +71,7 @@ export default function Notices() {
 		// WordPress already pads scrolling for the admin bar, so only the header's own height is added.
 		const headerHeight =
 			document
-				.querySelector( '.woocommerce-marketplace__header-container' )
+				.querySelector( '.poocommerce-marketplace__header-container' )
 				?.getBoundingClientRect().height ?? 0;
 		element.style.scrollMarginTop = `${ headerHeight + 16 }px`;
 		// After a row action, move focus too, or the next Tab jumps back down to the row. Other notices (page load, refresh) leave focus alone.
@@ -99,7 +99,7 @@ export default function Notices() {
 
 		noticeElements.push(
 			<Notice
-				className="woocommerce-marketplace__my-subscriptions__notice"
+				className="poocommerce-marketplace__my-subscriptions__notice"
 				status={ notice.status }
 				onRemove={ () => removeNotice( notice.productKey ) }
 				key={ notice.productKey }

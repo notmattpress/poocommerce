@@ -5,12 +5,12 @@
 
 declare(strict_types=1);
 
-namespace Automattic\WooCommerce\Internal\RestApi\Refunds;
+namespace Automattic\PooCommerce\Internal\RestApi\Refunds;
 
 defined( 'ABSPATH' ) || exit;
 
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\Utilities\NumberUtil;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Utilities\NumberUtil;
 use WC_Order;
 use WC_Order_Item_Fee;
 use WC_Order_Item_Product;
@@ -24,7 +24,7 @@ use WP_Http;
  * Class DataUtils
  *
  * @since 11.3.0
- * @package Automattic\WooCommerce\Internal\RestApi\Refunds
+ * @package Automattic\PooCommerce\Internal\RestApi\Refunds
  */
 class DataUtils {
 	/**
@@ -197,7 +197,7 @@ class DataUtils {
 		if ( ! in_array( $order->get_status(), self::REFUNDABLE_STATUSES, true ) ) {
 			return new WP_Error(
 				'order_not_refundable',
-				__( 'This order cannot be refunded.', 'woocommerce' ),
+				__( 'This order cannot be refunded.', 'poocommerce' ),
 				array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
 			);
 		}
@@ -224,7 +224,7 @@ class DataUtils {
 			if ( ! $line_item_id ) {
 				return new WP_Error(
 					'missing_line_item_id',
-					__( 'Line item ID is required.', 'woocommerce' ),
+					__( 'Line item ID is required.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -235,7 +235,7 @@ class DataUtils {
 			if ( isset( $seen_ids[ $line_item_id ] ) ) {
 				return new WP_Error(
 					'duplicate_line_item',
-					__( 'Each line item may appear only once per request.', 'woocommerce' ),
+					__( 'Each line item may appear only once per request.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -247,7 +247,7 @@ class DataUtils {
 			if ( ! $item || $item->get_order_id() !== $order->get_id() ) {
 				return new WP_Error(
 					'line_item_not_found',
-					__( 'Line item not found.', 'woocommerce' ),
+					__( 'Line item not found.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -255,7 +255,7 @@ class DataUtils {
 			if ( ! $item instanceof \WC_Order_Item_Product && ! $item instanceof \WC_Order_Item_Fee && ! $item instanceof \WC_Order_Item_Shipping ) {
 				return new WP_Error(
 					'unsupported_item_type',
-					__( 'Line item is not a product, fee, or shipping line.', 'woocommerce' ),
+					__( 'Line item is not a product, fee, or shipping line.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -277,7 +277,7 @@ class DataUtils {
 			if ( $refund_total_missing && isset( $line_item['refund_tax'] ) ) {
 				return new WP_Error(
 					'invalid_line_item',
-					__( 'refund_tax cannot be combined with an auto-computed refund_total. Provide refund_total explicitly when supplying refund_tax.', 'woocommerce' ),
+					__( 'refund_tax cannot be combined with an auto-computed refund_total. Provide refund_total explicitly when supplying refund_tax.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -285,7 +285,7 @@ class DataUtils {
 			if ( $refund_total_missing && ( ! isset( $line_item['quantity'] ) || ! is_int( $line_item['quantity'] ) || $line_item['quantity'] < 1 ) ) {
 				return new WP_Error(
 					'missing_quantity_or_refund_total',
-					__( 'Line item quantity must be a positive integer when refund_total is omitted.', 'woocommerce' ),
+					__( 'Line item quantity must be a positive integer when refund_total is omitted.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -298,7 +298,7 @@ class DataUtils {
 			if ( ! $refund_total_missing && isset( $line_item['quantity'] ) && ( ! is_int( $line_item['quantity'] ) || $line_item['quantity'] < 0 ) ) {
 				return new WP_Error(
 					'invalid_quantity',
-					__( 'Line item quantity must be a non-negative integer.', 'woocommerce' ),
+					__( 'Line item quantity must be a non-negative integer.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -313,7 +313,7 @@ class DataUtils {
 					'invalid_line_item',
 					sprintf(
 						/* translators: %d: line item id */
-						__( 'Cannot auto-compute refund for line item %d: source quantity is zero. Provide an explicit refund_total.', 'woocommerce' ),
+						__( 'Cannot auto-compute refund for line item %d: source quantity is zero. Provide an explicit refund_total.', 'poocommerce' ),
 						(int) $line_item_id
 					),
 					array( 'status' => WP_Http::BAD_REQUEST )
@@ -334,7 +334,7 @@ class DataUtils {
 						'quantity_exceeds_refundable',
 						sprintf(
 							/* translators: %d: remaining refundable quantity */
-							__( 'Line item quantity cannot be greater than the remaining refundable quantity (%d).', 'woocommerce' ),
+							__( 'Line item quantity cannot be greater than the remaining refundable quantity (%d).', 'poocommerce' ),
 							$remaining_qty
 						),
 						array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
@@ -343,7 +343,7 @@ class DataUtils {
 			} elseif ( isset( $line_item['quantity'] ) && $line_item['quantity'] > 1 ) {
 				return new WP_Error(
 					'invalid_quantity',
-					__( 'Shipping and fee line items must be refunded with quantity of 1.', 'woocommerce' ),
+					__( 'Shipping and fee line items must be refunded with quantity of 1.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -367,7 +367,7 @@ class DataUtils {
 				if ( (float) $line_item['refund_total'] * $signed_line_total < 0 ) {
 					return new WP_Error(
 						'invalid_refund_total',
-						__( 'Refund total has the wrong sign for this line item.', 'woocommerce' ),
+						__( 'Refund total has the wrong sign for this line item.', 'poocommerce' ),
 						array( 'status' => WP_Http::BAD_REQUEST )
 					);
 				}
@@ -392,7 +392,7 @@ class DataUtils {
 						if ( null !== $tax_id && isset( $seen_tax_ids[ $tax_id ] ) ) {
 							return new WP_Error(
 								'duplicate_tax_id',
-								__( 'Each tax can appear at most once per line item in refund_tax.', 'woocommerce' ),
+								__( 'Each tax can appear at most once per line item in refund_tax.', 'poocommerce' ),
 								array( 'status' => WP_Http::BAD_REQUEST )
 							);
 						}
@@ -408,7 +408,7 @@ class DataUtils {
 				if ( 0.0 === (float) NumberUtil::round( $line_refund_gross, $price_decimals ) ) {
 					return new WP_Error(
 						'invalid_refund_total',
-						__( 'refund_total must be a number greater than zero.', 'woocommerce' ),
+						__( 'refund_total must be a number greater than zero.', 'poocommerce' ),
 						array( 'status' => WP_Http::BAD_REQUEST )
 					);
 				}
@@ -428,7 +428,7 @@ class DataUtils {
 
 					foreach ( $line_item['refund_tax'] as $refund_tax ) {
 						if ( ! isset( $refund_tax['id'], $refund_tax['refund_total'] ) ) {
-							return new WP_Error( 'invalid_line_item', __( 'Tax id and refund_total are required.', 'woocommerce' ), array( 'status' => WP_Http::BAD_REQUEST ) );
+							return new WP_Error( 'invalid_line_item', __( 'Tax id and refund_total are required.', 'poocommerce' ), array( 'status' => WP_Http::BAD_REQUEST ) );
 						}
 						$tax_id           = $refund_tax['id'];
 						$tax_refund_total = $refund_tax['refund_total'];
@@ -438,7 +438,7 @@ class DataUtils {
 								'invalid_line_item',
 								sprintf(
 								/* translators: %s: tax IDs */
-									__( 'Line item tax not found. Must be: %s.', 'woocommerce' ),
+									__( 'Line item tax not found. Must be: %s.', 'poocommerce' ),
 									implode( ', ', $allowed_tax_ids )
 								),
 								array( 'status' => WP_Http::BAD_REQUEST )
@@ -458,7 +458,7 @@ class DataUtils {
 						if ( $requested_tax * $stored_tax < 0 ) {
 							return new WP_Error(
 								'invalid_refund_amount',
-								__( 'Refund tax total has the wrong sign for this line item.', 'woocommerce' ),
+								__( 'Refund tax total has the wrong sign for this line item.', 'poocommerce' ),
 								array( 'status' => WP_Http::BAD_REQUEST )
 							);
 						}
@@ -486,7 +486,7 @@ class DataUtils {
 								'invalid_refund_amount',
 								sprintf(
 								/* translators: %s: remaining refundable tax total */
-									__( 'Refund tax total cannot be greater than the remaining refundable tax for this line item (%s).', 'woocommerce' ),
+									__( 'Refund tax total cannot be greater than the remaining refundable tax for this line item (%s).', 'poocommerce' ),
 									wc_format_decimal( $remaining_tax, $price_decimals )
 								),
 								array( 'status' => WP_Http::BAD_REQUEST )
@@ -522,7 +522,7 @@ class DataUtils {
 		if ( $refund_total * $signed_line_total < 0 ) {
 			return new WP_Error(
 				'invalid_refund_total',
-				__( 'Refund total has the wrong sign for this line item.', 'woocommerce' ),
+				__( 'Refund total has the wrong sign for this line item.', 'poocommerce' ),
 				array( 'status' => WP_Http::BAD_REQUEST )
 			);
 		}
@@ -537,7 +537,7 @@ class DataUtils {
 				'refund_total_exceeds_line',
 				sprintf(
 					/* translators: %s: line item total including tax */
-					__( 'refund_total cannot exceed the line item total including tax (%s).', 'woocommerce' ),
+					__( 'refund_total cannot exceed the line item total including tax (%s).', 'poocommerce' ),
 					wc_format_decimal( $item_total_with_tax, $price_decimals )
 				),
 				array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
@@ -551,7 +551,7 @@ class DataUtils {
 		if ( $remaining_total <= 0 ) {
 			return new WP_Error(
 				'line_item_already_refunded',
-				__( 'This line item has already been fully refunded.', 'woocommerce' ),
+				__( 'This line item has already been fully refunded.', 'poocommerce' ),
 				array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
 			);
 		}
@@ -560,7 +560,7 @@ class DataUtils {
 				'refund_total_exceeds_remaining',
 				sprintf(
 					/* translators: %s: remaining refundable amount */
-					__( 'refund_total cannot exceed the remaining refundable amount for this line item (%s).', 'woocommerce' ),
+					__( 'refund_total cannot exceed the remaining refundable amount for this line item (%s).', 'poocommerce' ),
 					wc_format_decimal( $remaining_total, $price_decimals )
 				),
 				array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
@@ -1074,7 +1074,7 @@ class DataUtils {
 		if ( empty( $line_items ) ) {
 			return new WP_Error(
 				'missing_line_items',
-				__( 'At least one line item is required.', 'woocommerce' ),
+				__( 'At least one line item is required.', 'poocommerce' ),
 				array( 'status' => WP_Http::BAD_REQUEST )
 			);
 		}
@@ -1082,7 +1082,7 @@ class DataUtils {
 		if ( ! in_array( $order->get_status(), self::REFUNDABLE_STATUSES, true ) ) {
 			return new WP_Error(
 				'order_not_refundable',
-				__( 'This order cannot be refunded.', 'woocommerce' ),
+				__( 'This order cannot be refunded.', 'poocommerce' ),
 				array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
 			);
 		}
@@ -1099,7 +1099,7 @@ class DataUtils {
 			if ( ! $line_item_id ) {
 				return new WP_Error(
 					'missing_line_item_id',
-					__( 'Line item ID is required.', 'woocommerce' ),
+					__( 'Line item ID is required.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -1110,7 +1110,7 @@ class DataUtils {
 			if ( isset( $seen_ids[ $line_item_id ] ) ) {
 				return new WP_Error(
 					'duplicate_line_item',
-					__( 'Each line item may appear only once per request.', 'woocommerce' ),
+					__( 'Each line item may appear only once per request.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -1123,7 +1123,7 @@ class DataUtils {
 			if ( ! $item || $item->get_order_id() !== $order->get_id() ) {
 				return new WP_Error(
 					'line_item_not_found',
-					__( 'Line item not found.', 'woocommerce' ),
+					__( 'Line item not found.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -1131,7 +1131,7 @@ class DataUtils {
 			if ( ! $item instanceof WC_Order_Item_Product && ! $item instanceof WC_Order_Item_Fee && ! $item instanceof WC_Order_Item_Shipping ) {
 				return new WP_Error(
 					'unsupported_item_type',
-					__( 'Line item is not a product, fee, or shipping line.', 'woocommerce' ),
+					__( 'Line item is not a product, fee, or shipping line.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -1144,7 +1144,7 @@ class DataUtils {
 			if ( $has_refund_total && ! is_numeric( $line_item['refund_total'] ) ) {
 				return new WP_Error(
 					'invalid_refund_total',
-					__( 'refund_total must be a number greater than zero.', 'woocommerce' ),
+					__( 'refund_total must be a number greater than zero.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -1154,7 +1154,7 @@ class DataUtils {
 			if ( ! $has_quantity && ! $has_refund_total ) {
 				return new WP_Error(
 					'missing_quantity_or_refund_total',
-					__( 'Either a positive integer quantity or a numeric refund_total is required.', 'woocommerce' ),
+					__( 'Either a positive integer quantity or a numeric refund_total is required.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -1173,7 +1173,7 @@ class DataUtils {
 				if ( $refund_total * $signed_line_total < 0 ) {
 					return new WP_Error(
 						'invalid_refund_total',
-						__( 'Refund total has the wrong sign for this line item.', 'woocommerce' ),
+						__( 'Refund total has the wrong sign for this line item.', 'poocommerce' ),
 						array( 'status' => WP_Http::BAD_REQUEST )
 					);
 				}
@@ -1182,7 +1182,7 @@ class DataUtils {
 				if ( 0.0 === (float) NumberUtil::round( $refund_total, $price_decimals ) ) {
 					return new WP_Error(
 						'invalid_refund_total',
-						__( 'refund_total must be a number greater than zero.', 'woocommerce' ),
+						__( 'refund_total must be a number greater than zero.', 'poocommerce' ),
 						array( 'status' => WP_Http::BAD_REQUEST )
 					);
 				}
@@ -1194,7 +1194,7 @@ class DataUtils {
 						'refund_total_exceeds_line',
 						sprintf(
 							/* translators: %s: line item total including tax */
-							__( 'refund_total cannot exceed the line item total including tax (%s).', 'woocommerce' ),
+							__( 'refund_total cannot exceed the line item total including tax (%s).', 'poocommerce' ),
 							wc_format_decimal( $item_total_with_tax, $price_decimals )
 						),
 						array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
@@ -1211,7 +1211,7 @@ class DataUtils {
 				if ( $remaining_total <= 0 ) {
 					return new WP_Error(
 						'line_item_already_refunded',
-						__( 'This line item has already been fully refunded.', 'woocommerce' ),
+						__( 'This line item has already been fully refunded.', 'poocommerce' ),
 						array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
 					);
 				}
@@ -1220,7 +1220,7 @@ class DataUtils {
 						'refund_total_exceeds_remaining',
 						sprintf(
 							/* translators: %s: remaining refundable amount */
-							__( 'refund_total cannot exceed the remaining refundable amount for this line item (%s).', 'woocommerce' ),
+							__( 'refund_total cannot exceed the remaining refundable amount for this line item (%s).', 'poocommerce' ),
 							wc_format_decimal( $remaining_total, $price_decimals )
 						),
 						array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
@@ -1241,7 +1241,7 @@ class DataUtils {
 							'quantity_exceeds_refundable',
 							sprintf(
 								/* translators: %d: remaining refundable quantity */
-								__( 'Requested quantity exceeds remaining refundable quantity (%d).', 'woocommerce' ),
+								__( 'Requested quantity exceeds remaining refundable quantity (%d).', 'poocommerce' ),
 								$remaining_qty
 							),
 							array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
@@ -1251,7 +1251,7 @@ class DataUtils {
 					// Shipping and fee lines carry a single refundable unit.
 					return new WP_Error(
 						'invalid_quantity',
-						__( 'Shipping and fee line items must be refunded with quantity of 1.', 'woocommerce' ),
+						__( 'Shipping and fee line items must be refunded with quantity of 1.', 'poocommerce' ),
 						array( 'status' => WP_Http::BAD_REQUEST )
 					);
 				}
@@ -1269,7 +1269,7 @@ class DataUtils {
 				if ( $remaining_total <= 0 ) {
 					return new WP_Error(
 						'line_item_already_refunded',
-						__( 'This line item has already been fully refunded.', 'woocommerce' ),
+						__( 'This line item has already been fully refunded.', 'poocommerce' ),
 						array( 'status' => WP_Http::UNPROCESSABLE_ENTITY )
 					);
 				}
@@ -1290,8 +1290,8 @@ class DataUtils {
 	 */
 	private function get_nothing_left_to_refund_error( $order ): WP_Error {
 		$message = $order->get_refunds()
-			? __( 'This order has already been fully refunded.', 'woocommerce' )
-			: __( 'This order has no amount left to refund.', 'woocommerce' );
+			? __( 'This order has already been fully refunded.', 'poocommerce' )
+			: __( 'This order has no amount left to refund.', 'poocommerce' );
 
 		return new WP_Error(
 			'order_not_refundable',
@@ -1309,7 +1309,7 @@ class DataUtils {
 	 * refundable amount). Shared by the wc/v3 and wc/v4 preview endpoints so
 	 * a fix lands once; error codes are emitted unprefixed and each caller
 	 * applies its own surface convention (wc/v3 prefixes with
-	 * `woocommerce_rest_`, wc/v4 wraps in its error envelope).
+	 * `poocommerce_rest_`, wc/v4 wraps in its error envelope).
 	 *
 	 * @param WC_Order $order      The order the preview is computed for.
 	 * @param array    $line_items Line items in schema format (line_item_id keyed).
@@ -1345,7 +1345,7 @@ class DataUtils {
 				);
 				return new WP_Error(
 					'invalid_preview_request',
-					__( 'The refund preview could not be generated due to an unexpected error.', 'woocommerce' ),
+					__( 'The refund preview could not be generated due to an unexpected error.', 'poocommerce' ),
 					array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 				);
 			} catch ( \Throwable $e ) {
@@ -1355,7 +1355,7 @@ class DataUtils {
 				);
 				return new WP_Error(
 					'unexpected_preview_error',
-					__( 'An unexpected error occurred while generating the refund preview.', 'woocommerce' ),
+					__( 'An unexpected error occurred while generating the refund preview.', 'poocommerce' ),
 					array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 				);
 			}
@@ -1366,7 +1366,7 @@ class DataUtils {
 			if ( (float) $preview['total'] <= 0 ) {
 				return new WP_Error(
 					'invalid_refund_amount',
-					__( 'Refund total must be greater than zero.', 'woocommerce' ),
+					__( 'Refund total must be greater than zero.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -1381,7 +1381,7 @@ class DataUtils {
 					'preview_exceeds_max_refundable',
 					sprintf(
 						/* translators: 1: requested preview total including tax, 2: remaining refundable */
-						__( 'Requested refund preview (%1$s) exceeds the remaining refundable amount (%2$s).', 'woocommerce' ),
+						__( 'Requested refund preview (%1$s) exceeds the remaining refundable amount (%2$s).', 'poocommerce' ),
 						wc_format_decimal( $preview_total_with_tax, wc_get_price_decimals() ),
 						$preview['max_refundable']
 					),
@@ -1443,7 +1443,7 @@ class DataUtils {
 				);
 				return new WP_Error(
 					'invalid_refund_request',
-					__( 'The refund could not be created due to an unexpected error.', 'woocommerce' ),
+					__( 'The refund could not be created due to an unexpected error.', 'poocommerce' ),
 					array( 'status' => WP_Http::INTERNAL_SERVER_ERROR )
 				);
 			}
@@ -1472,7 +1472,7 @@ class DataUtils {
 			if ( (float) $amount <= 0 ) {
 				return new WP_Error(
 					'invalid_refund_amount',
-					__( 'Refund total must be greater than zero.', 'woocommerce' ),
+					__( 'Refund total must be greater than zero.', 'poocommerce' ),
 					array( 'status' => WP_Http::BAD_REQUEST )
 				);
 			}
@@ -1484,7 +1484,7 @@ class DataUtils {
 					'invalid_refund_amount',
 					sprintf(
 						/* translators: %1$s: refund amount, %2$s: calculated total from line items */
-						__( 'Refund amount (%1$s) cannot be less than the total of line items (%2$s).', 'woocommerce' ),
+						__( 'Refund amount (%1$s) cannot be less than the total of line items (%2$s).', 'poocommerce' ),
 						wc_format_decimal( $amount, wc_get_price_decimals() ),
 						wc_format_decimal( $calculated_total, wc_get_price_decimals() )
 					),
@@ -1502,7 +1502,7 @@ class DataUtils {
 					'refund_exceeds_remaining',
 					sprintf(
 						/* translators: %1$s: requested refund amount, %2$s: remaining refundable amount */
-						__( 'Refund amount (%1$s) exceeds the remaining refundable amount (%2$s).', 'woocommerce' ),
+						__( 'Refund amount (%1$s) exceeds the remaining refundable amount (%2$s).', 'poocommerce' ),
 						wc_format_decimal( $amount, wc_get_price_decimals() ),
 						wc_format_decimal( $remaining_refundable, wc_get_price_decimals() )
 					),
@@ -1532,7 +1532,7 @@ class DataUtils {
 	 */
 	public function get_preview_line_items_arg_schema(): array {
 		return array(
-			'description'       => __( 'Line items to include in the refund preview.', 'woocommerce' ),
+			'description'       => __( 'Line items to include in the refund preview.', 'poocommerce' ),
 			'type'              => 'array',
 			'required'          => true,
 			'minItems'          => 1,
@@ -1547,12 +1547,12 @@ class DataUtils {
 				'additionalProperties' => false,
 				'properties'           => array(
 					'line_item_id' => array(
-						'description' => __( 'ID of the original order line item.', 'woocommerce' ),
+						'description' => __( 'ID of the original order line item.', 'poocommerce' ),
 						'type'        => 'integer',
 						'minimum'     => 1,
 					),
 					'quantity'     => array(
-						'description' => __( 'Quantity to refund. Required when refund_total is omitted.', 'woocommerce' ),
+						'description' => __( 'Quantity to refund. Required when refund_total is omitted.', 'poocommerce' ),
 						'type'        => 'integer',
 						'minimum'     => 1,
 					),
@@ -1564,7 +1564,7 @@ class DataUtils {
 						// line; zero and wrong-sign values are rejected. A schema `minimum`
 						// would wrongly forbid the negative form, and a generic
 						// `rest_invalid_param` is less useful to clients.
-						'description' => __( 'Tax-inclusive amount to refund for this line item. Must be non-zero and match the line\'s sign (negative for discount or credit lines, positive otherwise). Required when quantity is omitted.', 'woocommerce' ),
+						'description' => __( 'Tax-inclusive amount to refund for this line item. Must be non-zero and match the line\'s sign (negative for discount or credit lines, positive otherwise). Required when quantity is omitted.', 'poocommerce' ),
 						'type'        => array( 'number', 'null' ),
 					),
 				),

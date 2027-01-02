@@ -5,16 +5,16 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
-use Automattic\WooCommerce\Admin\Features\OnboardingTasks\Task;
-use Automattic\WooCommerce\Admin\Features\OnboardingTasks\TaskList;
-use Automattic\WooCommerce\Admin\Features\OnboardingTasks\TaskLists;
+use Automattic\PooCommerce\Admin\Features\OnboardingTasks\Task;
+use Automattic\PooCommerce\Admin\Features\OnboardingTasks\TaskList;
+use Automattic\PooCommerce\Admin\Features\OnboardingTasks\TaskLists;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Reads the tasks of the WooCommerce Home task lists for the setup task abilities, without the Tracks events the Home screen records.
+ * Reads the tasks of the PooCommerce Home task lists for the setup task abilities, without the Tracks events the Home screen records.
  */
 trait SetupTaskAbilityTrait {
 
@@ -27,8 +27,8 @@ trait SetupTaskAbilityTrait {
 		$lists = TaskLists::get_lists();
 		if ( empty( $lists ) ) {
 			return new \WP_Error(
-				'woocommerce_setup_task_list_unavailable',
-				__( 'The store setup task list is not available on this store.', 'woocommerce' ),
+				'poocommerce_setup_task_list_unavailable',
+				__( 'The store setup task list is not available on this store.', 'poocommerce' ),
 				array( 'status' => 404 )
 			);
 		}
@@ -68,9 +68,9 @@ trait SetupTaskAbilityTrait {
 		}
 
 		return new \WP_Error(
-			'woocommerce_setup_task_not_found',
+			'poocommerce_setup_task_not_found',
 			/* translators: %s: setup task ID. */
-			sprintf( __( 'There is no setup task %s.', 'woocommerce' ), $id ),
+			sprintf( __( 'There is no setup task %s.', 'poocommerce' ), $id ),
 			array( 'status' => 404 )
 		);
 	}
@@ -125,7 +125,7 @@ trait SetupTaskAbilityTrait {
 				'id'          => array( 'type' => 'string' ),
 				'list'        => array(
 					'type'        => 'string',
-					'description' => __( 'The task list: setup for the first steps, extended for the things to do next.', 'woocommerce' ),
+					'description' => __( 'The task list: setup for the first steps, extended for the things to do next.', 'poocommerce' ),
 				),
 				'title'       => array( 'type' => 'string' ),
 				'description' => array( 'type' => 'string' ),
@@ -135,12 +135,12 @@ trait SetupTaskAbilityTrait {
 				),
 				'dismissable' => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether woocommerce/setup-task-dismiss can dismiss the task. Other tasks complete when their setting is done.', 'woocommerce' ),
+					'description' => __( 'Whether poocommerce/setup-task-dismiss can dismiss the task. Other tasks complete when their setting is done.', 'poocommerce' ),
 				),
 				'admin_url'   => array(
 					'type'        => 'string',
 					'format'      => 'uri',
-					'description' => __( 'Where the merchant finishes the task in the store admin.', 'woocommerce' ),
+					'description' => __( 'Where the merchant finishes the task in the store admin.', 'poocommerce' ),
 				),
 			),
 			'additionalProperties' => false,
@@ -153,6 +153,6 @@ trait SetupTaskAbilityTrait {
 	 * @return bool
 	 */
 	public static function can_manage_setup_tasks(): bool {
-		return current_user_can( 'manage_woocommerce' );
+		return current_user_can( 'manage_poocommerce' );
 	}
 }

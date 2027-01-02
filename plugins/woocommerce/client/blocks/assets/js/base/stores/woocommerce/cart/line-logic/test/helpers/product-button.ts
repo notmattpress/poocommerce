@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import type { CartItem } from '@woocommerce/types';
+import type { CartItem } from '@poocommerce/types';
 
 /**
  * Internal dependencies
@@ -10,7 +10,7 @@ import { getInCartQuantity } from '../../../../../../../blocks/product-elements-
 import type { ProductData, QuantityTarget, ServerCart } from '../../types';
 
 /**
- * The product data the mocked `woocommerce/products` store holds, which
+ * The product data the mocked `poocommerce/products` store holds, which
  * `getInCartQuantity` reads. A test that counts with it mocks
  * `@wordpress/interactivity` to return this data as the store's state.
  */

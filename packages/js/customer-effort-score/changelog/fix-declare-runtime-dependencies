@@ -1,4 +1,4 @@
 Significance: patch
 Type: fix
 
-Declare the `@woocommerce/*` and `@wordpress/*` packages the customer effort score components import at runtime.
+Declare the `@poocommerce/*` and `@wordpress/*` packages the customer effort score components import at runtime.

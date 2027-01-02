@@ -1,15 +1,15 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
-use Automattic\WooCommerce\Testing\Tools\CodeHacking\CodeHacker;
+use Automattic\PooCommerce\Testing\Tools\CodeHacking\CodeHacker;
 
 /**
- * Reads WooCommerce's PHP files with the tokenizer.
+ * Reads PooCommerce's PHP files with the tokenizer.
  *
  * It finds the function that holds a line, the hooks, setting reads and pluggable calls written in a function's body,
- * the pluggable functions WooCommerce defines, and the classes that extend WC_Product.
+ * the pluggable functions PooCommerce defines, and the classes that extend WC_Product.
  */
 class SourceScanner {
 
@@ -91,7 +91,7 @@ class SourceScanner {
 	private $call_spans = array();
 
 	/**
-	 * The WooCommerce plugin folder, with a trailing slash.
+	 * The PooCommerce plugin folder, with a trailing slash.
 	 *
 	 * @var string
 	 */
@@ -100,19 +100,19 @@ class SourceScanner {
 	/**
 	 * Constructor.
 	 *
-	 * @param string|null $root The WooCommerce plugin folder; WC_ABSPATH by default.
+	 * @param string|null $root The PooCommerce plugin folder; WC_ABSPATH by default.
 	 */
 	public function __construct( ?string $root = null ) {
 		$this->root = trailingslashit( $root ?? WC_ABSPATH );
 	}
 
 	/**
-	 * Whether a file is one of WooCommerce's own: in the plugin, outside its tests and third-party libraries.
+	 * Whether a file is one of PooCommerce's own: in the plugin, outside its tests and third-party libraries.
 	 *
 	 * @param string $file Absolute path.
 	 * @return bool
 	 */
-	public function is_woocommerce_file( string $file ): bool {
+	public function is_poocommerce_file( string $file ): bool {
 		if ( 0 !== strpos( $file, $this->root ) ) {
 			return false;
 		}
@@ -122,11 +122,11 @@ class SourceScanner {
 				return false === strpos( $relative, '/vendor/' ) && false === strpos( $relative, '/node_modules/' );
 			}
 		}
-		return 'woocommerce.php' === $relative;
+		return 'poocommerce.php' === $relative;
 	}
 
 	/**
-	 * A path relative to the WooCommerce plugin folder, or the path itself outside it.
+	 * A path relative to the PooCommerce plugin folder, or the path itself outside it.
 	 *
 	 * @param string $file Absolute path.
 	 * @return string
@@ -136,7 +136,7 @@ class SourceScanner {
 	}
 
 	/**
-	 * The innermost function, method or closure of a WooCommerce file that holds a line.
+	 * The innermost function, method or closure of a PooCommerce file that holds a line.
 	 *
 	 * @param string $file Absolute path.
 	 * @param int    $line Line number.
@@ -277,7 +277,7 @@ class SourceScanner {
 	 * The hooks, setting reads and calls in a function's body. A hook or setting whose name is a literal or a class
 	 * constant is listed by name. One whose name is built at run time is listed under "built", by its name expression
 	 * as written, such as "$this->get_option_key()", with the pattern of its literal parts, with "*" for each other
-	 * part, such as "woocommerce_*_settings", or null when it has no literal part. Each is listed with the lines that
+	 * part, such as "poocommerce_*_settings", or null when it has no literal part. Each is listed with the lines that
 	 * write it, each with the functions called there, such as "get_option".
 	 *
 	 * A call that runs a deprecated name in place of a hook is also listed under "deprecated", with the hook named as
@@ -535,7 +535,7 @@ class SourceScanner {
 	}
 
 	/**
-	 * Every PHP file of WooCommerce's own under some folders of the plugin.
+	 * Every PHP file of PooCommerce's own under some folders of the plugin.
 	 *
 	 * @param string[] $folders Folders relative to the plugin, such as "includes".
 	 * @return string[] Absolute paths.
@@ -546,7 +546,7 @@ class SourceScanner {
 			$iterator = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $this->root . $folder, \FilesystemIterator::SKIP_DOTS ) );
 			foreach ( $iterator as $file ) {
 				$path = $file->getPathname();
-				if ( '.php' === substr( $path, -4 ) && $this->is_woocommerce_file( $path ) ) {
+				if ( '.php' === substr( $path, -4 ) && $this->is_poocommerce_file( $path ) ) {
 					$files[] = $path;
 				}
 			}
@@ -646,7 +646,7 @@ class SourceScanner {
 	 * @return array
 	 */
 	private function tokens( string $file ): array {
-		// The test suite's code hacker rewrites calls in WooCommerce's files as they are read; read them as written.
+		// The test suite's code hacker rewrites calls in PooCommerce's files as they are read; read them as written.
 		$hacked = class_exists( CodeHacker::class ) && CodeHacker::is_enabled();
 		if ( $hacked ) {
 			CodeHacker::disable();

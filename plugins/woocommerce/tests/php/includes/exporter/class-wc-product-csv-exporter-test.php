@@ -2,11 +2,11 @@
 /**
  * Unit tests for the WC_Product_CSV_Exporter_Test class.
  *
- * @package WooCommerce\Tests\Exporter.
+ * @package PooCommerce\Tests\Exporter.
  */
 
-use Automattic\WooCommerce\Enums\ProductStatus;
-use Automattic\WooCommerce\Enums\ProductType;
+use Automattic\PooCommerce\Enums\ProductStatus;
+use Automattic\PooCommerce\Enums\ProductType;
 
 /**
  * Class WC_Product_CSV_Exporter_Test
@@ -123,7 +123,7 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 		);
 		$sut->set_columns_to_export( array( 'id', 'mpn' ) );
 		add_filter(
-			'woocommerce_product_export_product_query_args',
+			'poocommerce_product_export_product_query_args',
 			static function ( $args ) use ( $product ) {
 				$args['type'] = $product->get_type();
 				return $args;
@@ -186,14 +186,14 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 		$this->assertSame( '', $method->invoke( $exporter, $product ), 'Without the Images column, the alt text could not be matched to images on import.' );
 		$exporter->set_columns_to_export( array() );
 
-		add_filter( 'woocommerce_product_export_product_column_images', fn() => 'https://cdn.example/side.jpg' );
+		add_filter( 'poocommerce_product_export_product_column_images', fn() => 'https://cdn.example/side.jpg' );
 		$this->assertSame( '', $method->invoke( $exporter, $product ), 'When an extension rewrites the Images column, alt text could not be matched to its images.' );
-		remove_all_filters( 'woocommerce_product_export_product_column_images' );
+		remove_all_filters( 'poocommerce_product_export_product_column_images' );
 
 		$without_images = static fn( array $columns ): array => array_diff_key( $columns, array( 'images' => true ) );
-		add_filter( 'woocommerce_product_export_column_names', $without_images );
+		add_filter( 'poocommerce_product_export_column_names', $without_images );
 		$this->assertSame( '', $method->invoke( $exporter, $product ), 'When an extension removes the Images column, alt text could not be matched to images on import.' );
-		remove_filter( 'woocommerce_product_export_column_names', $without_images );
+		remove_filter( 'poocommerce_product_export_column_names', $without_images );
 
 		$exporter->set_column_names( $without_images( $exporter->get_default_column_names() ) );
 		$this->assertSame( '', $method->invoke( $exporter, $product ), 'Column names set without Images should leave alt text out too.' );
@@ -215,7 +215,7 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 
 		$this->product_ids = array_merge( array( $product->get_id() ), $product->get_children( 'edit' ) );
 
-		add_filter( 'woocommerce_product_export_product_query_args', array( $this, 'set_export_product_query_args' ) );
+		add_filter( 'poocommerce_product_export_product_query_args', array( $this, 'set_export_product_query_args' ) );
 
 		$exporter = new WC_Product_CSV_Exporter();
 		$exporter->prepare_data_to_export();
@@ -236,7 +236,7 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 
 		$this->product_ids = array( $product->get_id() );
 
-		add_filter( 'woocommerce_product_export_product_query_args', array( $this, 'set_export_product_query_args' ) );
+		add_filter( 'poocommerce_product_export_product_query_args', array( $this, 'set_export_product_query_args' ) );
 
 		$exporter = new WC_Product_CSV_Exporter();
 		$exporter->prepare_data_to_export();
@@ -251,7 +251,7 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 	/**
 	 * @testdox exporting variable products with a category filter should not auto-include variations.
 	 *
-	 * See: https://github.com/woocommerce/woocommerce/issues/53155
+	 * See: https://github.com/poocommerce/poocommerce/issues/53155
 	 */
 	public function test_category_export_with_variable_type_excludes_variations(): void {
 		$fixture = $this->create_categorized_variation_product();
@@ -397,7 +397,7 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 			return $fopen_mode;
 		};
 
-		add_filter( 'woocommerce_csv_exporter_fopen_mode', $capture_mode );
+		add_filter( 'poocommerce_csv_exporter_fopen_mode', $capture_mode );
 
 		$reflected_exporter = new ReflectionClass( WC_Product_CSV_Exporter::class );
 		$write_csv_data     = $reflected_exporter->getMethod( 'write_csv_data' );
@@ -413,7 +413,7 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 			$this->assertSame( 'a', $captured_mode, 'The default fopen mode must be append-only; "a+" is rejected by stream wrappers that cannot seek.' );
 			$this->assertStringContainsString( "sku,name\n", $exporter->get_file(), 'Data passed to write_csv_data() should reach the export file.' );
 		} finally {
-			remove_filter( 'woocommerce_csv_exporter_fopen_mode', $capture_mode );
+			remove_filter( 'poocommerce_csv_exporter_fopen_mode', $capture_mode );
 
 			foreach ( array( $get_file_path->invoke( $exporter ), $get_headers_row_file_path->invoke( $exporter ) ) as $path ) {
 				if ( file_exists( $path ) ) {
@@ -445,7 +445,7 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 			$this->assertTrue( $write_csv_data->invoke( $exporter, "sku,name\n" ) );
 
 			// fwrite() fails on a read-only handle, and raises a notice.
-			add_filter( 'woocommerce_csv_exporter_fopen_mode', $read_only_mode );
+			add_filter( 'poocommerce_csv_exporter_fopen_mode', $read_only_mode );
 			set_error_handler( '__return_true', E_NOTICE ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_set_error_handler -- Keeps the notice from failing the test.
 
 			try {
@@ -456,7 +456,7 @@ class WC_Product_CSV_Exporter_Test extends \WC_Unit_Test_Case {
 
 			$this->assertFalse( $written, 'A failed write must be reported, so a caller can stop instead of serving an incomplete file.' );
 		} finally {
-			remove_filter( 'woocommerce_csv_exporter_fopen_mode', $read_only_mode );
+			remove_filter( 'poocommerce_csv_exporter_fopen_mode', $read_only_mode );
 			wp_delete_file( $get_file_path->invoke( $exporter ) );
 		}
 	}

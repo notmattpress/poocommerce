@@ -2,9 +2,9 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes;
 
-use Automattic\WooCommerce\Tests\Blocks\Helpers\FixtureData;
+use Automattic\PooCommerce\Tests\Blocks\Helpers\FixtureData;
 use WC_Helper_Product;
 
 /**
@@ -22,9 +22,9 @@ class ProductAverageRatingTest extends \WP_UnitTestCase {
 
 		$html = do_blocks(
 			sprintf(
-				'<!-- wp:woocommerce/single-product {"productId":%d} --><div>
-				<!-- wp:woocommerce/product-average-rating /-->
-				</div><!-- /wp:woocommerce/single-product -->',
+				'<!-- wp:poocommerce/single-product {"productId":%d} --><div>
+				<!-- wp:poocommerce/product-average-rating /-->
+				</div><!-- /wp:poocommerce/single-product -->',
 				$product->get_id()
 			)
 		);

@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Tax;
+namespace Automattic\PooCommerce\Tests\Internal\Tax;
 
-use Automattic\WooCommerce\Internal\Tax\LineTaxCalculator;
-use Automattic\WooCommerce\Utilities\NumberUtil;
+use Automattic\PooCommerce\Internal\Tax\LineTaxCalculator;
+use Automattic\PooCommerce\Utilities\NumberUtil;
 use WC_Unit_Test_Case;
 
 /**

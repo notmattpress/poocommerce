@@ -1,16 +1,16 @@
 {
-	"name": "woocommerce/payment-method-icons",
+	"name": "poocommerce/payment-method-icons",
 	"title": "Payment Method Icons",
 	"description": "Display icons for available payment methods.",
-	"category": "woocommerce",
-	"keywords": [ "woocommerce", "payments", "payment methods" ],
+	"category": "poocommerce",
+	"keywords": [ "poocommerce", "payments", "payment methods" ],
 	"editorStyle": "wc-blocks-editor-style",
 	"style": [
 		"wc-blocks-style",
 		"wc-blocks-packages-style",
 		"file:../payment-method-icons.css"
 	],
-	"textdomain": "woocommerce",
+	"textdomain": "poocommerce",
 	"attributes": {
 		"numberOfIcons": {
 			"type": "number",

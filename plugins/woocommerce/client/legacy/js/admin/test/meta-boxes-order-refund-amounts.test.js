@@ -10,8 +10,8 @@ describe( 'Order refund amounts for a refund quantity', () => {
 		refundedTotal = 0,
 		refundedTax = 0,
 	} ) => {
-		document.getElementById( 'woocommerce-order-items' ).innerHTML = `
-			<table class="woocommerce_order_items">
+		document.getElementById( 'poocommerce-order-items' ).innerHTML = `
+			<table class="poocommerce_order_items">
 				<tbody>
 					<tr class="item" data-order_item_id="1">
 						<td class="quantity">
@@ -57,7 +57,7 @@ describe( 'Order refund amounts for a refund quantity', () => {
 	// The order's prices include tax, each line rounds its own tax, and unrounded taxes round half up.
 	const storeSettings = ( settings = {} ) => {
 		Object.assign(
-			global.woocommerce_admin_meta_boxes,
+			global.poocommerce_admin_meta_boxes,
 			{
 				order_prices_include_tax: 'yes',
 				round_at_subtotal: 'no',
@@ -77,7 +77,7 @@ describe( 'Order refund amounts for a refund quantity', () => {
 		global.accounting = require( '../../accounting/accounting' );
 		$.fn.selectWoo = jest.fn().mockReturnThis();
 		$.fn.stupidtable = jest.fn().mockReturnThis();
-		global.woocommerce_admin = { mon_decimal_point: '.' };
+		global.poocommerce_admin = { mon_decimal_point: '.' };
 		global.wp = {
 			i18n: {
 				_n: ( single, plural, number ) =>
@@ -85,12 +85,12 @@ describe( 'Order refund amounts for a refund quantity', () => {
 				sprintf: ( format, value ) => format.replace( '%s', value ),
 			},
 		};
-		global.woocommerce_admin_meta_boxes = {
+		global.poocommerce_admin_meta_boxes = {
 			currency_format_num_decimals: 2,
 			rounding_precision: 6,
 		};
 
-		document.body.innerHTML = '<div id="woocommerce-order-items"></div>';
+		document.body.innerHTML = '<div id="poocommerce-order-items"></div>';
 		require( '../meta-boxes-order' );
 		jest.runAllTimers();
 		jest.useRealTimers();
@@ -102,9 +102,9 @@ describe( 'Order refund amounts for a refund quantity', () => {
 		document.body.innerHTML = '';
 		delete global.jQuery;
 		delete global.accounting;
-		delete global.woocommerce_admin;
+		delete global.poocommerce_admin;
 		delete global.wp;
-		delete global.woocommerce_admin_meta_boxes;
+		delete global.poocommerce_admin_meta_boxes;
 	} );
 
 	test( 'refunds one unit of a £2.00 item as £2.00', () => {

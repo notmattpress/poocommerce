@@ -11,7 +11,7 @@ import ReportSummary from '../';
 
 const mockSelect = () => ( {
 	getSetting: () => ( {
-		woocommerce_default_date_range: 'period=year&compare=previous_period',
+		poocommerce_default_date_range: 'period=year&compare=previous_period',
 	} ),
 } );
 

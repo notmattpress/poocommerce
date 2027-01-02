@@ -5,20 +5,20 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Admin\Settings;
+namespace Automattic\PooCommerce\Admin\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Contract for extensions that register a section under an existing WooCommerce settings page.
+ * Contract for extensions that register a section under an existing PooCommerce settings page.
  *
  * @since 10.9.0
- * @deprecated 11.5.0 Add sections with the `woocommerce_get_sections_{$page_id}` and `woocommerce_get_settings_{$page_id}` filters.
+ * @deprecated 11.5.0 Add sections with the `poocommerce_get_sections_{$page_id}` and `poocommerce_get_settings_{$page_id}` filters.
  */
 interface SettingsSectionInterface {
 
 	/**
-	 * Get the parent WooCommerce settings page id.
+	 * Get the parent PooCommerce settings page id.
 	 *
 	 * @return string
 	 *

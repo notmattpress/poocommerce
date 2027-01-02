@@ -2,7 +2,7 @@
  * External dependencies
  */
 import { __ } from '@wordpress/i18n';
-import { recordEvent, queueRecordEvent } from '@woocommerce/tracks';
+import { recordEvent, queueRecordEvent } from '@poocommerce/tracks';
 
 /**
  * Internal dependencies
@@ -14,8 +14,8 @@ export const Connect = ( { onDisable, onManual }: SetupStepProps ) => {
 	return (
 		// @ts-expect-error Todo: convert ConnectForm to TypeScript
 		<ConnectForm
-			// The value WooCommerce Tax sends, so WordPress.com shows its branded connection screen.
-			from="woocommerce-services"
+			// The value PooCommerce Tax sends, so WordPress.com shows its branded connection screen.
+			from="poocommerce-services"
 			onConnect={ () => {
 				recordEvent( 'tasklist_tax_connect_store', {
 					connect: true,
@@ -29,11 +29,11 @@ export const Connect = ( { onDisable, onManual }: SetupStepProps ) => {
 				} );
 				onManual();
 			} }
-			skipText={ __( 'Set up tax rates manually', 'woocommerce' ) }
+			skipText={ __( 'Set up tax rates manually', 'poocommerce' ) }
 			onAbort={ () => onDisable() }
 			abortText={ __(
 				"My business doesn't charge sales tax",
-				'woocommerce'
+				'poocommerce'
 			) }
 		/>
 	);

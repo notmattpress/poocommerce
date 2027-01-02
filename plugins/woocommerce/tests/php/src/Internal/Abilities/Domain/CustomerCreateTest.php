@@ -1,14 +1,14 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
-use Automattic\WooCommerce\Internal\Abilities\Domain\CustomerCreate;
-use Automattic\WooCommerce\Internal\Email\DeferredEmailQueue;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
+use Automattic\PooCommerce\Internal\Abilities\Domain\CustomerCreate;
+use Automattic\PooCommerce\Internal\Email\DeferredEmailQueue;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 use WC_Unit_Test_Case;
 
 /**
@@ -61,7 +61,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 			10,
 			2
 		);
-		add_filter( 'woocommerce_queue_class', fn() => \WC_Admin_Test_Action_Queue::class );
+		add_filter( 'poocommerce_queue_class', fn() => \WC_Admin_Test_Action_Queue::class );
 		$this->reset_queue_singleton();
 	}
 
@@ -134,7 +134,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 	 * @testdox Should leave out the customer ID when Analytics does not record the customer role.
 	 */
 	public function test_omits_the_id_without_an_analytics_row(): void {
-		add_filter( 'woocommerce_analytics_customer_roles', fn() => array( 'subscriber' ) );
+		add_filter( 'poocommerce_analytics_customer_roles', fn() => array( 'subscriber' ) );
 
 		$result = $this->execute( array( 'email' => self::EMAIL ) );
 
@@ -162,9 +162,9 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 		$this->assertWPError( $result );
 		$this->assertSame(
 			array(
-				'woocommerce_customer_email_exists',
-				'woocommerce_customer_billing_country_invalid',
-				'woocommerce_customer_shipping_state_invalid',
+				'poocommerce_customer_email_exists',
+				'poocommerce_customer_billing_country_invalid',
+				'poocommerce_customer_shipping_state_invalid',
 			),
 			$result->get_error_codes()
 		);
@@ -178,7 +178,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 	public function test_reports_an_email_registered_during_the_call(): void {
 		$raced = false;
 		add_filter(
-			'woocommerce_new_customer_username',
+			'poocommerce_new_customer_username',
 			function ( $username ) use ( &$raced ) {
 				if ( ! $raced ) {
 					$raced = true;
@@ -192,19 +192,19 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 
 		$this->assertTrue( $raced );
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_customer_email_exists', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_customer_email_exists', $result->get_error_code() );
 	}
 
 	/**
 	 * @testdox Should pass on the refusal of a registration hook without its HTML.
 	 */
 	public function test_passes_on_a_registration_refusal(): void {
-		add_filter( 'woocommerce_registration_errors', fn() => new \WP_Error( 'blocked', '<strong>Error:</strong> Domain blocked.' ) );
+		add_filter( 'poocommerce_registration_errors', fn() => new \WP_Error( 'blocked', '<strong>Error:</strong> Domain blocked.' ) );
 
 		$result = $this->execute( array( 'email' => self::EMAIL ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_customer_registration_refused', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_customer_registration_refused', $result->get_error_code() );
 		$this->assertSame( 'Error: Domain blocked.', $result->get_error_message() );
 		$this->assertSame( 400, $result->get_error_data()['status'] );
 		$this->assertFalse( email_exists( self::EMAIL ) );
@@ -215,7 +215,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 	 */
 	public function test_hides_the_details_of_an_unexpected_failure(): void {
 		add_action(
-			'woocommerce_created_customer',
+			'poocommerce_created_customer',
 			static function (): void {
 				throw new \RuntimeException( 'Secret detail' );
 			}
@@ -224,7 +224,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 		$result = $this->execute( array( 'email' => self::EMAIL ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_save_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_save_failed', $result->get_error_code() );
 		$this->assertStringNotContainsString( 'Secret', $result->get_error_message() );
 		$this->assertFalse( email_exists( self::EMAIL ) );
 	}
@@ -235,7 +235,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 	public function test_leaves_the_email_free_after_a_php_error(): void {
 		$registered = false;
 		add_action(
-			'woocommerce_created_customer',
+			'poocommerce_created_customer',
 			static function () use ( &$registered ): void {
 				$registered = (bool) email_exists( self::EMAIL );
 				throw new \Error( 'Failed.' );
@@ -256,14 +256,14 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 		$changed_email = 'changed@example.com';
 		$registered    = false;
 		add_filter(
-			'woocommerce_new_customer_data',
+			'poocommerce_new_customer_data',
 			static function ( $data ) use ( $changed_email ) {
 				$data['user_email'] = $changed_email;
 				return $data;
 			}
 		);
 		add_action(
-			'woocommerce_created_customer',
+			'poocommerce_created_customer',
 			static function () use ( $changed_email, &$registered ): void {
 				$registered = (bool) email_exists( $changed_email );
 				throw new \RuntimeException( 'Failed.' );
@@ -286,7 +286,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 		$result = $this->execute( array( 'email' => self::EMAIL ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_customer_registration_refused', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_customer_registration_refused', $result->get_error_code() );
 		$this->assertFalse( email_exists( self::EMAIL ) );
 	}
 
@@ -312,7 +312,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 
 		$this->assertTrue( $refused );
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_save_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_save_failed', $result->get_error_code() );
 		$this->assertSame( 500, $result->get_error_data()['status'] );
 		$this->assertFalse( email_exists( self::EMAIL ) );
 		$this->assertSame( array(), $this->mails );
@@ -322,12 +322,12 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 	 * @testdox Should refuse to run while Analytics is off.
 	 */
 	public function test_refuses_without_analytics(): void {
-		update_option( 'woocommerce_analytics_enabled', 'no' );
+		update_option( 'poocommerce_analytics_enabled', 'no' );
 
 		$result = $this->execute( array( 'email' => self::EMAIL ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_analytics_disabled', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_analytics_disabled', $result->get_error_code() );
 		$this->assertFalse( email_exists( self::EMAIL ) );
 	}
 
@@ -459,14 +459,14 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 		$this->execute( array( 'email' => self::EMAIL ) );
 
 		$this->assertSame( array(), $this->mails );
-		$this->assertSame( array( 'woocommerce_created_customer' ), $this->get_queued_emails() );
+		$this->assertSame( array( 'poocommerce_created_customer' ), $this->get_queued_emails() );
 	}
 
 	/**
 	 * @testdox Should create the customer without an email when the store turned the email off.
 	 */
 	public function test_sends_no_email_when_it_is_turned_off(): void {
-		update_option( 'woocommerce_customer_new_account_settings', array( 'enabled' => 'no' ) );
+		update_option( 'poocommerce_customer_new_account_settings', array( 'enabled' => 'no' ) );
 		$this->arrange_emails( false );
 
 		$result = $this->execute( array( 'email' => self::EMAIL ) );
@@ -544,7 +544,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 		Constants::set_constant( 'WC_USE_TRANSACTIONS', false );
 		$this->arrange_emails( false );
 		add_action(
-			'woocommerce_new_customer',
+			'poocommerce_new_customer',
 			static function (): void {
 				throw new \RuntimeException( 'Failed.' );
 			}
@@ -573,7 +573,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 	 * @param bool $deferred Whether they are deferred.
 	 */
 	private function arrange_emails( bool $deferred ): void {
-		add_filter( 'woocommerce_defer_transactional_emails', $deferred ? '__return_true' : '__return_false' );
+		add_filter( 'poocommerce_defer_transactional_emails', $deferred ? '__return_true' : '__return_false' );
 		$this->enable_transactional_emails();
 	}
 
@@ -589,7 +589,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 
 		$hooks = array();
 		foreach ( $queue->actions as $action ) {
-			if ( 'woocommerce_send_queued_transactional_email' === $action['hook'] ) {
+			if ( 'poocommerce_send_queued_transactional_email' === $action['hook'] ) {
 				$hooks[] = $action['args'][0];
 			}
 		}
@@ -597,7 +597,7 @@ class CustomerCreateTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Make the next use of WC()->queue() build the queue the woocommerce_queue_class filter names.
+	 * Make the next use of WC()->queue() build the queue the poocommerce_queue_class filter names.
 	 */
 	private function reset_queue_singleton(): void {
 		$instance = new \ReflectionProperty( \WC_Queue::class, 'instance' );

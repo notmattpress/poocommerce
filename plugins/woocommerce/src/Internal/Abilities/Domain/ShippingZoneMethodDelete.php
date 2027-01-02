@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ShippingZoneAbilityTrait;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ShippingZoneAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,7 +21,7 @@ class ShippingZoneMethodDelete extends ActionableAbility {
 	use ShippingZoneAbilityTrait;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/shipping-zone-method-delete';
+	public const ABILITY_NAME = 'poocommerce/shipping-zone-method-delete';
 
 	/**
 	 * Zone the method is deleted from.
@@ -60,9 +60,9 @@ class ShippingZoneMethodDelete extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Delete shipping method', 'woocommerce' ),
-			'description'         => __( 'Permanently remove a shipping method from its zone. Get the instance_id from shipping-zones-query. To keep its settings, turn it off with shipping-zone-method-update instead. Without an enabled method, checkout offers no shipping to the zone.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Delete shipping method', 'poocommerce' ),
+			'description'         => __( 'Permanently remove a shipping method from its zone. Get the instance_id from shipping-zones-query. To keep its settings, turn it off with shipping-zone-method-update instead. Without an enabled method, checkout offers no shipping to the zone.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
@@ -81,7 +81,7 @@ class ShippingZoneMethodDelete extends ActionableAbility {
 					'zone_id'                   => array( 'type' => 'integer' ),
 					'remaining_enabled_methods' => array(
 						'type'        => 'integer',
-						'description' => __( 'Enabled methods left in the zone. At 0, checkout offers no shipping to the zone.', 'woocommerce' ),
+						'description' => __( 'Enabled methods left in the zone. At 0, checkout offers no shipping to the zone.', 'poocommerce' ),
 					),
 				),
 				'additionalProperties' => false,
@@ -131,7 +131,7 @@ class ShippingZoneMethodDelete extends ActionableAbility {
 		$this->deleting = array();
 		$this->deleted  = array();
 
-		$disabled = self::get_shipping_disabled_error( __( 'Shipping is turned off, so shipping methods cannot be removed.', 'woocommerce' ) );
+		$disabled = self::get_shipping_disabled_error( __( 'Shipping is turned off, so shipping methods cannot be removed.', 'poocommerce' ) );
 		if ( null !== $disabled ) {
 			return $disabled;
 		}
@@ -141,9 +141,9 @@ class ShippingZoneMethodDelete extends ActionableAbility {
 		$zone        = $method ? \WC_Shipping_Zones::get_zone_by( 'instance_id', $instance_id ) : false;
 		if ( ! $method instanceof \WC_Shipping_Method || ! $zone instanceof \WC_Shipping_Zone ) {
 			return new \WP_Error(
-				'woocommerce_shipping_method_not_found',
+				'poocommerce_shipping_method_not_found',
 				/* translators: %d: shipping method instance ID. */
-				sprintf( __( 'There is no shipping method with instance ID %d.', 'woocommerce' ), $instance_id ),
+				sprintf( __( 'There is no shipping method with instance ID %d.', 'poocommerce' ), $instance_id ),
 				array( 'status' => 404 )
 			);
 		}
@@ -183,7 +183,7 @@ class ShippingZoneMethodDelete extends ActionableAbility {
 		$this->zone->delete_shipping_method( $instance_id );
 
 		if ( \WC_Shipping_Zones::get_shipping_method( $instance_id ) ) {
-			return new \WP_Error( 'woocommerce_shipping_method_delete_failed', __( 'The shipping method could not be deleted.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'poocommerce_shipping_method_delete_failed', __( 'The shipping method could not be deleted.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 
 		$this->deleted = array( $subject );

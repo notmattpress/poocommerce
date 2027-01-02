@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\FeatureAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\FeatureAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ class FeaturesQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/features-query';
+		return 'poocommerce/features-query';
 	}
 
 	/**
@@ -39,18 +39,18 @@ class FeaturesQuery extends AbstractDomainAbility implements AbilityDefinition {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Query features', 'woocommerce' ),
+			'label'               => __( 'Query features', 'poocommerce' ),
 			'description'         => __(
-				'List the optional WooCommerce features, such as high-performance order storage (custom_order_tables) or order attribution, with whether each is on and which active plugins are incompatible with it. Change an updatable feature with woocommerce/feature-update.',
-				'woocommerce'
+				'List the optional PooCommerce features, such as high-performance order storage (custom_order_tables) or order attribution, with whether each is on and which active plugins are incompatible with it. Change an updatable feature with poocommerce/feature-update.',
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'include' => array(
 						'type'        => 'array',
-						'description' => __( 'Return only these feature IDs, up to 50.', 'woocommerce' ),
+						'description' => __( 'Return only these feature IDs, up to 50.', 'poocommerce' ),
 						'minItems'    => 1,
 						'maxItems'    => 50,
 						'items'       => array(
@@ -71,7 +71,7 @@ class FeaturesQuery extends AbstractDomainAbility implements AbilityDefinition {
 					),
 					'total'    => array(
 						'type'        => 'integer',
-						'description' => __( 'Number of features returned.', 'woocommerce' ),
+						'description' => __( 'Number of features returned.', 'poocommerce' ),
 					),
 				),
 				'additionalProperties' => false,

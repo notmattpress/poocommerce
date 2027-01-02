@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const NAMESPACE = 'woocommerce';
+const NAMESPACE = 'poocommerce';
 const PACKAGE_NAMES = [ 'core-e2e-tests', 'core-api-tests' ];
 // Bounds each QIT call; the job's own timeout bounds the run.
 const CALL_TIMEOUT_MS = 10 * 60 * 1000;

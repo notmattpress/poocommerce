@@ -2,7 +2,7 @@
  * External dependencies
  */
 import { decodeEntities } from '@wordpress/html-entities';
-import { type RecommendedPaymentMethod } from '@woocommerce/data';
+import { type RecommendedPaymentMethod } from '@poocommerce/data';
 import { ToggleControl } from '@wordpress/components';
 import { useRef } from '@wordpress/element';
 import { __, _x, sprintf } from '@wordpress/i18n';
@@ -95,7 +95,7 @@ export const PaymentMethodListItem = ( {
 	const requiredLabel = isRequired
 		? sprintf(
 				/* translators: %s: Payment method name, e.g. "Credit/debit card". */
-				__( '%s is required and can’t be turned off.', 'woocommerce' ),
+				__( '%s is required and can’t be turned off.', 'poocommerce' ),
 				title
 			)
 		: '';
@@ -108,7 +108,7 @@ export const PaymentMethodListItem = ( {
 					_x(
 						'%1$s and %2$s',
 						'two payment method names, used as a switch label for screen readers',
-						'woocommerce'
+						'poocommerce'
 					),
 					title,
 					decodeEntities( method.extraTitle )
@@ -136,25 +136,25 @@ export const PaymentMethodListItem = ( {
 	return (
 		<div
 			id={ method.id }
-			className="woocommerce-list__item woocommerce-list__item-enter-done"
+			className="poocommerce-list__item poocommerce-list__item-enter-done"
 			{ ...props }
 		>
-			<div className="woocommerce-list__item-inner">
+			<div className="poocommerce-list__item-inner">
 				{ /* Default layout for regular payment methods */ }
 				{ ! isAppleGoogle && (
 					<>
-						<div className="woocommerce-list__item-before">
+						<div className="poocommerce-list__item-before">
 							<img
 								src={ method.icon }
 								alt={ method.title + ' logo' }
 							/>
 						</div>
-						<div className="woocommerce-list__item-text">
-							<span className="woocommerce-list__item-title">
+						<div className="poocommerce-list__item-text">
+							<span className="poocommerce-list__item-title">
 								{ method.title }
 								{ method.notice?.badge && (
 									<span
-										className="woocommerce-list__item-notice-badge"
+										className="poocommerce-list__item-notice-badge"
 										data-testid="payment-method-notice-badge"
 									>
 										{ method.notice.badge }
@@ -162,7 +162,7 @@ export const PaymentMethodListItem = ( {
 								) }
 							</span>
 							<span
-								className="woocommerce-list__item-content"
+								className="poocommerce-list__item-content"
 
 								dangerouslySetInnerHTML={ sanitizeHTML(
 									decodeEntities( method.description )
@@ -173,20 +173,20 @@ export const PaymentMethodListItem = ( {
 				) }
 				{ /* Special layout for "apple_google" payment methods */ }
 				{ isAppleGoogle && (
-					<div className="woocommerce-list__item-multi">
-						<div className="woocommerce-list__item-multi-row multi-row-space">
-							<div className="woocommerce-list__item-before">
+					<div className="poocommerce-list__item-multi">
+						<div className="poocommerce-list__item-multi-row multi-row-space">
+							<div className="poocommerce-list__item-before">
 								<img
 									src={ method.icon }
 									alt={ method.title + ' logo' }
 								/>
 							</div>
-							<div className="woocommerce-list__item-text">
-								<span className="woocommerce-list__item-title">
+							<div className="poocommerce-list__item-text">
+								<span className="poocommerce-list__item-title">
 									{ method.title }
 									{ method.notice?.badge && (
 										<span
-											className="woocommerce-list__item-notice-badge"
+											className="poocommerce-list__item-notice-badge"
 											data-testid="payment-method-notice-badge"
 										>
 											{ method.notice.badge }
@@ -194,7 +194,7 @@ export const PaymentMethodListItem = ( {
 									) }
 								</span>
 								<span
-									className="woocommerce-list__item-content"
+									className="poocommerce-list__item-content"
 
 									dangerouslySetInnerHTML={ sanitizeHTML(
 										decodeEntities( method.description )
@@ -202,19 +202,19 @@ export const PaymentMethodListItem = ( {
 								/>
 							</div>
 						</div>
-						<div className="woocommerce-list__item-multi-row">
-							<div className="woocommerce-list__item-before">
+						<div className="poocommerce-list__item-multi-row">
+							<div className="poocommerce-list__item-before">
 								<img
 									src={ method.extraIcon }
 									alt={ method.extraTitle + ' logo' }
 								/>
 							</div>
-							<div className="woocommerce-list__item-text">
-								<span className="woocommerce-list__item-title">
+							<div className="poocommerce-list__item-text">
+								<span className="poocommerce-list__item-title">
 									{ method.extraTitle }
 								</span>
 								<span
-									className="woocommerce-list__item-content"
+									className="poocommerce-list__item-content"
 
 									dangerouslySetInnerHTML={ sanitizeHTML(
 										decodeEntities(
@@ -226,15 +226,15 @@ export const PaymentMethodListItem = ( {
 						</div>
 					</div>
 				) }
-				<div className="woocommerce-list__item-after">
-					<div className="woocommerce-list__item-after__actions wc-settings-prevent-change-event">
+				<div className="poocommerce-list__item-after">
+					<div className="poocommerce-list__item-after__actions wc-settings-prevent-change-event">
 						{ isRequired ? (
 							<Tooltip.Root>
 								{ /* The disabled toggle can't take hover or focus, so the wrapper does. */ }
 								<Tooltip.Trigger
 									render={
 										<span
-											className="woocommerce-list__item-required-toggle"
+											className="poocommerce-list__item-required-toggle"
 											role="group"
 										/>
 									}
@@ -254,7 +254,7 @@ export const PaymentMethodListItem = ( {
 			{ method.notice?.message &&
 				( paymentMethodsState[ method.id ] ?? false ) && (
 					<Notice.Root
-						className="woocommerce-list__item-notice-info"
+						className="poocommerce-list__item-notice-info"
 						data-testid="payment-method-notice-info"
 						intent="info"
 						spokenMessage={ decodeEntities(

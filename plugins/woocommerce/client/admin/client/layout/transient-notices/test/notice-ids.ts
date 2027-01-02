@@ -3,7 +3,7 @@
  */
 import { createRegistry, dispatch, select } from '@wordpress/data';
 import { store as noticesStore } from '@wordpress/notices';
-import '@woocommerce/notices';
+import '@poocommerce/notices';
 
 describe( 'generated notice ids', () => {
 	// TransientNotices lists both stores together and dismisses a notice by removing its id from both.

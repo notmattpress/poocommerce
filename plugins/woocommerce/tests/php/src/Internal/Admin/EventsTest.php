@@ -1,11 +1,11 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Admin;
+namespace Automattic\PooCommerce\Tests\Internal\Admin;
 
-use Automattic\WooCommerce\Admin\Features\PaymentGatewaySuggestions\PaymentGatewaySuggestionsDataSourcePoller;
-use Automattic\WooCommerce\Internal\Admin\Events;
-use Automattic\WooCommerce\Internal\Admin\RemoteFreeExtensions\RemoteFreeExtensionsDataSourcePoller;
+use Automattic\PooCommerce\Admin\Features\PaymentGatewaySuggestions\PaymentGatewaySuggestionsDataSourcePoller;
+use Automattic\PooCommerce\Internal\Admin\Events;
+use Automattic\PooCommerce\Internal\Admin\RemoteFreeExtensions\RemoteFreeExtensionsDataSourcePoller;
 use WC_Unit_Test_Case;
 
 /**
@@ -23,11 +23,11 @@ class EventsTest extends WC_Unit_Test_Case {
 	 * @param int         $expected_requests Expected requests for each of the two suggestion lists.
 	 */
 	public function test_data_source_pollers_refresh_respects_marketplace_suggestions_setting( ?string $setting, int $expected_requests ): void {
-		delete_option( 'woocommerce_show_marketplace_suggestions' );
+		delete_option( 'poocommerce_show_marketplace_suggestions' );
 		if ( null !== $setting ) {
-			update_option( 'woocommerce_show_marketplace_suggestions', $setting );
+			update_option( 'poocommerce_show_marketplace_suggestions', $setting );
 		}
-		update_option( 'woocommerce_task_list_tracked_completed_tasks', array() );
+		update_option( 'poocommerce_task_list_tracked_completed_tasks', array() );
 		PaymentGatewaySuggestionsDataSourcePoller::get_instance()->delete_specs_transient();
 		RemoteFreeExtensionsDataSourcePoller::get_instance()->delete_specs_transient();
 

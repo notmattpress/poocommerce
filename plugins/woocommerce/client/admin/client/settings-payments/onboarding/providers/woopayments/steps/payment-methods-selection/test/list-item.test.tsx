@@ -2,7 +2,7 @@
  * External dependencies
  */
 import { render, screen } from '@testing-library/react';
-import { type RecommendedPaymentMethod } from '@woocommerce/data';
+import { type RecommendedPaymentMethod } from '@poocommerce/data';
 import { type ReactElement, type ReactNode } from 'react';
 
 type MockComponentProps = {
@@ -168,7 +168,7 @@ describe( 'PaymentMethodListItem', () => {
 			expect( anchor ).toHaveAttribute( 'tabindex', '0' );
 			// The "on" styling for required methods hangs off this wrapper.
 			expect( anchor ).toHaveClass(
-				'woocommerce-list__item-required-toggle'
+				'poocommerce-list__item-required-toggle'
 			);
 			expect( anchor ).toContainElement( toggle );
 		} );
@@ -195,7 +195,7 @@ describe( 'PaymentMethodListItem', () => {
 				const toggle = screen.getByRole( 'checkbox' );
 				expect( toggle.disabled ).toBe( isLoading );
 				expect(
-					toggle.closest( '.woocommerce-list__item-required-toggle' )
+					toggle.closest( '.poocommerce-list__item-required-toggle' )
 				).toBeNull();
 			}
 		);

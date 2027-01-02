@@ -1,13 +1,13 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\AgentReadiness;
+namespace Automattic\PooCommerce\Tests\Internal\AgentReadiness;
 
-use Automattic\WooCommerce\Internal\AgentReadiness\AgentReadiness;
-use Automattic\WooCommerce\Internal\AgentReadiness\ProductFailures;
-use Automattic\WooCommerce\Internal\AgentReadiness\ProductsList;
-use Automattic\WooCommerce\Internal\AgentReadiness\ProductScan;
-use Automattic\WooCommerce\Internal\AgentReadiness\ReadinessCheckPage;
+use Automattic\PooCommerce\Internal\AgentReadiness\AgentReadiness;
+use Automattic\PooCommerce\Internal\AgentReadiness\ProductFailures;
+use Automattic\PooCommerce\Internal\AgentReadiness\ProductsList;
+use Automattic\PooCommerce\Internal\AgentReadiness\ProductScan;
+use Automattic\PooCommerce\Internal\AgentReadiness\ReadinessCheckPage;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
 
@@ -143,12 +143,12 @@ class ProductsListTest extends WC_Unit_Test_Case {
 		$product = wc_get_product( $product->get_id() );
 		delete_post_meta( $product->get_id(), ProductFailures::META_KEY );
 		$trim = static fn( $value ) => ltrim( (string) $value, '0' );
-		add_filter( 'woocommerce_product_get__alg_ean', $trim );
+		add_filter( 'poocommerce_product_get__alg_ean', $trim );
 		try {
 			$product->set_stock_quantity( 7 );
 			$product->save();
 		} finally {
-			remove_filter( 'woocommerce_product_get__alg_ean', $trim );
+			remove_filter( 'poocommerce_product_get__alg_ean', $trim );
 		}
 
 		$this->assertSame( array(), ProductFailures::for_product( $product->get_id() ) );
@@ -191,8 +191,8 @@ class ProductsListTest extends WC_Unit_Test_Case {
 		update_option( AgentReadiness::REPORT_OPTION, $stored, false );
 
 		// The hooked list may hold a readiness service from an earlier container, with its lookups cached.
-		remove_all_actions( 'woocommerce_after_product_object_save' );
-		add_action( 'woocommerce_after_product_object_save', array( $this->sut, 'handle_after_save' ) );
+		remove_all_actions( 'poocommerce_after_product_object_save' );
+		add_action( 'poocommerce_after_product_object_save', array( $this->sut, 'handle_after_save' ) );
 
 		$failed = false;
 		$fail   = static function ( $query ) use ( &$failed ) {

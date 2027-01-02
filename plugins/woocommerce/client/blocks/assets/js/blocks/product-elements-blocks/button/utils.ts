@@ -1,17 +1,17 @@
 /**
  * External dependencies
  */
-import type { CartItem } from '@woocommerce/types';
+import type { CartItem } from '@poocommerce/types';
 import type {
 	OptimisticCartItem,
 	SelectedAttributes,
-} from '@woocommerce/stores/woocommerce';
+} from '@poocommerce/stores/poocommerce';
 
 /**
  * Internal dependencies
  */
 import { doesCartItemMatchAttributes } from '../../../base/utils/variations/does-cart-item-match-attributes';
-import { isCartItem } from '../../../base/stores/woocommerce/cart/utils';
+import { isCartItem } from '../../../base/stores/poocommerce/cart/utils';
 
 /** Product ID and optional selected attributes used to count cart lines. */
 type InCartQuantityTarget = {

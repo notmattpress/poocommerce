@@ -83,14 +83,14 @@ describe( 'DateRangeFilterPicker', () => {
 				admin: {
 					...originalWcSettings?.admin,
 					preloadSettings: {
-						general: { woocommerce_default_country: storeCountry },
+						general: { poocommerce_default_country: storeCountry },
 					},
 				},
 			};
 			if ( translatedFormat ) {
 				setLocaleData(
 					{ 'MM/DD/YYYY': [ translatedFormat ] },
-					'woocommerce'
+					'poocommerce'
 				);
 			}
 			const onRangeSelect = jest.fn();

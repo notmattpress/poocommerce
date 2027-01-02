@@ -1,12 +1,12 @@
 <?php
 /**
- * This file is part of the WooCommerce Email Editor package
+ * This file is part of the PooCommerce Email Editor package
  *
- * @package Automattic\WooCommerce\EmailEditor
+ * @package Automattic\PooCommerce\EmailEditor
  */
 
 declare(strict_types = 1);
-namespace Automattic\WooCommerce\EmailEditor\Engine;
+namespace Automattic\PooCommerce\EmailEditor\Engine;
 
 /**
  * Takes the post lock when the email editor loads and returns the editor settings for it.
@@ -84,7 +84,7 @@ class Post_Lock {
 
 		$user    = get_userdata( $user_id );
 		$details = array(
-			'name' => $user instanceof \WP_User ? $user->display_name : __( 'Someone', 'woocommerce' ),
+			'name' => $user instanceof \WP_User ? $user->display_name : __( 'Someone', 'poocommerce' ),
 		);
 		if ( get_option( 'show_avatars' ) ) {
 			$details['avatar'] = (string) get_avatar_url( $user_id, array( 'size' => 128 ) );

@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Admin;
+namespace Automattic\PooCommerce\Tests\Admin;
 
-use Automattic\WooCommerce\Admin\ReportCSVExporter;
+use Automattic\PooCommerce\Admin\ReportCSVExporter;
 use WC_Unit_Test_Case;
 
 /**

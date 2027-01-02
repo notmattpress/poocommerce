@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { test, expect } from '@woocommerce/e2e-utils';
+import { test, expect } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -24,7 +24,7 @@ test.describe(
 				// A template for one category, so no other page changes.
 				const template = await createCategoryTemplate(
 					'accessories',
-					'<!-- wp:woocommerce/legacy-template {"template":"taxonomy-product_cat"} /-->'
+					'<!-- wp:poocommerce/legacy-template {"template":"taxonomy-product_cat"} /-->'
 				);
 				await admin.visitSiteEditor( {
 					postId: template.id,
@@ -33,7 +33,7 @@ test.describe(
 				} );
 
 				await editor.insertBlock( {
-					name: 'woocommerce/filter-wrapper',
+					name: 'poocommerce/filter-wrapper',
 					attributes: {
 						filterType: 'rating-filter',
 						heading: 'Filter By Rating',
@@ -62,7 +62,7 @@ test.describe(
 			);
 
 			const legacyTemplate = await frontendUtils.getBlockByName(
-				'woocommerce/legacy-template'
+				'poocommerce/legacy-template'
 			);
 			const products = legacyTemplate
 				.getByRole( 'list' )

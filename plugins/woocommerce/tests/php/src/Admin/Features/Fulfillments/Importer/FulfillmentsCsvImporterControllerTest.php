@@ -1,14 +1,14 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\Features\Fulfillments\Importer;
+namespace Automattic\PooCommerce\Tests\Admin\Features\Fulfillments\Importer;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsCsvImporter;
-use Automattic\WooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsCsvImporterController;
-use Automattic\WooCommerce\Internal\Admin\Orders\PageController;
-use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
-use Automattic\WooCommerce\Tests\Admin\Features\Fulfillments\Helpers\FulfillmentsHelper;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsCsvImporter;
+use Automattic\PooCommerce\Admin\Features\Fulfillments\Importer\FulfillmentsCsvImporterController;
+use Automattic\PooCommerce\Internal\Admin\Orders\PageController;
+use Automattic\PooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
+use Automattic\PooCommerce\Tests\Admin\Features\Fulfillments\Helpers\FulfillmentsHelper;
 use RuntimeException;
 use WC_Unit_Test_Case;
 
@@ -19,7 +19,7 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 
 	private const HANDLE = 'wc-admin-fulfillments-importer';
 
-	private const IMPORTER_ID = 'woocommerce_fulfillment_csv';
+	private const IMPORTER_ID = 'poocommerce_fulfillment_csv';
 
 	private const MOUNT_POINT = '<div id="wc_fulfillments_importer_panel_container"></div>';
 
@@ -111,7 +111,7 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Log in as a user who can open the orders screens but cannot manage WooCommerce.
+	 * Log in as a user who can open the orders screens but cannot manage PooCommerce.
 	 */
 	private function log_in_as_order_editor(): void {
 		$user = $this->factory->user->create_and_get( array( 'role' => 'editor' ) );
@@ -149,7 +149,7 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 		wc_get_container()->replace( PageController::class, $page_controller );
 		$this->reset_container_resolutions();
 
-		set_current_screen( 'woocommerce_page_wc-orders' );
+		set_current_screen( 'poocommerce_page_wc-orders' );
 	}
 
 	/**
@@ -237,9 +237,9 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should print no mount point for users who cannot manage WooCommerce.
+	 * @testdox Should print no mount point for users who cannot manage PooCommerce.
 	 */
-	public function test_mount_point_requires_manage_woocommerce(): void {
+	public function test_mount_point_requires_manage_poocommerce(): void {
 		$this->log_in_as_order_editor();
 		$this->go_to_orders_screen( true, 'list' );
 
@@ -265,7 +265,7 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 	 * @testdox Should localize the chunk size a store sets through the filter.
 	 */
 	public function test_enqueue_localizes_the_filtered_chunk_size(): void {
-		add_filter( 'woocommerce_fulfillments_csv_importer_chunk_size', fn() => 500 );
+		add_filter( 'poocommerce_fulfillments_csv_importer_chunk_size', fn() => 500 );
 
 		$settings = $this->enqueue_and_get_settings();
 
@@ -309,15 +309,15 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 		$this->enqueue_and_get_settings();
 
 		$this->assertSame( 'replace', wp_styles()->get_data( self::HANDLE, 'rtl' ), 'A right-to-left site should get the -rtl style file' );
-		$this->assertSame( 'woocommerce', wp_scripts()->registered[ self::HANDLE ]->textdomain, 'The script strings should be translatable' );
+		$this->assertSame( 'poocommerce', wp_scripts()->registered[ self::HANDLE ]->textdomain, 'The script strings should be translatable' );
 	}
 
 	/**
-	 * @testdox Should enqueue nothing on the single order screen or for users who cannot manage WooCommerce.
+	 * @testdox Should enqueue nothing on the single order screen or for users who cannot manage PooCommerce.
 	 * @testWith [true, "edit"]
 	 *           [false, "list"]
 	 *
-	 * @param bool   $can_manage Whether the current user can manage WooCommerce.
+	 * @param bool   $can_manage Whether the current user can manage PooCommerce.
 	 * @param string $screen     Orders screen to load.
 	 */
 	public function test_enqueue_skips_other_screens_and_users( bool $can_manage, string $screen ): void {
@@ -367,13 +367,13 @@ class FulfillmentsCsvImporterControllerTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should not list the importer for a user who can manage WooCommerce but cannot open the orders list.
+	 * @testdox Should not list the importer for a user who can manage PooCommerce but cannot open the orders list.
 	 */
 	public function test_importer_is_not_listed_for_users_who_cannot_open_the_orders_list(): void {
 		require_once ABSPATH . 'wp-admin/includes/import.php';
 		Constants::set_constant( 'WP_LOAD_IMPORTERS', true );
 		$user = $this->factory->user->create_and_get( array( 'role' => 'subscriber' ) );
-		$user->add_cap( 'manage_woocommerce' );
+		$user->add_cap( 'manage_poocommerce' );
 		$user->add_cap( 'import' );
 		wp_set_current_user( $user->ID );
 

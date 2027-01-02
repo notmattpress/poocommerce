@@ -6,7 +6,7 @@ declare global {
 				timeZone?: string;
 				preloadSettings?: {
 					general?: {
-						woocommerce_default_country?: string;
+						poocommerce_default_country?: string;
 					};
 				};
 			};

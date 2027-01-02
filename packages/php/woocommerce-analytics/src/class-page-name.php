@@ -1,8 +1,8 @@
 <?php
 /**
- * The name WooCommerce Analytics events give the page they come from.
+ * The name PooCommerce Analytics events give the page they come from.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -44,7 +44,7 @@ class Page_Name {
 	 * @return string
 	 */
 	public static function current() {
-		// Before the shop: WooCommerce shows product search results on the shop archive.
+		// Before the shop: PooCommerce shows product search results on the shop archive.
 		if ( is_search() ) {
 			return 'search';
 		}

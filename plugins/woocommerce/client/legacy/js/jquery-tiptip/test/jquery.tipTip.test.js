@@ -3,7 +3,7 @@
  */
 
 /**
- * Runs WooCommerce's tipTip against the DOMPurify build that ships as `wc-dompurify`,
+ * Runs PooCommerce's tipTip against the DOMPurify build that ships as `wc-dompurify`,
  * so a DOMPurify update that changes what tooltips keep or remove fails here.
  */
 describe( 'tipTip tooltip sanitization', () => {
@@ -31,7 +31,7 @@ describe( 'tipTip tooltip sanitization', () => {
 	 * @return {string} The tooltip content HTML.
 	 */
 	function renderTip( tip, beforeSetup = () => () => {} ) {
-		const $el = $( '<span class="woocommerce-help-tip"></span>' );
+		const $el = $( '<span class="poocommerce-help-tip"></span>' );
 		$el.attr( 'data-tip', tip );
 		$( 'body' ).append( $el );
 		const cleanup = beforeSetup();
@@ -43,7 +43,7 @@ describe( 'tipTip tooltip sanitization', () => {
 		return html;
 	}
 
-	test( 'keeps the formatting WooCommerce tooltips use', () => {
+	test( 'keeps the formatting PooCommerce tooltips use', () => {
 		expect(
 			renderTip(
 				'<strong>Billing:</strong> 1 Main St<br><br><em>Email:</em> <a href="mailto:a@example.com">a@example.com</a>'

@@ -1,16 +1,16 @@
 <?php
 /**
- * This file is part of the WooCommerce Email Editor package
+ * This file is part of the PooCommerce Email Editor package
  *
- * @package Automattic\WooCommerce\EmailEditor
+ * @package Automattic\PooCommerce\EmailEditor
  */
 
 declare(strict_types = 1);
-namespace Automattic\WooCommerce\EmailEditor\Tests\Integration\Engine;
+namespace Automattic\PooCommerce\EmailEditor\Tests\Integration\Engine;
 
-use Automattic\WooCommerce\EmailEditor\Engine\Assets_Manager;
-use Automattic\WooCommerce\EmailEditor\Engine\Email_Editor;
-use Automattic\WooCommerce\EmailEditor\Engine\User_Theme;
+use Automattic\PooCommerce\EmailEditor\Engine\Assets_Manager;
+use Automattic\PooCommerce\EmailEditor\Engine\Email_Editor;
+use Automattic\PooCommerce\EmailEditor\Engine\User_Theme;
 
 /**
  * Integration test for Assets_Manager class
@@ -75,7 +75,7 @@ class Assets_Manager_Test extends \Email_Editor_Integration_Test_Case {
 
 		$this->assertContains( '/wp/v2/' . self::EMAIL_REST_BASE . "/{$post->ID}?context=edit", $routes );
 		$this->assertContains( '/wp/v2/' . self::EMAIL_REST_BASE . "/{$post->ID}/autosaves?context=edit", $routes );
-		$this->assertContains( "/woocommerce-email-editor/v1/personalization_tags?context=view&per_page=-1&post_id={$post->ID}", $routes );
+		$this->assertContains( "/poocommerce-email-editor/v1/personalization_tags?context=view&per_page=-1&post_id={$post->ID}", $routes );
 		$this->assertContains( "/wp/v2/global-styles/{$email_styles_id}?context=edit", $routes );
 		$this->assertContains( "/wp/v2/templates/{$theme}//my-email-template?context=edit", $routes );
 		$this->assertContains( '/wp/v2/templates/lookup?slug=email-general', $routes );
@@ -168,7 +168,7 @@ class Assets_Manager_Test extends \Email_Editor_Integration_Test_Case {
 			$filtered_routes = $routes;
 			return 'not-an-array';
 		};
-		add_filter( 'woocommerce_email_editor_preload_rest_api_routes', $filter );
+		add_filter( 'poocommerce_email_editor_preload_rest_api_routes', $filter );
 
 		$this->di_container->get( Assets_Manager::class )->load_editor_assets( $this->create_email( 'Hello' ), 'test-email-editor' );
 
@@ -188,7 +188,7 @@ class Assets_Manager_Test extends \Email_Editor_Integration_Test_Case {
 		$other_route     = '/wp/v2/' . self::EMAIL_REST_BASE . '/' . $this->create_email( 'Other' )->ID . '?context=edit';
 		$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The editor page sets the global post before it loads the assets.
 		add_filter(
-			'woocommerce_email_editor_preload_rest_api_routes',
+			'poocommerce_email_editor_preload_rest_api_routes',
 			function ( $routes ) use ( $other_route ) {
 				$routes[] = $other_route;
 				return $routes;
@@ -242,11 +242,11 @@ class Assets_Manager_Test extends \Email_Editor_Integration_Test_Case {
 			$routes = $filtered_routes;
 			return $filtered_routes;
 		};
-		add_filter( 'woocommerce_email_editor_preload_rest_api_routes', $filter );
+		add_filter( 'poocommerce_email_editor_preload_rest_api_routes', $filter );
 
 		$this->di_container->get( Assets_Manager::class )->load_editor_assets( $edited_item, 'test-email-editor' );
 
-		remove_filter( 'woocommerce_email_editor_preload_rest_api_routes', $filter );
+		remove_filter( 'poocommerce_email_editor_preload_rest_api_routes', $filter );
 		return $routes;
 	}
 

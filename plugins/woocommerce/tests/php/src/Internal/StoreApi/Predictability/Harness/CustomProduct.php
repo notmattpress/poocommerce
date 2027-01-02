@@ -1,10 +1,10 @@
 <?php
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
+namespace Automattic\PooCommerce\Tests\Internal\StoreApi\Predictability\Harness;
 
 /**
- * A product type a plugin adds, whose class extends WooCommerce's simple product without changing its behavior.
+ * A product type a plugin adds, whose class extends PooCommerce's simple product without changing its behavior.
  */
 class CustomProduct extends \WC_Product_Simple {
 
@@ -25,7 +25,7 @@ class CustomProduct extends \WC_Product_Simple {
 	}
 
 	/**
-	 * Makes WooCommerce load products of this type with this class, as it does for a class named after the type.
+	 * Makes PooCommerce load products of this type with this class, as it does for a class named after the type.
 	 */
 	public static function register(): void {
 		if ( ! class_exists( 'WC_Product_Traced_Custom', false ) ) {

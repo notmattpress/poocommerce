@@ -2,14 +2,14 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\API\Reports\Stock;
+namespace Automattic\PooCommerce\Tests\Admin\API\Reports\Stock;
 
-use Automattic\WooCommerce\Admin\API\Reports\Stock\Controller;
-use Automattic\WooCommerce\Enums\ProductStatus;
-use Automattic\WooCommerce\Internal\StockNotifications\Enums\NotificationStatus;
-use Automattic\WooCommerce\Internal\StockNotifications\StockNotifications;
-use Automattic\WooCommerce\Internal\StockNotifications\StockReportColumns;
-use Automattic\WooCommerce\Tests\Internal\StockNotifications\StockNotificationsFeatureTrait;
+use Automattic\PooCommerce\Admin\API\Reports\Stock\Controller;
+use Automattic\PooCommerce\Enums\ProductStatus;
+use Automattic\PooCommerce\Internal\StockNotifications\Enums\NotificationStatus;
+use Automattic\PooCommerce\Internal\StockNotifications\StockNotifications;
+use Automattic\PooCommerce\Internal\StockNotifications\StockReportColumns;
+use Automattic\PooCommerce\Tests\Internal\StockNotifications\StockNotificationsFeatureTrait;
 use WC_Product_Simple;
 use WC_Product_Variable;
 use WC_Product_Variation;

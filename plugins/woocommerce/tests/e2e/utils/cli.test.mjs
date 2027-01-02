@@ -144,7 +144,7 @@ const createBridge = ( respond ) => {
 test( 'with IS_QIT, a command goes to the e2e-cli bridge as the admin', async () => {
 	const bridge = createBridge( () =>
 		jsonResponse( 200, {
-			stdout: 'WooCommerce Core E2E Test Suite\n',
+			stdout: 'PooCommerce Core E2E Test Suite\n',
 			stderr: '',
 			exit_code: 0,
 		} )
@@ -153,7 +153,7 @@ test( 'with IS_QIT, a command goes to the e2e-cli bridge as the admin', async ()
 	const result = await bridge.wpCLI( 'wp option get blogname' );
 
 	assert.deepEqual( result, {
-		stdout: 'WooCommerce Core E2E Test Suite\n',
+		stdout: 'PooCommerce Core E2E Test Suite\n',
 		stderr: '',
 	} );
 	assert.deepEqual( bridge.recorder.calls, [] );
@@ -202,7 +202,7 @@ test( 'with IS_QIT, an argument array reaches the bridge unchanged', async () =>
 		'wp',
 		'option',
 		'update',
-		'woocommerce_onboarding_profile',
+		'poocommerce_onboarding_profile',
 		'{"completed":true,"store_name":"Jane\'s \\"Shop\\" & co"}',
 		'--format=json',
 	];

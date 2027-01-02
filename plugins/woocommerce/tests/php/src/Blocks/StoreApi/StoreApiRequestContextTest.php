@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\StoreApi;
+namespace Automattic\PooCommerce\Tests\Blocks\StoreApi;
 
-use Automattic\WooCommerce\StoreApi\StoreApiRequestContext;
+use Automattic\PooCommerce\StoreApi\StoreApiRequestContext;
 use WC_Unit_Test_Case;
 
 /**

@@ -3,7 +3,7 @@
  */
 import { randomUUID } from 'node:crypto';
 import type { Page } from '@playwright/test';
-import { expect, test } from '@woocommerce/e2e-utils';
+import { expect, test } from '@poocommerce/e2e-utils';
 
 type Finish = 'Matte' | 'Glossy';
 
@@ -18,14 +18,14 @@ const finishChip = ( page: Page, finish: Finish ) =>
 const addToCartBlocks = [
 	{
 		name: 'Add to Cart Form',
-		blockName: 'woocommerce/add-to-cart-form',
+		blockName: 'poocommerce/add-to-cart-form',
 		selectFinish: ( page: Page, finish: Finish ) =>
 			finishSelect( page ).selectOption( { label: finish } ),
 		clearFinish: ( page: Page ) => finishSelect( page ).selectOption( '' ),
 	},
 	{
 		name: 'Add to Cart + Options',
-		blockName: 'woocommerce/add-to-cart-with-options',
+		blockName: 'poocommerce/add-to-cart-with-options',
 		selectFinish: ( page: Page, finish: Finish ) =>
 			finishChip( page, finish ).click(),
 		clearFinish: ( page: Page, finish: Finish ) =>
@@ -86,11 +86,11 @@ test.describe( 'Product SKU block', () => {
 				slug: `single-product-${ slug }`,
 				title: `Product SKU with ${ name }`,
 				content: `<!-- wp:${ blockName } /-->
-<!-- wp:woocommerce/product-meta -->
-<div class="wp-block-woocommerce-product-meta">
-	<!-- wp:woocommerce/product-sku /-->
+<!-- wp:poocommerce/product-meta -->
+<div class="wp-block-poocommerce-product-meta">
+	<!-- wp:poocommerce/product-sku /-->
 </div>
-<!-- /wp:woocommerce/product-meta -->`,
+<!-- /wp:poocommerce/product-meta -->`,
 			} );
 			cleanup( () =>
 				requestUtils.revertTemplate( 'wp_template', template.id )
@@ -98,7 +98,7 @@ test.describe( 'Product SKU block', () => {
 
 			const productUrl = `/?p=${ id }`;
 			const skuBlock = page.locator(
-				'.wp-block-woocommerce-product-sku'
+				'.wp-block-poocommerce-product-sku'
 			);
 			const sku = skuBlock.locator( '.sku' );
 
@@ -128,7 +128,7 @@ test.describe( 'Product SKU block', () => {
 				} );
 				await editor.openDocumentSettingsSidebar();
 				await editor.selectBlocks(
-					await editor.getBlockByName( 'woocommerce/product-sku' )
+					await editor.getBlockByName( 'poocommerce/product-sku' )
 				);
 				const showMissingSku = page.getByRole( 'checkbox', {
 					name: 'Show N/A when the SKU is missing',
@@ -167,19 +167,19 @@ test.describe( 'Product SKU block', () => {
 		const template = await requestUtils.createTemplate( 'wp_template', {
 			slug: `single-product-${ slug }`,
 			title: 'Product SKU for a simple product',
-			content: `<!-- wp:woocommerce/product-meta -->
-<div class="wp-block-woocommerce-product-meta">
-	<!-- wp:woocommerce/product-sku /-->
-	<!-- wp:woocommerce/product-sku {"showWhenUndefined":true} /-->
+			content: `<!-- wp:poocommerce/product-meta -->
+<div class="wp-block-poocommerce-product-meta">
+	<!-- wp:poocommerce/product-sku /-->
+	<!-- wp:poocommerce/product-sku {"showWhenUndefined":true} /-->
 </div>
-<!-- /wp:woocommerce/product-meta -->`,
+<!-- /wp:poocommerce/product-meta -->`,
 		} );
 		cleanup( () =>
 			requestUtils.revertTemplate( 'wp_template', template.id )
 		);
 
 		await page.goto( `/?p=${ id }` );
-		const skuBlock = page.locator( '.wp-block-woocommerce-product-sku' );
+		const skuBlock = page.locator( '.wp-block-poocommerce-product-sku' );
 		await expect( skuBlock ).toHaveCount( 1 );
 		const sku = skuBlock.locator( '.sku' );
 		await expect( sku ).toBeVisible();

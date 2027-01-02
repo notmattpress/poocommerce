@@ -28,7 +28,7 @@ a.suggestion-dismiss::before {
 	font-size: 1.5em;
 }
 
-#woocommerce-product-data ul.wc-tabs li.marketplace-suggestions_tab {
+#poocommerce-product-data ul.wc-tabs li.marketplace-suggestions_tab {
 
 	@media screen and (max-width: 600px) {
 		// We hide the suggestions on mobile, so should hide the tab too.
@@ -309,7 +309,7 @@ a.suggestion-dismiss::before {
 }
 
 // Product tab test treatments (add_features, extensions). Control keeps the rules above.
-#woocommerce-product-data ul.wc-tabs li.marketplace-suggestions_tab.marketplace-suggestions-tab-test a::before {
+#poocommerce-product-data ul.wc-tabs li.marketplace-suggestions_tab.marketplace-suggestions-tab-test a::before {
 	content: "\f132";
 }
 

@@ -5,11 +5,11 @@ import { useEffect, useState } from '@wordpress/element';
 import {
 	dangerouslyGetExperimentAssignment,
 	loadExperimentAssignment,
-} from '@woocommerce/explat';
-import type { TaskListType } from '@woocommerce/data';
+} from '@poocommerce/explat';
+import type { TaskListType } from '@poocommerce/data';
 
 export const MARKETPLACE_TASK_EXPERIMENT_NAME =
-	'woocommerce_marketplace_task_202701';
+	'poocommerce_marketplace_task_202701';
 
 const CONTROL = 'control';
 const FIRST_POSITION = 'first_position';

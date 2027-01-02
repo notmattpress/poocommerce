@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
-use Automattic\WooCommerce\Enums\ExtensibleAbilitiesResource;
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
+use Automattic\PooCommerce\Enums\ExtensibleAbilitiesResource;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,9 +37,9 @@ trait ProductAttributeAbilityTrait {
 	 */
 	private static function get_product_attribute_or_error( int $id ) {
 		return wc_get_attribute( $id ) ?? new \WP_Error(
-			'woocommerce_product_attribute_not_found',
+			'poocommerce_product_attribute_not_found',
 			/* translators: %d: attribute ID. */
-			sprintf( __( 'No global product attribute has the ID %d.', 'woocommerce' ), $id ),
+			sprintf( __( 'No global product attribute has the ID %d.', 'poocommerce' ), $id ),
 			array( 'status' => 404 )
 		);
 	}
@@ -54,24 +54,24 @@ trait ProductAttributeAbilityTrait {
 	private static function check_product_attribute_slug( string $slug, int $exclude_id ): ?\WP_Error {
 		// wc_create_attribute() stores an empty slug as a row that no attribute read returns.
 		if ( '' === $slug ) {
-			return new \WP_Error( 'woocommerce_product_attribute_slug_empty', __( 'The attribute has no slug with letters or numbers, and its name has none to make one from.', 'woocommerce' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'poocommerce_product_attribute_slug_empty', __( 'The attribute has no slug with letters or numbers, and its name has none to make one from.', 'poocommerce' ), array( 'status' => 400 ) );
 		}
 
 		$max_length = wc_get_attribute_slug_max_byte_length();
 		if ( strlen( $slug ) > $max_length ) {
 			return new \WP_Error(
-				'woocommerce_product_attribute_slug_too_long',
+				'poocommerce_product_attribute_slug_too_long',
 				/* translators: 1: attribute slug, 2: most bytes a slug may have. */
-				sprintf( __( 'Slug "%1$s" is longer than the %2$d bytes a slug can have.', 'woocommerce' ), $slug, $max_length ),
+				sprintf( __( 'Slug "%1$s" is longer than the %2$d bytes a slug can have.', 'poocommerce' ), $slug, $max_length ),
 				array( 'status' => 400 )
 			);
 		}
 
 		if ( wc_check_if_attribute_name_is_reserved( $slug ) ) {
 			return new \WP_Error(
-				'woocommerce_product_attribute_slug_reserved',
+				'poocommerce_product_attribute_slug_reserved',
 				/* translators: %s: attribute slug. */
-				sprintf( __( 'Slug "%s" is reserved by WordPress.', 'woocommerce' ), $slug ),
+				sprintf( __( 'Slug "%s" is reserved by WordPress.', 'poocommerce' ), $slug ),
 				array( 'status' => 400 )
 			);
 		}
@@ -80,9 +80,9 @@ trait ProductAttributeAbilityTrait {
 		$existing_id = wc_attribute_taxonomy_id_by_name( $slug );
 		if ( ( $existing_id > 0 && $existing_id !== $exclude_id ) || ( 0 === $existing_id && taxonomy_exists( wc_attribute_taxonomy_name( $slug ) ) ) ) {
 			return new \WP_Error(
-				'woocommerce_product_attribute_slug_exists',
+				'poocommerce_product_attribute_slug_exists',
 				/* translators: %s: attribute slug. */
-				sprintf( __( 'Slug "%s" is already in use.', 'woocommerce' ), $slug ),
+				sprintf( __( 'Slug "%s" is already in use.', 'poocommerce' ), $slug ),
 				array_filter(
 					array(
 						'status' => 400,
@@ -115,9 +115,9 @@ trait ProductAttributeAbilityTrait {
 			}
 			if ( $name_changed && 0 === strcasecmp( (string) $attribute->attribute_label, $name ) ) {
 				return new \WP_Error(
-					'woocommerce_product_attribute_name_exists',
+					'poocommerce_product_attribute_name_exists',
 					/* translators: %s: attribute name. */
-					sprintf( __( 'A global attribute named "%s" already exists.', 'woocommerce' ), $attribute->attribute_label ),
+					sprintf( __( 'A global attribute named "%s" already exists.', 'poocommerce' ), $attribute->attribute_label ),
 					array(
 						'status' => 400,
 						'id'     => (int) $attribute->attribute_id,
@@ -126,9 +126,9 @@ trait ProductAttributeAbilityTrait {
 			}
 			if ( ( $slug_changed && wc_attribute_taxonomy_slug( (string) $attribute->attribute_label ) === $slug ) || ( $name_changed && $attribute->attribute_name === $name_slug ) ) {
 				return new \WP_Error(
-					'woocommerce_product_attribute_name_ambiguous',
+					'poocommerce_product_attribute_name_ambiguous',
 					/* translators: 1: attribute name, 2: existing attribute name. */
-					sprintf( __( '"%1$s" is too similar to the global attribute "%2$s", so the two could be confused when an attribute is looked up by name. Choose another name or slug.', 'woocommerce' ), $name, $attribute->attribute_label ),
+					sprintf( __( '"%1$s" is too similar to the global attribute "%2$s", so the two could be confused when an attribute is looked up by name. Choose another name or slug.', 'poocommerce' ), $name, $attribute->attribute_label ),
 					array(
 						'status' => 400,
 						'id'     => (int) $attribute->attribute_id,
@@ -174,7 +174,7 @@ trait ProductAttributeAbilityTrait {
 		);
 
 		if ( null === $products || null === $variations ) {
-			return new \WP_Error( 'woocommerce_product_attribute_usage_failed', __( 'The products that use the attribute could not be counted.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'poocommerce_product_attribute_usage_failed', __( 'The products that use the attribute could not be counted.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 
 		return array(
@@ -283,21 +283,21 @@ trait ProductAttributeAbilityTrait {
 					'id'           => array( 'type' => 'integer' ),
 					'name'         => array(
 						'type'        => 'string',
-						'description' => __( 'Label. Product writes accept it as the name of a global attribute.', 'woocommerce' ),
+						'description' => __( 'Label. Product writes accept it as the name of a global attribute.', 'poocommerce' ),
 					),
 					'slug'         => array(
 						'type'        => 'string',
-						'description' => __( 'Taxonomy of the attribute terms, such as pa_color.', 'woocommerce' ),
+						'description' => __( 'Taxonomy of the attribute terms, such as pa_color.', 'poocommerce' ),
 					),
 					'type'         => array( 'type' => 'string' ),
 					'order_by'     => array(
 						'type'        => 'string',
-						'description' => __( 'Default sort order of the terms.', 'woocommerce' ),
+						'description' => __( 'Default sort order of the terms.', 'poocommerce' ),
 					),
 					'has_archives' => array( 'type' => 'boolean' ),
 					'term_count'   => array(
 						'type'        => 'integer',
-						'description' => __( 'Number of terms. Use product-terms-query with the slug as taxonomy to page through more terms than terms lists.', 'woocommerce' ),
+						'description' => __( 'Number of terms. Use product-terms-query with the slug as taxonomy to page through more terms than terms lists.', 'poocommerce' ),
 					),
 					'terms'        => array(
 						'type'  => 'array',

@@ -1,22 +1,22 @@
 {
-	"package": "woocommerce/core-api-tests",
+	"package": "poocommerce/core-api-tests",
 	"test_type": "api",
-	"description": "WooCommerce Core REST API tests covering orders, products, coupons, customers, shipping, taxes, settings, webhooks, refunds, reports, payment gateways, and system status.",
+	"description": "PooCommerce Core REST API tests covering orders, products, coupons, customers, shipping, taxes, settings, webhooks, refunds, reports, payment gateways, and system status.",
 	"requires": {
 		"plugins": [
-			"woocommerce"
+			"poocommerce"
 		]
 	},
 	"test": {
 		"phases": {
 			"globalSetup": [
-				"wp plugin activate woocommerce",
-				"wp user create customer customer@woocommercecoree2etestsuite.com --user_pass=password --role=customer --first_name=Jane --last_name=Smith",
-				"wp option update woocommerce_onboarding_profile_completed yes",
-				"wp option update woocommerce_redirect_to_setup no",
-				"wp option update woocommerce_onboarding_profile '{\"completed\":true,\"skipped\":true}' --format=json",
-				"wp option update woocommerce_coming_soon no",
-				"wp option update woocommerce_store_pages_only no"
+				"wp plugin activate poocommerce",
+				"wp user create customer customer@poocommercecoree2etestsuite.com --user_pass=password --role=customer --first_name=Jane --last_name=Smith",
+				"wp option update poocommerce_onboarding_profile_completed yes",
+				"wp option update poocommerce_redirect_to_setup no",
+				"wp option update poocommerce_onboarding_profile '{\"completed\":true,\"skipped\":true}' --format=json",
+				"wp option update poocommerce_coming_soon no",
+				"wp option update poocommerce_store_pages_only no"
 			],
 			"run": [
 				{

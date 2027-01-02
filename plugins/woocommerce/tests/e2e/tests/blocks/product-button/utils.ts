@@ -1,6 +1,6 @@
 export const blockData = {
 	name: 'Product Button',
-	slug: 'woocommerce/product-button',
+	slug: 'poocommerce/product-button',
 	mainClass: '.wc-block-product-button',
 	selectors: {
 		frontend: {

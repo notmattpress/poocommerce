@@ -21,7 +21,7 @@ module.exports = function ( grunt ) {
 			);
 		}
 
-		return content.replace( policyName, '$1$2woocommerce-dompurify$2' );
+		return content.replace( policyName, '$1$2poocommerce-dompurify$2' );
 	}
 
 	grunt.initConfig( {
@@ -94,7 +94,7 @@ module.exports = function ( grunt ) {
 
 		// Generate RTL .css files.
 		rtlcss: {
-			woocommerce: {
+			poocommerce: {
 				expand: true,
 				cwd: '<%= dirs.css %>',
 				src: [ '*.css', '!select2.css', '!*-rtl.css' ],
@@ -219,7 +219,7 @@ module.exports = function ( grunt ) {
 				],
 			},
 			// Served as the `wc-dompurify` script. Built from the npm package so it stays on
-			// the version .syncpackrc pins for @woocommerce/sanitize.
+			// the version .syncpackrc pins for @poocommerce/sanitize.
 			dompurify: {
 				options: {
 					process: renameDompurifyPolicy,

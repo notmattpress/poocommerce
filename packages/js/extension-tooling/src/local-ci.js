@@ -421,7 +421,7 @@ function qitCheckerCommit() {
 		const jobs = yaml.load( fs.readFileSync( file, 'utf8' ) )?.jobs ?? {};
 		for ( const job of Object.values( jobs ) ) {
 			const ref =
-				/^woocommerce\/\.github\/\.github\/workflows\/plugin-pr-ci(?:-private-deps)?\.yml@(.+)$/.exec(
+				/^poocommerce\/\.github\/\.github\/workflows\/plugin-pr-ci(?:-private-deps)?\.yml@(.+)$/.exec(
 					job?.uses
 				)?.[ 1 ];
 			if ( ref ) {
@@ -432,7 +432,7 @@ function qitCheckerCommit() {
 	const [ sha ] = refs;
 	if ( refs.size !== 1 || ! /^[0-9a-f]{40}$/.test( sha ) ) {
 		throw new Error(
-			'Expected one pinned woocommerce/.github PR workflow commit in .github/workflows.'
+			'Expected one pinned poocommerce/.github PR workflow commit in .github/workflows.'
 		);
 	}
 	return sha;
@@ -480,7 +480,7 @@ function run( args ) {
 			execute( 'composer', [ 'run', 'test:php:isolated' ] );
 			break;
 		case 'phpstan': {
-			const pins = `${ stubs }/vendor/woocommerce/php-stubs/check-pins.php`;
+			const pins = `${ stubs }/vendor/poocommerce/php-stubs/check-pins.php`;
 			if ( fs.existsSync( pins ) ) {
 				execute( 'php', [ pins ] );
 			}

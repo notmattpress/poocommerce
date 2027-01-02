@@ -1,8 +1,8 @@
 <?php declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes\OrderConfirmation;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes\OrderConfirmation;
 
-use Automattic\WooCommerce\Blocks\BlockTypes\OrderConfirmation\Status as StatusBlock;
+use Automattic\PooCommerce\Blocks\BlockTypes\OrderConfirmation\Status as StatusBlock;
 
 /**
  * Test the view permissions shared by the order confirmation blocks.
@@ -15,7 +15,7 @@ final class OrderConfirmationPermissions extends \WC_Unit_Test_Case {
 	public function set_up() {
 		parent::set_up();
 
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
 	}
 
 	/**
@@ -97,7 +97,7 @@ final class OrderConfirmationPermissions extends \WC_Unit_Test_Case {
 		$notice      = $this->confirmation_notice( $order );
 		$_GET['key'] = $anonymized_order->get_order_key();
 
-		$this->assertStringContainsString( 'woocommerce-verify-email', $notice, 'An ordinary guest order shows the email form' );
+		$this->assertStringContainsString( 'poocommerce-verify-email', $notice, 'An ordinary guest order shows the email form' );
 		$this->assertSame( $notice, $this->confirmation_notice( $anonymized_order ), 'Both orders show the same notice' );
 
 		$this->submit_email( $order->get_order_key(), 'someone-else@example.com' );

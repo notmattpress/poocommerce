@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Logging;
+namespace Automattic\PooCommerce\Tests\Internal\Logging;
 
-use Automattic\WooCommerce\Internal\Logging\LogMessageMasker;
+use Automattic\PooCommerce\Internal\Logging\LogMessageMasker;
 use WC_Unit_Test_Case;
 
 /**
@@ -107,14 +107,14 @@ class LogMessageMaskerTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should keep the message of an error that PHP raised in WooCommerce or WordPress code.
+	 * @testdox Should keep the message of an error that PHP raised in PooCommerce or WordPress code.
 	 */
 	public function test_keeps_engine_errors_in_core_files(): void {
-		$in_woocommerce = $this->sut->mask_fatal_error( 'Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in ' . WC_ABSPATH . 'includes/class-wc-cart.php:20' );
+		$in_poocommerce = $this->sut->mask_fatal_error( 'Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in ' . WC_ABSPATH . 'includes/class-wc-cart.php:20' );
 		$in_wordpress   = $this->sut->mask_fatal_error( 'Uncaught Error: Call to undefined function foo() in ' . ABSPATH . 'wp-includes/plugin.php:324' );
 
-		$this->assertStringStartsWith( 'Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in ', $in_woocommerce );
-		$this->assertStringEndsWith( 'class-wc-cart.php:20', $in_woocommerce );
+		$this->assertStringStartsWith( 'Uncaught TypeError: count(): Argument #1 ($value) must be of type Countable|array, null given in ', $in_poocommerce );
+		$this->assertStringEndsWith( 'class-wc-cart.php:20', $in_poocommerce );
 		$this->assertSame( 'Uncaught Error: Call to undefined function foo() in wp-includes/plugin.php:324', $in_wordpress );
 	}
 

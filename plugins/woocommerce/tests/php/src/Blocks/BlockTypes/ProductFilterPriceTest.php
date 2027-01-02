@@ -1,7 +1,7 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes;
 
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
@@ -80,15 +80,15 @@ class ProductFilterPriceTest extends WC_Unit_Test_Case {
 		$GLOBALS['wp_query'] = new \WP_Query( array( 'post_type' => 'product' ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 
 		$price_block = array(
-			'blockName'    => 'woocommerce/product-filter-price',
+			'blockName'    => 'poocommerce/product-filter-price',
 			'attrs'        => array(
-				'displayStyle' => 'woocommerce/product-filter-checkbox-list',
+				'displayStyle' => 'poocommerce/product-filter-checkbox-list',
 				'priceRanges'  => $price_ranges,
 				'showCounts'   => true,
 			),
 			'innerBlocks'  => array(
 				array(
-					'blockName'    => 'woocommerce/product-filter-checkbox-list',
+					'blockName'    => 'poocommerce/product-filter-checkbox-list',
 					'attrs'        => array(),
 					'innerBlocks'  => array(),
 					'innerHTML'    => '',
@@ -101,7 +101,7 @@ class ProductFilterPriceTest extends WC_Unit_Test_Case {
 
 		return ( new \WP_Block(
 			array(
-				'blockName'    => 'woocommerce/product-filters',
+				'blockName'    => 'poocommerce/product-filters',
 				'attrs'        => array( 'showFilterDrawer' => false ),
 				'innerBlocks'  => array( $price_block ),
 				'innerHTML'    => '',

@@ -2,7 +2,7 @@
 /**
  * WC_CLI_COM_Command class file.
  *
- * @package WooCommerce\CLI
+ * @package PooCommerce\CLI
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,11 +17,11 @@ if ( ! class_exists( 'Plugin_Command' ) ) {
  * Allows to interact with extensions from WCCOM marketplace via CLI.
  *
  * @version 6.8
- * @package WooCommerce
+ * @package PooCommerce
  */
 class WC_CLI_COM_Extension_Command extends Plugin_Command {
 	/**
-	 * Registers a commands for managing WooCommerce.com extensions.
+	 * Registers a commands for managing PooCommerce.com extensions.
 	 */
 	public static function register_commands() {
 		WP_CLI::add_command( 'wc com extension', 'WC_CLI_COM_Extension_Command' );
@@ -50,7 +50,7 @@ class WC_CLI_COM_Extension_Command extends Plugin_Command {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     # Install the latest version from WooCommerce.com and activate
+	 *     # Install the latest version from PooCommerce.com and activate
 	 *     $ wp wc com extension install automatewoo --activate
 	 *     Downloading install package from http://s3.amazonaws.com/bucketname/automatewoo.zip?AWSAccessKeyId=123&Expires=456&Signature=abcdef......
 	 *     Using cached file '/home/vagrant/.wp-cli/cache/plugin/automatewoo.zip'...
@@ -95,10 +95,10 @@ class WC_CLI_COM_Extension_Command extends Plugin_Command {
 		if ( is_null( $extension_package_url ) ) {
 			$warning = sprintf( 'We couldn\'t find a Subscription for \'%s\'', $extension );
 		} else {
-			// WordPress doesn't check the WooCommerce version a release needs, and WP-CLI installs straight from the package URL.
+			// WordPress doesn't check the PooCommerce version a release needs, and WP-CLI installs straight from the package URL.
 			$requires_wc = WC_Helper_Updater::get_unmet_wc_requirement( $subscription );
 			if ( '' !== $requires_wc ) {
-				$warning = sprintf( '\'%1$s\' needs WooCommerce %2$s or later, and this store runs WooCommerce %3$s. Update WooCommerce first.', $extension, $requires_wc, WC()->version );
+				$warning = sprintf( '\'%1$s\' needs PooCommerce %2$s or later, and this store runs PooCommerce %3$s. Update PooCommerce first.', $extension, $requires_wc, WC()->version );
 			}
 		}
 

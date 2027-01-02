@@ -5,15 +5,15 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities;
 
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Abilities\AfterSaveContext;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
-use Automattic\WooCommerce\Admin\Features\OnboardingTasks\Task;
-use Automattic\WooCommerce\Admin\Features\OnboardingTasks\TaskLists;
-use Automattic\WooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Abilities\AfterSaveContext;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Admin\API\Reports\Customers\DataStore as CustomersDataStore;
+use Automattic\PooCommerce\Admin\Features\OnboardingTasks\Task;
+use Automattic\PooCommerce\Admin\Features\OnboardingTasks\TaskLists;
+use Automattic\PooCommerce\Enums\OrderStatus;
 
 /**
  * Each write ability builds its response from what is stored after the save, not from the object it changed in memory.
@@ -27,20 +27,20 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 	 * Write abilities that return no object data, with the reason.
 	 */
 	private const EXCEPTIONS = array(
-		'woocommerce/coupon-delete'               => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/order-delete'                => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/product-attribute-delete'    => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/product-delete'              => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/product-term-delete'         => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/shipping-zone-delete'        => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/shipping-zone-method-delete' => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/tax-class-create'            => 'WC_Tax fires no hook while it saves a class, so nothing can change it during the save.',
-		'woocommerce/tax-class-delete'            => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/tax-rate-delete'             => 'Returns what it deleted, which is no longer stored.',
-		'woocommerce/customer-create'             => 'Returns only the IDs of the new customer.',
-		'woocommerce/order-send-email'            => 'Sends an email and returns no object data.',
-		'woocommerce/system-status-tool-run'      => 'Runs a maintenance tool and returns its message.',
-		'woocommerce/run-agent-readiness-check'   => 'Returns a check result, not an object it saved.',
+		'poocommerce/coupon-delete'               => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/order-delete'                => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/product-attribute-delete'    => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/product-delete'              => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/product-term-delete'         => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/shipping-zone-delete'        => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/shipping-zone-method-delete' => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/tax-class-create'            => 'WC_Tax fires no hook while it saves a class, so nothing can change it during the save.',
+		'poocommerce/tax-class-delete'            => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/tax-rate-delete'             => 'Returns what it deleted, which is no longer stored.',
+		'poocommerce/customer-create'             => 'Returns only the IDs of the new customer.',
+		'poocommerce/order-send-email'            => 'Sends an email and returns no object data.',
+		'poocommerce/system-status-tool-run'      => 'Runs a maintenance tool and returns its message.',
+		'poocommerce/run-agent-readiness-check'   => 'Returns a check result, not an object it saved.',
 	);
 
 	/**
@@ -78,7 +78,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * One row for each registered WooCommerce ability that is not read-only, except the exceptions.
+	 * One row for each registered PooCommerce ability that is not read-only, except the exceptions.
 	 *
 	 * @return array<string, array{0: string}>
 	 */
@@ -86,7 +86,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 		$rows = array();
 		foreach ( wp_get_abilities() as $ability ) {
 			$name = $ability->get_name();
-			if ( 0 === strpos( $name, 'woocommerce/' ) && true !== ( $ability->get_meta()['annotations']['readonly'] ?? null ) && ! isset( self::EXCEPTIONS[ $name ] ) ) {
+			if ( 0 === strpos( $name, 'poocommerce/' ) && true !== ( $ability->get_meta()['annotations']['readonly'] ?? null ) && ! isset( self::EXCEPTIONS[ $name ] ) ) {
 				$rows[ $name ] = array( $name );
 			}
 		}
@@ -111,7 +111,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 	 * @param string $ability_name Ability to run.
 	 */
 	public function test_write_ability_answers_from_storage( string $ability_name ): void {
-		$arrange = 'arrange_' . str_replace( '-', '_', substr( $ability_name, strlen( 'woocommerce/' ) ) );
+		$arrange = 'arrange_' . str_replace( '-', '_', substr( $ability_name, strlen( 'poocommerce/' ) ) );
 		$this->assertTrue(
 			method_exists( $this, $arrange ),
 			"{$ability_name} is a write ability with no {$arrange}() in this test. Build the response from the object read back from storage after the save, then add {$arrange}(): it returns the input, a write to storage during the save, and the response path that must show it. If the ability returns no object data, add it to EXCEPTIONS with the reason instead."
@@ -246,7 +246,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 				'id'   => $order->get_id(),
 				'note' => 'A note',
 			),
-			'hook'     => 'woocommerce_order_note_added',
+			'hook'     => 'poocommerce_order_note_added',
 			'write'    => static function ( int $note_id, \WC_Order $order ): void {
 				unset( $note_id );
 				self::store_order_payment_method_title( $order );
@@ -266,7 +266,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 
 		return array(
 			'input'    => array( 'line_items' => array( array( 'product_id' => $product->get_id() ) ) ),
-			'hook'     => 'woocommerce_after_order_object_save',
+			'hook'     => 'poocommerce_after_order_object_save',
 			'write'    => array( self::class, 'store_order_payment_method_title' ),
 			'path'     => array( 'order', 'payment_method_title' ),
 			'expected' => 'Stored',
@@ -286,7 +286,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 				'id'            => $order->get_id(),
 				'customer_note' => 'Input',
 			),
-			'hook'     => 'woocommerce_after_order_object_save',
+			'hook'     => 'poocommerce_after_order_object_save',
 			'write'    => array( self::class, 'store_order_payment_method_title' ),
 			'path'     => array( 'order', 'payment_method_title' ),
 			'expected' => 'Stored',
@@ -306,7 +306,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 				'id'     => $order->get_id(),
 				'status' => OrderStatus::COMPLETED,
 			),
-			'hook'     => 'woocommerce_after_order_object_save',
+			'hook'     => 'poocommerce_after_order_object_save',
 			'write'    => array( self::class, 'store_order_payment_method_title' ),
 			'path'     => array( 'order', 'payment_method_title' ),
 			'expected' => 'Stored',
@@ -340,7 +340,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 				'amount' => '1',
 				'reason' => 'Input',
 			),
-			'hook'     => 'woocommerce_order_refunded',
+			'hook'     => 'poocommerce_order_refunded',
 			'write'    => static function ( int $order_id, int $refund_id ): void {
 				unset( $order_id );
 				$stored = wc_get_order( $refund_id );
@@ -358,17 +358,17 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 	 * @return array
 	 */
 	private function arrange_payment_gateway_update(): array {
-		update_option( 'woocommerce_bacs_settings', array( 'title' => 'Old' ) );
+		update_option( 'poocommerce_bacs_settings', array( 'title' => 'Old' ) );
 
 		return array(
 			'input'    => array(
 				'id'    => 'bacs',
 				'title' => 'Input',
 			),
-			'hook'     => 'update_option_woocommerce_bacs_settings',
+			'hook'     => 'update_option_poocommerce_bacs_settings',
 			'write'    => static function ( $old_value, $value ): void {
 				unset( $old_value );
-				update_option( 'woocommerce_bacs_settings', array_merge( (array) $value, array( 'title' => 'Stored' ) ) );
+				update_option( 'poocommerce_bacs_settings', array_merge( (array) $value, array( 'title' => 'Stored' ) ) );
 			},
 			'path'     => array( 'payment_gateway', 'title' ),
 			'expected' => 'Stored',
@@ -383,7 +383,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 	private function arrange_product_attribute_create(): array {
 		return array(
 			'input'    => array( 'name' => 'Input' ),
-			'hook'     => 'woocommerce_attribute_added',
+			'hook'     => 'poocommerce_attribute_added',
 			'write'    => static function ( int $id ): void {
 				wc_update_attribute( $id, array( 'name' => 'Stored' ) );
 			},
@@ -574,26 +574,26 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 	 * @return array
 	 */
 	private function arrange_settings_update(): array {
-		update_option( 'woocommerce_store_city', 'Old' );
-		update_option( 'woocommerce_store_address', 'Old' );
+		update_option( 'poocommerce_store_city', 'Old' );
+		update_option( 'poocommerce_store_address', 'Old' );
 
 		return array(
 			'input'    => array(
 				'group'    => 'general',
 				'settings' => array(
 					array(
-						'id'    => 'woocommerce_store_city',
+						'id'    => 'poocommerce_store_city',
 						'value' => 'Input',
 					),
 					array(
-						'id'    => 'woocommerce_store_address',
+						'id'    => 'poocommerce_store_address',
 						'value' => 'Input',
 					),
 				),
 			),
-			'hook'     => 'update_option_woocommerce_store_address',
+			'hook'     => 'update_option_poocommerce_store_address',
 			'write'    => static function (): void {
-				update_option( 'woocommerce_store_city', 'Stored' );
+				update_option( 'poocommerce_store_city', 'Stored' );
 			},
 			'path'     => array( 'settings', 0, 'value' ),
 			'expected' => 'Stored',
@@ -606,16 +606,16 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 	 * @return array
 	 */
 	private function arrange_feature_update(): array {
-		update_option( 'woocommerce_feature_blueprint_enabled', 'no' );
+		update_option( 'poocommerce_feature_blueprint_enabled', 'no' );
 
 		return array(
 			'input'    => array(
 				'id'      => 'blueprint',
 				'enabled' => true,
 			),
-			'hook'     => 'update_option_woocommerce_feature_blueprint_enabled',
+			'hook'     => 'update_option_poocommerce_feature_blueprint_enabled',
 			'write'    => static function (): void {
-				update_option( 'woocommerce_feature_blueprint_enabled', 'no' );
+				update_option( 'poocommerce_feature_blueprint_enabled', 'no' );
 			},
 			'path'     => array( 'feature', 'enabled' ),
 			'expected' => false,
@@ -672,7 +672,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 	private function arrange_scheduled_action_cancel(): array {
 		return array(
 			'input'    => array(
-				'id'      => as_schedule_single_action( time() + HOUR_IN_SECONDS, 'woocommerce_admin_report_export' ),
+				'id'      => as_schedule_single_action( time() + HOUR_IN_SECONDS, 'poocommerce_admin_report_export' ),
 				'confirm' => true,
 			),
 			'hook'     => 'action_scheduler_canceled_action',
@@ -708,7 +708,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 					),
 				),
 			),
-			'hook'     => 'woocommerce_after_shipping_zone_object_save',
+			'hook'     => 'poocommerce_after_shipping_zone_object_save',
 			'write'    => static function ( \WC_Shipping_Zone $zone ): void {
 				$stored = new \WC_Shipping_Zone( $zone->get_id() );
 				$stored->set_zone_name( 'Stored' );
@@ -808,7 +808,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 				'rate' => '5',
 				'name' => 'Input',
 			),
-			'hook'     => 'woocommerce_tax_rate_added',
+			'hook'     => 'poocommerce_tax_rate_added',
 			'write'    => array( $this, 'store_tax_rate_name' ),
 			'path'     => array( 'rate', 'name' ),
 			'expected' => 'Stored',
@@ -833,7 +833,7 @@ class WriteAbilityResponsesTest extends \WC_Unit_Test_Case {
 				'id'   => $rate_id,
 				'name' => 'Input',
 			),
-			'hook'     => 'woocommerce_tax_rate_updated',
+			'hook'     => 'poocommerce_tax_rate_updated',
 			'write'    => array( $this, 'store_tax_rate_name' ),
 			'path'     => array( 'rate', 'name' ),
 			'expected' => 'Stored',

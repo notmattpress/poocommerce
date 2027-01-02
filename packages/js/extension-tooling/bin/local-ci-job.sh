@@ -36,9 +36,9 @@ GIT_CONFIG_GLOBAL="$work/gitconfig" git -c advice.detachedHead=false clone -q --
 cd "$work/plugin"
 
 if [[ $job == qit-package ]]; then
-	# Run the checker from the woocommerce/.github commit that the plugin's PR
+	# Run the checker from the poocommerce/.github commit that the plugin's PR
 	# workflow pins, including package discovery and both reporters.
-	url=https://raw.githubusercontent.com/woocommerce/.github/$3/actions/plugin-release-tools/qit-prepare.sh
+	url=https://raw.githubusercontent.com/poocommerce/.github/$3/actions/plugin-release-tools/qit-prepare.sh
 	curl --fail --silent --show-error --proto '=https' --max-time 60 --retry 2 -o "$work/check.sh" "$url"
 	RUNNER_TEMP="$work" PLUGIN_SLUG="$2" bash "$work/check.sh" check
 	exit 0
@@ -46,7 +46,7 @@ fi
 
 [[ $job == phpunit ]]
 export LEG=$2 RUN_UNIT_TESTS=1
-export WP_CORE_DIR="$work/wordpress" WP_TESTS_DIR="$work/wordpress-tests-lib" WC_CORE_DIR="$work/woocommerce"
+export WP_CORE_DIR="$work/wordpress" WP_TESTS_DIR="$work/wordpress-tests-lib" WC_CORE_DIR="$work/poocommerce"
 mkdir "$work/ini"
 jq -r '(.config.woo.phpunit.ini // "") | split(",")[]' package.json > "$work/ini/plugin.ini"
 export PHP_INI_SCAN_DIR="${PHP_INI_SCAN_DIR:-}:$work/ini"
@@ -76,7 +76,7 @@ bash bin/install.sh wordpress_test root root "localhost:$socket" "$WP_VERSION" "
 if jq -e .floor <<< "$LEG" >/dev/null; then
 	# shellcheck disable=SC2016
 	php -r 'require getenv("WP_CORE_DIR") . "/wp-includes/version.php"; exit(version_compare($wp_version, $argv[1], "==") ? 0 : 1);' "$WP_VERSION"
-	installed=$(awk '/^[[:space:]]*\*[[:space:]]*Version:/{print $NF; exit}' "$WC_CORE_DIR/woocommerce.php")
+	installed=$(awk '/^[[:space:]]*\*[[:space:]]*Version:/{print $NF; exit}' "$WC_CORE_DIR/poocommerce.php")
 	# shellcheck disable=SC2016
 	php -r 'exit(version_compare($argv[1], $argv[2], "==") ? 0 : 1);' "$installed" "$WC_VERSION"
 fi

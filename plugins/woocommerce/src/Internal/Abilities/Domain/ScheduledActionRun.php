@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ScheduledActionAbilityTrait;
-use Automattic\WooCommerce\Internal\Admin\Schedulers\OrdersScheduler;
-use Automattic\WooCommerce\Internal\Utilities\ActionSchedulerUtil;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ScheduledActionAbilityTrait;
+use Automattic\PooCommerce\Internal\Admin\Schedulers\OrdersScheduler;
+use Automattic\PooCommerce\Internal\Utilities\ActionSchedulerUtil;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -52,7 +52,7 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/scheduled-action-run';
+		return 'poocommerce/scheduled-action-run';
 	}
 
 	/**
@@ -64,19 +64,19 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Run scheduled action', 'woocommerce' ),
+			'label'               => __( 'Run scheduled action', 'poocommerce' ),
 			'description'         => __(
-				'Run one pending background job now, or retry a failed one: a copy that is already scheduled for later runs now, otherwise a new copy is added to the queue. Only actions that woocommerce/scheduled-actions-query returns with can_run can be run: analytics order imports, product lookup table updates and jobs that an extension made available.',
-				'woocommerce'
+				'Run one pending background job now, or retry a failed one: a copy that is already scheduled for later runs now, otherwise a new copy is added to the queue. Only actions that poocommerce/scheduled-actions-query returns with can_run can be run: analytics order imports, product lookup table updates and jobs that an extension made available.',
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => self::get_scheduled_action_change_input_schema(),
 			'output_schema'       => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'result' => array(
 						'type'        => 'string',
-						'description' => __( 'ran: the job ran to its end, also when it had nothing to do. It may have logged errors, so do not tell the merchant that the work succeeded. queued: a new copy of the failed job waits in the queue. already_queued: a copy of the failed job is already due or running, so nothing was changed. action is the job that ran or waits.', 'woocommerce' ),
+						'description' => __( 'ran: the job ran to its end, also when it had nothing to do. It may have logged errors, so do not tell the merchant that the work succeeded. queued: a new copy of the failed job waits in the queue. already_queued: a copy of the failed job is already due or running, so nothing was changed. action is the job that ran or waits.', 'poocommerce' ),
 						'enum'        => array( 'ran', 'queued', 'already_queued' ),
 					),
 					'action' => self::get_scheduled_action_output_schema(),
@@ -117,17 +117,17 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 		$action = $loaded['action'];
 		if ( ! self::is_runnable_job( $action ) ) {
 			return new \WP_Error(
-				'woocommerce_scheduled_action_not_allowed',
-				__( 'This scheduled action cannot be run here, because running it again could have side effects.', 'woocommerce' ),
+				'poocommerce_scheduled_action_not_allowed',
+				__( 'This scheduled action cannot be run here, because running it again could have side effects.', 'poocommerce' ),
 				array( 'status' => 403 )
 			);
 		}
 
 		if ( ! self::is_runnable( $action, $loaded['status'] ) ) {
 			return new \WP_Error(
-				'woocommerce_scheduled_action_invalid_status',
+				'poocommerce_scheduled_action_invalid_status',
 				/* translators: %s: action status, such as complete. */
-				sprintf( __( 'Only a pending or failed scheduled action can be run. This one has the status %s.', 'woocommerce' ), $loaded['status'] ),
+				sprintf( __( 'Only a pending or failed scheduled action can be run. This one has the status %s.', 'poocommerce' ), $loaded['status'] ),
 				array( 'status' => 409 )
 			);
 		}
@@ -202,9 +202,9 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 		 *
 		 * @param string[] $hooks Hook names.
 		 */
-		$hooks = apply_filters( 'woocommerce_ability_scheduled_action_run_hooks', self::RUNNABLE_HOOKS );
+		$hooks = apply_filters( 'poocommerce_ability_scheduled_action_run_hooks', self::RUNNABLE_HOOKS );
 
-		return self::sanitize_filtered_hooks( $hooks, self::RUNNABLE_HOOKS, 'woocommerce_ability_scheduled_action_run_hooks' );
+		return self::sanitize_filtered_hooks( $hooks, self::RUNNABLE_HOOKS, 'poocommerce_ability_scheduled_action_run_hooks' );
 	}
 
 	/**
@@ -215,13 +215,13 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 */
 	private static function run_now( int $id ) {
 		// Action Scheduler catches the errors of the job, so read the new status.
-		\ActionScheduler::runner()->process_action( $id, 'WooCommerce ability' );
+		\ActionScheduler::runner()->process_action( $id, 'PooCommerce ability' );
 
 		$loaded = self::load_scheduled_action( $id );
 		if ( null === $loaded || \ActionScheduler_Store::STATUS_COMPLETE !== $loaded['status'] ) {
 			return new \WP_Error(
-				'woocommerce_scheduled_action_failed',
-				__( 'The scheduled action ran but did not complete.', 'woocommerce' ),
+				'poocommerce_scheduled_action_failed',
+				__( 'The scheduled action ran but did not complete.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -244,8 +244,8 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 		}
 
 		return new \WP_Error(
-			'woocommerce_analytics_import_in_progress',
-			__( 'Another analytics import is waiting or running, so this one would skip its work. Try again when that import is done.', 'woocommerce' ),
+			'poocommerce_analytics_import_in_progress',
+			__( 'Another analytics import is waiting or running, so this one would skip its work. Try again when that import is done.', 'poocommerce' ),
 			array( 'status' => 409 )
 		);
 	}
@@ -275,10 +275,10 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 		}
 
 		return new \WP_Error(
-			'woocommerce_product_lookup_table_update_in_progress',
+			'poocommerce_product_lookup_table_update_in_progress',
 			sprintf(
 				/* translators: %s: action hook. */
-				__( 'This job completes the product lookup table update, so it has to run last. Run the other pending %s actions first.', 'woocommerce' ),
+				__( 'This job completes the product lookup table update, so it has to run last. Run the other pending %s actions first.', 'poocommerce' ),
 				self::LOOKUP_COLUMN_HOOK
 			),
 			array( 'status' => 409 )
@@ -296,8 +296,8 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 		$loaded = $id > 0 ? self::load_scheduled_action( $id ) : null;
 		if ( null === $loaded ) {
 			return new \WP_Error(
-				'woocommerce_scheduled_action_failed',
-				__( 'The scheduled action could not be added to the queue.', 'woocommerce' ),
+				'poocommerce_scheduled_action_failed',
+				__( 'The scheduled action could not be added to the queue.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -354,22 +354,22 @@ class ScheduledActionRun extends AbstractDomainAbility implements AbilityDefinit
 	 */
 	private static function get_effect( \ActionScheduler_Action $action, ?array $to_run ): string {
 		if ( ! in_array( $action->get_hook(), self::RUNNABLE_HOOKS, true ) ) {
-			$job = __( 'An extension or custom code made this job available, so WooCommerce does not know what it does.', 'woocommerce' );
+			$job = __( 'An extension or custom code made this job available, so PooCommerce does not know what it does.', 'poocommerce' );
 		} elseif ( 0 === strpos( $action->get_hook(), 'wc-admin_' ) ) {
-			$job = __( 'It imports order data into Analytics.', 'woocommerce' );
+			$job = __( 'It imports order data into Analytics.', 'poocommerce' );
 		} else {
-			$job = __( 'It updates the product lookup tables, which the store uses to sort and filter products.', 'woocommerce' );
+			$job = __( 'It updates the product lookup tables, which the store uses to sort and filter products.', 'poocommerce' );
 		}
 
 		if ( null === $to_run ) {
-			return $job . ' ' . __( 'The call adds a new copy of the failed action to the queue.', 'woocommerce' );
+			return $job . ' ' . __( 'The call adds a new copy of the failed action to the queue.', 'poocommerce' );
 		}
 
 		return $job . ' ' . (
 			self::is_scheduled_for_later( $to_run )
 				/* translators: %s: date and time in UTC. */
-				? sprintf( __( 'The call runs it now instead of at its scheduled time, %s.', 'woocommerce' ), self::get_scheduled_date( $to_run['action'] ) )
-				: __( 'The call runs it now instead of waiting for the queue.', 'woocommerce' )
+				? sprintf( __( 'The call runs it now instead of at its scheduled time, %s.', 'poocommerce' ), self::get_scheduled_date( $to_run['action'] ) )
+				: __( 'The call runs it now instead of waiting for the queue.', 'poocommerce' )
 		);
 	}
 }

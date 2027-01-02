@@ -5,13 +5,13 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\StoreApi\Routes;
+namespace Automattic\PooCommerce\Tests\Blocks\StoreApi\Routes;
 
-use Automattic\WooCommerce\Enums\ProductStatus;
-use Automattic\WooCommerce\Enums\ProductStockStatus;
-use Automattic\WooCommerce\Enums\ProductType;
-use Automattic\WooCommerce\Internal\StoreApi\Predictability\Model;
-use Automattic\WooCommerce\Tests\Blocks\Helpers\FixtureData;
+use Automattic\PooCommerce\Enums\ProductStatus;
+use Automattic\PooCommerce\Enums\ProductStockStatus;
+use Automattic\PooCommerce\Enums\ProductType;
+use Automattic\PooCommerce\Internal\StoreApi\Predictability\Model;
+use Automattic\PooCommerce\Tests\Blocks\Helpers\FixtureData;
 
 /**
  * Drives the parity cases of the client cart line logic through the Store API cart routes, alone or in batches, and
@@ -23,7 +23,7 @@ class CartLineLogicParity extends ControllerTestCase {
 	/**
 	 * The folder of the parity files, relative to the plugin.
 	 */
-	private const PARITY_FOLDER = 'client/blocks/assets/js/base/stores/woocommerce/cart/line-logic/test/';
+	private const PARITY_FOLDER = 'client/blocks/assets/js/base/stores/poocommerce/cart/line-logic/test/';
 
 	/**
 	 * The fields of a Store API product the recording keeps. A list holds one entry: the fields of its items.
@@ -128,7 +128,7 @@ class CartLineLogicParity extends ControllerTestCase {
 	 */
 	public static function wpSetUpBeforeClass(): void {
 		$existing_attribute_ids            = wp_list_pluck( wc_get_attribute_taxonomies(), 'attribute_id' );
-		self::$had_scheduled_rewrite_flush = false !== wp_next_scheduled( 'woocommerce_flush_rewrite_rules' );
+		self::$had_scheduled_rewrite_flush = false !== wp_next_scheduled( 'poocommerce_flush_rewrite_rules' );
 
 		self::with_direct_product_attribute_lookup_updates(
 			static function () {
@@ -167,7 +167,7 @@ class CartLineLogicParity extends ControllerTestCase {
 		}
 
 		if ( ! self::$had_scheduled_rewrite_flush ) {
-			wp_clear_scheduled_hook( 'woocommerce_flush_rewrite_rules' );
+			wp_clear_scheduled_hook( 'poocommerce_flush_rewrite_rules' );
 		}
 	}
 
@@ -268,7 +268,7 @@ class CartLineLogicParity extends ControllerTestCase {
 
 		if ( array_filter( array_column( $setup['cart'] ?? array(), 'parent' ) ) ) {
 			add_filter(
-				'woocommerce_store_api_cart_item_parent_item_key',
+				'poocommerce_store_api_cart_item_parent_item_key',
 				static function ( $parent_item_key, $cart_item ) {
 					return $cart_item['_parity_parent'] ?? $parent_item_key;
 				},
@@ -591,7 +591,7 @@ class CartLineLogicParity extends ControllerTestCase {
 
 	/**
 	 * The Store API product data of the case's products, with the recorded fields and case-local IDs, keyed as the
-	 * `woocommerce` store keys it.
+	 * `poocommerce` store keys it.
 	 *
 	 * @param int[] $product_ids The real IDs of the products.
 	 * @return array The product data.

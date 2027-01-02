@@ -9,7 +9,7 @@ const debug = debugFactory( 'wc-analytics:page-name' );
  * Cookie holding the recent pages, oldest first: `<URL hash>~<page name>~<name of the page before>`, joined by `|`.
  * The server reads it too (`Found_From`), to credit an add to the cart to the page it was made on.
  */
-export const RECENT_PAGES_COOKIE = 'woocommerceanalytics_pages';
+export const RECENT_PAGES_COOKIE = 'poocommerceanalytics_pages';
 
 // Enough to find the page before after a shopper opens several product tabs from one list, in about 300 bytes.
 const MAX_RECENT_PAGES = 10;

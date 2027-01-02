@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\Tax;
+namespace Automattic\PooCommerce\Internal\Tax;
 
-use Automattic\WooCommerce\Utilities\NumberUtil;
+use Automattic\PooCommerce\Utilities\NumberUtil;
 use WC_Tax;
 
 defined( 'ABSPATH' ) || exit;
@@ -72,7 +72,7 @@ class LineTaxCalculator {
 	 * @param array $customer_rates      The customer's rates for the product's tax class.
 	 * @param bool  $is_exempt           Whether the customer is VAT exempt.
 	 * @param bool  $adjust_for_location Whether prices change with the customer's location
-	 *                                   (`woocommerce_adjust_non_base_location_prices`).
+	 *                                   (`poocommerce_adjust_non_base_location_prices`).
 	 * @param bool  $round               Whether to round the taxes to whole units.
 	 * @return array{net: int|float, taxes: array<int|string, int|float>} Price before tax, and the taxes keyed by rate ID.
 	 */

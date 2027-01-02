@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Resources;
+namespace Automattic\PooCommerce\Internal\Abilities\Resources;
 
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannelInterface;
-use Automattic\WooCommerce\Enums\ExtensibleAbilitiesResource;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannelInterface;
+use Automattic\PooCommerce\Enums\ExtensibleAbilitiesResource;
 
 defined( 'ABSPATH' ) || exit;
 

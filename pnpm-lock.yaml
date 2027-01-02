@@ -557,10 +557,10 @@ importers:
       '@types/node':
         specifier: catalog:types
         version: 24.12.2
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:tools/eslint-config
-      '@woocommerce/monorepo-utils':
+      '@poocommerce/monorepo-utils':
         specifier: workspace:*
         version: link:tools/monorepo-utils
       '@wordpress/prettier-config':
@@ -629,7 +629,7 @@ importers:
 
   packages/js/admin-layout:
     dependencies:
-      '@woocommerce/components':
+      '@poocommerce/components':
         specifier: workspace:*
         version: link:../components
       '@wordpress/components':
@@ -642,10 +642,10 @@ importers:
       '@types/react':
         specifier: 18.3.x
         version: 18.3.28
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
       eslint:
@@ -678,19 +678,19 @@ importers:
       '@types/react-window':
         specifier: ^1.8.8
         version: 1.8.8
-      '@woocommerce/currency':
+      '@poocommerce/currency':
         specifier: workspace:*
         version: link:../currency
-      '@woocommerce/data':
+      '@poocommerce/data':
         specifier: workspace:*
         version: link:../data
-      '@woocommerce/date':
+      '@poocommerce/date':
         specifier: workspace:*
         version: link:../date
-      '@woocommerce/navigation':
+      '@poocommerce/navigation':
         specifier: workspace:*
         version: link:../navigation
-      '@woocommerce/sanitize':
+      '@poocommerce/sanitize':
         specifier: workspace:*
         version: link:../sanitize
       '@wordpress/a11y':
@@ -850,13 +850,13 @@ importers:
       '@types/wordpress__viewport':
         specifier: catalog:wp-min
         version: 5.5.3(react@18.3.1)
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       '@wordpress/babel-preset-default':
@@ -921,13 +921,13 @@ importers:
       '@types/node':
         specifier: catalog:types
         version: 24.12.2
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -948,7 +948,7 @@ importers:
 
   packages/js/currency:
     dependencies:
-      '@woocommerce/number':
+      '@poocommerce/number':
         specifier: workspace:*
         version: link:../number
       '@wordpress/deprecated':
@@ -976,13 +976,13 @@ importers:
       '@types/react':
         specifier: 18.3.x
         version: 18.3.28
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -1003,16 +1003,16 @@ importers:
 
   packages/js/customer-effort-score:
     dependencies:
-      '@woocommerce/data':
+      '@poocommerce/data':
         specifier: workspace:*
         version: link:../data
-      '@woocommerce/experimental':
+      '@poocommerce/experimental':
         specifier: workspace:*
         version: link:../experimental
-      '@woocommerce/navigation':
+      '@poocommerce/navigation':
         specifier: workspace:*
         version: link:../navigation
-      '@woocommerce/tracks':
+      '@poocommerce/tracks':
         specifier: workspace:*
         version: link:../tracks
       '@wordpress/components':
@@ -1046,13 +1046,13 @@ importers:
       '@types/jest':
         specifier: catalog:types
         version: 30.0.0
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       '@wordpress/api-fetch':
@@ -1106,13 +1106,13 @@ importers:
 
   packages/js/data:
     dependencies:
-      '@woocommerce/date':
+      '@poocommerce/date':
         specifier: workspace:*
         version: link:../date
-      '@woocommerce/navigation':
+      '@poocommerce/navigation':
         specifier: workspace:*
         version: link:../navigation
-      '@woocommerce/tracks':
+      '@poocommerce/tracks':
         specifier: workspace:*
         version: link:../tracks
       '@wordpress/api-fetch':
@@ -1185,13 +1185,13 @@ importers:
       '@types/react':
         specifier: 18.3.x
         version: 18.3.28
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -1243,13 +1243,13 @@ importers:
       '@types/node':
         specifier: catalog:types
         version: 24.12.2
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       d3-time-format:
@@ -1277,7 +1277,7 @@ importers:
         specifier: next
         version: 6.56.1-next.v.202609171837.0(cssnano@6.1.2(postcss@8.5.26))(esbuild@0.27.7)(postcss@8.5.26)(webpack-cli@5.1.4)(webpack-dev-server@6.1.0)(webpack@5.112.2)
     devDependencies:
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
       eslint:
@@ -1308,13 +1308,13 @@ importers:
       '@types/node':
         specifier: catalog:types
         version: 24.12.2
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -1468,13 +1468,13 @@ importers:
       '@types/wordpress__blocks':
         specifier: catalog:wp-min
         version: 12.5.18(@emotion/is-prop-valid@1.4.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -1538,10 +1538,10 @@ importers:
 
   packages/js/experimental:
     dependencies:
-      '@woocommerce/components':
+      '@poocommerce/components':
         specifier: workspace:*
         version: link:../components
-      '@woocommerce/sanitize':
+      '@poocommerce/sanitize':
         specifier: workspace:*
         version: link:../sanitize
       '@wordpress/components':
@@ -1599,13 +1599,13 @@ importers:
       '@types/react-transition-group':
         specifier: catalog:types
         version: 4.4.12(@types/react@18.3.28)
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       css-loader:
@@ -1690,13 +1690,13 @@ importers:
       '@types/react':
         specifier: 18.3.x
         version: 18.3.28
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -1730,13 +1730,13 @@ importers:
       '@types/jest':
         specifier: catalog:types
         version: 30.0.0
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -1769,7 +1769,7 @@ importers:
         specifier: 3.19.3
         version: 3.19.3
     devDependencies:
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
       eslint:
@@ -1824,7 +1824,7 @@ importers:
       '@types/wordpress__block-editor':
         specifier: 15.0.6
         version: 15.0.6(@emotion/is-prop-valid@1.4.0)(@types/react-dom@18.3.7(@types/react@18.3.28))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
       '@wordpress/core-data':
@@ -1873,10 +1873,10 @@ importers:
       '@babel/core':
         specifier: catalog:tooling
         version: 7.29.7(supports-color@10.2.2)
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
       '@wordpress/components':
@@ -1961,13 +1961,13 @@ importers:
       '@types/qs':
         specifier: catalog:types
         version: 6.15.0
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -1994,7 +1994,7 @@ importers:
 
   packages/js/notices:
     dependencies:
-      '@woocommerce/data':
+      '@poocommerce/data':
         specifier: workspace:*
         version: link:../data
       '@wordpress/a11y':
@@ -2007,10 +2007,10 @@ importers:
         specifier: catalog:wp-min
         version: 5.33.1(@types/react@18.3.28)(react@18.3.1)
     devDependencies:
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
       eslint:
@@ -2044,13 +2044,13 @@ importers:
       '@types/jest':
         specifier: catalog:types
         version: 30.0.0
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -2071,10 +2071,10 @@ importers:
 
   packages/js/onboarding:
     dependencies:
-      '@woocommerce/experimental':
+      '@poocommerce/experimental':
         specifier: workspace:*
         version: link:../experimental
-      '@woocommerce/tracks':
+      '@poocommerce/tracks':
         specifier: workspace:*
         version: link:../tracks
       '@wordpress/components':
@@ -2114,13 +2114,13 @@ importers:
       '@types/string-similarity':
         specifier: 4.0.0
         version: 4.0.0
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       css-loader:
@@ -2162,7 +2162,7 @@ importers:
 
   packages/js/remote-logging:
     dependencies:
-      '@woocommerce/tracks':
+      '@poocommerce/tracks':
         specifier: workspace:*
         version: link:../tracks
       '@wordpress/hooks':
@@ -2187,13 +2187,13 @@ importers:
       '@types/node':
         specifier: catalog:types
         version: 24.12.2
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       '@wordpress/jest-console':
@@ -2230,13 +2230,13 @@ importers:
       '@types/trusted-types':
         specifier: ^2.0.7
         version: 2.0.7
-      '@woocommerce/eslint-plugin':
+      '@poocommerce/eslint-plugin':
         specifier: workspace:*
         version: link:../eslint-plugin
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -2273,13 +2273,13 @@ importers:
       '@types/node':
         specifier: catalog:types
         version: 24.12.2
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../internal-js-tests
       eslint:
@@ -2324,7 +2324,7 @@ importers:
         specifier: ^3.0.15
         version: 3.0.15(supports-color@10.2.2)
 
-  packages/php/woocommerce-analytics:
+  packages/php/poocommerce-analytics:
     dependencies:
       '@automattic/tracks-shared-utils':
         specifier: ^1.1.0
@@ -2379,24 +2379,24 @@ importers:
         specifier: catalog:tooling
         version: 5.1.4(cssnano@6.1.2(postcss@8.5.26))(esbuild@0.27.7)(postcss@8.5.26)(webpack-bundle-analyzer@4.9.1)(webpack-dev-server@6.1.0)(webpack@5.112.2)
 
-  packages/php/woocommerce-subscriptions-engine:
+  packages/php/poocommerce-subscriptions-engine:
     devDependencies:
       '@wordpress/env':
         specifier: catalog:tooling
         version: 12.0.0(@types/node@24.12.2)(supports-color@10.2.2)
 
-  plugins/woocommerce:
+  plugins/poocommerce:
     dependencies:
-      '@woocommerce/admin-library':
+      '@poocommerce/admin-library':
         specifier: workspace:*
         version: link:client/admin
-      '@woocommerce/admin-screens':
+      '@poocommerce/admin-screens':
         specifier: workspace:*
         version: link:admin-screens
-      '@woocommerce/block-library':
+      '@poocommerce/block-library':
         specifier: workspace:*
         version: link:client/blocks
-      '@woocommerce/classic-assets':
+      '@poocommerce/classic-assets':
         specifier: workspace:*
         version: link:client/legacy
     devDependencies:
@@ -2418,19 +2418,19 @@ importers:
       '@typescript-eslint/parser':
         specifier: ^8.63.0
         version: 8.64.0(eslint@10.7.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.7.3)
-      '@woocommerce/e2e-utils-playwright':
+      '@poocommerce/e2e-utils-playwright':
         specifier: workspace:*
         version: link:../../packages/js/e2e-utils-playwright
-      '@woocommerce/email-editor-config':
+      '@poocommerce/email-editor-config':
         specifier: workspace:*
         version: link:../../packages/php/email-editor
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../tools/eslint-config
-      '@woocommerce/eslint-plugin':
+      '@poocommerce/eslint-plugin':
         specifier: workspace:*
         version: link:../../packages/js/eslint-plugin
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../../packages/js/internal-build
       '@wordpress/e2e-test-utils-playwright':
@@ -2479,12 +2479,12 @@ importers:
         specifier: 1.0.1
         version: 1.0.1
 
-  plugins/woocommerce-beta-tester:
+  plugins/poocommerce-beta-tester:
     dependencies:
-      '@woocommerce/data':
+      '@poocommerce/data':
         specifier: workspace:*
         version: link:../../packages/js/data
-      '@woocommerce/remote-logging':
+      '@poocommerce/remote-logging':
         specifier: workspace:*
         version: link:../../packages/js/remote-logging
       '@wordpress/api-fetch':
@@ -2521,10 +2521,10 @@ importers:
       '@types/react-dom':
         specifier: catalog:types
         version: 18.3.7(@types/react@18.3.28)
-      '@woocommerce/dependency-extraction-webpack-plugin':
+      '@poocommerce/dependency-extraction-webpack-plugin':
         specifier: workspace:*
         version: link:../../packages/js/dependency-extraction-webpack-plugin
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../tools/eslint-config
       '@wordpress/env':
@@ -2561,7 +2561,7 @@ importers:
         specifier: ^3.17.4
         version: 3.19.3
 
-  plugins/woocommerce/admin-screens:
+  plugins/poocommerce/admin-screens:
     dependencies:
       '@wordpress/admin-ui':
         specifier: catalog:wp-bundled
@@ -2615,13 +2615,13 @@ importers:
       '@typescript-eslint/eslint-plugin':
         specifier: ^8.63.0
         version: 8.64.0(@typescript-eslint/parser@8.74.0(eslint@10.7.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.7.3))(eslint@10.7.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.7.3)
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../../../packages/js/internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../../../packages/js/internal-js-tests
       '@wordpress/browserslist-config':
@@ -2646,7 +2646,7 @@ importers:
         specifier: catalog:tooling
         version: 5.7.3
 
-  plugins/woocommerce/client/admin:
+  plugins/poocommerce/client/admin:
     dependencies:
       '@automattic/components':
         specifier: ~2.2.1
@@ -2672,55 +2672,55 @@ importers:
       '@stripe/react-connect-js':
         specifier: ^3.3.21
         version: 3.3.34(@stripe/connect-js@3.3.35)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@woocommerce/admin-layout':
+      '@poocommerce/admin-layout':
         specifier: workspace:*
         version: link:../../../../packages/js/admin-layout
-      '@woocommerce/components':
+      '@poocommerce/components':
         specifier: workspace:*
         version: link:../../../../packages/js/components
-      '@woocommerce/csv-export':
+      '@poocommerce/csv-export':
         specifier: workspace:*
         version: link:../../../../packages/js/csv-export
-      '@woocommerce/currency':
+      '@poocommerce/currency':
         specifier: workspace:*
         version: link:../../../../packages/js/currency
-      '@woocommerce/customer-effort-score':
+      '@poocommerce/customer-effort-score':
         specifier: workspace:*
         version: link:../../../../packages/js/customer-effort-score
-      '@woocommerce/data':
+      '@poocommerce/data':
         specifier: workspace:*
         version: link:../../../../packages/js/data
-      '@woocommerce/date':
+      '@poocommerce/date':
         specifier: workspace:*
         version: link:../../../../packages/js/date
-      '@woocommerce/email-editor':
+      '@poocommerce/email-editor':
         specifier: workspace:*
         version: link:../../../../packages/js/email-editor
-      '@woocommerce/experimental':
+      '@poocommerce/experimental':
         specifier: workspace:*
         version: link:../../../../packages/js/experimental
-      '@woocommerce/explat':
+      '@poocommerce/explat':
         specifier: workspace:*
         version: link:../../../../packages/js/explat
-      '@woocommerce/navigation':
+      '@poocommerce/navigation':
         specifier: workspace:*
         version: link:../../../../packages/js/navigation
-      '@woocommerce/notices':
+      '@poocommerce/notices':
         specifier: workspace:*
         version: link:../../../../packages/js/notices
-      '@woocommerce/number':
+      '@poocommerce/number':
         specifier: workspace:*
         version: link:../../../../packages/js/number
-      '@woocommerce/onboarding':
+      '@poocommerce/onboarding':
         specifier: workspace:*
         version: link:../../../../packages/js/onboarding
-      '@woocommerce/remote-logging':
+      '@poocommerce/remote-logging':
         specifier: workspace:*
         version: link:../../../../packages/js/remote-logging
-      '@woocommerce/sanitize':
+      '@poocommerce/sanitize':
         specifier: workspace:*
         version: link:../../../../packages/js/sanitize
-      '@woocommerce/tracks':
+      '@poocommerce/tracks':
         specifier: workspace:*
         version: link:../../../../packages/js/tracks
       '@wordpress/a11y':
@@ -2937,16 +2937,16 @@ importers:
       '@typescript-eslint/parser':
         specifier: ^8.63.0
         version: 8.64.0(eslint@10.7.0(jiti@2.6.1)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@5.7.3)
-      '@woocommerce/dependency-extraction-webpack-plugin':
+      '@poocommerce/dependency-extraction-webpack-plugin':
         specifier: workspace:*
         version: link:../../../../packages/js/dependency-extraction-webpack-plugin
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../../../../packages/js/internal-build
-      '@woocommerce/internal-js-tests':
+      '@poocommerce/internal-js-tests':
         specifier: workspace:*
         version: link:../../../../packages/js/internal-js-tests
       '@wordpress/babel-preset-default':
@@ -3049,7 +3049,7 @@ importers:
         specifier: catalog:tooling
         version: 5.1.4(cssnano@6.1.2(postcss@8.5.26))(esbuild@0.27.7)(postcss@8.5.26)(webpack-bundle-analyzer@4.9.1)(webpack-dev-server@5.2.7)(webpack@5.112.2)
 
-  plugins/woocommerce/client/blocks:
+  plugins/poocommerce/client/blocks:
     dependencies:
       '@ariakit/react':
         specifier: ^0.4.5
@@ -3072,13 +3072,13 @@ importers:
       '@paypal/react-paypal-js':
         specifier: ^8.8.3
         version: 8.9.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@woocommerce/email-editor':
+      '@poocommerce/email-editor':
         specifier: workspace:*
         version: link:../../../../packages/js/email-editor
-      '@woocommerce/sanitize':
+      '@poocommerce/sanitize':
         specifier: workspace:*
         version: link:../../../../packages/js/sanitize
-      '@woocommerce/tracks':
+      '@poocommerce/tracks':
         specifier: workspace:*
         version: link:../../../../packages/js/tracks
       '@wordpress/a11y':
@@ -3238,16 +3238,16 @@ importers:
       '@types/wordpress__blocks':
         specifier: catalog:wp-min
         version: 12.5.18(@emotion/is-prop-valid@1.4.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)
-      '@woocommerce/data':
+      '@poocommerce/data':
         specifier: workspace:*
         version: link:../../../../packages/js/data
-      '@woocommerce/dependency-extraction-webpack-plugin':
+      '@poocommerce/dependency-extraction-webpack-plugin':
         specifier: workspace:*
         version: link:../../../../packages/js/dependency-extraction-webpack-plugin
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../../../../tools/eslint-config
-      '@woocommerce/internal-build':
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../../../../packages/js/internal-build
       '@wordpress/api-fetch':
@@ -3482,14 +3482,14 @@ importers:
         specifier: 3.63.0
         version: 3.63.0
 
-  plugins/woocommerce/client/legacy:
+  plugins/poocommerce/client/legacy:
     dependencies:
       dompurify:
         specifier: 3.5.1
         version: 3.5.1
       sourcebuster:
-        specifier: github:woocommerce/sourcebuster-js#b28980f98d8ed3f35ac84974e603a6c3bd103752
-        version: https://codeload.github.com/woocommerce/sourcebuster-js/tar.gz/b28980f98d8ed3f35ac84974e603a6c3bd103752
+        specifier: github:poocommerce/sourcebuster-js#b28980f98d8ed3f35ac84974e603a6c3bd103752
+        version: https://codeload.github.com/poocommerce/sourcebuster-js/tar.gz/b28980f98d8ed3f35ac84974e603a6c3bd103752
     devDependencies:
       '@types/node':
         specifier: catalog:types
@@ -3569,7 +3569,7 @@ importers:
 
   themes/purple:
     devDependencies:
-      '@woocommerce/theme-cli':
+      '@poocommerce/theme-cli':
         specifier: workspace:*
         version: link:../../tools/theme-cli
 
@@ -3584,7 +3584,7 @@ importers:
       '@tsconfig/node16':
         specifier: ^1.0.4
         version: 1.0.4
-      '@woocommerce/monorepo-utils':
+      '@poocommerce/monorepo-utils':
         specifier: workspace:*
         version: link:../monorepo-utils
       commander:
@@ -3600,7 +3600,7 @@ importers:
       '@types/node':
         specifier: catalog:types
         version: 24.12.2
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       eslint:
@@ -3646,7 +3646,7 @@ importers:
 
   tools/eslint-config:
     dependencies:
-      '@woocommerce/eslint-plugin':
+      '@poocommerce/eslint-plugin':
         specifier: workspace:*
         version: link:../../packages/js/eslint-plugin
     devDependencies:
@@ -3656,7 +3656,7 @@ importers:
 
   tools/monorepo-merge:
     devDependencies:
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       eslint:
@@ -3729,7 +3729,7 @@ importers:
       '@types/node':
         specifier: catalog:types
         version: 24.12.2
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       copy-webpack-plugin:
@@ -3781,7 +3781,7 @@ importers:
       '@types/semver':
         specifier: catalog:types
         version: 7.7.1
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       eslint:
@@ -3811,7 +3811,7 @@ importers:
       '@octokit/rest':
         specifier: ^19.0.13
         version: 19.0.13(encoding@0.1.13)
-      '@woocommerce/monorepo-utils':
+      '@poocommerce/monorepo-utils':
         specifier: workspace:*
         version: link:../monorepo-utils
       commander:
@@ -3869,13 +3869,13 @@ importers:
       '@storybook/react-webpack5':
         specifier: 10.6.5
         version: 10.6.5(@swc/core@1.15.24)(@types/react-dom@18.3.7(@types/react@18.3.28))(@types/react@18.3.28)(clean-css@5.3.3)(cssnano@6.1.2(postcss@8.5.26))(csso@5.0.5)(esbuild@0.27.7)(html-minifier-terser@6.1.0)(postcss@8.5.26)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(storybook@10.6.5(@types/react@18.3.28)(react@18.3.1)(wp-prettier@3.9.6))(supports-color@10.2.2)(svgo@3.3.5)(typescript@5.7.3)(uglify-js@3.19.3)(webpack-cli@5.1.4)(webpack-dev-server@6.1.0)(webpack@5.112.2)
-      '@woocommerce/admin-library':
+      '@poocommerce/admin-library':
         specifier: workspace:*
-        version: link:../../plugins/woocommerce/client/admin
-      '@woocommerce/block-library':
+        version: link:../../plugins/poocommerce/client/admin
+      '@poocommerce/block-library':
         specifier: workspace:*
-        version: link:../../plugins/woocommerce/client/blocks
-      '@woocommerce/internal-build':
+        version: link:../../plugins/poocommerce/client/blocks
+      '@poocommerce/internal-build':
         specifier: workspace:*
         version: link:../../packages/js/internal-build
       '@wordpress/base-styles':
@@ -3899,7 +3899,7 @@ importers:
 
   tools/theme-cli:
     devDependencies:
-      '@woocommerce/eslint-config':
+      '@poocommerce/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
       '@wordpress/env':
@@ -17859,8 +17859,8 @@ packages:
     resolution: {integrity: sha512-i5uvt8C3ikiWeNZSVZNWcfZPItFQOsYTUAOkcUPGd8DqDy1uOUikjt5dG+uRlwyvR108Fb9DOd4GvXfT0N2/uQ==}
     engines: {node: '>= 12'}
 
-  sourcebuster@https://codeload.github.com/woocommerce/sourcebuster-js/tar.gz/b28980f98d8ed3f35ac84974e603a6c3bd103752:
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/woocommerce/sourcebuster-js/tar.gz/b28980f98d8ed3f35ac84974e603a6c3bd103752}
+  sourcebuster@https://codeload.github.com/poocommerce/sourcebuster-js/tar.gz/b28980f98d8ed3f35ac84974e603a6c3bd103752:
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/poocommerce/sourcebuster-js/tar.gz/b28980f98d8ed3f35ac84974e603a6c3bd103752}
     version: 1.3.0
 
   spdx-correct@3.2.0:
@@ -41622,7 +41622,7 @@ snapshots:
 
   source-map@0.7.6: {}
 
-  sourcebuster@https://codeload.github.com/woocommerce/sourcebuster-js/tar.gz/b28980f98d8ed3f35ac84974e603a6c3bd103752: {}
+  sourcebuster@https://codeload.github.com/poocommerce/sourcebuster-js/tar.gz/b28980f98d8ed3f35ac84974e603a6c3bd103752: {}
 
   spdx-correct@3.2.0:
     dependencies:

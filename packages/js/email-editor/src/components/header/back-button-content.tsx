@@ -42,7 +42,7 @@ function useCloseAction() {
 			}
 		};
 		const action = applyFilters(
-			'woocommerce_email_editor_close_action_callback',
+			'poocommerce_email_editor_close_action_callback',
 			defaultAction
 		);
 		( typeof action === 'function' ? action : defaultAction )();
@@ -69,7 +69,7 @@ const DefaultBackButtonContent = () => {
 
 export const BackButtonContent = () => {
 	const BackButtonUsedContent = applyFilters(
-		'woocommerce_email_editor_close_content',
+		'poocommerce_email_editor_close_content',
 		DefaultBackButtonContent
 	) as React.ComponentType;
 

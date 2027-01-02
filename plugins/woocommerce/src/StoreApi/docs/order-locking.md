@@ -1,6 +1,6 @@
 # Checkout order locking
 
-> This document is for WooCommerce core contributors. The locking implementation is internal and is not a supported extension API.
+> This document is for PooCommerce core contributors. The locking implementation is internal and is not a supported extension API.
 
 This document describes the internal order locking system used by various checkout flows in Woo.
 
@@ -8,19 +8,19 @@ The lock system prevents concurrent requests from changing the same order during
 
 ## Scope
 
-The implementation is [`OrderController::lock_order()`](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/StoreApi/Utilities/OrderController.php#L204-L335).
+The implementation is [`OrderController::lock_order()`](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/src/StoreApi/Utilities/OrderController.php#L204-L335).
 
 It is currently used by:
 
-- [Store API checkout](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/StoreApi/Routes/V1/Checkout.php), before reading or changing an existing draft order and again before placement.
-- [Classic checkout](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/includes/class-wc-checkout.php), when resuming an existing order, after saving a new order, and immediately before payment or completion without payment.
-- [Store API cart item removal](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/StoreApi/Routes/V1/CartRemoveItem.php), as a non-blocking guard before releasing stock held by a draft order.
+- [Store API checkout](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/src/StoreApi/Routes/V1/Checkout.php), before reading or changing an existing draft order and again before placement.
+- [Classic checkout](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/includes/class-wc-checkout.php), when resuming an existing order, after saving a new order, and immediately before payment or completion without payment.
+- [Store API cart item removal](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/src/StoreApi/Routes/V1/CartRemoveItem.php), as a non-blocking guard before releasing stock held by a draft order.
 
 This lock is separate from:
 
-- The [HPOS admin edit lock](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/Internal/Admin/Orders/EditLock.php), which records which administrator is editing an order and integrates with Heartbeat.
-- Feature-specific locks, such as the [refund ability's own operation lock](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/Internal/Abilities/Domain/OrderRefundCreate.php).
-- [Session concurrency checks](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/StoreApi/Utilities/SessionConcurrencyGuard.php), stock reservation, and database row locks. Those mechanisms protect different state and may be needed alongside the order lock.
+- The [HPOS admin edit lock](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/src/Internal/Admin/Orders/EditLock.php), which records which administrator is editing an order and integrates with Heartbeat.
+- Feature-specific locks, such as the [refund ability's own operation lock](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/src/Internal/Abilities/Domain/OrderRefundCreate.php).
+- [Session concurrency checks](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/src/StoreApi/Utilities/SessionConcurrencyGuard.php), stock reservation, and database row locks. Those mechanisms protect different state and may be needed alongside the order lock.
 
 ## Storage
 
@@ -48,8 +48,8 @@ The implementation uses the options table so the lock works with both HPOS and `
 
 The defaults are:
 
-- Lease duration: 60 seconds ([`ORDER_LOCK_TTL`](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/StoreApi/Utilities/OrderController.php#L41-L50)).
-- Acquisition timeout: 10 seconds ([`ORDER_LOCK_TIMEOUT`](https://github.com/woocommerce/woocommerce/blob/trunk/plugins/woocommerce/src/StoreApi/Utilities/OrderController.php#L52-L57)).
+- Lease duration: 60 seconds ([`ORDER_LOCK_TTL`](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/src/StoreApi/Utilities/OrderController.php#L41-L50)).
+- Acquisition timeout: 10 seconds ([`ORDER_LOCK_TIMEOUT`](https://github.com/poocommerce/poocommerce/blob/trunk/plugins/poocommerce/src/StoreApi/Utilities/OrderController.php#L52-L57)).
 
 The timeout controls how long a caller waits, independently of whether acquiring the lock is required. Callers can use `0` for a single, fail-fast attempt or the default timeout to wait for another request. Required operations must stop and report an error when acquisition fails; best-effort operations may instead skip their protected side effect.
 
@@ -76,7 +76,7 @@ The first successful acquisition registers a `shutdown` callback for the request
 
 Matching the ownership value is important: if the original lease expired and another request took over, the stale owner's shutdown callback must not delete the replacement owner's lock.
 
-The callback runs at `PHP_INT_MAX`, after WooCommerce session handlers normally persist their data at shutdown priority 20.
+The callback runs at `PHP_INT_MAX`, after PooCommerce session handlers normally persist their data at shutdown priority 20.
 
 A fatal error or terminated process may prevent shutdown cleanup. The 60-second lease bounds how long such a lock remains active. Expired rows are not required to be cleaned up separately because the next acquisition can atomically take them over.
 
@@ -129,4 +129,4 @@ Follow these rules when adding a caller:
 7. Keep the protected section as short as practical, especially when using the default blocking timeout.
 8. Use the shared shopper-facing error message unless the calling API needs a more specific response envelope.
 
-Store API checkout reports failure as HTTP `409` with error code `woocommerce_rest_checkout_order_locked`. Classic checkout throws an exception with the same shopper-facing message.
+Store API checkout reports failure as HTTP `409` with error code `poocommerce_rest_checkout_order_locked`. Classic checkout throws an exception with the same shopper-facing message.

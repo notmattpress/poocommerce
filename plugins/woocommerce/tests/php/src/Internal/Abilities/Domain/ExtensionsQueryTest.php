@@ -5,15 +5,15 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ExtensionsQuery;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ExtensionsQuery;
 use WC_Helper;
 use WC_Helper_API_Backoff;
 
 /**
- * Tests for the extensions-query ability, with WooCommerce.com stubbed.
+ * Tests for the extensions-query ability, with PooCommerce.com stubbed.
  */
 class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 
@@ -32,7 +32,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	private $sut;
 
 	/**
-	 * Search URLs requested from WooCommerce.com, in order.
+	 * Search URLs requested from PooCommerce.com, in order.
 	 *
 	 * @var string[]
 	 */
@@ -55,7 +55,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Build the ability without the registry and answer every WooCommerce.com request from $bodies.
+	 * Build the ability without the registry and answer every PooCommerce.com request from $bodies.
 	 */
 	public function setUp(): void {
 		parent::setUp();
@@ -80,7 +80,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Stand in for WooCommerce.com.
+	 * Stand in for PooCommerce.com.
 	 *
 	 * @param false|array|\WP_Error $preempt Response so far.
 	 * @param array                 $args    Request arguments.
@@ -88,7 +88,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	 * @return false|array|\WP_Error
 	 */
 	public function answer_request( $preempt, $args, $url ) {
-		if ( 0 !== strpos( $url, 'https://woocommerce.com/wp-json/wccom-extensions/1.0/search' ) ) {
+		if ( 0 !== strpos( $url, 'https://poocommerce.com/wp-json/wccom-extensions/1.0/search' ) ) {
 			return $preempt;
 		}
 
@@ -150,7 +150,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 		$this->assertNotWPError( $result );
 		$expected = array(
 			'id'             => 18716,
-			'slug'           => 'woocommerce-product-bundles',
+			'slug'           => 'poocommerce-product-bundles',
 			'name'           => 'Bundles & more',
 			'type'           => 'extension',
 			'description'    => 'Sell “kits”.',
@@ -158,7 +158,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 			'price'          => 79.0,
 			'currency'       => 'USD',
 			'is_free'        => false,
-			'url'            => 'https://woocommerce.com/products/product-bundles/?keep=1',
+			'url'            => 'https://poocommerce.com/products/product-bundles/?keep=1',
 			'installed'      => false,
 			'active'         => false,
 			'billing_period' => 'year',
@@ -196,7 +196,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should read an empty billing period of a paid product as yearly, as WooCommerce > Extensions does.
+	 * @testdox Should read an empty billing period of a paid product as yearly, as PooCommerce > Extensions does.
 	 */
 	public function test_reads_an_empty_billing_period_as_yearly(): void {
 		$this->bodies['*'] = $this->search_body(
@@ -256,7 +256,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 
 		$extensions = $this->sut->execute( array() )['extensions'];
 
-		$this->assertSame( array( 'woocommerce-product-bundles' ), array_column( $extensions, 'slug' ) );
+		$this->assertSame( array( 'poocommerce-product-bundles' ), array_column( $extensions, 'slug' ) );
 	}
 
 	/**
@@ -297,7 +297,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	 * @testdox Should return no results when the Marketplace finds no match but still sends promoted products.
 	 */
 	public function test_drops_promoted_products_without_a_match(): void {
-		$body                   = $this->search_body( array( $this->product( array( 'slug' => 'reddit-for-woocommerce' ) ) ) );
+		$body                   = $this->search_body( array( $this->product( array( 'slug' => 'reddit-for-poocommerce' ) ) ) );
 		$body['total_products'] = 0;
 		$body['total_pages']    = 0;
 		$this->bodies['*']      = $body;
@@ -315,7 +315,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should flag promoted products, which WooCommerce.com sends with a label, and keep them among the results.
+	 * @testdox Should flag promoted products, which PooCommerce.com sends with a label, and keep them among the results.
 	 */
 	public function test_flags_promoted_products(): void {
 		$body                   = $this->search_body(
@@ -329,13 +329,13 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 
 		$result = $this->sut->execute( array( 'term' => 'bundles' ) );
 
-		$this->assertSame( array( 'woocommerce-product-bundles', 'google-listings-and-ads' ), array_column( $result['extensions'], 'slug' ) );
+		$this->assertSame( array( 'poocommerce-product-bundles', 'google-listings-and-ads' ), array_column( $result['extensions'], 'slug' ) );
 		$this->assertArrayNotHasKey( 'promoted', $result['extensions'][0] );
 		$this->assertTrue( $result['extensions'][1]['promoted'] );
 	}
 
 	/**
-	 * @testdox Should answer a repeated search from the cache without asking WooCommerce.com again.
+	 * @testdox Should answer a repeated search from the cache without asking PooCommerce.com again.
 	 */
 	public function test_caches_searches(): void {
 		$this->bodies['*'] = $this->search_body( array( $this->product() ) );
@@ -348,7 +348,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should report the Marketplace as unavailable when WooCommerce.com $situation.
+	 * @testdox Should report the Marketplace as unavailable when PooCommerce.com $situation.
 	 *
 	 * @testWith ["fails", "error"]
 	 *           ["answers with an error status", "status"]
@@ -368,7 +368,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 		$result = $this->sut->execute( array( 'term' => 'bundles' ) );
 
 		$this->assertWPError( $result, "A Marketplace that {$situation} should be reported." );
-		$this->assertSame( 'woocommerce_marketplace_unavailable', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_marketplace_unavailable', $result->get_error_code() );
 		$this->assertSame( 503, $result->get_error_data()['status'] );
 
 		$this->bodies['*'] = $this->search_body( array( $this->product() ) );
@@ -378,7 +378,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should tell the agent how long to wait when WooCommerce.com limits the requests.
+	 * @testdox Should tell the agent how long to wait when PooCommerce.com limits the requests.
 	 */
 	public function test_reports_rate_limiting(): void {
 		$this->bodies['*'] = 429;
@@ -386,13 +386,13 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 		$result = $this->sut->execute( array( 'term' => 'bundles' ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_marketplace_rate_limited', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_marketplace_rate_limited', $result->get_error_code() );
 		$this->assertStringContainsString( '3 seconds', $result->get_error_message() );
 		$this->assertSame( 429, $result->get_error_data()['status'] );
 
 		$this->bodies['*'] = $this->search_body( array( $this->product() ) );
 
-		$this->assertSame( 'woocommerce_marketplace_rate_limited', $this->sut->execute( array( 'term' => 'other' ) )->get_error_code() );
+		$this->assertSame( 'poocommerce_marketplace_rate_limited', $this->sut->execute( array( 'term' => 'other' ) )->get_error_code() );
 		$this->assertCount( 1, $this->requests, 'No request should go out until the wait has passed.' );
 	}
 
@@ -419,11 +419,11 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 		$this->assertCount( 1, $cached );
 		$this->assertArrayNotHasKey( 'hash', $cached[0]['products'][0] );
 		$this->assertArrayNotHasKey( 'is_installable', $cached[0]['products'][0] );
-		$this->assertSame( 'woocommerce-product-bundles', $cached[0]['products'][0]['slug'] );
+		$this->assertSame( 'poocommerce-product-bundles', $cached[0]['products'][0]['slug'] );
 	}
 
 	/**
-	 * @testdox Should refuse an empty include without asking WooCommerce.com.
+	 * @testdox Should refuse an empty include without asking PooCommerce.com.
 	 */
 	public function test_refuses_an_empty_include(): void {
 		$result = $this->sut->execute( array( 'include' => array() ) );
@@ -437,18 +437,18 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	 * @testdox Should look up each included slug by exact match and list the slugs the Marketplace cannot find.
 	 */
 	public function test_include_looks_up_slugs(): void {
-		$this->bodies['woocommerce-product-bundles'] = $this->search_body(
+		$this->bodies['poocommerce-product-bundles'] = $this->search_body(
 			array(
-				$this->product( array( 'slug' => 'woocommerce-product-bundles-addon' ) ),
+				$this->product( array( 'slug' => 'poocommerce-product-bundles-addon' ) ),
 				$this->product(),
 			)
 		);
 		$this->bodies['missing-extension']           = $this->search_body( array( $this->product( array( 'slug' => 'something-else' ) ) ) );
 
-		$result = $this->sut->execute( array( 'include' => array( 'woocommerce-product-bundles', 'missing-extension', 'woocommerce-product-bundles' ) ) );
+		$result = $this->sut->execute( array( 'include' => array( 'poocommerce-product-bundles', 'missing-extension', 'poocommerce-product-bundles' ) ) );
 
 		$this->assertNotWPError( $result );
-		$this->assertSame( array( 'woocommerce-product-bundles' ), array_column( $result['extensions'], 'slug' ) );
+		$this->assertSame( array( 'poocommerce-product-bundles' ), array_column( $result['extensions'], 'slug' ) );
 		$this->assertSame( 1, $result['total'] );
 		$this->assertSame( array( 'missing-extension' ), $result['not_found'] );
 		$this->assertCount( 2, $this->requests, 'A repeated slug should be looked up once.' );
@@ -495,18 +495,18 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	public function test_refuses_include_with_search_fields( string $field, $value ): void {
 		$result = $this->sut->execute(
 			array(
-				'include' => array( 'woocommerce-product-bundles' ),
+				'include' => array( 'poocommerce-product-bundles' ),
 				$field    => $value,
 			)
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_ability_include_with_search', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_include_with_search', $result->get_error_code() );
 		$this->assertSame( array(), $this->requests );
 	}
 
 	/**
-	 * @testdox Should report products installed on the store by WooCommerce.com product ID or by plugin folder, and whether they are active.
+	 * @testdox Should report products installed on the store by PooCommerce.com product ID or by plugin folder, and whether they are active.
 	 */
 	public function test_reports_installed_and_active_products(): void {
 		$this->set_installed_plugins(
@@ -516,7 +516,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 					'Woo'  => '18716:abc123',
 				),
 				'google-listings-and-ads/google-listings-and-ads.php' => array(
-					'Name' => 'Google for WooCommerce',
+					'Name' => 'Google for PooCommerce',
 					'Woo'  => '',
 				),
 			)
@@ -544,7 +544,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 
 		$this->assertSame(
 			array(
-				'woocommerce-product-bundles' => array( true, false ),
+				'poocommerce-product-bundles' => array( true, false ),
 				'google-listings-and-ads'     => array( true, true ),
 				'not-installed'               => array( false, false ),
 			),
@@ -562,11 +562,11 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 		$this->set_installed_plugins(
 			array(
 				'google-listings-and-ads/a.php' => array(
-					'Name' => 'Google for WooCommerce',
+					'Name' => 'Google for PooCommerce',
 					'Woo'  => '',
 				),
 				'google-listings-and-ads/z.php' => array(
-					'Name' => 'Google for WooCommerce add-on',
+					'Name' => 'Google for PooCommerce add-on',
 					'Woo'  => '',
 				),
 			)
@@ -708,7 +708,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	public function test_reports_plugin_active_when_only_the_folder_name_matches_the_active_copy(): void {
 		$this->set_installed_plugins(
 			array(
-				'woocommerce-product-bundles/woocommerce-product-bundles.php' => array(
+				'poocommerce-product-bundles/poocommerce-product-bundles.php' => array(
 					'Name' => 'Product Bundles',
 					'Woo'  => '',
 				),
@@ -718,7 +718,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 				),
 			)
 		);
-		update_option( 'active_plugins', array( 'woocommerce-product-bundles/woocommerce-product-bundles.php' ) );
+		update_option( 'active_plugins', array( 'poocommerce-product-bundles/poocommerce-product-bundles.php' ) );
 		$this->bodies['*'] = $this->search_body( array( $this->product() ) );
 
 		$extension = $this->sut->execute( array() )['extensions'][0];
@@ -733,7 +733,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	public function test_offers_no_purchase_link_when_installed(): void {
 		$this->set_installed_plugins(
 			array(
-				'woocommerce-product-bundles/woocommerce-product-bundles.php' => array(
+				'poocommerce-product-bundles/poocommerce-product-bundles.php' => array(
 					'Name' => 'Product Bundles',
 					'Woo'  => '',
 				),
@@ -748,7 +748,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should link paid products to a WooCommerce.com cart with the product in it, and not to the install dialog.
+	 * @testdox Should link paid products to a PooCommerce.com cart with the product in it, and not to the install dialog.
 	 */
 	public function test_links_paid_products_to_the_cart(): void {
 		wp_set_current_user( $this->factory->user->create( array( 'role' => 'administrator' ) ) );
@@ -756,16 +756,16 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 
 		$extension = $this->sut->execute( array() )['extensions'][0];
 
-		$this->assertSame( 'https://woocommerce.com/cart/?add-to-cart=18716', $extension['purchase_url'] );
+		$this->assertSame( 'https://poocommerce.com/cart/?add-to-cart=18716', $extension['purchase_url'] );
 		$this->assertArrayNotHasKey( 'install_url', $extension );
 	}
 
 	/**
-	 * @testdox Should link a free extension that is not installed to the "Add to store" dialog of WooCommerce > Extensions.
+	 * @testdox Should link a free extension that is not installed to the "Add to store" dialog of PooCommerce > Extensions.
 	 */
 	public function test_links_free_extensions_to_the_install_dialog(): void {
 		wp_set_current_user( $this->factory->user->create( array( 'role' => 'administrator' ) ) );
-		$this->bodies['*'] = $this->search_body( array( $this->free_product( array( 'title' => 'Google for WooCommerce & Ads' ) ) ) );
+		$this->bodies['*'] = $this->search_body( array( $this->free_product( array( 'title' => 'Google for PooCommerce & Ads' ) ) ) );
 
 		$extension = $this->sut->execute( array() )['extensions'][0];
 
@@ -778,7 +778,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 				'page'           => 'wc-admin',
 				'path'           => '/extensions',
 				'tab'            => 'extensions',
-				'term'           => 'Google for WooCommerce & Ads',
+				'term'           => 'Google for PooCommerce & Ads',
 				'installProduct' => '18734002765012',
 			),
 			$query
@@ -803,7 +803,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 			$this->set_installed_plugins(
 				array(
 					'google-listings-and-ads/google-listings-and-ads.php' => array(
-						'Name' => 'Google for WooCommerce',
+						'Name' => 'Google for PooCommerce',
 						'Woo'  => '',
 					),
 				)
@@ -818,9 +818,9 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should let only users who can manage WooCommerce search, as WooCommerce > Extensions does.
+	 * @testdox Should let only users who can manage PooCommerce search, as PooCommerce > Extensions does.
 	 */
-	public function test_permission_follows_manage_woocommerce(): void {
+	public function test_permission_follows_manage_poocommerce(): void {
 		$this->assertTrue( $this->sut->check_permissions( array() ), 'A shop manager should be allowed.' );
 
 		wp_set_current_user( $this->factory->user->create( array( 'role' => 'customer' ) ) );
@@ -853,7 +853,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Build the free Google for WooCommerce extension as the search returns it.
+	 * Build the free Google for PooCommerce extension as the search returns it.
 	 *
 	 * @param array $overrides Fields to change.
 	 * @return array
@@ -864,7 +864,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 				array(
 					'id'        => 18734002765012,
 					'slug'      => 'google-listings-and-ads',
-					'title'     => 'Google for WooCommerce',
+					'title'     => 'Google for PooCommerce',
 					'raw_price' => 0,
 					'price'     => '&#36;0',
 				),
@@ -883,7 +883,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 		return array_merge(
 			array(
 				'id'             => 18716,
-				'slug'           => 'woocommerce-product-bundles',
+				'slug'           => 'poocommerce-product-bundles',
 				'title'          => 'Product Bundles',
 				'type'           => 'extension',
 				'excerpt'        => 'Offer bundles.',
@@ -893,7 +893,7 @@ class ExtensionsQueryTest extends \WC_Unit_Test_Case {
 				'currency'       => 'USD',
 				'billing_period' => '',
 				'rating'         => null,
-				'link'           => 'https://woocommerce.com/products/product-bundles/?utm_source=extensionsscreen&keep=1&utm_medium=product',
+				'link'           => 'https://poocommerce.com/products/product-bundles/?utm_source=extensionsscreen&keep=1&utm_medium=product',
 				'is_installable' => false,
 			),
 			$overrides

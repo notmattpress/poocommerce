@@ -3,18 +3,18 @@
  * Plugin Name: Seed Media Library
  * Description: Ensures the image-01/02/03 attachments the Woo Core E2E and API specs expect exist in the media library.
  *
- * WooCommerce Core imports these during environment provisioning
+ * PooCommerce Core imports these during environment provisioning
  * (`tests/e2e/bin/test-env-setup.sh`), and `utils/media.ts` resolves them by
  * slug. QIT provisions its own environment and does not run that script, so the
  * attachments are created here instead — keeping `utils/media.ts` and every spec
  * that depends on it unchanged.
  *
  * Specs use the resulting `source_url` for downloadable-product files, which must
- * live inside the site's own uploads directory to satisfy WooCommerce's Approved
+ * live inside the site's own uploads directory to satisfy PooCommerce's Approved
  * Download Directories. The image content itself is never asserted on, so a small
  * generated PNG is enough.
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare(strict_types=1);

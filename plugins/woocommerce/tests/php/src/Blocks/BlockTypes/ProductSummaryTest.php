@@ -2,12 +2,12 @@
 /**
  * Product Summary block rendering tests.
  *
- * @package WooCommerce\Tests\Blocks
+ * @package PooCommerce\Tests\Blocks
  */
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Tests\Blocks\BlockTypes;
 
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
@@ -53,7 +53,7 @@ class ProductSummaryTest extends WC_Unit_Test_Case {
 	private function render_summary( int $product_id, array $attributes ): string {
 		$block = new WP_Block(
 			array(
-				'blockName'    => 'woocommerce/product-summary',
+				'blockName'    => 'poocommerce/product-summary',
 				'attrs'        => $attributes,
 				'innerBlocks'  => array(),
 				'innerHTML'    => '',

@@ -16,12 +16,12 @@ export const CheckBanner = () => (
 	<div className="wc-sales-readiness-banner">
 		<div className="wc-sales-readiness-banner__copy">
 			<h2>
-				{ __( 'Is your store ready for AI shopping?', 'woocommerce' ) }
+				{ __( 'Is your store ready for AI shopping?', 'poocommerce' ) }
 			</h2>
 			<p>
 				{ __(
 					'Find out if your products show up, and what you can improve.',
-					'woocommerce'
+					'poocommerce'
 				) }
 			</p>
 		</div>
@@ -47,7 +47,7 @@ export const CheckBanner = () => (
 			</span>
 			<span className="wc-sales-readiness-banner__passed">
 				<Icon icon={ check } size={ 16 } />
-				{ __( 'Passed', 'woocommerce' ) }
+				{ __( 'Passed', 'poocommerce' ) }
 			</span>
 		</div>
 	</div>

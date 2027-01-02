@@ -1,12 +1,12 @@
 <?php
 declare( strict_types = 1 );
 
-use Automattic\WooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\Enums\OrderStatus;
 
 /**
  * Tests for the order item meta rows rendered inside the order items meta box.
  *
- * @package WooCommerce\Tests\Admin
+ * @package PooCommerce\Tests\Admin
  */
 class Html_Order_Item_Meta_Test extends WC_Unit_Test_Case {
 
@@ -140,7 +140,7 @@ class Html_Order_Item_Meta_Test extends WC_Unit_Test_Case {
 		$order->save();
 
 		add_filter(
-			'woocommerce_order_item_get_formatted_meta_data',
+			'poocommerce_order_item_get_formatted_meta_data',
 			function ( $formatted_meta, $order_item ) use ( $formatted_value ) {
 				foreach ( $order_item->get_meta_data() as $meta ) {
 					if ( 'rate_details' === $meta->key ) {
@@ -178,7 +178,7 @@ class Html_Order_Item_Meta_Test extends WC_Unit_Test_Case {
 		);
 
 		add_filter(
-			'woocommerce_order_item_get_formatted_meta_data',
+			'poocommerce_order_item_get_formatted_meta_data',
 			function ( $formatted_meta, $order_item ) {
 				foreach ( $order_item->get_meta_data() as $meta ) {
 					if ( 'foo' === $meta->key ) {
@@ -216,7 +216,7 @@ class Html_Order_Item_Meta_Test extends WC_Unit_Test_Case {
 		$item         = $this->create_item_with_meta( array( 'foo' => $stored_value ) );
 
 		add_filter(
-			'woocommerce_order_item_get_formatted_meta_data',
+			'poocommerce_order_item_get_formatted_meta_data',
 			function ( $formatted_meta ) {
 				foreach ( $formatted_meta as $meta ) {
 					$meta->value = 'Value: ' . json_decode( $meta->value, true )['my_json_key'];
@@ -227,7 +227,7 @@ class Html_Order_Item_Meta_Test extends WC_Unit_Test_Case {
 
 		$posted_value = null;
 		add_action(
-			'woocommerce_before_save_order_item',
+			'poocommerce_before_save_order_item',
 			function ( $order_item ) use ( &$posted_value ) {
 				$posted_value = $order_item->get_meta( 'foo' );
 				$order_item->update_meta_data( 'foo', wp_json_encode( array( 'my_json_key' => str_replace( 'Value: ', '', $posted_value ) ) ) );
@@ -267,7 +267,7 @@ class Html_Order_Item_Meta_Test extends WC_Unit_Test_Case {
 		$meta_id = $item->get_meta_data()[0]->id;
 
 		add_filter(
-			'woocommerce_order_item_get_formatted_meta_data',
+			'poocommerce_order_item_get_formatted_meta_data',
 			function ( $formatted_meta ) use ( $meta_id, $formatted_value ) {
 				$formatted_meta[ $meta_id ] = (object) array(
 					'key'           => 'foo',

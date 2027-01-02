@@ -6,12 +6,12 @@
  * Usage: php validate-manifests.php <qit-cli-src-dir> <packages-dir>
  * where <qit-cli-src-dir> is the QIT CLI repository's `src/` directory after `composer install --no-dev`.
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare(strict_types=1);
 
-namespace Automattic\WooCommerce\E2EPlaywright\Qit;
+namespace Automattic\PooCommerce\E2EPlaywright\Qit;
 
 // A CLI script CI runs outside WordPress: it writes plain text to stdout and stderr.
 // phpcs:disable WordPress.Security.EscapeOutput, WordPress.WP.AlternativeFunctions
@@ -20,7 +20,7 @@ namespace Automattic\WooCommerce\E2EPlaywright\Qit;
  * Validates the built `core-e2e-tests` and `core-api-tests` manifests.
  */
 final class ManifestValidator {
-	const NAMESPACE_NAME = 'woocommerce';
+	const NAMESPACE_NAME = 'poocommerce';
 	const PACKAGES       = array(
 		'core-e2e-tests' => 'e2e',
 		'core-api-tests' => 'api',

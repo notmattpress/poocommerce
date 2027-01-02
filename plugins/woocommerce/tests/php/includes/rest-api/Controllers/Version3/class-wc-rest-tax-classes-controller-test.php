@@ -2,7 +2,7 @@
 /**
  * Class WC_REST_Tax_Classes_Controller_Test file.
  *
- * @package WooCommerce\Tests\RestApi
+ * @package PooCommerce\Tests\RestApi
  */
 
 declare( strict_types=1 );
@@ -143,7 +143,7 @@ class WC_REST_Tax_Classes_Controller_Test extends WC_REST_Unit_Test_Case {
 
 		$this->assertEquals( 404, $response->get_status(), 'An unknown tax class should be a 404.' );
 		$this->assertSame(
-			'woocommerce_rest_tax_class_invalid_slug',
+			'poocommerce_rest_tax_class_invalid_slug',
 			$response->get_data()['code'],
 			'The route should be reached, so the handler reports the missing class instead of rest_no_route.'
 		);
@@ -178,7 +178,7 @@ class WC_REST_Tax_Classes_Controller_Test extends WC_REST_Unit_Test_Case {
 		$response = $this->do_rest_request( 'taxes/classes/Digital.goods', 'DELETE', null, array( 'force' => true ) );
 
 		$this->assertEquals( 404, $response->get_status(), 'An ambiguous name should not name a class to delete.' );
-		$this->assertSame( 'woocommerce_rest_tax_class_invalid_slug', $response->get_data()['code'], 'The handler should report a missing class.' );
+		$this->assertSame( 'poocommerce_rest_tax_class_invalid_slug', $response->get_data()['code'], 'The handler should report a missing class.' );
 		$this->assertNotFalse( WC_Tax::get_tax_class_by( 'slug', 'digital-goods' ), 'The class the value sanitizes to should still exist.' );
 		$this->assertNotFalse( WC_Tax::get_tax_class_by( 'slug', 'digital' ), 'The named class should still exist too.' );
 	}
@@ -207,7 +207,7 @@ class WC_REST_Tax_Classes_Controller_Test extends WC_REST_Unit_Test_Case {
 
 		$this->assertEquals( 404, $response->get_status(), 'HTML does not name a tax class.' );
 		$this->assertSame(
-			'woocommerce_rest_tax_class_invalid_slug',
+			'poocommerce_rest_tax_class_invalid_slug',
 			$response->get_data()['code'],
 			'The route should be reached, so the handler reports the missing class instead of rest_no_route.'
 		);
@@ -244,7 +244,7 @@ class WC_REST_Tax_Classes_Controller_Test extends WC_REST_Unit_Test_Case {
 		$response = $this->do_rest_request( 'taxes/classes/Digital%20goods', 'DELETE', null, array( 'force' => true ) );
 
 		$this->assertEquals( 404, $response->get_status(), 'An encoded ambiguous name should not name a class to delete.' );
-		$this->assertSame( 'woocommerce_rest_tax_class_invalid_slug', $response->get_data()['code'], 'The handler should report a missing class.' );
+		$this->assertSame( 'poocommerce_rest_tax_class_invalid_slug', $response->get_data()['code'], 'The handler should report a missing class.' );
 		$this->assertNotFalse( WC_Tax::get_tax_class_by( 'slug', $target ), 'The class the decoded name sanitizes to should still exist.' );
 		$this->assertNotFalse( WC_Tax::get_tax_class_by( 'slug', 'digital' ), 'The named class should still exist too.' );
 		$this->assertSame( $target, WC_Tax::_get_tax_rate( $rate_id )['tax_rate_class'], 'The other class should keep its rate.' );

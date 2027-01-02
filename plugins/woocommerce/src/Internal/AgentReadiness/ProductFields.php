@@ -1,7 +1,7 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\AgentReadiness;
+namespace Automattic\PooCommerce\Internal\AgentReadiness;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,13 +19,13 @@ class ProductFields {
 	public const GTIN_SEPARATORS = array( '-', ' ', "\t", "\n", "\r", "\x0B", "\x0C", "\u{00A0}", "\u{2007}", "\u{202F}", "\u{FEFF}" );
 
 	/**
-	 * Meta keys of barcode plugins that keep a GTIN outside WooCommerce's GTIN field, in the
-	 * order gtin() reads them: EAN for WooCommerce, Germanized, Google for WooCommerce.
+	 * Meta keys of barcode plugins that keep a GTIN outside PooCommerce's GTIN field, in the
+	 * order gtin() reads them: EAN for PooCommerce, Germanized, Google for PooCommerce.
 	 */
 	public const GTIN_PLUGIN_META_KEYS = array( '_alg_ean', '_ts_gtin', '_wc_gla_gtin' );
 
 	/**
-	 * Brand taxonomies brand() reads, in order: WooCommerce, Perfect Brands, YITH.
+	 * Brand taxonomies brand() reads, in order: PooCommerce, Perfect Brands, YITH.
 	 */
 	public const BRAND_TAXONOMIES = array( 'product_brand', 'pwb-brand', 'yith_product_brand' );
 
@@ -110,7 +110,7 @@ class ProductFields {
 	}
 
 	/**
-	 * The brand Google for WooCommerce sends for the product when it has its
+	 * The brand Google for PooCommerce sends for the product when it has its
 	 * own value set, or ''. Google reads it; other channels don't.
 	 *
 	 * @param \WC_Product $product Product, not a variation.
@@ -120,7 +120,7 @@ class ProductFields {
 	}
 
 	/**
-	 * The product's MPN from Google for WooCommerce or an "MPN" attribute, or ''.
+	 * The product's MPN from Google for PooCommerce or an "MPN" attribute, or ''.
 	 *
 	 * @param \WC_Product $product Product, not a variation.
 	 */
@@ -252,10 +252,10 @@ class ProductFields {
 	}
 
 	/**
-	 * The normalised GTIN of a product or variation, or '': WooCommerce's GTIN field, else the
+	 * The normalised GTIN of a product or variation, or '': PooCommerce's GTIN field, else the
 	 * first barcode plugin field that has one. The missing, invalid and duplicate checks and the
 	 * UCP catalog read it here. The product page check does not: structured data prints only
-	 * WooCommerce's GTIN field.
+	 * PooCommerce's GTIN field.
 	 *
 	 * @param \WC_Product $item    Product or variation.
 	 * @param string      $context 'view' applies the GTIN field's filters; 'edit' reads the stored value.

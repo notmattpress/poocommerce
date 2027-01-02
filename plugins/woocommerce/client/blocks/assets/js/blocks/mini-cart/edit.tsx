@@ -3,7 +3,7 @@
  * External dependencies
  */
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { formatPrice } from '@woocommerce/price-format';
+import { formatPrice } from '@poocommerce/price-format';
 import {
 	PanelBody,
 	ExternalLink,
@@ -13,17 +13,17 @@ import {
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	RadioControl,
 } from '@wordpress/components';
-import { getSetting } from '@woocommerce/settings';
+import { getSetting } from '@poocommerce/settings';
 import { __, isRTL } from '@wordpress/i18n';
-import Noninteractive from '@woocommerce/base-components/noninteractive';
-import { isSiteEditorPage } from '@woocommerce/utils';
+import Noninteractive from '@poocommerce/base-components/noninteractive';
+import { isSiteEditorPage } from '@poocommerce/utils';
 import type { ReactElement } from 'react';
 import { useRef } from '@wordpress/element';
-import { cartOutline, bag, bagAlt } from '@woocommerce/icons';
+import { cartOutline, bag, bagAlt } from '@poocommerce/icons';
 import { Icon } from '@wordpress/icons';
-import { WC_BLOCKS_IMAGE_URL } from '@woocommerce/block-settings';
-import { ColorPanel } from '@woocommerce/editor-components/color-panel';
-import type { ColorPaletteOption } from '@woocommerce/editor-components/color-panel/types';
+import { WC_BLOCKS_IMAGE_URL } from '@poocommerce/block-settings';
+import { ColorPanel } from '@poocommerce/editor-components/color-panel';
+import type { ColorPaletteOption } from '@poocommerce/editor-components/color-panel/types';
 
 /**
  * Internal dependencies
@@ -76,15 +76,15 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 
 	const miniCartColorAttributes = {
 		priceColor: {
-			label: __( 'Price', 'woocommerce' ),
+			label: __( 'Price', 'poocommerce' ),
 			context: 'price-color',
 		},
 		iconColor: {
-			label: __( 'Icon', 'woocommerce' ),
+			label: __( 'Icon', 'poocommerce' ),
 			context: 'icon-color',
 		},
 		productCountColor: {
-			label: __( 'Product Count', 'woocommerce' ),
+			label: __( 'Product Count', 'poocommerce' ),
 			context: 'product-count-color',
 		},
 	};
@@ -122,14 +122,14 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 	return (
 		<div { ...blockProps }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Settings', 'woocommerce' ) }>
+				<PanelBody title={ __( 'Settings', 'poocommerce' ) }>
 					{ showIcon && (
 						<ToggleGroupControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
 							className="wc-block-editor-mini-cart__cart-icon-toggle"
 							isBlock
-							label={ __( 'Cart Icon', 'woocommerce' ) }
+							label={ __( 'Cart Icon', 'poocommerce' ) }
 							value={ miniCartIcon }
 							onChange={ (
 								value: 'cart' | 'bag' | 'bag-alt'
@@ -158,11 +158,11 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 					<BaseControl
 						__nextHasNoMarginBottom
 						id="wc-block-mini-cart__display-toggle"
-						label={ __( 'Display', 'woocommerce' ) }
+						label={ __( 'Display', 'poocommerce' ) }
 					>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Icon', 'woocommerce' ) }
+							label={ __( 'Icon', 'poocommerce' ) }
 							checked={ showIcon }
 							// At least one of icon or text must stay visible.
 							disabled={ ! showLabel }
@@ -176,7 +176,7 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 						/>
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Text', 'woocommerce' ) }
+							label={ __( 'Text', 'poocommerce' ) }
 							checked={ showLabel }
 							disabled={ ! showIcon }
 							onChange={ ( value ) =>
@@ -190,10 +190,10 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 						<ToggleControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Total price', 'woocommerce' ) }
+							label={ __( 'Total price', 'poocommerce' ) }
 							help={ __(
 								'Toggle to display the total price of products in the shopping cart. If no products have been added, the price will not display.',
-								'woocommerce'
+								'poocommerce'
 							) }
 							checked={ ! hasHiddenPrice }
 							onChange={ () =>
@@ -206,7 +206,7 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 					<BaseControl
 						__nextHasNoMarginBottom
 						id="wc-block-mini-cart__product-count-basecontrol"
-						label={ __( 'Show Cart Item Count:', 'woocommerce' ) }
+						label={ __( 'Show Cart Item Count:', 'poocommerce' ) }
 					>
 						<RadioControl
 							className="wc-block-mini-cart__product-count-radiocontrol"
@@ -215,25 +215,25 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 								{
 									label: __(
 										'Always (even if empty)',
-										'woocommerce'
+										'poocommerce'
 									),
 									value: 'always',
 								},
 								{
 									label: __(
 										'Only if cart has items',
-										'woocommerce'
+										'poocommerce'
 									),
 									value: 'greater_than_zero',
 								},
 								{
-									label: __( 'Never', 'woocommerce' ),
+									label: __( 'Never', 'poocommerce' ),
 									value: 'never',
 								},
 							] }
 							help={ __(
 								'The editor does not display the real count value, but a placeholder to indicate how it will look on the front-end.',
-								'woocommerce'
+								'poocommerce'
 							) }
 							onChange={ ( value ) =>
 								setAttributes( {
@@ -249,7 +249,7 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 							className="wc-block-editor-mini-cart__render-in-cart-and-checkout-toggle"
 							label={ __(
 								'Mini-Cart in cart and checkout pages',
-								'woocommerce'
+								'poocommerce'
 							) }
 							isBlock
 							value={ cartAndCheckoutRenderStyle }
@@ -260,21 +260,21 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 							} }
 							help={ __(
 								'Select how the Mini-Cart behaves in the Cart and Checkout pages. This might affect the header layout.',
-								'woocommerce'
+								'poocommerce'
 							) }
 						>
 							<ToggleGroupControlOption
 								value={ 'hidden' }
-								label={ __( 'Hide', 'woocommerce' ) }
+								label={ __( 'Hide', 'poocommerce' ) }
 							/>
 							<ToggleGroupControlOption
 								value={ 'removed' }
-								label={ __( 'Remove', 'woocommerce' ) }
+								label={ __( 'Remove', 'poocommerce' ) }
 							/>
 						</ToggleGroupControl>
 					) }
 				</PanelBody>
-				<PanelBody title={ __( 'Cart Drawer', 'woocommerce' ) }>
+				<PanelBody title={ __( 'Cart Drawer', 'poocommerce' ) }>
 					{ templatePartEditUri && (
 						<>
 							<img
@@ -289,14 +289,14 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 							<p>
 								{ __(
 									'When opened, the Mini-Cart drawer gives shoppers quick access to view their selected products and checkout.',
-									'woocommerce'
+									'poocommerce'
 								) }
 							</p>
 							<p className="wc-block-editor-mini-cart__drawer-link">
 								<ExternalLink href={ templatePartEditUri }>
 									{ __(
 										'Edit Mini-Cart Drawer template',
-										'woocommerce'
+										'poocommerce'
 									) }
 								</ExternalLink>
 							</p>
@@ -305,13 +305,13 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 					<BaseControl
 						__nextHasNoMarginBottom
 						id="wc-block-mini-cart__add-to-cart-behaviour-toggle"
-						label={ __( 'Behavior', 'woocommerce' ) }
+						label={ __( 'Behavior', 'poocommerce' ) }
 					>
 						<ToggleControl
 							__nextHasNoMarginBottom
 							label={ __(
 								'Open drawer when adding',
-								'woocommerce'
+								'poocommerce'
 							) }
 							onChange={ ( value ) => {
 								setAttributes( {
@@ -322,7 +322,7 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 							} }
 							help={ __(
 								'Toggle to open the Mini-Cart drawer when a shopper adds a product to their cart.',
-								'woocommerce'
+								'poocommerce'
 							) }
 							checked={ addToCartBehaviour === 'open_drawer' }
 						/>
@@ -330,7 +330,7 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 							__nextHasNoMarginBottom
 							label={ __(
 								'Navigate to checkout when clicking the Mini-Cart, instead of opening the drawer.',
-								'woocommerce'
+								'poocommerce'
 							) }
 							onChange={ ( value ) => {
 								setAttributes( {
@@ -341,7 +341,7 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 							} }
 							help={ __(
 								'Toggle to disable opening the Mini-Cart drawer when clicking the cart icon, and instead navigate to the checkout page.',
-								'woocommerce'
+								'poocommerce'
 							) }
 							checked={
 								onCartClickBehaviour === 'navigate_to_checkout'
@@ -370,7 +370,7 @@ const Edit = ( { attributes, setAttributes }: Props ): ReactElement => {
 					) }
 					{ showLabel && (
 						<span className="wc-block-mini-cart__label">
-							{ __( 'Cart', 'woocommerce' ) }
+							{ __( 'Cart', 'poocommerce' ) }
 							{ ! showIcon &&
 								productCountVisibility !== 'never' && (
 									<span className="wc-block-mini-cart__label-count">

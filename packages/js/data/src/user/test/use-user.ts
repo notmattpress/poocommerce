@@ -27,7 +27,7 @@ describe( 'useUser() hook', () => {
 			const { result } = renderHook( () => useUser() );
 
 			expect(
-				result.current.currentUserCan( 'manage_woocommerce' )
+				result.current.currentUserCan( 'manage_poocommerce' )
 			).toBe( false );
 		} );
 
@@ -36,7 +36,7 @@ describe( 'useUser() hook', () => {
 			const { result } = renderHook( () => useUser() );
 
 			expect(
-				result.current.currentUserCan( 'manage_woocommerce' )
+				result.current.currentUserCan( 'manage_poocommerce' )
 			).toBe( false );
 		} );
 
@@ -44,12 +44,12 @@ describe( 'useUser() hook', () => {
 			mockGetCurrentUser.mockReturnValue( {
 				id: 1,
 				is_super_admin: false,
-				capabilities: { manage_woocommerce: true },
+				capabilities: { manage_poocommerce: true },
 			} );
 			const { result } = renderHook( () => useUser() );
 
 			expect(
-				result.current.currentUserCan( 'manage_woocommerce' )
+				result.current.currentUserCan( 'manage_poocommerce' )
 			).toBe( true );
 			expect( result.current.currentUserCan( 'manage_options' ) ).toBe(
 				false

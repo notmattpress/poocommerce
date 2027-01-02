@@ -5,17 +5,17 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
-use Automattic\WooCommerce\Internal\Abilities\Domain\SettingsQuery;
-use Automattic\WooCommerce\Internal\Features\FeaturesController;
-use Automattic\WooCommerce\Proxies\LegacyProxy;
-use Automattic\WooCommerce\Utilities\PluginUtil;
+use Automattic\PooCommerce\Internal\Abilities\Domain\SettingsQuery;
+use Automattic\PooCommerce\Internal\Features\FeaturesController;
+use Automattic\PooCommerce\Proxies\LegacyProxy;
+use Automattic\PooCommerce\Utilities\PluginUtil;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Reads the features of WooCommerce > Settings > Advanced > Features for the feature abilities.
+ * Reads the features of PooCommerce > Settings > Advanced > Features for the feature abilities.
  */
 trait FeatureAbilityTrait {
 
@@ -96,7 +96,7 @@ trait FeatureAbilityTrait {
 	 * Get the names of the active plugins that are incompatible, also when a filter hides the warning on the Features screen.
 	 *
 	 * @param string $id Feature ID.
-	 * @return string[]|null Null when WooCommerce does not check plugins for this feature.
+	 * @return string[]|null Null when PooCommerce does not check plugins for this feature.
 	 */
 	private static function get_incompatible_plugins( string $id ): ?array {
 		$controller = wc_get_container()->get( FeaturesController::class );
@@ -119,7 +119,7 @@ trait FeatureAbilityTrait {
 
 		// This plugin declares no compatibility, so the Features screen adds its warning separately too.
 		if ( 'custom_order_tables' === $id && WC()->legacy_rest_api_is_available() ) {
-			$names[] = 'WooCommerce Legacy REST API';
+			$names[] = 'PooCommerce Legacy REST API';
 		}
 
 		return array_values( array_unique( $names ) );
@@ -154,20 +154,20 @@ trait FeatureAbilityTrait {
 				'description'          => array( 'type' => 'string' ),
 				'enabled'              => array(
 					'type'        => 'boolean',
-					'description' => __( 'Omitted for a feature that cannot be turned on or off.', 'woocommerce' ),
+					'description' => __( 'Omitted for a feature that cannot be turned on or off.', 'poocommerce' ),
 				),
 				'experimental'         => array( 'type' => 'boolean' ),
 				'updatable'            => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether woocommerce/feature-update can change the feature.', 'woocommerce' ),
+					'description' => __( 'Whether poocommerce/feature-update can change the feature.', 'poocommerce' ),
 				),
 				'lost_while_off'       => array(
 					'type'        => 'string',
-					'description' => __( 'What the store loses for good while the feature is off.', 'woocommerce' ),
+					'description' => __( 'What the store loses for good while the feature is off.', 'poocommerce' ),
 				),
 				'incompatible_plugins' => array(
 					'type'        => 'array',
-					'description' => __( 'Names of the active plugins that are incompatible with the feature. Omitted when WooCommerce does not check plugins for it.', 'woocommerce' ),
+					'description' => __( 'Names of the active plugins that are incompatible with the feature. Omitted when PooCommerce does not check plugins for it.', 'poocommerce' ),
 					'items'       => array( 'type' => 'string' ),
 				),
 			),

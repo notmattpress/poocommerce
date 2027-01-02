@@ -2,16 +2,16 @@
 /**
  * Tests for the QIT Playwright runner.
  *
- * Usage, from plugins/woocommerce: vendor/bin/phpunit --no-configuration tests/e2e/envs/qit/tests/RunPlaywrightTest.php
+ * Usage, from plugins/poocommerce: vendor/bin/phpunit --no-configuration tests/e2e/envs/qit/tests/RunPlaywrightTest.php
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\E2EPlaywright\Qit\Tests;
+namespace Automattic\PooCommerce\E2EPlaywright\Qit\Tests;
 
-use Automattic\WooCommerce\E2EPlaywright\Qit\PlaywrightRunner;
+use Automattic\PooCommerce\E2EPlaywright\Qit\PlaywrightRunner;
 use PHPUnit\Framework\TestCase;
 
 require_once dirname( __DIR__ ) . '/bin/run-playwright.php';

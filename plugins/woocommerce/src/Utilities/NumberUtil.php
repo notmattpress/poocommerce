@@ -7,7 +7,7 @@
  */
 
 
-namespace Automattic\WooCommerce\Utilities;
+namespace Automattic\PooCommerce\Utilities;
 
 /**
  * A class of utilities for dealing with numbers.
@@ -42,7 +42,7 @@ final class NumberUtil {
 	 * (so it will convert it to 0 in most cases).
 	 *
 	 * This is needed because in PHP 7 applying `round` to a non-numeric value returns 0,
-	 * but in PHP 8 it throws an error. Specifically, in WooCommerce we have a few places where
+	 * but in PHP 8 it throws an error. Specifically, in PooCommerce we have a few places where
 	 * round('') is often executed.
 	 *
 	 * @param mixed $val The value to round.
@@ -56,7 +56,7 @@ final class NumberUtil {
 	}
 
 	/**
-	 * Round a money amount to the given decimals the way cart totals do: first to WooCommerce's rounding precision,
+	 * Round a money amount to the given decimals the way cart totals do: first to PooCommerce's rounding precision,
 	 * so float noise can't decide the result (4.975 calculated as 4.97499999… still rounds to 4.98), then to the decimals.
 	 *
 	 * Unlike round(), this uses wc_get_rounding_precision(), which keeps two extra digits for stores with many decimals,
@@ -131,7 +131,7 @@ final class NumberUtil {
 	public static function sanitize_cost_in_current_locale( $value ): string {
 		$value                      = is_null( $value ) ? '' : $value;
 		$value                      = wp_kses_post( trim( wp_unslash( $value ) ) );
-		$currency_symbol_encoded    = get_woocommerce_currency_symbol();
+		$currency_symbol_encoded    = get_poocommerce_currency_symbol();
 		$currency_symbol_variations = array( $currency_symbol_encoded, wp_kses_normalize_entities( $currency_symbol_encoded ), html_entity_decode( $currency_symbol_encoded, ENT_COMPAT ) );
 
 		$value = trim( str_replace( $currency_symbol_variations, '', $value ) );
@@ -161,7 +161,7 @@ final class NumberUtil {
 				esc_html(
 					sprintf(
 						/* translators: %1$s: Invalid value that was input by the user, %2$s: thousand separator, %3$s: decimal separator */
-						__( '%1$s is not a valid numeric value. Allowed characters are numbers, the thousand (%2$s), and decimal (%3$s) separators.', 'woocommerce' ),
+						__( '%1$s is not a valid numeric value. Allowed characters are numbers, the thousand (%2$s), and decimal (%3$s) separators.', 'poocommerce' ),
 						$value,
 						$thousand_separator,
 						$decimal_separator
@@ -186,7 +186,7 @@ final class NumberUtil {
 				esc_html(
 					sprintf(
 						/* translators: %s: Invalid value that was input by the user */
-						__( '%s is not a valid numeric value: there should be one decimal separator and it has to be after the thousands separator.', 'woocommerce' ),
+						__( '%s is not a valid numeric value: there should be one decimal separator and it has to be after the thousands separator.', 'poocommerce' ),
 						$value
 					)
 				)
@@ -202,7 +202,7 @@ final class NumberUtil {
 				esc_html(
 					sprintf(
 						/* translators: %1$s: Invalid amount, %2$s: Store decimal separator. */
-						__( '%1$s is not a valid numeric value. Use the store’s decimal separator (%2$s).', 'woocommerce' ),
+						__( '%1$s is not a valid numeric value. Use the store’s decimal separator (%2$s).', 'poocommerce' ),
 						$value,
 						$decimal_separator
 					)
@@ -226,7 +226,7 @@ final class NumberUtil {
 				esc_html(
 					sprintf(
 						/* translators: %s: Invalid value that was input by the user */
-						__( '%s is not a valid numeric value.', 'woocommerce' ),
+						__( '%s is not a valid numeric value.', 'poocommerce' ),
 						$value
 					)
 				)

@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { test as base, expect, wpCLI } from '@woocommerce/e2e-utils';
+import { test as base, expect, wpCLI } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -25,7 +25,7 @@ test.describe( 'Product Collection', () => {
 			templateTitle: 'Product Catalog',
 			slug: 'archive-product',
 			frontendPage: '/shop/',
-			legacyBlockName: 'woocommerce/legacy-template',
+			legacyBlockName: 'poocommerce/legacy-template',
 		},
 	];
 
@@ -72,7 +72,7 @@ test.describe( 'Product Collection', () => {
 
 					await page.goto( frontendPage );
 					const classicProducts = page.locator(
-						'.woocommerce-loop-product__title'
+						'.poocommerce-loop-product__title'
 					);
 					expect( await classicProducts.count() ).toBeGreaterThan(
 						0
@@ -95,7 +95,7 @@ test.describe( 'Product Collection', () => {
 			editor,
 		} ) => {
 			await wpCLI(
-				'option update woocommerce_default_catalog_orderby price'
+				'option update poocommerce_default_catalog_orderby price'
 			);
 
 			await pageObject.goToEditorTemplate();
@@ -127,7 +127,7 @@ test.describe( 'Product Collection', () => {
 			await expect( frontendProductTitle ).toContainText( 'Sunglasses' );
 
 			await wpCLI(
-				'option update woocommerce_default_catalog_orderby menu_order'
+				'option update poocommerce_default_catalog_orderby menu_order'
 			);
 		} );
 
@@ -159,7 +159,7 @@ test.describe( 'Product Collection', () => {
 			).toHaveText( /Showing 1[-–]5 of \d+ results/ );
 
 			await wpCLI(
-				'option delete woocommerce_catalog_products_per_page'
+				'option delete poocommerce_catalog_products_per_page'
 			);
 		} );
 	} );

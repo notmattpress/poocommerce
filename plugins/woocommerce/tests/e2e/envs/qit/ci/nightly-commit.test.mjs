@@ -29,7 +29,7 @@ const GH_STUB = `#!/usr/bin/env bash
 echo "$*" >> "$STUB_DIR/calls"
 if [[ $1 == api && $2 == */compare/* ]]; then
 	comparison="$STUB_DIR/comparisons/none"
-	[[ $2 =~ ^repos/woocommerce/woocommerce/compare/([0-9a-f]{40})\\.\\.\\.refs/heads/trunk(\\?per_page=[0-9]+)?$ ]] && comparison="$STUB_DIR/comparisons/\${BASH_REMATCH[1]}.json"
+	[[ $2 =~ ^repos/poocommerce/poocommerce/compare/([0-9a-f]{40})\\.\\.\\.refs/heads/trunk(\\?per_page=[0-9]+)?$ ]] && comparison="$STUB_DIR/comparisons/\${BASH_REMATCH[1]}.json"
 	[[ -f "$comparison" ]] || { echo '{"message":"Not Found","status":"404"}'; echo "gh: Not Found (HTTP 404)" >&2; exit 1; }
 	exec jq -r "\${@: -1}" "$comparison"
 fi
@@ -86,7 +86,7 @@ const listRuns = ( ...runs ) => {
 			run_started_at: startedAt,
 			event,
 			// GitHub gives this repository even for a review of a fork's pull request, so it can't tell the fork's runs apart.
-			head_repository: { full_name: 'woocommerce/woocommerce' },
+			head_repository: { full_name: 'poocommerce/poocommerce' },
 		} )
 	);
 	writeFileSync(
@@ -134,7 +134,7 @@ const runNightlyCommit = ( args, env = {} ) =>
 			...process.env,
 			PATH: `${ path.join( workPath, 'bin' ) }:${ process.env.PATH }`,
 			STUB_DIR: workPath,
-			GITHUB_REPOSITORY: 'woocommerce/woocommerce',
+			GITHUB_REPOSITORY: 'poocommerce/poocommerce',
 			...env,
 		},
 	} );
@@ -267,7 +267,7 @@ test( 'ignores expired records and other artifacts', () => {
 	listRuns( TUESDAY_RUN, MONDAY_RUN );
 	recordCommit( 1, 1, MONDAY, '2026-12-21T00:07:00Z' );
 	addArtifact( 2, 'nightly-commit-1', '2026-12-22T00:07:00Z', true );
-	addArtifact( 2, 'woocommerce-zip', '2026-12-22T00:08:00Z' );
+	addArtifact( 2, 'poocommerce-zip', '2026-12-22T00:08:00Z' );
 
 	assert.equal( nightlyCommit().stdout, `${ MONDAY }\n` );
 } );

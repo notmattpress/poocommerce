@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ScheduledActionAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ScheduledActionAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +25,7 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 	 * the pending page ends the export.
 	 */
 	public const CANCELABLE_HOOKS = array(
-		'woocommerce_admin_report_export',
+		'poocommerce_admin_report_export',
 	);
 
 	/**
@@ -36,7 +36,7 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/scheduled-action-cancel';
+		return 'poocommerce/scheduled-action-cancel';
 	}
 
 	/**
@@ -48,12 +48,12 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Cancel scheduled action', 'woocommerce' ),
+			'label'               => __( 'Cancel scheduled action', 'poocommerce' ),
 			'description'         => __(
-				'Cancel one pending background job for good. Only actions that woocommerce/scheduled-actions-query returns with can_cancel can be canceled: analytics report exports and jobs that an extension made available.',
-				'woocommerce'
+				'Cancel one pending background job for good. Only actions that poocommerce/scheduled-actions-query returns with can_cancel can be canceled: analytics report exports and jobs that an extension made available.',
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => self::get_scheduled_action_change_input_schema(),
 			'output_schema'       => self::get_entity_output_schema( 'action', self::get_scheduled_action_output_schema() ),
 			'execute_callback'    => array( __CLASS__, 'execute' ),
@@ -90,8 +90,8 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 		$action = $loaded['action'];
 		if ( ! in_array( $action->get_hook(), self::get_cancelable_hooks(), true ) ) {
 			return new \WP_Error(
-				'woocommerce_scheduled_action_not_allowed',
-				__( 'This scheduled action cannot be canceled here, because the store or an extension may depend on it.', 'woocommerce' ),
+				'poocommerce_scheduled_action_not_allowed',
+				__( 'This scheduled action cannot be canceled here, because the store or an extension may depend on it.', 'poocommerce' ),
 				array( 'status' => 403 )
 			);
 		}
@@ -99,9 +99,9 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 		// The store cancels an action in any status, even one that completed.
 		if ( ! self::is_cancelable( $action, $loaded['status'] ) ) {
 			return new \WP_Error(
-				'woocommerce_scheduled_action_invalid_status',
+				'poocommerce_scheduled_action_invalid_status',
 				/* translators: %s: action status, such as complete. */
-				sprintf( __( 'Only a pending scheduled action can be canceled. This one has the status %s.', 'woocommerce' ), $loaded['status'] ),
+				sprintf( __( 'Only a pending scheduled action can be canceled. This one has the status %s.', 'poocommerce' ), $loaded['status'] ),
 				array( 'status' => 409 )
 			);
 		}
@@ -112,9 +112,9 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 		}
 
 		if ( ! ( $input['confirm'] ?? false ) ) {
-			$effect = __( 'The call cancels it for good, so the work it has left is not done. It cannot be resumed.', 'woocommerce' );
+			$effect = __( 'The call cancels it for good, so the work it has left is not done. It cannot be resumed.', 'poocommerce' );
 			if ( $action->get_schedule()->is_recurring() ) {
-				$effect .= ' ' . __( 'It is a recurring action, so its later runs end too.', 'woocommerce' );
+				$effect .= ' ' . __( 'It is a recurring action, so its later runs end too.', 'poocommerce' );
 			}
 
 			return self::get_confirmation_error( $action, $effect );
@@ -129,8 +129,8 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 
 		if ( null === $canceled || \ActionScheduler_Store::STATUS_CANCELED !== $canceled['status'] ) {
 			return new \WP_Error(
-				'woocommerce_scheduled_action_failed',
-				__( 'The scheduled action could not be canceled.', 'woocommerce' ),
+				'poocommerce_scheduled_action_failed',
+				__( 'The scheduled action could not be canceled.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -170,8 +170,8 @@ class ScheduledActionCancel extends AbstractDomainAbility implements AbilityDefi
 		 *
 		 * @param string[] $hooks Hook names.
 		 */
-		$hooks = apply_filters( 'woocommerce_ability_scheduled_action_cancel_hooks', self::CANCELABLE_HOOKS );
+		$hooks = apply_filters( 'poocommerce_ability_scheduled_action_cancel_hooks', self::CANCELABLE_HOOKS );
 
-		return self::sanitize_filtered_hooks( $hooks, self::CANCELABLE_HOOKS, 'woocommerce_ability_scheduled_action_cancel_hooks' );
+		return self::sanitize_filtered_hooks( $hooks, self::CANCELABLE_HOOKS, 'poocommerce_ability_scheduled_action_cancel_hooks' );
 	}
 }

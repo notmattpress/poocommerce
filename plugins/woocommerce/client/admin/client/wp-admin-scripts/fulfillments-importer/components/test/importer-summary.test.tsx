@@ -6,7 +6,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 
 // The orders list does not load the wc-components script, so the summary must
 // not need it: an empty module stands in for a page without it.
-jest.mock( '@woocommerce/components', () => ( {} ) );
+jest.mock( '@poocommerce/components', () => ( {} ) );
 
 /**
  * Internal dependencies
@@ -36,7 +36,7 @@ function renderRows( rows: ImporterRowResult[] ) {
 
 function skipReasons() {
 	const breakdown = document.querySelector(
-		'.woocommerce-fulfillment-importer-summary__skip-reasons'
+		'.poocommerce-fulfillment-importer-summary__skip-reasons'
 	);
 	if ( ! breakdown ) {
 		return null;

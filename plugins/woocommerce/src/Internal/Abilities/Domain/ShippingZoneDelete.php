@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Enums\ExtensibleAbilitiesResource;
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ShippingZoneAbilityTrait;
+use Automattic\PooCommerce\Enums\ExtensibleAbilitiesResource;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ShippingZoneAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ class ShippingZoneDelete extends ActionableAbility {
 	use ShippingZoneAbilityTrait;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/shipping-zone-delete';
+	public const ABILITY_NAME = 'poocommerce/shipping-zone-delete';
 
 	/**
 	 * The zone as formatted before the delete, which removes its methods and their settings.
@@ -56,9 +56,9 @@ class ShippingZoneDelete extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Delete shipping zone', 'woocommerce' ),
-			'description'         => __( 'Permanently delete a shipping zone and all its methods. Get the id from shipping-zones-query. Customers in its regions then get the next zone that matches their address, or the "Locations not covered by your other zones" zone. Returns the deleted zone with its regions and methods.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Delete shipping zone', 'poocommerce' ),
+			'description'         => __( 'Permanently delete a shipping zone and all its methods. Get the id from shipping-zones-query. Customers in its regions then get the next zone that matches their address, or the "Locations not covered by your other zones" zone. Returns the deleted zone with its regions and methods.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
@@ -116,14 +116,14 @@ class ShippingZoneDelete extends ActionableAbility {
 		$this->deleting = array();
 		$this->deleted  = array();
 
-		$disabled = self::get_shipping_disabled_error( __( 'Shipping is turned off, so shipping zones cannot be deleted.', 'woocommerce' ) );
+		$disabled = self::get_shipping_disabled_error( __( 'Shipping is turned off, so shipping zones cannot be deleted.', 'poocommerce' ) );
 		if ( null !== $disabled ) {
 			return $disabled;
 		}
 
 		return self::get_changeable_zone_or_error(
 			$input['id'],
-			__( 'The "Locations not covered by your other zones" zone cannot be deleted. It applies to every address no other zone matches.', 'woocommerce' )
+			__( 'The "Locations not covered by your other zones" zone cannot be deleted. It applies to every address no other zone matches.', 'poocommerce' )
 		);
 	}
 
@@ -165,7 +165,7 @@ class ShippingZoneDelete extends ActionableAbility {
 		$subject->delete();
 
 		if ( ! is_wp_error( self::get_zone_or_error( $removed->get_id() ) ) ) {
-			return new \WP_Error( 'woocommerce_shipping_zone_delete_failed', __( 'The shipping zone could not be deleted.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'poocommerce_shipping_zone_delete_failed', __( 'The shipping zone could not be deleted.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 
 		return null;

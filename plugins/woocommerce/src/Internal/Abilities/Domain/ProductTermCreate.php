@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductTermAbilityTrait;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ProductTermWriteTrait;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductTermAbilityTrait;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ProductTermWriteTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ class ProductTermCreate extends ActionableAbility {
 	use DomainAbilityHelpers;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/product-term-create';
+	public const ABILITY_NAME = 'poocommerce/product-term-create';
 
 	/**
 	 * Get the ability registration arguments.
@@ -34,9 +34,9 @@ class ProductTermCreate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Create product term', 'woocommerce' ),
-			'description'         => __( 'Create a term of a product taxonomy, such as a category, tag, brand, shipping class or a term of a global attribute like pa_color. Product writes assign categories, tags and brands by ID, and a shipping class by its slug.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Create product term', 'poocommerce' ),
+			'description'         => __( 'Create a term of a product taxonomy, such as a category, tag, brand, shipping class or a term of a global attribute like pa_color. Product writes assign categories, tags and brands by ID, and a shipping class by its slug.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => self::build_input_schema(),
 			'output_schema'       => self::get_entity_output_schema( 'term', self::get_written_term_output_schema() ),
 			'permission_callback' => array( __CLASS__, 'can_create_term' ),
@@ -121,7 +121,7 @@ class ProductTermCreate extends ActionableAbility {
 	 */
 	private static function build_input_schema(): array {
 		$properties                        = self::get_term_write_properties();
-		$properties['slug']['description'] = __( 'Defaults to one made from the name.', 'woocommerce' );
+		$properties['slug']['description'] = __( 'Defaults to one made from the name.', 'poocommerce' );
 
 		return array(
 			'type'                 => 'object',

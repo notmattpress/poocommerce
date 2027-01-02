@@ -5,7 +5,7 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,7 +22,7 @@ trait TaxClassAbilityTrait {
 	private static function get_classes(): array {
 		$standard = array(
 			'slug' => 'standard',
-			'name' => __( 'Standard rate', 'woocommerce' ),
+			'name' => __( 'Standard rate', 'poocommerce' ),
 		);
 
 		return array_merge( array( $standard ), array_map( array( self::class, 'format_class' ), \WC_Tax::get_tax_rate_classes() ) );
@@ -62,7 +62,7 @@ trait TaxClassAbilityTrait {
 			'properties'           => array(
 				'slug' => array(
 					'type'        => 'string',
-					'description' => __( 'Send as class to the tax rate abilities.', 'woocommerce' ),
+					'description' => __( 'Send as class to the tax rate abilities.', 'poocommerce' ),
 				),
 				'name' => array( 'type' => 'string' ),
 			),

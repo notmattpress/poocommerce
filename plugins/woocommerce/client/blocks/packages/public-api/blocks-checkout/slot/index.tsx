@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { CURRENT_USER_IS_ADMIN } from '@woocommerce/settings';
+import { CURRENT_USER_IS_ADMIN } from '@poocommerce/settings';
 import { Children, cloneElement } from '@wordpress/element';
 import {
 	createSlotFill as baseCreateSlotFill,

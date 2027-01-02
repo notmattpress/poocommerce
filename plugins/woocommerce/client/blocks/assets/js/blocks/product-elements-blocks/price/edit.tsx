@@ -7,9 +7,9 @@ import {
 	useBlockProps,
 } from '@wordpress/block-editor';
 import type { BlockAlignment } from '@wordpress/blocks';
-import { isExperimentalWcRestApiV4Enabled } from '@woocommerce/block-settings';
-import { useProduct } from '@woocommerce/entities';
-import { useProductDataContext } from '@woocommerce/shared-context';
+import { isExperimentalWcRestApiV4Enabled } from '@poocommerce/block-settings';
+import { useProduct } from '@poocommerce/entities';
+import { useProductDataContext } from '@poocommerce/shared-context';
 
 /**
  * Internal dependencies

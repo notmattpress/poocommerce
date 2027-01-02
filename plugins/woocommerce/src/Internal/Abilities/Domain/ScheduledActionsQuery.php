@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ScheduledActionAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ScheduledActionAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,7 +33,7 @@ class ScheduledActionsQuery extends AbstractDomainAbility implements AbilityDefi
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/scheduled-actions-query';
+		return 'poocommerce/scheduled-actions-query';
 	}
 
 	/**
@@ -47,22 +47,22 @@ class ScheduledActionsQuery extends AbstractDomainAbility implements AbilityDefi
 		$output_schema                        = self::get_collection_output_schema( 'actions', self::get_scheduled_action_output_schema() );
 		$output_schema['properties']['total'] = array(
 			'type'        => 'integer',
-			'description' => __( 'Total number of matching actions across all pages.', 'woocommerce' ),
+			'description' => __( 'Total number of matching actions across all pages.', 'poocommerce' ),
 		);
 
 		return array(
-			'label'               => __( 'Query scheduled actions', 'woocommerce' ),
+			'label'               => __( 'Query scheduled actions', 'poocommerce' ),
 			'description'         => __(
-				'List the background jobs under WooCommerce > Status > Scheduled Actions, such as subscription renewals, webhook deliveries, analytics imports and extension jobs, to see which are waiting, failed or overdue. Finished actions are deleted after a while, so an empty result does not prove that a job never ran.',
-				'woocommerce'
+				'List the background jobs under PooCommerce > Status > Scheduled Actions, such as subscription renewals, webhook deliveries, analytics imports and extension jobs, to see which are waiting, failed or overdue. Finished actions are deleted after a while, so an empty result does not prove that a job never ran.',
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'include'          => array(
 						'type'        => 'array',
-						'description' => __( 'Return only these action IDs, at most 100. Cannot be combined with other filters.', 'woocommerce' ),
+						'description' => __( 'Return only these action IDs, at most 100. Cannot be combined with other filters.', 'poocommerce' ),
 						'minItems'    => 1,
 						'maxItems'    => 100,
 						'items'       => array(
@@ -72,19 +72,19 @@ class ScheduledActionsQuery extends AbstractDomainAbility implements AbilityDefi
 					),
 					'hook'             => array(
 						'type'        => 'string',
-						'description' => __( 'Exact name of the job, at most 191 characters, for example woocommerce_scheduled_subscription_payment for subscription renewals.', 'woocommerce' ),
+						'description' => __( 'Exact name of the job, at most 191 characters, for example poocommerce_scheduled_subscription_payment for subscription renewals.', 'poocommerce' ),
 						'minLength'   => 1,
 						'maxLength'   => 191,
 					),
 					'group'            => array(
 						'type'        => 'string',
-						'description' => __( 'Exact name of the group, at most 191 characters.', 'woocommerce' ),
+						'description' => __( 'Exact name of the group, at most 191 characters.', 'poocommerce' ),
 						'minLength'   => 1,
 						'maxLength'   => 191,
 					),
 					'status'           => array(
 						'type'        => 'string',
-						'description' => __( 'A pending action whose scheduled date has passed is overdue.', 'woocommerce' ),
+						'description' => __( 'A pending action whose scheduled date has passed is overdue.', 'poocommerce' ),
 						'enum'        => array(
 							\ActionScheduler_Store::STATUS_PENDING,
 							\ActionScheduler_Store::STATUS_RUNNING,
@@ -96,16 +96,16 @@ class ScheduledActionsQuery extends AbstractDomainAbility implements AbilityDefi
 					'attempted_after'  => array(
 						'type'        => 'string',
 						'format'      => 'date-time',
-						'description' => __( 'Only actions that last ran at or after this time, for example failures of this week. Without a timezone, the store timezone applies.', 'woocommerce' ),
+						'description' => __( 'Only actions that last ran at or after this time, for example failures of this week. Without a timezone, the store timezone applies.', 'poocommerce' ),
 					),
 					'scheduled_before' => array(
 						'type'        => 'string',
 						'format'      => 'date-time',
-						'description' => __( 'Only actions due at or before this time. Without a timezone, the store timezone applies.', 'woocommerce' ),
+						'description' => __( 'Only actions due at or before this time. Without a timezone, the store timezone applies.', 'poocommerce' ),
 					),
 					'order'            => array(
 						'type'        => 'string',
-						'description' => __( 'Order by action ID, which follows the time the action was created.', 'woocommerce' ),
+						'description' => __( 'Order by action ID, which follows the time the action was created.', 'poocommerce' ),
 						'enum'        => array( 'asc', 'desc' ),
 						'default'     => 'desc',
 					),
@@ -163,8 +163,8 @@ class ScheduledActionsQuery extends AbstractDomainAbility implements AbilityDefi
 
 		if ( $include && $filters ) {
 			return new \WP_Error(
-				'woocommerce_ability_filters_with_include',
-				__( 'Send either include or the other filters, not both.', 'woocommerce' ),
+				'poocommerce_ability_filters_with_include',
+				__( 'Send either include or the other filters, not both.', 'poocommerce' ),
 				array( 'status' => 400 )
 			);
 		}

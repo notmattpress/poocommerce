@@ -151,7 +151,7 @@
 }
 
 // The design centres the switch's snackbar at the bottom of the content area; other pages keep it on the left.
-body:has(.wc-ai-shopping) .woocommerce-transient-notices {
+body:has(.wc-ai-shopping) .poocommerce-transient-notices {
 	left: 50%;
 	transform: translateX(-50%);
 }

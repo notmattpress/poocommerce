@@ -5,19 +5,19 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Abilities\AfterSaveContext;
-use Automattic\WooCommerce\Abilities\ValidationContext;
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductAttributeCreate;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductTermCreate;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductTermsQuery;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ProductTermUpdate;
+use Automattic\PooCommerce\Internal\Abilities\ExtensibleAbilitiesRuntime;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Abilities\AfterSaveContext;
+use Automattic\PooCommerce\Abilities\ValidationContext;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductAttributeCreate;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductTermCreate;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductTermsQuery;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ProductTermUpdate;
 use WC_Unit_Test_Case;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 
 /**
  * Tests product term writes through the registered abilities.
@@ -57,7 +57,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 		parent::setUp();
 		$this->isolate_extensible_abilities();
 		$this->taxonomies_before = get_taxonomies();
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'no' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'no' );
 		wp_set_current_user( self::$administrator_id );
 	}
 
@@ -169,13 +169,13 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 	 */
 	public function provide_conflicting_creates(): array {
 		return array(
-			'same name'                   => array( array( 'name' => 'SUMMER' ), 'woocommerce_product_term_name_exists', true ),
+			'same name'                   => array( array( 'name' => 'SUMMER' ), 'poocommerce_product_term_name_exists', true ),
 			'same name with a new slug'   => array(
 				array(
 					'name' => 'Summer',
 					'slug' => 'summer-two',
 				),
-				'woocommerce_product_term_name_exists',
+				'poocommerce_product_term_name_exists',
 				true,
 			),
 			'slug in use'                 => array(
@@ -183,16 +183,16 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 					'name' => 'Holidays',
 					'slug' => 'summer',
 				),
-				'woocommerce_product_term_slug_exists',
+				'poocommerce_product_term_slug_exists',
 				true,
 			),
-			'name empty after sanitizing' => array( array( 'name' => '<b></b>' ), 'woocommerce_product_term_name_empty', false ),
+			'name empty after sanitizing' => array( array( 'name' => '<b></b>' ), 'poocommerce_product_term_name_empty', false ),
 			'slug empty after sanitizing' => array(
 				array(
 					'name' => 'Holidays',
 					'slug' => '!!!',
 				),
-				'woocommerce_product_term_slug_empty',
+				'poocommerce_product_term_slug_empty',
 				false,
 			),
 			'slug zero'                   => array(
@@ -200,7 +200,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 					'name' => 'Holidays',
 					'slug' => '0',
 				),
-				'woocommerce_product_term_slug_empty',
+				'poocommerce_product_term_slug_empty',
 				false,
 			),
 			'parent missing'              => array(
@@ -208,7 +208,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 					'name'   => 'Holidays',
 					'parent' => 99999999,
 				),
-				'woocommerce_product_term_parent_not_found',
+				'poocommerce_product_term_parent_not_found',
 				false,
 			),
 		);
@@ -289,9 +289,9 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $on_tag );
-		$this->assertSame( 'woocommerce_product_term_parent_unsupported', $on_tag->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_parent_unsupported', $on_tag->get_error_code() );
 		$this->assertWPError( $cross );
-		$this->assertSame( 'woocommerce_product_term_parent_not_found', $cross->get_error_code() );
+		$this->assertSame( 'poocommerce_product_term_parent_not_found', $cross->get_error_code() );
 	}
 
 	/**
@@ -314,7 +314,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 
 		foreach ( array( $create, $update ) as $result ) {
 			$this->assertWPError( $result );
-			$this->assertSame( 'woocommerce_ability_taxonomy_unknown', $result->get_error_code() );
+			$this->assertSame( 'poocommerce_ability_taxonomy_unknown', $result->get_error_code() );
 			$this->assertSame( 404, $result->get_error_data()['status'] );
 		}
 	}
@@ -330,7 +330,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$before = $this->create( $input );
-		add_filter( 'woocommerce_ability_product_term_taxonomies', static fn( $taxonomies ) => array_merge( $taxonomies, array( 'test_vendor', 'category' ) ) );
+		add_filter( 'poocommerce_ability_product_term_taxonomies', static fn( $taxonomies ) => array_merge( $taxonomies, array( 'test_vendor', 'category' ) ) );
 		$after     = $this->create( $input );
 		$not_found = $this->create(
 			array(
@@ -340,7 +340,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $before );
-		$this->assertSame( 'woocommerce_ability_taxonomy_unknown', $before->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_taxonomy_unknown', $before->get_error_code() );
 		$this->assertStringContainsString( 'product_cat, product_tag, product_brand, product_shipping_class,', $before->get_error_message() );
 		$this->assertIsArray( $after );
 		$this->assertSame( 'Acme', get_term( $after['term']['id'], 'test_vendor' )->name );
@@ -358,7 +358,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 			'product',
 			array( 'capabilities' => array( 'edit_terms' => 'edit_test_vendors' ) )
 		);
-		add_filter( 'woocommerce_ability_product_term_taxonomies', static fn( $taxonomies ) => array_merge( $taxonomies, array( 'test_vendor' ) ) );
+		add_filter( 'poocommerce_ability_product_term_taxonomies', static fn( $taxonomies ) => array_merge( $taxonomies, array( 'test_vendor' ) ) );
 		$input = array(
 			'taxonomy' => 'test_vendor',
 			'name'     => 'Acme',
@@ -402,7 +402,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 
 		foreach ( array( $create, $update ) as $result ) {
 			$this->assertWPError( $result );
-			$this->assertSame( 'woocommerce_ability_taxonomy_unknown', $result->get_error_code() );
+			$this->assertSame( 'poocommerce_ability_taxonomy_unknown', $result->get_error_code() );
 		}
 		$this->assertFalse( get_term_by( 'name', 'Added', 'pa_other_plugin' ) );
 		$this->assertSame( 'Kept', get_term( $term->term_id, 'pa_other_plugin' )->name );
@@ -560,24 +560,24 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 		);
 		$tag    = self::factory()->term->create( array( 'taxonomy' => 'product_tag' ) );
 		$cases  = array(
-			'woocommerce_product_term_name_exists' => array(
+			'poocommerce_product_term_name_exists' => array(
 				'id'   => $id,
 				'name' => 'pants',
 			),
-			'woocommerce_product_term_slug_exists' => array(
+			'poocommerce_product_term_slug_exists' => array(
 				'id'   => $id,
 				'slug' => 'pants',
 			),
-			'woocommerce_product_term_slug_empty'  => array(
+			'poocommerce_product_term_slug_empty'  => array(
 				'id'   => $id,
 				'slug' => '0',
 			),
-			'woocommerce_product_term_parent_loop' => array(
+			'poocommerce_product_term_parent_loop' => array(
 				'id'     => $parent,
 				'parent' => $id,
 			),
-			'woocommerce_ability_no_fields'        => array( 'id' => $id ),
-			'woocommerce_product_term_not_found'   => array(
+			'poocommerce_ability_no_fields'        => array( 'id' => $id ),
+			'poocommerce_product_term_not_found'   => array(
 				'id'   => $tag,
 				'name' => 'Tees',
 			),
@@ -635,7 +635,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 	public function test_extension_fields(): void {
 		$id     = self::factory()->term->create( array( 'taxonomy' => 'product_tag' ) );
 		$schema = ProductTermCreate::get_registration_args()['output_schema'];
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'yes' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'yes' );
 		$this->assertSame( $schema, ProductTermCreate::get_registration_args()['output_schema'] );
 		$this->enable_extensible_abilities(
 			static function () {
@@ -668,7 +668,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 		$this->assertSame( 'product_tag', $created['term']['extensions']['test-ext']['taxonomy'] );
 		$this->assertSame( 'product_tag', $updated['term']['extensions']['test-ext']['taxonomy'] );
 		$this->assertSame( 'string', ProductTermUpdate::get_registration_args()['output_schema']['properties']['term']['properties']['extensions']['properties']['test-ext']['properties']['taxonomy']['type'] );
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'no' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'no' );
 		$plain = $this->update(
 			array(
 				'taxonomy' => 'product_tag',
@@ -685,7 +685,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 	public function test_write_that_saves_before_a_field_fails_names_the_saved_term(): void {
 		$this->setExpectedIncorrectUsage( ExtensibleAbilities::class . '::register_field' );
 		$id = self::factory()->term->create( array( 'taxonomy' => 'product_tag' ) );
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'yes' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'yes' );
 		$this->enable_extensible_abilities(
 			static function () {
 				ExtensibleAbilities::register_field(
@@ -722,7 +722,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 		);
 		foreach ( $results as $term_id => $result ) {
 			$this->assertWPError( $result );
-			$this->assertSame( 'woocommerce_ability_field_output_invalid', $result->get_error_code() );
+			$this->assertSame( 'poocommerce_ability_field_output_invalid', $result->get_error_code() );
 			$this->assertStringContainsString( 'The change is saved on the product_term ' . $term_id . ',', $result->get_error_message() );
 			$this->assertTrue( $result->get_error_data()['saved'] );
 			$this->assertSame( $term_id, $result->get_error_data()['id'] );
@@ -775,7 +775,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 				'name'     => 'Existing',
 			)
 		);
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'yes' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'yes' );
 		$this->enable_extensible_abilities(
 			static function () {
 				ExtensibleAbilities::register_field(
@@ -874,7 +874,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 		);
 
 		$this->assertWPError( $other_type );
-		$this->assertSame( 'test-ext:woocommerce_ability_field_object_type', $other_type->get_error_code() );
+		$this->assertSame( 'test-ext:poocommerce_ability_field_object_type', $other_type->get_error_code() );
 		$this->assertFalse( get_term_by( 'name', 'Other taxonomy', 'product_cat' ) );
 	}
 
@@ -930,7 +930,7 @@ class ProductTermWritesTest extends WC_Unit_Test_Case {
 	 * and an after-save callback that saves the label in term meta and fails for the label "fail".
 	 */
 	private function register_label_field(): void {
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'yes' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'yes' );
 		$this->enable_extensible_abilities(
 			static function () {
 				ExtensibleAbilities::register_field(

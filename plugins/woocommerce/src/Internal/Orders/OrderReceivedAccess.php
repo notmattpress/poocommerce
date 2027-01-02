@@ -1,9 +1,9 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\Orders;
+namespace Automattic\PooCommerce\Internal\Orders;
 
-use Automattic\WooCommerce\Internal\Utilities\OrderAnonymizationUtil;
+use Automattic\PooCommerce\Internal\Utilities\OrderAnonymizationUtil;
 
 /**
  * Decides who can see an order on the order received page.
@@ -67,7 +67,7 @@ class OrderReceivedAccess {
 		 * @param \WC_Order $order                       The relevant order.
 		 * @param string    $context                     The context under which we are performing this check.
 		 */
-		return ! apply_filters( 'woocommerce_order_email_verification_required', true, $order, self::CONTEXT );
+		return ! apply_filters( 'poocommerce_order_email_verification_required', true, $order, self::CONTEXT );
 	}
 
 	/**
@@ -86,7 +86,7 @@ class OrderReceivedAccess {
 		return $this->key_matches( $order, $order_key )
 			&& '' !== (string) $order->get_billing_email()
 			&& ! $order->get_customer_id()
-			&& 'yes' === get_option( 'woocommerce_enable_guest_checkout' );
+			&& 'yes' === get_option( 'poocommerce_enable_guest_checkout' );
 	}
 
 	/**
@@ -132,7 +132,7 @@ class OrderReceivedAccess {
 		 * @param \WC_Order $order        The order for which this grace period is being assessed.
 		 * @param string    $context      Indicates the context in which we might verify the email address. Typically 'order-pay' or 'order-received'.
 		 */
-		$grace_period = (int) apply_filters( 'woocommerce_order_email_verification_grace_period', 10 * MINUTE_IN_SECONDS, $order, self::CONTEXT );
+		$grace_period = (int) apply_filters( 'poocommerce_order_email_verification_grace_period', 10 * MINUTE_IN_SECONDS, $order, self::CONTEXT );
 		$date_created = $order->get_date_created();
 
 		return $date_created instanceof \WC_DateTime && time() - $date_created->getTimestamp() <= $grace_period;
@@ -163,7 +163,7 @@ class OrderReceivedAccess {
 		 *
 		 * @param bool $verify_known_shoppers If verification is required.
 		 */
-		return (bool) apply_filters( 'woocommerce_order_received_verify_known_shoppers', true );
+		return (bool) apply_filters( 'poocommerce_order_received_verify_known_shoppers', true );
 	}
 
 	/**

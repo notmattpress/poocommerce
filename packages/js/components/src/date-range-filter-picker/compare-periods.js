@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { createElement, Component } from '@wordpress/element';
 import PropTypes from 'prop-types';
 
-import { getComparePeriods, getValidCompare } from '@woocommerce/date';
+import { getComparePeriods, getValidCompare } from '@poocommerce/date';
 
 /**
  * Internal dependencies
@@ -21,7 +21,7 @@ class ComparePeriods extends Component {
 				selected={ getValidCompare( period, compare, after, before ) }
 				onSelect={ onSelect }
 				name="compare"
-				legend={ __( 'compare to', 'woocommerce' ) }
+				legend={ __( 'compare to', 'poocommerce' ) }
 			/>
 		);
 	}

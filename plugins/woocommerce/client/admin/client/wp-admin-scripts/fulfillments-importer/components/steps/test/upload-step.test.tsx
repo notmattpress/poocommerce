@@ -389,7 +389,7 @@ describe( 'UploadStep', () => {
 
 		// apiFetch rejects with a plain object, not an Error instance.
 		mockedPrepare.mockRejectedValue( {
-			code: 'woocommerce_fulfillments_import_file_too_large',
+			code: 'poocommerce_fulfillments_import_file_too_large',
 			message:
 				'The uploaded file is larger than the allowed maximum of 8 MB.',
 			data: { status: 413 },

@@ -2,7 +2,7 @@
 /**
  * Tests for Found_From.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -20,14 +20,14 @@ class Found_From_Test extends BaseTestCase {
 	public function set_up(): void {
 		parent::set_up();
 		$this->reset_state();
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 	}
 
 	/**
 	 * Leave no state behind.
 	 */
 	public function tear_down(): void {
-		remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+		remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 		$this->reset_state();
 		parent::tear_down();
 	}
@@ -504,12 +504,12 @@ class Found_From_Test extends BaseTestCase {
 		$ip                      = ( new \ReflectionClass( WC_Analytics_Tracking::class ) )->getProperty( 'cached_ip' );
 		$ip->setAccessible( true );
 		$ip->setValue( null, null );
-		add_filter( 'woocommerce_analytics_experimental_proxy_tracking_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_experimental_proxy_tracking_enabled', '__return_true' );
 
 		try {
 			$item = Found_From::remember( array( 'product_id' => 12 ) );
 		} finally {
-			remove_all_filters( 'woocommerce_analytics_experimental_proxy_tracking_enabled' );
+			remove_all_filters( 'poocommerce_analytics_experimental_proxy_tracking_enabled' );
 			$ip->setValue( null, null );
 			$_SERVER['REMOTE_ADDR'] = $remote_addr;
 		}
@@ -545,7 +545,7 @@ class Found_From_Test extends BaseTestCase {
 	 * With ClickHouse off, nothing is stored on the cart item and the events get no found-from property.
 	 */
 	public function test_nothing_is_stored_or_sent_when_clickhouse_is_off(): void {
-		remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+		remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 		$this->set_cookie( array( $this->entry( '/shop/', 'shop' ) ) );
 
 		$this->assertNull( $this->found_from_for_add( 12, '/shop/' ) );
@@ -593,7 +593,7 @@ class Found_From_Test extends BaseTestCase {
 	}
 
 	/**
-	 * A woocommerce_cart_hash filter that returns an empty hash makes every cart look like an order without one, so
+	 * A poocommerce_cart_hash filter that returns an empty hash makes every cart look like an order without one, so
 	 * paying an admin-made order never reads the shopper's cart.
 	 */
 	public function test_order_line_props_ignore_a_cart_hash_filtered_to_empty(): void {

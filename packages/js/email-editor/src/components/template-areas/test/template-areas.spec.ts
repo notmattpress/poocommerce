@@ -94,7 +94,7 @@ describe( 'getTemplateAreaClientIds', () => {
 	} );
 
 	it( 'keeps template blocks that are not groups locked, so their content cannot be edited from the email', () => {
-		// The WooCommerce template puts the site title next to the content.
+		// The PooCommerce template puts the site title next to the content.
 		const select = createSelect( {
 			'': [ 'wrapper' ],
 			wrapper: [ 'site-title', 'content-group', 'footer' ],
@@ -107,7 +107,7 @@ describe( 'getTemplateAreaClientIds', () => {
 	} );
 
 	it( 'skips the groups that only wrap the content', () => {
-		// The WooCommerce template wraps the content in an extra group.
+		// The PooCommerce template wraps the content in an extra group.
 		const select = createSelect( {
 			'': [ 'wrapper' ],
 			wrapper: [ 'header', 'content-group', 'footer' ],

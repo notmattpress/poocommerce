@@ -1,17 +1,17 @@
 <?php
 
 declare( strict_types = 1 );
-namespace Automattic\WooCommerce\Tests\Internal\StockNotifications;
+namespace Automattic\PooCommerce\Tests\Internal\StockNotifications;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Enums\ProductStockStatus;
-use Automattic\WooCommerce\Internal\StockNotifications\Enums\NotificationStatus;
-use Automattic\WooCommerce\Internal\StockNotifications\Factory;
-use Automattic\WooCommerce\Internal\StockNotifications\Frontend\MyAccountEndpoint;
-use Automattic\WooCommerce\Internal\StockNotifications\Frontend\ProductPageIntegration;
-use Automattic\WooCommerce\Internal\StockNotifications\LegacyExtensionSupport;
-use Automattic\WooCommerce\Internal\StockNotifications\Notification;
-use Automattic\WooCommerce\Internal\StockNotifications\StockNotifications;
+use Automattic\PooCommerce\Enums\ProductStockStatus;
+use Automattic\PooCommerce\Internal\StockNotifications\Enums\NotificationStatus;
+use Automattic\PooCommerce\Internal\StockNotifications\Factory;
+use Automattic\PooCommerce\Internal\StockNotifications\Frontend\MyAccountEndpoint;
+use Automattic\PooCommerce\Internal\StockNotifications\Frontend\ProductPageIntegration;
+use Automattic\PooCommerce\Internal\StockNotifications\LegacyExtensionSupport;
+use Automattic\PooCommerce\Internal\StockNotifications\Notification;
+use Automattic\PooCommerce\Internal\StockNotifications\StockNotifications;
 use WC_Helper_Product;
 
 /**
@@ -130,7 +130,7 @@ class LegacyExtensionSupportTests extends \WC_Unit_Test_Case {
 		Constants::set_constant( 'WC_BIS_VERSION', '3.3.6' );
 		Constants::set_constant( 'WOOCOMMERCE_BIS_ALPHA_ENABLED', true );
 		update_option( StockNotifications::ENABLE_OPTION_NAME, 'no' );
-		update_option( 'woocommerce_db_version', '11.1.0' );
+		update_option( 'poocommerce_db_version', '11.1.0' );
 
 		include_once WC_ABSPATH . 'includes/wc-update-functions.php';
 
@@ -145,7 +145,7 @@ class LegacyExtensionSupportTests extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The extension's unsubscribe link cancels the sign-up it moved to WooCommerce, and is ignored for one it didn't move.
+	 * @testdox The extension's unsubscribe link cancels the sign-up it moved to PooCommerce, and is ignored for one it didn't move.
 	 */
 	public function test_legacy_unsubscribe_link(): void {
 		add_filter( 'wp_redirect', array( $this, 'intercept_redirect' ) );
@@ -278,7 +278,7 @@ class LegacyExtensionSupportTests extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox The extension's verification link verifies the sign-up it moved to WooCommerce.
+	 * @testdox The extension's verification link verifies the sign-up it moved to PooCommerce.
 	 */
 	public function test_legacy_verify_link(): void {
 		add_filter( 'wp_redirect', array( $this, 'intercept_redirect' ) );
@@ -347,7 +347,7 @@ class LegacyExtensionSupportTests extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox WooCommerce's own form replaces a theme's copy of the extension's form, which can't run without the extension.
+	 * @testdox PooCommerce's own form replaces a theme's copy of the extension's form, which can't run without the extension.
 	 *
 	 * @testWith ["<div id='wc_bis_product_form' data-bis-product-id='<?php echo $product->get_id(); ?>'></div>", false]
 	 *           ["<?php include __DIR__ . '/parts/form.php';", true]
@@ -361,7 +361,7 @@ class LegacyExtensionSupportTests extends \WC_Unit_Test_Case {
 			// Not autoloaded, as an options cleanup can leave it.
 			update_option( 'wc_bis_version', '3.3.6', false );
 		}
-		update_option( 'woocommerce_customer_stock_notifications_allow_signups', 'yes' );
+		update_option( 'poocommerce_customer_stock_notifications_allow_signups', 'yes' );
 		$this->init_stock_notifications_services();
 		$this->override_form( $contents );
 
@@ -378,7 +378,7 @@ class LegacyExtensionSupportTests extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox A theme's override of WooCommerce's form is kept, including one without the form's field on a store that never had the extension.
+	 * @testdox A theme's override of PooCommerce's form is kept, including one without the form's field on a store that never had the extension.
 	 *
 	 * @testWith ["<form class='wc_bis_form'><button name='wc_bis_register'>Custom</button></form>"]
 	 *           ["<?php if ( ! isset( $product_id ) ) { echo '<div id=\"wc_bis_product_form\"></div>'; return; } ?><button name='wc_bis_register'>Custom</button>"]
@@ -387,7 +387,7 @@ class LegacyExtensionSupportTests extends \WC_Unit_Test_Case {
 	 *
 	 * @param string $contents Template contents.
 	 */
-	public function test_woocommerce_form_override_is_kept( string $contents ): void {
+	public function test_poocommerce_form_override_is_kept( string $contents ): void {
 		$path = $this->override_form( $contents );
 
 		$this->assertSame( $path, $this->sut->handle_wc_get_template( $path, self::FORM_TEMPLATE ) );
@@ -396,7 +396,7 @@ class LegacyExtensionSupportTests extends \WC_Unit_Test_Case {
 	/**
 	 * @testdox The extension's form is kept for callers with their own default path, and while the feature is off or paused.
 	 */
-	public function test_extension_form_is_kept_outside_woocommerce_render(): void {
+	public function test_extension_form_is_kept_outside_poocommerce_render(): void {
 		$path = $this->override_form( '<div id="wc_bis_product_form"></div>' );
 
 		$this->assertSame( $path, $this->sut->handle_wc_get_template( $path, self::FORM_TEMPLATE, array(), '', '/extension/templates/' ), 'A caller with its own default path keeps its template' );

@@ -1,21 +1,21 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\AgentReadiness;
+namespace Automattic\PooCommerce\Tests\Internal\AgentReadiness;
 
-use Automattic\WooCommerce\Internal\AgentReadiness\AgentReadiness;
-use Automattic\WooCommerce\Internal\AgentReadiness\Checks\DuplicateGtinCheck;
-use Automattic\WooCommerce\Internal\AgentReadiness\Checks\ImageTooSmallCheck;
-use Automattic\WooCommerce\Internal\AgentReadiness\Checks\MissingBrandCheck;
-use Automattic\WooCommerce\Internal\AgentReadiness\Checks\MissingGtinCheck;
-use Automattic\WooCommerce\Internal\AgentReadiness\Checks\MissingRegularPriceCheck;
-use Automattic\WooCommerce\Internal\AgentReadiness\Checks\SimpleCheck;
-use Automattic\WooCommerce\Internal\AgentReadiness\FeedChannels;
-use Automattic\WooCommerce\Internal\AgentReadiness\ProductFields;
-use Automattic\WooCommerce\Internal\AgentReadiness\ProductScan;
-use Automattic\WooCommerce\Internal\AgentReadiness\ReadinessRule;
-use Automattic\WooCommerce\Internal\AgentReadiness\StoreConditions;
-use Automattic\WooCommerce\Internal\ComingSoon\ComingSoonHelper;
+use Automattic\PooCommerce\Internal\AgentReadiness\AgentReadiness;
+use Automattic\PooCommerce\Internal\AgentReadiness\Checks\DuplicateGtinCheck;
+use Automattic\PooCommerce\Internal\AgentReadiness\Checks\ImageTooSmallCheck;
+use Automattic\PooCommerce\Internal\AgentReadiness\Checks\MissingBrandCheck;
+use Automattic\PooCommerce\Internal\AgentReadiness\Checks\MissingGtinCheck;
+use Automattic\PooCommerce\Internal\AgentReadiness\Checks\MissingRegularPriceCheck;
+use Automattic\PooCommerce\Internal\AgentReadiness\Checks\SimpleCheck;
+use Automattic\PooCommerce\Internal\AgentReadiness\FeedChannels;
+use Automattic\PooCommerce\Internal\AgentReadiness\ProductFields;
+use Automattic\PooCommerce\Internal\AgentReadiness\ProductScan;
+use Automattic\PooCommerce\Internal\AgentReadiness\ReadinessRule;
+use Automattic\PooCommerce\Internal\AgentReadiness\StoreConditions;
+use Automattic\PooCommerce\Internal\ComingSoon\ComingSoonHelper;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
 
@@ -138,7 +138,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 		$this->assertSame( 1, $checks['image_alt_text']['count'] );
 
 		add_filter(
-			'woocommerce_agent_readiness_rules',
+			'poocommerce_agent_readiness_rules',
 			static function ( $rules ) {
 				unset( $rules['image_alt_text'] );
 				return $rules;
@@ -172,7 +172,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox A brand set only in Google for WooCommerce still fails, but no longer counts against Google.
+	 * @testdox A brand set only in Google for PooCommerce still fails, but no longer counts against Google.
 	 */
 	public function test_missing_brand_with_google_feed_brand(): void {
 		$sut     = new MissingBrandCheck();
@@ -180,7 +180,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 		$product->update_meta_data( '_wc_gla_brand', 'Acme' );
 		$product->save();
 
-		$this->assertTrue( $sut->fails( $product, $this->scan ), 'ChatGPT and Copilot do not read the Google for WooCommerce brand' );
+		$this->assertTrue( $sut->fails( $product, $this->scan ), 'ChatGPT and Copilot do not read the Google for PooCommerce brand' );
 		$channels = $sut->channels_for( $product, $sut->channels() );
 		$this->assertArrayNotHasKey( FeedChannels::GOOGLE, $channels );
 		$this->assertArrayHasKey( FeedChannels::CHATGPT, $channels );
@@ -283,7 +283,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 		$branded = wc_get_product( $branded->get_id() );
 		$branded->update_meta_data( '_wc_gla_mpn', 'AC-200' );
 		$branded->save();
-		$this->assertArrayNotHasKey( FeedChannels::GOOGLE, $sut->channels_for( $branded, $sut->channels() ), 'A WooCommerce Brands brand counts too' );
+		$this->assertArrayNotHasKey( FeedChannels::GOOGLE, $sut->channels_for( $branded, $sut->channels() ), 'A PooCommerce Brands brand counts too' );
 	}
 
 	/**
@@ -379,7 +379,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 			return $product instanceof \WC_Product && $product->get_id() === $first_id ? '036000291452' : $gtin;
 		};
 		$sut      = new DuplicateGtinCheck();
-		foreach ( array( 'woocommerce_product_get_global_unique_id', 'woocommerce_product_get__alg_ean' ) as $hook ) {
+		foreach ( array( 'poocommerce_product_get_global_unique_id', 'poocommerce_product_get__alg_ean' ) as $hook ) {
 			add_filter( $hook, $filter, 10, 2 );
 			try {
 				$this->assertTrue( $sut->fails( wc_get_product( $first_id ), new ProductScan() ), "The first product stores the shared GTIN ($hook)" );
@@ -437,7 +437,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 		$set( $hidden, '55123457' );
 		$set( $simple(), '55123457' );
 		// Barcode plugin fields: one GTIN in three plugins' fields, and a plugin value
-		// behind a filled WooCommerce field that is not read.
+		// behind a filled PooCommerce field that is not read.
 		update_post_meta( $simple(), '_alg_ean', '73513537' );
 		update_post_meta( $simple(), '_ts_gtin', '0073513537' );
 		$behind = $simple();
@@ -524,7 +524,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox A shared barcode ignores placeholders, and reads WooCommerce's GTIN field as the product does, so junk in it falls back to a plugin field.
+	 * @testdox A shared barcode ignores placeholders, and reads PooCommerce's GTIN field as the product does, so junk in it falls back to a plugin field.
 	 */
 	public function test_shared_gtins_skip_placeholders_and_clean_the_core_field(): void {
 		$simple = static fn(): int => WC_Helper_Product::create_simple_product()->get_id();
@@ -624,7 +624,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox A GTIN from a barcode plugin counts in the missing, invalid and duplicate checks; WooCommerce's GTIN field is read first.
+	 * @testdox A GTIN from a barcode plugin counts in the missing, invalid and duplicate checks; PooCommerce's GTIN field is read first.
 	 */
 	public function test_barcode_plugin_gtins_count_in_every_gtin_check(): void {
 		$missing   = new MissingGtinCheck();
@@ -647,7 +647,7 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 		update_post_meta( $google->get_id(), '_wc_gla_gtin', '4006381333932' );
 		$google = wc_get_product( $google->get_id() );
 
-		// Same EAN as $ean, in WooCommerce's field, plus an older plugin value that is not read.
+		// Same EAN as $ean, in PooCommerce's field, plus an older plugin value that is not read.
 		$core = WC_Helper_Product::create_simple_product();
 		update_post_meta( $core->get_id(), '_global_unique_id', '04006381333931' );
 		update_post_meta( $core->get_id(), '_alg_ean', '036000291452' );
@@ -658,13 +658,13 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 
 		$scan = new ProductScan();
 		$this->assertSame( '4006381333931', ProductFields::gtin( $ean ) );
-		$this->assertSame( '04006381333931', ProductFields::gtin( $core ), 'WooCommerce\'s GTIN field is read first' );
-		$this->assertFalse( $missing->fails( $ean, $scan ), 'An EAN for WooCommerce GTIN is a GTIN' );
+		$this->assertSame( '04006381333931', ProductFields::gtin( $core ), 'PooCommerce\'s GTIN field is read first' );
+		$this->assertFalse( $missing->fails( $ean, $scan ), 'An EAN for PooCommerce GTIN is a GTIN' );
 		$this->assertFalse( $invalid->fails( $ean, $scan ) );
 		$this->assertFalse( $missing->fails( $variable, $scan ), 'Germanized GTINs on each variation' );
 		$this->assertFalse( $invalid->fails( $variable, $scan ) );
 		$this->assertFalse( $missing->fails( $google, $scan ) );
-		$this->assertTrue( $invalid->fails( $google, $scan ), 'A Google for WooCommerce GTIN with a wrong check digit' );
+		$this->assertTrue( $invalid->fails( $google, $scan ), 'A Google for PooCommerce GTIN with a wrong check digit' );
 		$this->assertTrue( $duplicate->fails( $ean, $scan ), 'The plugin GTIN is shared with another product\'s GTIN field' );
 		$this->assertTrue( $duplicate->fails( $core, $scan ) );
 		$this->assertFalse( $duplicate->fails( $other, $scan ), 'A plugin value behind a filled GTIN field is not read, so it shares nothing' );
@@ -795,10 +795,10 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 		$sut->init( new ComingSoonHelper() );
 		$ok = static fn(): array => array_intersect_key( array_column( $sut->all(), 'ok', 'id' ), array_flip( array( 'launched', 'search_visible', 'ucp_on', 'guest_checkout' ) ) );
 
-		update_option( 'woocommerce_coming_soon', 'no' );
+		update_option( 'poocommerce_coming_soon', 'no' );
 		update_option( 'blog_public', '1' );
-		update_option( 'woocommerce_feature_ucp_enabled', 'yes' );
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_feature_ucp_enabled', 'yes' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
 		$this->assertSame(
 			array(
 				'launched'       => true,
@@ -809,11 +809,11 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 			$ok()
 		);
 
-		update_option( 'woocommerce_coming_soon', 'yes' );
-		update_option( 'woocommerce_store_pages_only', 'yes' );
+		update_option( 'poocommerce_coming_soon', 'yes' );
+		update_option( 'poocommerce_store_pages_only', 'yes' );
 		update_option( 'blog_public', '0' );
-		update_option( 'woocommerce_feature_ucp_enabled', 'no' );
-		update_option( 'woocommerce_enable_guest_checkout', 'no' );
+		update_option( 'poocommerce_feature_ucp_enabled', 'no' );
+		update_option( 'poocommerce_enable_guest_checkout', 'no' );
 		$this->assertSame(
 			array(
 				'launched'       => false,
@@ -824,10 +824,10 @@ class ReadinessChecksTest extends WC_Unit_Test_Case {
 			$ok()
 		);
 
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
-		add_filter( 'woocommerce_checkout_registration_required', '__return_true' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
+		add_filter( 'poocommerce_checkout_registration_required', '__return_true' );
 		$guest_checkout = array_column( $sut->all(), 'ok', 'id' )['guest_checkout'];
-		remove_filter( 'woocommerce_checkout_registration_required', '__return_true' );
+		remove_filter( 'poocommerce_checkout_registration_required', '__return_true' );
 		$this->assertFalse( $guest_checkout, 'An extension that requires registration should fail the check' );
 
 		$this->assertSame(

@@ -2,9 +2,9 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\StockNotifications\Admin;
+namespace Automattic\PooCommerce\Internal\StockNotifications\Admin;
 
-use Automattic\WooCommerce\Internal\StockNotifications\Admin\MenusController;
+use Automattic\PooCommerce\Internal\StockNotifications\Admin\MenusController;
 use Automattic\Jetpack\Constants;
 
 /**
@@ -43,14 +43,14 @@ class AdminManager {
 		wp_register_script( 'wc-admin-customer-stock-notifications', WC()->plugin_url() . '/assets/js/admin/wc-customer-stock-notifications' . $suffix . '.js', array( 'jquery' ), $version, true );
 
 		$params = array(
-			'i18n_wc_delete_notification_warning'       => __( 'Delete this notification permanently?', 'woocommerce' ),
-			'i18n_wc_bulk_delete_notifications_warning' => __( 'Delete the selected notifications permanently?', 'woocommerce' ),
+			'i18n_wc_delete_notification_warning'       => __( 'Delete this notification permanently?', 'poocommerce' ),
+			'i18n_wc_bulk_delete_notifications_warning' => __( 'Delete the selected notifications permanently?', 'poocommerce' ),
 		);
 
 		/*
 		 * Enqueue specific styles & scripts.
 		 */
-		if ( 'woocommerce_page_wc-customer-stock-notifications' !== $screen_id ) {
+		if ( 'poocommerce_page_wc-customer-stock-notifications' !== $screen_id ) {
 			return;
 		}
 

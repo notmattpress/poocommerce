@@ -2,11 +2,11 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Blocks\BlockTypes;
+namespace Automattic\PooCommerce\Blocks\BlockTypes;
 
-use Automattic\WooCommerce\Blocks\BlockTypes\ProductCollection\Utils as ProductCollectionUtils;
-use Automattic\WooCommerce\Internal\ProductFilters\FilterDataProvider;
-use Automattic\WooCommerce\Internal\ProductFilters\QueryClauses;
+use Automattic\PooCommerce\Blocks\BlockTypes\ProductCollection\Utils as ProductCollectionUtils;
+use Automattic\PooCommerce\Internal\ProductFilters\FilterDataProvider;
+use Automattic\PooCommerce\Internal\ProductFilters\QueryClauses;
 use WP_Block;
 
 /**
@@ -40,7 +40,7 @@ final class ProductFilterPrice extends AbstractBlock {
 	protected function initialize() {
 		parent::initialize();
 
-		add_filter( 'woocommerce_blocks_product_filters_selected_items', array( $this, 'prepare_selected_filters' ), 10, 2 );
+		add_filter( 'poocommerce_blocks_product_filters_selected_items', array( $this, 'prepare_selected_filters' ), 10, 2 );
 	}
 
 	/**
@@ -67,7 +67,7 @@ final class ProductFilterPrice extends AbstractBlock {
 		if ( $formatted_min_price && $formatted_max_price ) {
 			$item['activeLabel'] = sprintf(
 				/* translators: %1$s and %2$s are the formatted minimum and maximum prices respectively. */
-				__( 'Price: %1$s - %2$s', 'woocommerce' ),
+				__( 'Price: %1$s - %2$s', 'poocommerce' ),
 				$formatted_min_price,
 				$formatted_max_price
 			);
@@ -76,13 +76,13 @@ final class ProductFilterPrice extends AbstractBlock {
 
 		if ( ! $formatted_min_price ) {
 			/* translators: %s is the formatted maximum price. */
-			$item['activeLabel'] = sprintf( __( 'Price: Up to %s', 'woocommerce' ), $formatted_max_price );
+			$item['activeLabel'] = sprintf( __( 'Price: Up to %s', 'poocommerce' ), $formatted_max_price );
 			$item['value']       = "|{$max_price}";
 		}
 
 		if ( ! $formatted_max_price ) {
 			/* translators: %s is the formatted minimum price. */
-			$item['activeLabel'] = sprintf( __( 'Price: %s & up', 'woocommerce' ), $formatted_min_price );
+			$item['activeLabel'] = sprintf( __( 'Price: %s & up', 'poocommerce' ), $formatted_min_price );
 			$item['value']       = "{$min_price}|";
 		}
 
@@ -125,26 +125,26 @@ final class ProductFilterPrice extends AbstractBlock {
 		);
 
 		$wrapper_attributes = array(
-			'data-wp-interactive' => 'woocommerce/product-filters',
+			'data-wp-interactive' => 'poocommerce/product-filters',
 			'data-wp-key'         => wp_unique_prefixed_id( $this->get_full_block_name() ),
 		);
 
 		wp_interactivity_config(
-			'woocommerce/product-filters',
+			'poocommerce/product-filters',
 			array(
 				'activePriceLabelTemplates' => array(
 					/* translators: {{min}} and {{max}} are the formatted minimum and maximum prices respectively. */
-					'minAndMax' => __( 'Price: {{min}} - {{max}}', 'woocommerce' ),
+					'minAndMax' => __( 'Price: {{min}} - {{max}}', 'poocommerce' ),
 					/* translators: {{max}} is the formatted maximum price. */
-					'maxOnly'   => __( 'Price: Up to {{max}}', 'woocommerce' ),
+					'maxOnly'   => __( 'Price: Up to {{max}}', 'poocommerce' ),
 					/* translators: {{min}} is the formatted minimum price. */
-					'minOnly'   => __( 'Price: {{min}} & up', 'woocommerce' ),
+					'minOnly'   => __( 'Price: {{min}} & up', 'poocommerce' ),
 				),
 			)
 		);
 
 		wp_interactivity_state(
-			'woocommerce/product-filters',
+			'poocommerce/product-filters',
 			array(
 				'formattedMinPrice' => $formatted_min_price,
 				'formattedMaxPrice' => $formatted_max_price,
@@ -154,13 +154,13 @@ final class ProductFilterPrice extends AbstractBlock {
 		);
 
 		$display_style  = $attributes['displayStyle'] ?? '';
-		$is_range_style = is_string( $display_style ) && '' !== $display_style && 'woocommerce/product-filter-price-slider' !== $display_style;
+		$is_range_style = is_string( $display_style ) && '' !== $display_style && 'poocommerce/product-filter-price-slider' !== $display_style;
 		$range_items    = $is_range_style ? $this->get_price_range_items( $attributes, $block, $filter_params ) : array();
 		$items_context  = array(
 			'items'          => $range_items,
 			'selectionMode'  => 'single',
-			'storeNamespace' => 'woocommerce/product-filters',
-			'groupLabel'     => __( 'Price', 'woocommerce' ),
+			'storeNamespace' => 'poocommerce/product-filters',
+			'groupLabel'     => __( 'Price', 'poocommerce' ),
 		);
 
 		$context = array(
@@ -170,7 +170,7 @@ final class ProductFilterPrice extends AbstractBlock {
 		);
 		if ( $is_range_style ) {
 			/* translators: {{label}} is the price range label, such as "$10 - $25". */
-			$context['activeLabelTemplate'] = __( 'Price: {{label}}', 'woocommerce' );
+			$context['activeLabelTemplate'] = __( 'Price: {{label}}', 'poocommerce' );
 			$context['items']               = $range_items;
 			$context['selectionMode']       = 'single';
 		}
@@ -179,9 +179,9 @@ final class ProductFilterPrice extends AbstractBlock {
 		$is_empty            = $is_range_style ? empty( $range_items ) : ( $min_range === $max_range || ! $max_range );
 		$product_filters_key = $block->context['productFiltersKey'] ?? '';
 		if ( is_string( $product_filters_key ) && '' !== $product_filters_key ) {
-			$state = wp_interactivity_state( 'woocommerce/product-filters' );
+			$state = wp_interactivity_state( 'poocommerce/product-filters' );
 			$state['filterEmptyStates'][ $product_filters_key ][] = $is_empty;
-			wp_interactivity_state( 'woocommerce/product-filters', $state );
+			wp_interactivity_state( 'poocommerce/product-filters', $state );
 		}
 
 		if ( $is_empty ) {
@@ -210,8 +210,8 @@ final class ProductFilterPrice extends AbstractBlock {
 					$carry .= ( new \WP_Block(
 						$parsed_block,
 						array(
-							'woocommerce/rangeInput'      => $filter_context,
-							'woocommerce/selectableItems' => $items_context,
+							'poocommerce/rangeInput'      => $filter_context,
+							'poocommerce/selectableItems' => $items_context,
 						)
 					) )->render();
 					return $carry;
@@ -332,16 +332,16 @@ final class ProductFilterPrice extends AbstractBlock {
 
 		if ( ! $min ) {
 			/* translators: %s is the formatted maximum price. */
-			return sprintf( __( 'Up to %s', 'woocommerce' ), $format( $max ) );
+			return sprintf( __( 'Up to %s', 'poocommerce' ), $format( $max ) );
 		}
 
 		if ( ! $max ) {
 			/* translators: %s is the formatted minimum price. */
-			return sprintf( __( '%s & up', 'woocommerce' ), $format( $min ) );
+			return sprintf( __( '%s & up', 'poocommerce' ), $format( $min ) );
 		}
 
 		/* translators: %1$s and %2$s are the formatted minimum and maximum prices respectively. */
-		return sprintf( __( '%1$s - %2$s', 'woocommerce' ), $format( $min ), $format( $max ) );
+		return sprintf( __( '%1$s - %2$s', 'poocommerce' ), $format( $min ), $format( $max ) );
 	}
 
 	/**

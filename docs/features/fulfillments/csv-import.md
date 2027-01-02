@@ -14,9 +14,9 @@ The importer is part of [order fulfillments](./README.md) and is only available 
 There are two ways to open the import wizard:
 
 - On the orders list, select **Import fulfillments** next to **Add order**. The button is shown only to users who can add orders.
-- Go to **Tools > Import** and select **Run Importer** under **WooCommerce fulfillments (CSV)**. This opens the orders list with the wizard already open.
+- Go to **Tools > Import** and select **Run Importer** under **PooCommerce fulfillments (CSV)**. This opens the orders list with the wizard already open.
 
-The user needs the `manage_woocommerce` capability and access to the orders list. The REST endpoints check `manage_woocommerce` too.
+The user needs the `manage_poocommerce` capability and access to the orders list. The REST endpoints check `manage_poocommerce` too.
 
 The wizard has four steps:
 
@@ -53,11 +53,11 @@ The wizard detects each column from its header. Before matching, a header is cha
 | Tracking URL | No | `tracking_url`, `url` |
 | Items | No | `items`, `line_items` |
 
-To detect other header names, such as the ones a warehouse export uses, add them with the `woocommerce_fulfillments_csv_importer_column_aliases` filter. See [CSV importer filters](./hooks.md#csv-importer-filters).
+To detect other header names, such as the ones a warehouse export uses, add them with the `poocommerce_fulfillments_csv_importer_column_aliases` filter. See [CSV importer filters](./hooks.md#csv-importer-filters).
 
 What each field accepts:
 
-- **Order number**: the order ID, digits only. `#1001` is not found. Trashed orders and checkout drafts are not found. For other order numbers, such as the ones a sequential order numbers plugin shows, use the `woocommerce_fulfillments_csv_importer_resolve_order` filter.
+- **Order number**: the order ID, digits only. `#1001` is not found. Trashed orders and checkout drafts are not found. For other order numbers, such as the ones a sequential order numbers plugin shows, use the `poocommerce_fulfillments_csv_importer_resolve_order` filter.
 - **Carrier / provider**: the key or the name of a shipping provider, in any case, such as `ups` or `UPS`. Any other value is saved as a custom carrier with that name.
 - **Tracking URL**: a full URL that starts with `http://` or `https://`.
 
@@ -127,7 +127,7 @@ Each failed row has a code. The REST API reference lists [every row failure code
 
 ## Limits and long imports
 
-- **Chunk size**: each request imports 200 rows by default, and at most 25 while customers are notified, because each notified row can send an email. Change it with the [`woocommerce_fulfillments_csv_importer_chunk_size` filter](./hooks.md#csv-importer-filters).
+- **Chunk size**: each request imports 200 rows by default, and at most 25 while customers are notified, because each notified row can send an email. Change it with the [`poocommerce_fulfillments_csv_importer_chunk_size` filter](./hooks.md#csv-importer-filters).
 - **One import per user**: each user has one import at a time. Uploading a new file replaces the user's earlier import.
 - **Session lifetime**: an import that is not used for one hour expires, and each chunk restarts that hour. The uploaded file is deleted when the import finishes, when the user uploads a new file, or by a cleanup that runs a few minutes after the import expires. If the delete fails when the import finishes or is replaced, one more attempt is scheduled, as long as Action Scheduler accepts it. A delete that fails in that cleanup is not tried again, and the file stays on the server.
 - **Multisite**: each site keeps its own imports and uploaded files.

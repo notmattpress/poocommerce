@@ -5,15 +5,15 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\ExtensibleAbilities;
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannelInterface;
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannels;
-use Automattic\WooCommerce\Enums\ExtensibleAbilitiesResource;
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Abilities\Domain\MarketingChannelsQuery;
-use Automattic\WooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
+use Automattic\PooCommerce\Abilities\ExtensibleAbilities;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannelInterface;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannels;
+use Automattic\PooCommerce\Enums\ExtensibleAbilitiesResource;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Abilities\Domain\MarketingChannelsQuery;
+use Automattic\PooCommerce\Tests\Internal\Abilities\ExtensibleAbilitiesTestTrait;
 
 /**
  * Tests for the marketing-channels-query ability.
@@ -183,7 +183,7 @@ class MarketingChannelsQueryTest extends \WC_Unit_Test_Case {
 		$nameless = $this->createMock( MarketingChannelInterface::class );
 		$nameless->method( 'get_slug' )->willThrowException( new \RuntimeException( 'No slug.' ) );
 		$google = $this->create_channel( 'google' );
-		add_filter( 'woocommerce_marketing_channels', static fn() => array( $nameless, $google ) );
+		add_filter( 'poocommerce_marketing_channels', static fn() => array( $nameless, $google ) );
 		$this->expect_logged_error( 'No slug.' );
 
 		$result = $this->sut->execute();
@@ -201,10 +201,10 @@ class MarketingChannelsQueryTest extends \WC_Unit_Test_Case {
 		$broken->method( 'get_slug' )->willReturn( 'broken' );
 		$broken->method( 'get_name' )->willThrowException( new \RuntimeException( 'Token expired.' ) );
 		$google = $this->create_channel( 'google' );
-		add_filter( 'woocommerce_marketing_channels', static fn() => array( $broken, $google ) );
+		add_filter( 'poocommerce_marketing_channels', static fn() => array( $broken, $google ) );
 		$logger = $this->createMock( \WC_Logger_Interface::class );
 		$logger->method( 'error' )->willThrowException( new \RuntimeException( 'Disk full.' ) );
-		add_filter( 'woocommerce_logging_class', static fn() => $logger );
+		add_filter( 'poocommerce_logging_class', static fn() => $logger );
 
 		$result = $this->sut->execute();
 
@@ -218,7 +218,7 @@ class MarketingChannelsQueryTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_skips_entries_that_are_not_channels(): void {
 		$this->registry->register( $this->create_channel( 'google' ) );
-		add_filter( 'woocommerce_marketing_channels', static fn( $channels ) => array_merge( $channels, array( 'tiktok', null, new \stdClass() ) ) );
+		add_filter( 'poocommerce_marketing_channels', static fn( $channels ) => array_merge( $channels, array( 'tiktok', null, new \stdClass() ) ) );
 
 		$result = $this->sut->execute();
 
@@ -230,13 +230,13 @@ class MarketingChannelsQueryTest extends \WC_Unit_Test_Case {
 	 * @testdox Should log and return an error when a filter does not return a list of channels.
 	 */
 	public function test_returns_error_when_filter_returns_no_list(): void {
-		add_filter( 'woocommerce_marketing_channels', '__return_false' );
+		add_filter( 'poocommerce_marketing_channels', '__return_false' );
 		$this->expect_logged_error( 'array_values()' );
 
 		$result = $this->sut->execute();
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_marketing_channel_unavailable', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_marketing_channel_unavailable', $result->get_error_code() );
 		$this->assertSame( 500, $result->get_error_data()['status'] );
 	}
 
@@ -249,7 +249,7 @@ class MarketingChannelsQueryTest extends \WC_Unit_Test_Case {
 		$this->registry->register( $this->create_channel( 'tiktok' ) );
 
 		$result = $this->sut->execute();
-		update_option( 'woocommerce_feature_extensible_abilities_enabled', 'no' );
+		update_option( 'poocommerce_feature_extensible_abilities_enabled', 'no' );
 		$without_feature = $this->sut->execute();
 
 		$this->assertNotWPError( $result );
@@ -367,6 +367,6 @@ class MarketingChannelsQueryTest extends \WC_Unit_Test_Case {
 	private function expect_logged_error( string $reason ): void {
 		$logger = $this->createMock( \WC_Logger_Interface::class );
 		$logger->expects( $this->once() )->method( 'error' )->with( $this->stringContains( $reason ), $this->callback( static fn( $context ) => 'marketing-channels' === $context['source'] ) );
-		add_filter( 'woocommerce_logging_class', static fn() => $logger );
+		add_filter( 'poocommerce_logging_class', static fn() => $logger );
 	}
 }

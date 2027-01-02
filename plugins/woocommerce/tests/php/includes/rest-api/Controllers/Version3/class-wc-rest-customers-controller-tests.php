@@ -119,7 +119,7 @@ class WC_REST_Customers_Controller_Test extends WC_Unit_Test_Case {
 		$api_request->set_param( 'username', 'admin2' );
 		$api_request->set_param( 'email', 'admin2example.com' );
 		$this->assertEquals(
-			'woocommerce_rest_cannot_edit',
+			'poocommerce_rest_cannot_edit',
 			$this->sut->update_item_permissions_check( $api_request )->get_error_code(),
 			'Sensitive fields cannot be updated via the customers api.'
 		);
@@ -152,7 +152,7 @@ class WC_REST_Customers_Controller_Test extends WC_Unit_Test_Case {
 		$result = $this->sut->update_item_permissions_check( $api_request );
 
 		$this->assertWPError( $result, 'A shop manager cannot update a mixed-role administrator.' );
-		$this->assertSame( 'woocommerce_rest_cannot_edit', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_rest_cannot_edit', $result->get_error_code() );
 	}
 
 	/**
@@ -171,7 +171,7 @@ class WC_REST_Customers_Controller_Test extends WC_Unit_Test_Case {
 		$result = $this->sut->update_item_permissions_check( $api_request );
 
 		$this->assertWPError( $result, 'A non-administrator cannot update an administrator.' );
-		$this->assertSame( 'woocommerce_rest_cannot_edit', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_rest_cannot_edit', $result->get_error_code() );
 		$this->assertFalse( wc_rest_check_user_permissions( 'edit', $this->admin_id ) );
 
 		$api_request->set_param( 'id', $this->customer_id );
@@ -213,7 +213,7 @@ class WC_REST_Customers_Controller_Test extends WC_Unit_Test_Case {
 		$result = $this->sut->delete_item_permissions_check( $api_request );
 
 		$this->assertWPError( $result, 'A non-administrator cannot delete a mixed-role administrator.' );
-		$this->assertSame( 'woocommerce_rest_cannot_delete', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_rest_cannot_delete', $result->get_error_code() );
 		$this->assertFalse( wc_rest_check_user_permissions( 'delete', $mixed_role_id ) );
 
 		$api_request->set_param( 'id', $this->customer_id );
@@ -250,7 +250,7 @@ class WC_REST_Customers_Controller_Test extends WC_Unit_Test_Case {
 
 		$api_request->set_param( 'id', $this->admin_id );
 		$this->assertEquals(
-			'woocommerce_rest_cannot_delete',
+			'poocommerce_rest_cannot_delete',
 			$this->sut->delete_item_permissions_check( $api_request )->get_error_code(),
 			'An admin user cannot delete any admin user from customer API.'
 		);

@@ -1,7 +1,7 @@
 /**
  * External dependencies
  */
-import { test, expect } from '@woocommerce/e2e-utils';
+import { test, expect } from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -22,7 +22,7 @@ test.describe(
 				// A template for one category, so no other page changes.
 				const template = await createCategoryTemplate(
 					'tshirts',
-					'<!-- wp:woocommerce/legacy-template {"template":"taxonomy-product_cat"} /-->'
+					'<!-- wp:poocommerce/legacy-template {"template":"taxonomy-product_cat"} /-->'
 				);
 				await admin.visitSiteEditor( {
 					postId: template.id,
@@ -31,7 +31,7 @@ test.describe(
 				} );
 
 				await editor.insertBlock( {
-					name: 'woocommerce/filter-wrapper',
+					name: 'poocommerce/filter-wrapper',
 					attributes: {
 						filterType: 'stock-filter',
 						heading: 'Filter By Stock',
@@ -49,7 +49,7 @@ test.describe(
 			page,
 		} ) => {
 			const stockFilter = await frontendUtils.getBlockByName(
-				'woocommerce/filter-wrapper'
+				'poocommerce/filter-wrapper'
 			);
 			await stockFilter.getByText( 'Out of Stock' ).click();
 
@@ -58,7 +58,7 @@ test.describe(
 			);
 
 			const legacyTemplate = await frontendUtils.getBlockByName(
-				'woocommerce/legacy-template'
+				'poocommerce/legacy-template'
 			);
 			const products = legacyTemplate
 				.getByRole( 'list' )

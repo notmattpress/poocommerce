@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Enums\ExtensibleAbilitiesResource;
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ShippingZoneAbilityTrait;
+use Automattic\PooCommerce\Enums\ExtensibleAbilitiesResource;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ShippingZoneAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ class ShippingZoneUpdate extends ActionableAbility {
 	use ShippingZoneAbilityTrait;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/shipping-zone-update';
+	public const ABILITY_NAME = 'poocommerce/shipping-zone-update';
 
 	/**
 	 * Stored values of the fields the call changes.
@@ -42,9 +42,9 @@ class ShippingZoneUpdate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Update shipping zone', 'woocommerce' ),
-			'description'         => __( 'Rename a shipping zone, move it in the matching order, or change its regions. Send its id from shipping-zones-query and only the fields to change. Locations replace the whole list, so to add a region send the current ones with it. Confirm with the merchant before removing a region, since customers there lose the zone\'s shipping methods. Returns previous with the stored values of the fields sent; send them back to undo the change.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Update shipping zone', 'poocommerce' ),
+			'description'         => __( 'Rename a shipping zone, move it in the matching order, or change its regions. Send its id from shipping-zones-query and only the fields to change. Locations replace the whole list, so to add a region send the current ones with it. Confirm with the merchant before removing a region, since customers there lose the zone\'s shipping methods. Returns previous with the stored values of the fields sent; send them back to undo the change.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array_merge(
@@ -65,7 +65,7 @@ class ShippingZoneUpdate extends ActionableAbility {
 					'zone'     => self::get_zone_output_schema(),
 					'previous' => array(
 						'type'                 => 'object',
-						'description'          => __( 'Stored values of the fields sent, before the change. A value that is not valid input is left out.', 'woocommerce' ),
+						'description'          => __( 'Stored values of the fields sent, before the change. A value that is not valid input is left out.', 'poocommerce' ),
 						'properties'           => self::get_change_properties(),
 						'additionalProperties' => false,
 					),
@@ -122,7 +122,7 @@ class ShippingZoneUpdate extends ActionableAbility {
 
 		$zone = self::get_changeable_zone_or_error(
 			$input['id'],
-			__( 'The "Locations not covered by your other zones" zone cannot be changed. It applies to every address no other zone matches.', 'woocommerce' )
+			__( 'The "Locations not covered by your other zones" zone cannot be changed. It applies to every address no other zone matches.', 'poocommerce' )
 		);
 		if ( is_wp_error( $zone ) ) {
 			return $zone;
@@ -130,8 +130,8 @@ class ShippingZoneUpdate extends ActionableAbility {
 
 		if ( empty( array_intersect_key( $input, self::get_change_properties() ) ) ) {
 			return new \WP_Error(
-				'woocommerce_ability_no_fields',
-				__( 'No change was sent. Send at least one of name, order or locations, in addition to the id.', 'woocommerce' ),
+				'poocommerce_ability_no_fields',
+				__( 'No change was sent. Send at least one of name, order or locations, in addition to the id.', 'poocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -246,15 +246,15 @@ class ShippingZoneUpdate extends ActionableAbility {
 		return array(
 			'name'      => array(
 				'type'        => 'string',
-				'description' => __( 'Zone name, shown only to the store team. Up to 200 characters.', 'woocommerce' ),
+				'description' => __( 'Zone name, shown only to the store team. Up to 200 characters.', 'poocommerce' ),
 				'maxLength'   => 200,
 			),
 			'order'     => array(
 				'type'        => 'integer',
-				'description' => __( 'Position among the zones. Lower is matched first.', 'woocommerce' ),
+				'description' => __( 'Position among the zones. Lower is matched first.', 'poocommerce' ),
 				'minimum'     => 0,
 			),
-			'locations' => self::get_locations_input_schema( __( 'Every region the zone covers after the change, up to 1000. Replaces the current list.', 'woocommerce' ) ),
+			'locations' => self::get_locations_input_schema( __( 'Every region the zone covers after the change, up to 1000. Replaces the current list.', 'poocommerce' ) ),
 		);
 	}
 }

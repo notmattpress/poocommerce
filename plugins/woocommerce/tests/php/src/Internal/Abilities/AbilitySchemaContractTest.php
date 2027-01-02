@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities;
 
 /**
- * Checks the registered schemas and annotations of every WooCommerce ability, without running any of them.
+ * Checks the registered schemas and annotations of every PooCommerce ability, without running any of them.
  */
 class AbilitySchemaContractTest extends \WC_Unit_Test_Case {
 
@@ -25,12 +25,12 @@ class AbilitySchemaContractTest extends \WC_Unit_Test_Case {
 	 * Create and update abilities that have no query to compare with, and why.
 	 */
 	private const WRITES_WITHOUT_QUERY = array(
-		'woocommerce/shipping-zone-method-create' => 'Methods are nested in shipping-zones-query and their settings are free-form.',
-		'woocommerce/shipping-zone-method-update' => 'Methods are nested in shipping-zones-query and their settings are free-form.',
+		'poocommerce/shipping-zone-method-create' => 'Methods are nested in shipping-zones-query and their settings are free-form.',
+		'poocommerce/shipping-zone-method-update' => 'Methods are nested in shipping-zones-query and their settings are free-form.',
 	);
 
 	/**
-	 * One row for each registered WooCommerce ability.
+	 * One row for each registered PooCommerce ability.
 	 *
 	 * @return array<string, array{0: string}>
 	 */
@@ -64,7 +64,7 @@ class AbilitySchemaContractTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_writes_have_a_query(): void {
 		$names = self::get_ability_names();
-		$this->assertContains( 'woocommerce/products-query', $names, 'The Core abilities should be registered, or every case passes without checking anything.' );
+		$this->assertContains( 'poocommerce/products-query', $names, 'The Core abilities should be registered, or every case passes without checking anything.' );
 
 		$violations = array();
 		foreach ( $names as $name ) {
@@ -225,14 +225,14 @@ class AbilitySchemaContractTest extends \WC_Unit_Test_Case {
 	}
 
 	/**
-	 * Registered ability names in the woocommerce namespace.
+	 * Registered ability names in the poocommerce namespace.
 	 *
 	 * @return string[]
 	 */
 	private static function get_ability_names(): array {
 		$names = array();
 		foreach ( wp_get_abilities() as $ability ) {
-			if ( 0 === strpos( $ability->get_name(), 'woocommerce/' ) ) {
+			if ( 0 === strpos( $ability->get_name(), 'poocommerce/' ) ) {
 				$names[] = $ability->get_name();
 			}
 		}

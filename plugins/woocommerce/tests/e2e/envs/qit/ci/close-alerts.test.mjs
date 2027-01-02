@@ -21,7 +21,7 @@ const COMMIT = 'c'.repeat( 40 );
 const OTHER_COMMIT = 'd'.repeat( 40 );
 const UNRECORDED_NIGHTLY = '60-1';
 const RUN_ID = 90;
-const RUN_URL = `https://github.com/woocommerce/woocommerce/actions/runs/${ RUN_ID }`;
+const RUN_URL = `https://github.com/poocommerce/poocommerce/actions/runs/${ RUN_ID }`;
 const CHECKED_AT = '2026-12-23T07:49:00Z';
 
 // Answers from $STUB_DIR/github.json through the script's own jq filters. As on GitHub, a listing is limited to the
@@ -201,7 +201,7 @@ const closeAlerts = ( { checkedAt = CHECKED_AT, failThreads = [] } = {} ) => {
 				STUB_DIR: workPath,
 				FAIL_THREADS: failThreads.join( ',' ),
 				GITHUB_SERVER_URL: 'https://github.com',
-				GITHUB_REPOSITORY: 'woocommerce/woocommerce',
+				GITHUB_REPOSITORY: 'poocommerce/poocommerce',
 				GITHUB_RUN_ID: String( RUN_ID ),
 			},
 		}

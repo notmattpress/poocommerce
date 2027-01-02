@@ -8,7 +8,7 @@ import { Component, Fragment } from '@wordpress/element';
 import { compose } from '@wordpress/compose';
 import PropTypes from 'prop-types';
 import { withDispatch, withSelect } from '@wordpress/data';
-import { onboardingStore } from '@woocommerce/data';
+import { onboardingStore } from '@poocommerce/data';
 
 const getAuthUrlQuery = ( { redirectUrl, from } ) => ( {
 	redirectUrl: redirectUrl || window.location.href,
@@ -96,7 +96,7 @@ export class Connect extends Component {
 
 		this.setState( { isRetrying: true } );
 		// The busy button is only visual; the wait can take seconds.
-		speak( __( 'Connecting to WordPress.com…', 'woocommerce' ) );
+		speak( __( 'Connecting to WordPress.com…', 'poocommerce' ) );
 		// Only a click forces registration; the URL fetched on render stays unforced.
 		const response = await requestJetpackAuthUrl( {
 			...getAuthUrlQuery( this.props ),
@@ -128,7 +128,7 @@ export class Connect extends Component {
 		createNotice(
 			'error',
 			response?.errors?.[ 0 ] ||
-				__( 'Error requesting connection URL.', 'woocommerce' )
+				__( 'Error requesting connection URL.', 'poocommerce' )
 		);
 	}
 
@@ -148,7 +148,7 @@ export class Connect extends Component {
 						isPrimary
 						onClick={ this.retryConnection }
 					>
-						{ __( 'Retry', 'woocommerce' ) }
+						{ __( 'Retry', 'poocommerce' ) }
 					</Button>
 				) : (
 					<Button
@@ -156,17 +156,17 @@ export class Connect extends Component {
 						isPrimary
 						onClick={ this.connectJetpack }
 					>
-						{ __( 'Connect', 'woocommerce' ) }
+						{ __( 'Connect', 'poocommerce' ) }
 					</Button>
 				) }
 				{ onSkip && (
 					<Button onClick={ this.skip }>
-						{ skipText || __( 'No thanks', 'woocommerce' ) }
+						{ skipText || __( 'No thanks', 'poocommerce' ) }
 					</Button>
 				) }
 				{ onAbort && (
 					<Button onClick={ this.abort }>
-						{ abortText || __( 'Abort', 'woocommerce' ) }
+						{ abortText || __( 'Abort', 'poocommerce' ) }
 					</Button>
 				) }
 			</Fragment>
@@ -257,14 +257,14 @@ export default compose(
 			hasFinishedResolution( 'getJetpackAuthUrl', [ queryArgs ] ) &&
 			! jetpackAuthUrlResponse
 		) {
-			error = __( 'Error requesting connection URL.', 'woocommerce' );
+			error = __( 'Error requesting connection URL.', 'poocommerce' );
 		}
 
 		if ( jetpackAuthUrlResponse?.errors?.length ) {
 			// A registration held back after a 5xx failure reports an empty message.
 			error =
 				jetpackAuthUrlResponse.errors[ 0 ] ||
-				__( 'Error requesting connection URL.', 'woocommerce' );
+				__( 'Error requesting connection URL.', 'poocommerce' );
 		}
 
 		return {

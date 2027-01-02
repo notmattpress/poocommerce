@@ -6,7 +6,7 @@ import { getCookie, generateRandomToken } from './utils';
 /**
  * Remembers that this browser's `tk_ai` was rewritten as `SameSite=Lax`, so the rewrite, which restarts its expiry, happens once.
  */
-export const LAX_MARKER_KEY = 'woocommerceanalytics_tk_ai_lax';
+export const LAX_MARKER_KEY = 'poocommerceanalytics_tk_ai_lax';
 
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -58,7 +58,7 @@ export function maybeSetAnonId(): void {
 		return;
 	}
 
-	// WooCommerce's admin `tk_ai` (`woo:`) is a session cookie with no SameSite. Links already send it, and a rewrite would keep it a year.
+	// PooCommerce's admin `tk_ai` (`woo:`) is a session cookie with no SameSite. Links already send it, and a rewrite would keep it a year.
 	const lowerId = anonId.toLowerCase();
 	if (
 		lowerId.startsWith( 'woo:' ) ||

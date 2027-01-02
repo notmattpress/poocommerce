@@ -2,9 +2,9 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Utilities;
+namespace Automattic\PooCommerce\Tests\Utilities;
 
-use Automattic\WooCommerce\Utilities\NumberUtil;
+use Automattic\PooCommerce\Utilities\NumberUtil;
 
 /**
  * A collection of tests for the string utility class.
@@ -393,9 +393,9 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 			'€' => 'EUR',
 			'₹' => 'INR',
 		);
-		update_option( 'woocommerce_currency', $currencies[ $currency_symbol ] );
-		update_option( 'woocommerce_price_thousand_sep', $thousand_separator );
-		update_option( 'woocommerce_price_decimal_sep', $decimal_separator );
+		update_option( 'poocommerce_currency', $currencies[ $currency_symbol ] );
+		update_option( 'poocommerce_price_thousand_sep', $thousand_separator );
+		update_option( 'poocommerce_price_decimal_sep', $decimal_separator );
 
 		$actual = NumberUtil::sanitize_cost_in_current_locale( $input );
 		$this->assertSame( $expected, $actual );
@@ -422,8 +422,8 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 	 * @param string $decimal_separator  Store decimal separator.
 	 */
 	public function test_rejects_invalid_final_thousands_group( string $input, string $thousand_separator, string $decimal_separator ): void {
-		update_option( 'woocommerce_price_thousand_sep', $thousand_separator );
-		update_option( 'woocommerce_price_decimal_sep', $decimal_separator );
+		update_option( 'poocommerce_price_thousand_sep', $thousand_separator );
+		update_option( 'poocommerce_price_decimal_sep', $decimal_separator );
 
 		$this->expectException( \InvalidArgumentException::class );
 		NumberUtil::sanitize_cost_in_current_locale( $input );
@@ -433,10 +433,10 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 	 * @testdox sanitize_cost_in_current_locale should properly handle slashes in input
 	 */
 	public function test_sanitize_cost_in_current_locale_slashes() {
-		update_option( 'woocommerce_currency', 'USD' );
-		update_option( 'woocommerce_currency_pos', 'left' );
-		update_option( 'woocommerce_price_thousand_sep', ',' );
-		update_option( 'woocommerce_price_decimal_sep', '.' );
+		update_option( 'poocommerce_currency', 'USD' );
+		update_option( 'poocommerce_currency_pos', 'left' );
+		update_option( 'poocommerce_price_thousand_sep', ',' );
+		update_option( 'poocommerce_price_decimal_sep', '.' );
 
 		$actual = NumberUtil::sanitize_cost_in_current_locale( '1\\,234\\.56' );
 		$this->assertEquals( '1234.56', $actual );
@@ -446,10 +446,10 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 	 * @testdox sanitize_cost_in_current_locale should error with unrelated HTML entities in input
 	 */
 	public function test_sanitize_cost_in_current_locale_html_entities() {
-		update_option( 'woocommerce_currency', 'USD' );
-		update_option( 'woocommerce_currency_pos', 'left' );
-		update_option( 'woocommerce_price_thousand_sep', ',' );
-		update_option( 'woocommerce_price_decimal_sep', '.' );
+		update_option( 'poocommerce_currency', 'USD' );
+		update_option( 'poocommerce_currency_pos', 'left' );
+		update_option( 'poocommerce_price_thousand_sep', ',' );
+		update_option( 'poocommerce_price_decimal_sep', '.' );
 
 		// WordPress 7.2's HTML API-based KSES parser can output a literal non-breaking space instead of &nbsp;.
 		// Accept either representation while still checking that the invalid value is rejected.
@@ -461,10 +461,10 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 	 * @testdox sanitize_cost_in_current_locale should error with unsafe HTML in input
 	 */
 	public function test_sanitize_cost_in_current_locale_unsafe_html() {
-		update_option( 'woocommerce_currency', 'USD' );
-		update_option( 'woocommerce_currency_pos', 'left' );
-		update_option( 'woocommerce_price_thousand_sep', ',' );
-		update_option( 'woocommerce_price_decimal_sep', '.' );
+		update_option( 'poocommerce_currency', 'USD' );
+		update_option( 'poocommerce_currency_pos', 'left' );
+		update_option( 'poocommerce_price_thousand_sep', ',' );
+		update_option( 'poocommerce_price_decimal_sep', '.' );
 
 		$this->expectExceptionMessage( '&lt;b&gt;1,234.56&lt;/b&gt; is not a valid numeric value. Allowed characters are numbers, the thousand (,), and decimal (.) separators.' );
 		// Legacy KSES preserves script contents, while WordPress 7.2's HTML API-based parser removes them.
@@ -748,9 +748,9 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 		bool $should_throw
 	) {
 		// Set up locale settings via WordPress options.
-		update_option( 'woocommerce_currency', '$' === $currency_symbol ? 'USD' : ( '€' === $currency_symbol ? 'EUR' : 'CHF' ) );
-		update_option( 'woocommerce_price_thousand_sep', $thousand_separator );
-		update_option( 'woocommerce_price_decimal_sep', $decimal_separator );
+		update_option( 'poocommerce_currency', '$' === $currency_symbol ? 'USD' : ( '€' === $currency_symbol ? 'EUR' : 'CHF' ) );
+		update_option( 'poocommerce_price_thousand_sep', $thousand_separator );
+		update_option( 'poocommerce_price_decimal_sep', $decimal_separator );
 
 		if ( $should_throw ) {
 			try {
@@ -842,9 +842,9 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 		string $expected_error
 	) {
 		// Set up locale settings.
-		update_option( 'woocommerce_currency', '$' === $currency_symbol ? 'USD' : ( '€' === $currency_symbol ? 'EUR' : 'CHF' ) );
-		update_option( 'woocommerce_price_thousand_sep', $thousand_separator );
-		update_option( 'woocommerce_price_decimal_sep', $decimal_separator );
+		update_option( 'poocommerce_currency', '$' === $currency_symbol ? 'USD' : ( '€' === $currency_symbol ? 'EUR' : 'CHF' ) );
+		update_option( 'poocommerce_price_thousand_sep', $thousand_separator );
+		update_option( 'poocommerce_price_decimal_sep', $decimal_separator );
 
 		$this->expectException( \InvalidArgumentException::class );
 		$this->expectExceptionMessage( $expected_error );
@@ -864,9 +864,9 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 	 * @testdox `round_amount` keeps every decimal a store with more decimals than WC_ROUNDING_PRECISION shows.
 	 */
 	public function test_round_amount_keeps_many_decimals(): void {
-		update_option( 'woocommerce_price_num_decimals', 8 );
+		update_option( 'poocommerce_price_num_decimals', 8 );
 		$rounded = NumberUtil::round_amount( '0.123456789', 8 );
-		update_option( 'woocommerce_price_num_decimals', 2 );
+		update_option( 'poocommerce_price_num_decimals', 2 );
 
 		$this->assertSame( 0.12345679, $rounded );
 	}
@@ -876,9 +876,9 @@ class NumberUtilTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_round_amount_rounding_mode_with_lowered_precision(): void {
 		$precision = fn() => 2;
-		add_filter( 'woocommerce_internal_rounding_precision', $precision );
+		add_filter( 'poocommerce_internal_rounding_precision', $precision );
 		$half_down = NumberUtil::round_amount( 4.975, 2, PHP_ROUND_HALF_DOWN );
-		remove_filter( 'woocommerce_internal_rounding_precision', $precision );
+		remove_filter( 'poocommerce_internal_rounding_precision', $precision );
 
 		$this->assertSame( 4.97, $half_down );
 	}

@@ -19,7 +19,7 @@ reviews:
         regardless of whether it lives in the `Internal` namespace — third-party code implements and consumes some of
         these contracts in practice. Flag such changes and ask the author to state the backwards-compatibility impact in
         the PR description. Call out explicitly when a method is added to an interface that external code can implement:
-        this is a backwards-incompatible change because existing implementers fatal on load (e.g. WooCommerce 10.9.0 was
+        this is a backwards-incompatible change because existing implementers fatal on load (e.g. PooCommerce 10.9.0 was
         reverted on WP Cloud after a required method was added to `FeedInterface`). Suggest a non-breaking alternative
         such as adding the method to a concrete class, introducing a new interface, or providing a default via an
         abstract base class. For renames or removals of existing public symbols, follow the deprecate-don't-rename
@@ -29,10 +29,10 @@ reviews:
         sufficient checks in place to prevent accidental data loss. As an example, if deleting a draft order, check that
         the order status is indeed `draft` or `checkout-draft`. Also think about whether race conditions could occur and
         delete orders that don't belong to the current customer. When in doubt, ask for clarification in the PR comments.
-    - path: 'plugins/woocommerce/tests/php/**/*.php'
+    - path: 'plugins/poocommerce/tests/php/**/*.php'
       instructions: |
         Flag tests that add bloat without catching regressions.
-        Full rules: `.ai/skills/woocommerce-backend-dev/unit-tests.md`.
+        Full rules: `.ai/skills/poocommerce-backend-dev/unit-tests.md`.
         Performative tests: ask "if the code had a bug, would this test fail?" Flag tests that:
         - Assert what PHP or WordPress already guarantees, such as a setter with no validation storing its input, or an
           internal constant (retry count, TTL) equal to the literal the class defines.

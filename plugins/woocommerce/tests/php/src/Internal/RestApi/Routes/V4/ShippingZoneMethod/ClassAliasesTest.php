@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-namespace Automattic\WooCommerce\Tests\Internal\RestApi\Routes\V4\ShippingZoneMethod;
+namespace Automattic\PooCommerce\Tests\Internal\RestApi\Routes\V4\ShippingZoneMethod;
 
-use Automattic\WooCommerce\Internal\Shipping\ShippingZoneMethodService;
+use Automattic\PooCommerce\Internal\Shipping\ShippingZoneMethodService;
 use WC_Unit_Test_Case;
 
 /**
@@ -11,7 +11,7 @@ use WC_Unit_Test_Case;
  */
 class ClassAliasesTest extends WC_Unit_Test_Case {
 
-	private const OLD_SERVICE = 'Automattic\WooCommerce\Internal\RestApi\Routes\V4\ShippingZoneMethod\ShippingZoneMethodService';
+	private const OLD_SERVICE = 'Automattic\PooCommerce\Internal\RestApi\Routes\V4\ShippingZoneMethod\ShippingZoneMethodService';
 
 	/**
 	 * @testdox The old ShippingZoneMethodService FQCN autoloads and aliases the relocated class.

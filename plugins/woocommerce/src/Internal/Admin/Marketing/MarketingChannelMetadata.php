@@ -2,10 +2,10 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\Admin\Marketing;
+namespace Automattic\PooCommerce\Internal\Admin\Marketing;
 
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannelInterface;
-use Automattic\WooCommerce\Enums\MarketingChannelSection;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannelInterface;
+use Automattic\PooCommerce\Enums\MarketingChannelSection;
 
 /**
  * Resolves and normalizes optional marketing channel metadata.

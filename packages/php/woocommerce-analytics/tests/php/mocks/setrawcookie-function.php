@@ -2,7 +2,7 @@
 /**
  * Records the cookies the tracking class sends, which PHPUnit's CLI would drop. Load it only in a separate process.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;

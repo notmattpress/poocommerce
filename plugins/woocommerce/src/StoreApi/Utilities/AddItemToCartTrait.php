@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
-namespace Automattic\WooCommerce\StoreApi\Utilities;
+namespace Automattic\PooCommerce\StoreApi\Utilities;
 
-use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
+use Automattic\PooCommerce\StoreApi\Exceptions\RouteException;
 
 /**
  * Adds one item from a request to the cart: refuses a cart item key, filters the item data, adds the item through the
@@ -10,7 +10,7 @@ use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
  *
  * @internal This trait is not part of the public API and may change at any time.
  *
- * @phpstan-require-extends \Automattic\WooCommerce\StoreApi\Routes\V1\AbstractCartRoute
+ * @phpstan-require-extends \Automattic\PooCommerce\StoreApi\Routes\V1\AbstractCartRoute
  */
 trait AddItemToCartTrait {
 	/**
@@ -26,7 +26,7 @@ trait AddItemToCartTrait {
 	protected function add_item_to_cart_from_request( \WP_REST_Request $request ) {
 		// Do not allow key to be specified during creation.
 		if ( ! empty( $request['key'] ) ) {
-			throw new RouteException( 'woocommerce_rest_cart_item_exists', esc_html__( 'Cannot create an existing cart item.', 'woocommerce' ), 400 );
+			throw new RouteException( 'poocommerce_rest_cart_item_exists', esc_html__( 'Cannot create an existing cart item.', 'poocommerce' ), 400 );
 		}
 
 		/**
@@ -37,7 +37,7 @@ trait AddItemToCartTrait {
 		 *
 		 * CartController::add_to_cart only expects the keys id, quantity, variation, and cart_item_data, so other values
 		 * may be ignored. CartController::add_to_cart (and core) do already have a filter hook called
-		 * woocommerce_add_cart_item, but this does not have access to the original Store API request like this hook does.
+		 * poocommerce_add_cart_item, but this does not have access to the original Store API request like this hook does.
 		 *
 		 * @since 8.8.0
 		 *
@@ -45,7 +45,7 @@ trait AddItemToCartTrait {
 		 * @return array
 		 */
 		$add_to_cart_data = apply_filters(
-			'woocommerce_store_api_add_to_cart_data',
+			'poocommerce_store_api_add_to_cart_data',
 			array(
 				'id'             => $request['id'],
 				'quantity'       => $request['quantity'],
@@ -71,7 +71,7 @@ trait AddItemToCartTrait {
 			 *
 			 * @since 10.6.0
 			 */
-			do_action( 'internal_woocommerce_cart_item_added_from_user_request', $product_id, $quantity );
+			do_action( 'internal_poocommerce_cart_item_added_from_user_request', $product_id, $quantity );
 		}
 	}
 }

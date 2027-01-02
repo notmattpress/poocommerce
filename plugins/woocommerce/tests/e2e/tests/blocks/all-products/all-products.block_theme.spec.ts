@@ -7,16 +7,16 @@ import {
 	getProductAttributeIds,
 	PostCompiler,
 	test as base,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
-const BLOCK_NAME = 'woocommerce/all-products';
+const BLOCK_NAME = 'poocommerce/all-products';
 const BLOCK_TITLE = 'All Products';
 
 // Saved markup from before the editor was replaced with a deprecation notice.
 // A newly inserted block no longer receives columns, rows, or layoutConfig.
-const ALL_PRODUCTS_MARKUP = `<!-- wp:woocommerce/all-products {"columns":3,"rows":3,"alignButtons":false,"contentVisibility":{"orderBy":true},"orderby":"date","layoutConfig":[["woocommerce/product-image",{"imageSizing":"cropped"}],["woocommerce/product-title"],["woocommerce/product-price"],["woocommerce/product-rating"],["woocommerce/product-button"]]} -->
-<div class="wp-block-woocommerce-all-products wc-block-all-products" data-attributes="{&quot;alignButtons&quot;:false,&quot;columns&quot;:3,&quot;contentVisibility&quot;:{&quot;orderBy&quot;:true},&quot;isPreview&quot;:false,&quot;layoutConfig&quot;:[[&quot;woocommerce/product-image&quot;,{&quot;imageSizing&quot;:&quot;cropped&quot;}],[&quot;woocommerce/product-title&quot;],[&quot;woocommerce/product-price&quot;],[&quot;woocommerce/product-rating&quot;],[&quot;woocommerce/product-button&quot;]],&quot;orderby&quot;:&quot;date&quot;,&quot;rows&quot;:3}"></div>
-<!-- /wp:woocommerce/all-products -->`;
+const ALL_PRODUCTS_MARKUP = `<!-- wp:poocommerce/all-products {"columns":3,"rows":3,"alignButtons":false,"contentVisibility":{"orderBy":true},"orderby":"date","layoutConfig":[["poocommerce/product-image",{"imageSizing":"cropped"}],["poocommerce/product-title"],["poocommerce/product-price"],["poocommerce/product-rating"],["poocommerce/product-button"]]} -->
+<div class="wp-block-poocommerce-all-products wc-block-all-products" data-attributes="{&quot;alignButtons&quot;:false,&quot;columns&quot;:3,&quot;contentVisibility&quot;:{&quot;orderBy&quot;:true},&quot;isPreview&quot;:false,&quot;layoutConfig&quot;:[[&quot;poocommerce/product-image&quot;,{&quot;imageSizing&quot;:&quot;cropped&quot;}],[&quot;poocommerce/product-title&quot;],[&quot;poocommerce/product-price&quot;],[&quot;poocommerce/product-rating&quot;],[&quot;poocommerce/product-button&quot;]],&quot;orderby&quot;:&quot;date&quot;,&quot;rows&quot;:3}"></div>
+<!-- /wp:poocommerce/all-products -->`;
 
 function getDeprecatedBlockWarning( blockName: string ): string {
 	return `This version of the ${ blockName } block is outdated. You can delete it and use the Product Collection block instead.`;
@@ -33,7 +33,7 @@ const test = base.extend< { postCompiler: PostCompiler } >( {
 } );
 
 test.describe( `${ BLOCK_NAME } Block`, () => {
-	// Check this regression: hhttps://github.com/woocommerce/woocommerce/pull/58741.
+	// Check this regression: hhttps://github.com/poocommerce/poocommerce/pull/58741.
 	// The block has a dependency on the Mini Cart block/Checkout/Cart blocks.
 	// This test checks that saved markup shows the deprecation notice and still
 	// renders on the frontend without the Mini-Cart block.
@@ -87,7 +87,7 @@ test.describe( `${ BLOCK_NAME } Block`, () => {
 		);
 
 		await expect(
-			page.locator( '[data-block-name="woocommerce/mini-cart"]' )
+			page.locator( '[data-block-name="poocommerce/mini-cart"]' )
 		).toHaveCount( 0 );
 		await expect(
 			page.locator( '.wc-block-grid__product.wc-block-layout' )
@@ -95,7 +95,7 @@ test.describe( `${ BLOCK_NAME } Block`, () => {
 	} );
 
 	// Regression coverage for legacy filter markup:
-	// https://github.com/woocommerce/woocommerce-blocks/pull/9954
+	// https://github.com/poocommerce/poocommerce-blocks/pull/9954
 	test( 'legacy filter blocks render and filter All Products', async ( {
 		page,
 		postCompiler,

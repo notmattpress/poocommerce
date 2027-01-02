@@ -5,12 +5,12 @@
  * Handles requests to /marketing/channels.
  */
 
-namespace Automattic\WooCommerce\Admin\API;
+namespace Automattic\PooCommerce\Admin\API;
 
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannelInterface;
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannels as MarketingChannelsService;
-use Automattic\WooCommerce\Enums\MarketingChannelSection;
-use Automattic\WooCommerce\Internal\Admin\Marketing\MarketingChannelMetadata;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannelInterface;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannels as MarketingChannelsService;
+use Automattic\PooCommerce\Enums\MarketingChannelSection;
+use Automattic\PooCommerce\Internal\Admin\Marketing\MarketingChannelMetadata;
 use WC_REST_Controller;
 use WP_Error;
 use WP_REST_Request;
@@ -68,7 +68,7 @@ class MarketingChannels extends WC_REST_Controller {
 	 */
 	public function get_items_permissions_check( $request ) {
 		if ( ! wc_rest_check_manager_permissions( 'settings', 'read' ) ) {
-			return new WP_Error( 'woocommerce_rest_cannot_view', __( 'Sorry, you cannot list resources.', 'woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
+			return new WP_Error( 'poocommerce_rest_cannot_view', __( 'Sorry, you cannot list resources.', 'poocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 		}
 
 		return true;
@@ -141,14 +141,14 @@ class MarketingChannels extends WC_REST_Controller {
 			'type'       => 'object',
 			'properties' => array(
 				'learn_more_url'          => array(
-					'description' => __( 'URL to learn more about the channel before completing setup.', 'woocommerce' ),
+					'description' => __( 'URL to learn more about the channel before completing setup.', 'poocommerce' ),
 					'type'        => 'string',
 					'default'     => '',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'section'                 => array(
-					'description' => __( 'Marketing overview section for the channel.', 'woocommerce' ),
+					'description' => __( 'Marketing overview section for the channel.', 'poocommerce' ),
 					'type'        => 'string',
 					'enum'        => array( MarketingChannelSection::CHANNELS, MarketingChannelSection::CROSS_CHANNELS ),
 					'default'     => MarketingChannelSection::CHANNELS,
@@ -156,49 +156,49 @@ class MarketingChannels extends WC_REST_Controller {
 					'readonly'    => true,
 				),
 				'slug'                    => array(
-					'description' => __( 'Unique identifier string for the marketing channel extension, also known as the plugin slug.', 'woocommerce' ),
+					'description' => __( 'Unique identifier string for the marketing channel extension, also known as the plugin slug.', 'poocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'name'                    => array(
-					'description' => __( 'Name of the marketing channel.', 'woocommerce' ),
+					'description' => __( 'Name of the marketing channel.', 'poocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'description'             => array(
-					'description' => __( 'Description of the marketing channel.', 'woocommerce' ),
+					'description' => __( 'Description of the marketing channel.', 'poocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'icon'                    => array(
-					'description' => __( 'Path to the channel icon.', 'woocommerce' ),
+					'description' => __( 'Path to the channel icon.', 'poocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'is_setup_completed'      => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether or not the marketing channel is set up.', 'woocommerce' ),
+					'description' => __( 'Whether or not the marketing channel is set up.', 'poocommerce' ),
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'settings_url'            => array(
-					'description' => __( 'URL to the settings page, or the link to complete the setup/onboarding if the channel has not been set up yet.', 'woocommerce' ),
+					'description' => __( 'URL to the settings page, or the link to complete the setup/onboarding if the channel has not been set up yet.', 'poocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'product_listings_status' => array(
-					'description' => __( 'Status of the marketing channel\'s product listings.', 'woocommerce' ),
+					'description' => __( 'Status of the marketing channel\'s product listings.', 'poocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,
 				),
 				'errors_count'            => array(
-					'description' => __( 'Number of channel issues/errors (e.g. account-related errors, product synchronization issues, etc.).', 'woocommerce' ),
+					'description' => __( 'Number of channel issues/errors (e.g. account-related errors, product synchronization issues, etc.).', 'poocommerce' ),
 					'type'        => 'string',
 					'context'     => array( 'view' ),
 					'readonly'    => true,

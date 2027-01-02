@@ -1,7 +1,7 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\Logging;
+namespace Automattic\PooCommerce\Internal\Logging;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -15,7 +15,7 @@ class LogMessageMasker {
 
 	/**
 	 * PHP raises these itself, with messages that name code rather than data. Extension code can throw them
-	 * with its own text too, so their message is kept only when they come from WooCommerce or WordPress files.
+	 * with its own text too, so their message is kept only when they come from PooCommerce or WordPress files.
 	 *
 	 * @var string[]
 	 */
@@ -124,14 +124,14 @@ class LogMessageMasker {
 
 		$masked = preg_replace( array_column( $rules, 0 ), array_column( $rules, 1 ), $message );
 		if ( null === $masked ) {
-			return __( '[The message is not returned because it could not be masked.]', 'woocommerce' );
+			return __( '[The message is not returned because it could not be masked.]', 'poocommerce' );
 		}
 
 		return mb_strlen( $masked ) > self::MAX_MESSAGE_LENGTH ? mb_substr( $masked, 0, self::MAX_MESSAGE_LENGTH ) . '…' : $masked;
 	}
 
 	/**
-	 * Keep the message of a fatal error only when PHP wrote it about WooCommerce or WordPress code; otherwise keep
+	 * Keep the message of a fatal error only when PHP wrote it about PooCommerce or WordPress code; otherwise keep
 	 * only its type and location. Extensions can forge any of these shapes, so this guards against careless logging only.
 	 *
 	 * @param string $message Fatal error message, with server paths not yet shortened.
@@ -150,7 +150,7 @@ class LogMessageMasker {
 				}
 			}
 			/* translators: %s: " in <file>:<line>" or an empty string. */
-			return sprintf( __( 'Fatal error%s (message not returned: it may contain text written by an extension)', 'woocommerce' ), $location );
+			return sprintf( __( 'Fatal error%s (message not returned: it may contain text written by an extension)', 'poocommerce' ), $location );
 		}
 
 		$class = ltrim( $uncaught[1], '\\' );
@@ -160,14 +160,14 @@ class LogMessageMasker {
 
 		return sprintf(
 			/* translators: 1: Exception class name, 2: " in <file>:<line>" or an empty string. */
-			__( 'Uncaught %1$s%2$s (message not returned: it may contain text written by an extension)', 'woocommerce' ),
+			__( 'Uncaught %1$s%2$s (message not returned: it may contain text written by an extension)', 'poocommerce' ),
 			$class,
 			$location
 		);
 	}
 
 	/**
-	 * Whether a file belongs to WooCommerce or to WordPress outside wp-content.
+	 * Whether a file belongs to PooCommerce or to WordPress outside wp-content.
 	 *
 	 * @param string $file Absolute file path.
 	 * @return bool

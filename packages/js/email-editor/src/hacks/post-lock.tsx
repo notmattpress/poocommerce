@@ -14,7 +14,7 @@ type HeartbeatData = Record< string, unknown > & {
 	'wp-refresh-post-lock'?: { post_id?: number | string };
 };
 
-const HOOK_NAMESPACE = 'woocommerce/email-editor/post-lock';
+const HOOK_NAMESPACE = 'poocommerce/email-editor/post-lock';
 
 /**
  * Keeps the email's post lock while its template is open, and sends "Exit editor" in core's

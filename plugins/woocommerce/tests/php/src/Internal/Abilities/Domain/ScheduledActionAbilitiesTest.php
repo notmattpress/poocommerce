@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ScheduledActionCancel;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ScheduledActionRun;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ScheduledActionsQuery;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ScheduledActionCancel;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ScheduledActionRun;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ScheduledActionsQuery;
 
 /**
  * Tests for the scheduled-actions-query, scheduled-action-run and scheduled-action-cancel abilities.
@@ -18,7 +18,7 @@ use Automattic\WooCommerce\Internal\Abilities\Domain\ScheduledActionsQuery;
 class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 
 	private const RUNNABLE_HOOK   = 'wc_update_product_lookup_tables_column';
-	private const CANCELABLE_HOOK = 'woocommerce_admin_report_export';
+	private const CANCELABLE_HOOK = 'poocommerce_admin_report_export';
 	private const BATCH_HOOK      = 'wc-admin_process_pending_orders_batch';
 	private const OTHER_HOOK      = 'test_extension_renewal';
 	private const GROUP           = 'scheduled-action-abilities';
@@ -224,7 +224,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 
 		$this->assertSame( array( $id ), array_column( $result['actions'], 'id' ) );
 		$this->assertSame( 1, $result['total'] );
-		$this->assertSame( 'woocommerce_ability_filters_with_include', $mixed->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_filters_with_include', $mixed->get_error_code() );
 		$this->assertSame( 'ability_invalid_input', $empty->get_error_code() );
 	}
 
@@ -262,7 +262,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$this->assertSame( array(), $calls, 'Nothing should run without confirmation.' );
 		$result = $this->run->execute( $this->confirmed( $id ) );
 
-		$this->assertSame( 'woocommerce_ability_unconfirmed', $unconfirmed->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_unconfirmed', $unconfirmed->get_error_code() );
 		$this->assertStringContainsString( self::RUNNABLE_HOOK, $unconfirmed->get_error_message() );
 		$this->assertStringContainsString( self::GROUP, $unconfirmed->get_error_message() );
 		$this->assertNotWPError( $result );
@@ -285,7 +285,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 
 		$result = $this->run->execute( $this->confirmed( $id ) );
 
-		$this->assertSame( 'woocommerce_scheduled_action_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_failed', $result->get_error_code() );
 		$this->assertStringNotContainsString( 'Secret detail', $result->get_error_message() );
 		$this->assertSame( 'failed', \ActionScheduler::store()->get_status( $id ) );
 	}
@@ -382,7 +382,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$result = $this->run->execute( $this->confirmed( $id ) );
 
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_analytics_import_in_progress', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_analytics_import_in_progress', $refused->get_error_code() );
 		$this->assertNotWPError( $result );
 		$this->assertSame( 'ran', $result['result'] );
 	}
@@ -421,7 +421,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$result = $this->run->execute( $this->confirmed( $tax ) );
 
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_product_lookup_table_update_in_progress', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_product_lookup_table_update_in_progress', $refused->get_error_code() );
 		$this->assertNotWPError( $result );
 		$this->assertSame( 'ran', $result['result'] );
 	}
@@ -450,7 +450,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$result = $this->run->execute( $this->confirmed( $failed ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_product_lookup_table_update_in_progress', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_product_lookup_table_update_in_progress', $result->get_error_code() );
 		$this->assertCount( 0, $calls );
 	}
 
@@ -501,8 +501,8 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$run    = $this->run->execute( $this->confirmed( $id ) );
 		$cancel = $this->cancel->execute( $this->confirmed( $id ) );
 
-		$this->assertSame( 'woocommerce_scheduled_action_not_allowed', $run->get_error_code() );
-		$this->assertSame( 'woocommerce_scheduled_action_not_allowed', $cancel->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_not_allowed', $run->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_not_allowed', $cancel->get_error_code() );
 		$this->assertFalse( $called );
 		$this->assertSame( 'pending', \ActionScheduler::store()->get_status( $id ) );
 	}
@@ -518,7 +518,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 				++$calls;
 			}
 		);
-		add_filter( 'woocommerce_ability_scheduled_action_run_hooks', static fn( $hooks ) => array_merge( $hooks, array( self::OTHER_HOOK ) ) );
+		add_filter( 'poocommerce_ability_scheduled_action_run_hooks', static fn( $hooks ) => array_merge( $hooks, array( self::OTHER_HOOK ) ) );
 		$id = $this->schedule( self::OTHER_HOOK );
 
 		$listed      = $this->query->execute( array( 'include' => array( $id ) ) )['actions'][0];
@@ -529,8 +529,8 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 
 		$this->assertTrue( $listed['can_run'] );
 		$this->assertFalse( $listed['can_cancel'] );
-		$this->assertStringContainsString( 'WooCommerce does not know what it does', $unconfirmed->get_error_message() );
-		$this->assertSame( 'woocommerce_scheduled_action_not_allowed', $cancel->get_error_code() );
+		$this->assertStringContainsString( 'PooCommerce does not know what it does', $unconfirmed->get_error_message() );
+		$this->assertSame( 'poocommerce_scheduled_action_not_allowed', $cancel->get_error_code() );
 		$this->assertNotWPError( $result );
 		$this->assertSame( 'ran', $result['result'] );
 		$this->assertSame( 1, $calls );
@@ -540,7 +540,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should cancel a recurring extension job that the cancel filter adds, after saying that its later runs end.
 	 */
 	public function test_cancel_filter_adds_extension_job(): void {
-		add_filter( 'woocommerce_ability_scheduled_action_cancel_hooks', static fn( $hooks ) => array_merge( $hooks, array( self::OTHER_HOOK ) ) );
+		add_filter( 'poocommerce_ability_scheduled_action_cancel_hooks', static fn( $hooks ) => array_merge( $hooks, array( self::OTHER_HOOK ) ) );
 		$id = as_schedule_recurring_action( time() + HOUR_IN_SECONDS, DAY_IN_SECONDS, self::OTHER_HOOK, array(), self::GROUP );
 
 		$listed      = $this->query->execute( array( 'include' => array( $id ) ) )['actions'][0];
@@ -551,7 +551,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$this->assertTrue( $listed['can_cancel'] );
 		$this->assertFalse( $listed['can_run'] );
 		$this->assertStringContainsString( 'its later runs end too', $unconfirmed->get_error_message() );
-		$this->assertSame( 'woocommerce_scheduled_action_not_allowed', $run->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_not_allowed', $run->get_error_code() );
 		$this->assertNotWPError( $result );
 		$this->assertSame( 'canceled', $result['action']['status'] );
 		$this->assertFalse( as_next_scheduled_action( self::OTHER_HOOK, array(), self::GROUP ) );
@@ -561,12 +561,12 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should let a filter remove a Core job.
 	 */
 	public function test_run_filter_removes_core_job(): void {
-		add_filter( 'woocommerce_ability_scheduled_action_run_hooks', '__return_empty_array' );
+		add_filter( 'poocommerce_ability_scheduled_action_run_hooks', '__return_empty_array' );
 		$id = $this->schedule( self::RUNNABLE_HOOK );
 
 		$result = $this->run->execute( $this->confirmed( $id ) );
 
-		$this->assertSame( 'woocommerce_scheduled_action_not_allowed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_not_allowed', $result->get_error_code() );
 		$this->assertSame( 'pending', \ActionScheduler::store()->get_status( $id ) );
 	}
 
@@ -601,8 +601,8 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 	 */
 	public function provider_hook_filters(): array {
 		return array(
-			'run'    => array( 'woocommerce_ability_scheduled_action_run_hooks', self::RUNNABLE_HOOK, 'can_run' ),
-			'cancel' => array( 'woocommerce_ability_scheduled_action_cancel_hooks', self::CANCELABLE_HOOK, 'can_cancel' ),
+			'run'    => array( 'poocommerce_ability_scheduled_action_run_hooks', self::RUNNABLE_HOOK, 'can_run' ),
+			'cancel' => array( 'poocommerce_ability_scheduled_action_cancel_hooks', self::CANCELABLE_HOOK, 'can_cancel' ),
 		);
 	}
 
@@ -622,7 +622,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$run    = $this->run->execute( $this->confirmed( $with_cursor ) );
 
 		$this->assertSame( array( true, false ), array_column( $result['actions'], 'can_run' ) );
-		$this->assertSame( 'woocommerce_scheduled_action_not_allowed', $run->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_not_allowed', $run->get_error_code() );
 	}
 
 	/**
@@ -637,7 +637,7 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$this->assertSame( 'pending', $store->get_status( $id ), 'Nothing should change without confirmation.' );
 		$result = $this->cancel->execute( $this->confirmed( $id ) );
 
-		$this->assertSame( 'woocommerce_ability_unconfirmed', $unconfirmed->get_error_code() );
+		$this->assertSame( 'poocommerce_ability_unconfirmed', $unconfirmed->get_error_code() );
 		$this->assertNotWPError( $result );
 		$this->assertSame( 'canceled', $result['action']['status'] );
 		$this->assertSame( 'pending', $store->get_status( $other ) );
@@ -656,8 +656,8 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$cancel = $this->cancel->execute( $this->confirmed( $export ) );
 		$run    = $this->run->execute( $this->confirmed( $update ) );
 
-		$this->assertSame( 'woocommerce_scheduled_action_invalid_status', $cancel->get_error_code() );
-		$this->assertSame( 'woocommerce_scheduled_action_invalid_status', $run->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_invalid_status', $cancel->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_invalid_status', $run->get_error_code() );
 		$this->assertSame( 'complete', $store->get_status( $export ) );
 	}
 
@@ -673,8 +673,8 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$cancel = $this->cancel->execute( $this->confirmed( $export ) );
 		$run    = $this->run->execute( $this->confirmed( $update ) );
 
-		$this->assertSame( 'woocommerce_scheduled_action_invalid_status', $cancel->get_error_code() );
-		$this->assertSame( 'woocommerce_scheduled_action_invalid_status', $run->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_invalid_status', $cancel->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_invalid_status', $run->get_error_code() );
 		$this->assertSame( 'pending', \ActionScheduler::store()->get_status( $export ) );
 	}
 
@@ -685,8 +685,8 @@ class ScheduledActionAbilitiesTest extends \WC_Unit_Test_Case {
 		$run    = $this->run->execute( $this->confirmed( PHP_INT_MAX ) );
 		$cancel = $this->cancel->execute( $this->confirmed( PHP_INT_MAX ) );
 
-		$this->assertSame( 'woocommerce_scheduled_action_not_found', $run->get_error_code() );
-		$this->assertSame( 'woocommerce_scheduled_action_not_found', $cancel->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_not_found', $run->get_error_code() );
+		$this->assertSame( 'poocommerce_scheduled_action_not_found', $cancel->get_error_code() );
 	}
 
 	/**

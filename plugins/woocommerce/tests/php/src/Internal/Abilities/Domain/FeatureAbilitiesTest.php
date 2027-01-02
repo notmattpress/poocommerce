@@ -5,14 +5,14 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\Ability;
-use Automattic\WooCommerce\Internal\Abilities\Domain\FeaturesQuery;
-use Automattic\WooCommerce\Internal\Abilities\Domain\FeatureUpdate;
-use Automattic\WooCommerce\Internal\Features\FeaturesController;
-use Automattic\WooCommerce\Proxies\LegacyProxy;
-use Automattic\WooCommerce\Utilities\PluginUtil;
+use Automattic\PooCommerce\Internal\Abilities\Ability;
+use Automattic\PooCommerce\Internal\Abilities\Domain\FeaturesQuery;
+use Automattic\PooCommerce\Internal\Abilities\Domain\FeatureUpdate;
+use Automattic\PooCommerce\Internal\Features\FeaturesController;
+use Automattic\PooCommerce\Proxies\LegacyProxy;
+use Automattic\PooCommerce\Utilities\PluginUtil;
 
 /**
  * Tests for the features-query and feature-update abilities.
@@ -74,8 +74,8 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should list the state of each feature with the total, without retired features.
 	 */
 	public function test_query_lists_features(): void {
-		update_option( 'woocommerce_feature_order_attribution_enabled', 'no' );
-		update_option( 'woocommerce_feature_rate_limit_checkout_enabled', 'yes' );
+		update_option( 'poocommerce_feature_order_attribution_enabled', 'no' );
+		update_option( 'poocommerce_feature_rate_limit_checkout_enabled', 'yes' );
 
 		$result   = $this->query->execute();
 		$features = array_column( $result['features'], null, 'id' );
@@ -139,8 +139,8 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @param bool   $expected Expected state of remote logging.
 	 */
 	public function test_query_reports_remote_logging_by_usage_tracking( string $tracking, bool $expected ): void {
-		update_option( 'woocommerce_allow_tracking', $tracking );
-		update_option( 'woocommerce_feature_remote_logging_enabled', 'yes' );
+		update_option( 'poocommerce_allow_tracking', $tracking );
+		update_option( 'poocommerce_feature_remote_logging_enabled', 'yes' );
 
 		// The controller reads the tracking setting only once, when it builds the definitions.
 		$controller = new FeaturesController();
@@ -230,7 +230,7 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 			$this->assertTrue( $result['feature']['enabled'] );
 		} else {
 			$this->assertWPError( $result );
-			$this->assertSame( 'woocommerce_feature_not_allowed', $result->get_error_code() );
+			$this->assertSame( 'poocommerce_feature_not_allowed', $result->get_error_code() );
 		}
 	}
 
@@ -281,7 +281,7 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should turn a feature on and off, and fire the feature change action each time.
 	 */
 	public function test_update_changes_feature(): void {
-		update_option( 'woocommerce_feature_cost_of_goods_sold_enabled', 'no' );
+		update_option( 'poocommerce_feature_cost_of_goods_sold_enabled', 'no' );
 		$changes = array();
 		add_action(
 			FeaturesController::FEATURE_ENABLED_CHANGED_ACTION,
@@ -297,7 +297,7 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 
 		$this->assertTrue( $on['feature']['enabled'] );
 		$this->assertFalse( $off['feature']['enabled'] );
-		$this->assertSame( 'no', get_option( 'woocommerce_feature_cost_of_goods_sold_enabled' ) );
+		$this->assertSame( 'no', get_option( 'poocommerce_feature_cost_of_goods_sold_enabled' ) );
 		// In the test suite a second controller instance also listens, so each change can be reported twice.
 		$changes = array_values( array_unique( $changes, SORT_REGULAR ) );
 		$this->assertSame( array( array( 'cost_of_goods_sold', true ), array( 'cost_of_goods_sold', false ) ), $changes );
@@ -307,40 +307,40 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should succeed without a write when the feature already has the requested state.
 	 */
 	public function test_update_accepts_unchanged_state(): void {
-		delete_option( 'woocommerce_feature_order_attribution_enabled' );
+		delete_option( 'poocommerce_feature_order_attribution_enabled' );
 
 		$result = $this->update_feature( 'order_attribution', true );
 
 		$this->assertNotWPError( $result );
 		$this->assertTrue( $result['feature']['enabled'] );
-		$this->assertFalse( get_option( 'woocommerce_feature_order_attribution_enabled' ), 'The default state should not be stored.' );
+		$this->assertFalse( get_option( 'poocommerce_feature_order_attribution_enabled' ), 'The default state should not be stored.' );
 	}
 
 	/**
 	 * @testdox Should refuse to change the order storage and point to the Features screen.
 	 */
 	public function test_update_refuses_order_storage(): void {
-		$before = get_option( 'woocommerce_custom_orders_table_enabled' );
+		$before = get_option( 'poocommerce_custom_orders_table_enabled' );
 
 		$result = $this->update_feature( 'custom_order_tables', 'yes' !== $before );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_feature_not_allowed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_feature_not_allowed', $result->get_error_code() );
 		$this->assertStringContainsString( 'section=features', $result->get_error_message() );
-		$this->assertSame( $before, get_option( 'woocommerce_custom_orders_table_enabled' ) );
+		$this->assertSame( $before, get_option( 'poocommerce_custom_orders_table_enabled' ) );
 	}
 
 	/**
 	 * @testdox Should refuse to change order withdrawal, which opens a public form and emails customers.
 	 */
 	public function test_update_refuses_order_withdrawal(): void {
-		update_option( 'woocommerce_feature_order_withdrawal_enabled', 'no' );
+		update_option( 'poocommerce_feature_order_withdrawal_enabled', 'no' );
 
 		$result = $this->update_feature( 'order_withdrawal', true );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_feature_not_allowed', $result->get_error_code() );
-		$this->assertSame( 'no', get_option( 'woocommerce_feature_order_withdrawal_enabled' ) );
+		$this->assertSame( 'poocommerce_feature_not_allowed', $result->get_error_code() );
+		$this->assertSame( 'no', get_option( 'poocommerce_feature_order_withdrawal_enabled' ) );
 	}
 
 	/**
@@ -350,7 +350,7 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 		$result = $this->update_feature( 'fulfillments', true );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_feature_not_allowed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_feature_not_allowed', $result->get_error_code() );
 		$this->assertStringNotContainsString( 'section=features', $result->get_error_message() );
 	}
 
@@ -365,7 +365,7 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 		$result = $this->update_feature( $id, true );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_feature_not_found', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_feature_not_found', $result->get_error_code() );
 	}
 
 	/**
@@ -373,16 +373,16 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_update_checks_incompatible_plugins_when_turning_on(): void {
 		$this->declare_incompatible_plugins( array( 'active/active.php' ) );
-		update_option( 'woocommerce_feature_cost_of_goods_sold_enabled', 'no' );
+		update_option( 'poocommerce_feature_cost_of_goods_sold_enabled', 'no' );
 
 		$refused = $this->update_feature( 'cost_of_goods_sold', true );
 
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_feature_incompatible_plugins', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_feature_incompatible_plugins', $refused->get_error_code() );
 		$this->assertStringContainsString( 'Plugin active/active.php', $refused->get_error_message() );
-		$this->assertSame( 'no', get_option( 'woocommerce_feature_cost_of_goods_sold_enabled' ) );
+		$this->assertSame( 'no', get_option( 'poocommerce_feature_cost_of_goods_sold_enabled' ) );
 
-		update_option( 'woocommerce_feature_cost_of_goods_sold_enabled', 'yes' );
+		update_option( 'poocommerce_feature_cost_of_goods_sold_enabled', 'yes' );
 		$off = $this->update_feature( 'cost_of_goods_sold', false );
 
 		$this->assertNotWPError( $off );
@@ -393,8 +393,8 @@ class FeatureAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should return the stored state when another plugin prevents the change.
 	 */
 	public function test_update_returns_stored_state(): void {
-		update_option( 'woocommerce_feature_blueprint_enabled', 'no' );
-		add_filter( 'pre_update_option_woocommerce_feature_blueprint_enabled', static fn() => 'no' );
+		update_option( 'poocommerce_feature_blueprint_enabled', 'no' );
+		add_filter( 'pre_update_option_poocommerce_feature_blueprint_enabled', static fn() => 'no' );
 
 		$result = $this->update_feature( 'blueprint', true );
 

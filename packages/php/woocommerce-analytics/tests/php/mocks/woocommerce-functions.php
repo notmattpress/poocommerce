@@ -1,8 +1,8 @@
 <?php
 /**
- * WooCommerce function mocks for testing.
+ * PooCommerce function mocks for testing.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 // phpcs:disable WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
@@ -81,7 +81,7 @@ if ( ! function_exists( 'wc_get_orders' ) ) {
 
 if ( ! function_exists( 'wc_get_order_statuses' ) ) {
 	/**
-	 * Mock wc_get_order_statuses function: WooCommerce's default statuses, without trash.
+	 * Mock wc_get_order_statuses function: PooCommerce's default statuses, without trash.
 	 *
 	 * @return array
 	 */
@@ -123,7 +123,7 @@ if ( ! function_exists( 'WC' ) ) {
 	/**
 	 * Mock WC function.
 	 *
-	 * @return object Mock WooCommerce object.
+	 * @return object Mock PooCommerce object.
 	 */
 	function WC() {
 		global $wc_cart_mock;
@@ -161,7 +161,7 @@ if ( ! function_exists( 'wc_get_page_id' ) ) {
 
 if ( ! function_exists( 'wc_post_content_has_shortcode' ) ) {
 	/**
-	 * Mock wc_post_content_has_shortcode function, same as WooCommerce's.
+	 * Mock wc_post_content_has_shortcode function, same as PooCommerce's.
 	 *
 	 * @param string $tag Shortcode tag.
 	 * @return bool Whether the global post's content has the shortcode.
@@ -209,7 +209,7 @@ if ( ! function_exists( 'is_checkout_pay_page' ) ) {
 
 if ( ! function_exists( 'wc_float_to_string' ) ) {
 	/**
-	 * Mock wc_float_to_string function, same as WooCommerce's.
+	 * Mock wc_float_to_string function, same as PooCommerce's.
 	 *
 	 * @param mixed $float Value to format.
 	 * @return mixed A float as a string with a `.` decimal separator; anything else unchanged.

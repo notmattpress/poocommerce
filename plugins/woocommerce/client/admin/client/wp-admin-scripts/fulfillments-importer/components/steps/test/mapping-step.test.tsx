@@ -136,7 +136,7 @@ describe( 'MappingStep', () => {
 		);
 
 		const tags = document.querySelectorAll(
-			'.woocommerce-fulfillment-importer-mapping-table__required'
+			'.poocommerce-fulfillment-importer-mapping-table__required'
 		);
 		expect( tags ).toHaveLength( 2 );
 		const junkRow = screen.getByText( 'ggdfgdfgdfgdfg' ).closest( 'tr' );

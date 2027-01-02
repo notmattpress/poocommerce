@@ -2,9 +2,9 @@
  * External dependencies
  */
 import clsx from 'clsx';
-import { useProductDataContext } from '@woocommerce/shared-context';
+import { useProductDataContext } from '@poocommerce/shared-context';
 import { __ } from '@wordpress/i18n';
-import { withProductDataContext } from '@woocommerce/shared-hocs';
+import { withProductDataContext } from '@poocommerce/shared-hocs';
 
 type ProductAverageRatingProps = {
 	textAlign?: string;
@@ -22,7 +22,7 @@ export const Block = ( props: ProductAverageRatingProps ): JSX.Element => {
 		<div className={ className }>
 			{ Number( product.average_rating ) > 0
 				? product.average_rating
-				: __( 'No ratings', 'woocommerce' ) }
+				: __( 'No ratings', 'poocommerce' ) }
 		</div>
 	);
 };

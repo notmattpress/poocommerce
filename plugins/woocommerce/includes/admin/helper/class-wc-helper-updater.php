@@ -1,12 +1,12 @@
 <?php
 /**
- * The update helper for WooCommerce.com plugins.
+ * The update helper for PooCommerce.com plugins.
  *
  * @class WC_Helper_Updater
- * @package WooCommerce\Admin\Helper
+ * @package PooCommerce\Admin\Helper
  */
 
-use Automattic\WooCommerce\Admin\PluginsHelper;
+use Automattic\PooCommerce\Admin\PluginsHelper;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * WC_Helper_Updater Class
  *
  * Contains the logic to fetch available updates and hook into Core's update
- * routines to serve WooCommerce.com-provided packages.
+ * routines to serve PooCommerce.com-provided packages.
  */
 class WC_Helper_Updater {
 
@@ -94,7 +94,7 @@ class WC_Helper_Updater {
 
 	/**
 	 * Add the hook for modifying default WPCore update notices on the plugins management page.
-	 * This is for updates that need a newer WooCommerce than the store runs.
+	 * This is for updates that need a newer PooCommerce than the store runs.
 	 *
 	 * @since 11.5.0
 	 */
@@ -103,7 +103,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Runs on load-themes.php, adds the WooCommerce requirement message to the update rows of the network Themes screen.
+	 * Runs on load-themes.php, adds the PooCommerce requirement message to the update rows of the network Themes screen.
 	 *
 	 * WordPress only prints these rows on multisite. The single-site Themes screen is covered by
 	 * add_theme_notice_for_update_needing_newer_wc().
@@ -117,10 +117,10 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Runs on wp_prepare_themes_for_js, explains on the Themes screen that a theme update needs a newer WooCommerce.
+	 * Runs on wp_prepare_themes_for_js, explains on the Themes screen that a theme update needs a newer PooCommerce.
 	 *
 	 * The package is withheld for these updates, so WordPress only says the update is unavailable. Also adds the text
-	 * print_auto_update_on_hold_text_in_theme_template() shows, for updates that need a newer WordPress or WooCommerce.
+	 * print_auto_update_on_hold_text_in_theme_template() shows, for updates that need a newer WordPress or PooCommerce.
 	 *
 	 * @since 11.5.0
 	 * @param mixed $prepared_themes Theme data for the Themes screen, keyed by stylesheet.
@@ -157,7 +157,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Hooks a callback into the update row of every local WooCommerce.com plugin.
+	 * Hooks a callback into the update row of every local PooCommerce.com plugin.
 	 *
 	 * @since 11.5.0
 	 * @param callable $callback The callback that prints the message.
@@ -198,8 +198,8 @@ class WC_Helper_Updater {
 			$filename = $plugin['_filename'];
 
 			$item = array(
-				'id'             => 'woocommerce-com-' . $plugin['_product_id'],
-				'slug'           => 'woocommerce-com-' . $data['slug'],
+				'id'             => 'poocommerce-com-' . $plugin['_product_id'],
+				'slug'           => 'poocommerce-com-' . $data['slug'],
 				'plugin'         => $filename,
 				'new_version'    => $data['version'],
 				'url'            => $data['url'],
@@ -261,7 +261,7 @@ class WC_Helper_Updater {
 
 	/**
 	 * Runs on pre_set_site_transient_update_themes, provides custom
-	 * packages for WooCommerce.com-hosted extensions.
+	 * packages for PooCommerce.com-hosted extensions.
 	 *
 	 * @param object $transient The update_themes transient object.
 	 *
@@ -323,7 +323,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Checks whether WooCommerce.com flagged this update to be installed automatically.
+	 * Checks whether PooCommerce.com flagged this update to be installed automatically.
 	 *
 	 * Uses core's own `autoupdate` flag, the same one api.wordpress.org sets on WordPress.org
 	 * plugins, so these updates follow the same path through WP_Automatic_Updater::should_update().
@@ -351,7 +351,7 @@ class WC_Helper_Updater {
 			return false;
 		}
 
-		return 0 !== strpos( $item['package'], 'woocommerce-com-expired-' );
+		return 0 !== strpos( $item['package'], 'poocommerce-com-expired-' );
 	}
 
 	/**
@@ -369,7 +369,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Gets the minimum WooCommerce version an update needs, from an update-check product or an update offer.
+	 * Gets the minimum PooCommerce version an update needs, from an update-check product or an update offer.
 	 *
 	 * @since 11.5.0
 	 * @param array $data Update-check product data, or an update offer cast to an array.
@@ -399,12 +399,12 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Gets the WooCommerce version an update needs, when the store runs an older one.
+	 * Gets the PooCommerce version an update needs, when the store runs an older one.
 	 *
 	 * A pre-release of the required version meets it, so a store on 10.3.0-beta.1 can install an
 	 * update that needs 10.3.
 	 *
-	 * @internal For use by WooCommerce.com integration code only.
+	 * @internal For use by PooCommerce.com integration code only.
 	 * @since 11.5.0
 	 * @param mixed $offer Update-check product data, or an update offer: an object for plugins, an array for themes.
 	 * @return string The version the store doesn't meet, or an empty string when it meets the requirement or there is none.
@@ -421,7 +421,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Copies the WooCommerce requirement into an update item, and removes its package when the store doesn't meet it.
+	 * Copies the PooCommerce requirement into an update item, and removes its package when the store doesn't meet it.
 	 *
 	 * WordPress doesn't know this requirement. Without a package, its update rows show no "update now"
 	 * link, and an update started another way stops in block_update_needing_newer_wc().
@@ -442,7 +442,7 @@ class WC_Helper_Updater {
 		$item['requires_wc'] = $requires_wc;
 		if ( '' !== self::get_unmet_wc_requirement( $item ) ) {
 			$item['package'] = '';
-			// WC_Install::clear_update_offers() looks for this after a WooCommerce update.
+			// WC_Install::clear_update_offers() looks for this after a PooCommerce update.
 			$item['requires_wc_unmet'] = true;
 		}
 
@@ -463,7 +463,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Skips an automatic update to a WooCommerce.com extension version that needs a newer WordPress.
+	 * Skips an automatic update to a PooCommerce.com extension version that needs a newer WordPress.
 	 *
 	 * Core's auto-updater checks only the PHP requirement, and the single-item upgrade it runs skips
 	 * the requirement check a manual update gets. Without this, an auto-update or a forced update
@@ -479,7 +479,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Skips an automatic update to a WooCommerce.com extension version that needs a newer WooCommerce.
+	 * Skips an automatic update to a PooCommerce.com extension version that needs a newer PooCommerce.
 	 *
 	 * The package is already withheld for these updates. Skipping them too avoids a failed update
 	 * email to every admin, and covers an offer whose package another plugin filled in later.
@@ -487,14 +487,14 @@ class WC_Helper_Updater {
 	 * @since 11.5.0
 	 * @param bool|null $update Whether to update the item.
 	 * @param mixed     $item   The update offer.
-	 * @return bool|null False when the update needs a newer WooCommerce, otherwise $update unchanged.
+	 * @return bool|null False when the update needs a newer PooCommerce, otherwise $update unchanged.
 	 */
 	public static function skip_auto_update_needing_newer_wc( $update, $item ) {
 		return self::skip_auto_update_with_unmet_requirement( $update, $item, self::get_unmet_wc_requirement( $item ) );
 	}
 
 	/**
-	 * Turns an automatic update off when it is for a WooCommerce.com extension and has a requirement the site doesn't meet.
+	 * Turns an automatic update off when it is for a PooCommerce.com extension and has a requirement the site doesn't meet.
 	 *
 	 * It only turns an update off, so a null "not decided" stays null for core's settings screens.
 	 *
@@ -513,7 +513,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Checks whether an update offer is for a locally installed WooCommerce.com extension.
+	 * Checks whether an update offer is for a locally installed PooCommerce.com extension.
 	 *
 	 * @since 11.4.0
 	 * @param object $item The update offer.
@@ -532,7 +532,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Runs on plugin_auto_update_setting_html, says on the Plugins screen when a WooCommerce.com update is on hold.
+	 * Runs on plugin_auto_update_setting_html, says on the Plugins screen when a PooCommerce.com update is on hold.
 	 *
 	 * @internal
 	 * @since 11.6.0
@@ -551,7 +551,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Runs on theme_auto_update_setting_html, says on the network Themes screen when a WooCommerce.com update is on hold.
+	 * Runs on theme_auto_update_setting_html, says on the network Themes screen when a PooCommerce.com update is on hold.
 	 *
 	 * @internal
 	 * @since 11.6.0
@@ -601,15 +601,15 @@ class WC_Helper_Updater {
 		$needs_wc = '' !== self::get_unmet_wc_requirement( $offer );
 
 		if ( $needs_wp && $needs_wc ) {
-			return __( 'Automatic update on hold until WordPress and WooCommerce are updated.', 'woocommerce' );
+			return __( 'Automatic update on hold until WordPress and PooCommerce are updated.', 'poocommerce' );
 		}
 
 		if ( $needs_wp ) {
-			return __( 'Automatic update on hold until WordPress is updated.', 'woocommerce' );
+			return __( 'Automatic update on hold until WordPress is updated.', 'poocommerce' );
 		}
 
 		if ( $needs_wc ) {
-			return __( 'Automatic update on hold until WooCommerce is updated.', 'woocommerce' );
+			return __( 'Automatic update on hold until PooCommerce is updated.', 'poocommerce' );
 		}
 
 		return '';
@@ -695,7 +695,7 @@ class WC_Helper_Updater {
 	private static function get_wp_requirement_notice( string $requires, bool $as_html = true ): string {
 		$notice = sprintf(
 			/* translators: 1: WordPress version the update needs, 2: WordPress version the site runs. */
-			__( 'This update needs WordPress %1$s or later, and this site runs WordPress %2$s.', 'woocommerce' ),
+			__( 'This update needs WordPress %1$s or later, and this site runs WordPress %2$s.', 'poocommerce' ),
 			$as_html ? esc_html( $requires ) : $requires,
 			$as_html ? esc_html( wp_get_wp_version() ) : wp_get_wp_version()
 		);
@@ -705,18 +705,18 @@ class WC_Helper_Updater {
 		}
 
 		if ( ! $as_html ) {
-			return $notice . ' ' . __( 'Update WordPress first.', 'woocommerce' );
+			return $notice . ' ' . __( 'Update WordPress first.', 'poocommerce' );
 		}
 
 		return $notice . ' ' . sprintf(
 			/* translators: %s: URL of the WordPress Updates screen. */
-			__( '<a href="%s">Update WordPress</a> first.', 'woocommerce' ),
+			__( '<a href="%s">Update WordPress</a> first.', 'poocommerce' ),
 			esc_url( self_admin_url( 'update-core.php' ) )
 		);
 	}
 
 	/**
-	 * Runs on in_plugin_update_message-{file-name}, explains that an update needs a newer WooCommerce.
+	 * Runs on in_plugin_update_message-{file-name}, explains that an update needs a newer PooCommerce.
 	 *
 	 * @since 11.5.0
 	 * @param array  $plugin_data An array of plugin metadata.
@@ -735,21 +735,21 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Message saying an update needs a newer WooCommerce, telling users who can update it to do so first.
+	 * Message saying an update needs a newer PooCommerce, telling users who can update it to do so first.
 	 *
 	 * The HTML version links to the WordPress Updates screen. The plain-text version is for errors,
 	 * which callers may show as text.
 	 *
 	 * @since 11.5.0
-	 * @param string $requires The minimum WooCommerce version the update needs.
+	 * @param string $requires The minimum PooCommerce version the update needs.
 	 * @param bool   $as_html  Whether to return HTML with a link, or plain text.
 	 * @return string
 	 */
 	private static function get_wc_requirement_notice( string $requires, bool $as_html = true ): string {
 		$version = (string) WC()->version;
 		$notice  = sprintf(
-			/* translators: 1: WooCommerce version the update needs, 2: WooCommerce version the store runs. */
-			__( 'This update needs WooCommerce %1$s or later, and this store runs WooCommerce %2$s.', 'woocommerce' ),
+			/* translators: 1: PooCommerce version the update needs, 2: PooCommerce version the store runs. */
+			__( 'This update needs PooCommerce %1$s or later, and this store runs PooCommerce %2$s.', 'poocommerce' ),
 			$as_html ? esc_html( $requires ) : $requires,
 			$as_html ? esc_html( $version ) : $version
 		);
@@ -759,18 +759,18 @@ class WC_Helper_Updater {
 		}
 
 		if ( ! $as_html ) {
-			return $notice . ' ' . __( 'Update WooCommerce first.', 'woocommerce' );
+			return $notice . ' ' . __( 'Update PooCommerce first.', 'poocommerce' );
 		}
 
 		return $notice . ' ' . sprintf(
 			/* translators: %s: URL of the WordPress Updates screen. */
-			__( '<a href="%s">Update WooCommerce</a> first.', 'woocommerce' ),
+			__( '<a href="%s">Update PooCommerce</a> first.', 'poocommerce' ),
 			esc_url( self_admin_url( 'update-core.php' ) )
 		);
 	}
 
 	/**
-	 * Runs on load-plugins.php, adds a hook to show a custom plugin update message for WooCommerce.com hosted plugins.
+	 * Runs on load-plugins.php, adds a hook to show a custom plugin update message for PooCommerce.com hosted plugins.
 	 *
 	 * @return void.
 	 */
@@ -787,7 +787,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Runs on in_plugin_update_message-{file-name}, show a message to connect to woocommerce.com for unconnected stores
+	 * Runs on in_plugin_update_message-{file-name}, show a message to connect to poocommerce.com for unconnected stores
 	 *
 	 * @return void.
 	 */
@@ -836,7 +836,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Message asking an unconnected store to connect to WooCommerce.com.
+	 * Message asking an unconnected store to connect to PooCommerce.com.
 	 *
 	 * @since 11.2.0
 	 *
@@ -857,16 +857,16 @@ class WC_Helper_Updater {
 		);
 
 		return sprintf(
-			/* translators: 1: URL of the WooCommerce.com connect page */
-			__( 'Extension distributed via WooCommerce.com. <a href="%1$s" class="woocommerce-connect-your-store">Connect your store</a> for security updates, product improvements, and support.', 'woocommerce' ),
+			/* translators: 1: URL of the PooCommerce.com connect page */
+			__( 'Extension distributed via PooCommerce.com. <a href="%1$s" class="poocommerce-connect-your-store">Connect your store</a> for security updates, product improvements, and support.', 'poocommerce' ),
 			esc_url( $connect_page_url )
 		);
 	}
 
 	/**
-	 * Product ID of the WooCommerce.com plugin a row notice applies to.
+	 * Product ID of the PooCommerce.com plugin a row notice applies to.
 	 *
-	 * Returns 0 when the row should get no notice: the plugin isn't WooCommerce.com hosted, the
+	 * Returns 0 when the row should get no notice: the plugin isn't PooCommerce.com hosted, the
 	 * screen is one Core renders no update rows on, or Core already renders an update row for it,
 	 * which the in_plugin_update_message-{file-name} handlers append their own message to.
 	 *
@@ -937,7 +937,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Runs on after_plugin_row, show a connect message on WooCommerce.com plugin rows that Core
+	 * Runs on after_plugin_row, show a connect message on PooCommerce.com plugin rows that Core
 	 * renders no update notice for.
 	 *
 	 * Core only renders its update row -- and with it the message appended by
@@ -960,7 +960,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Runs on after_plugin_row, show a subscription message on WooCommerce.com plugin rows that
+	 * Runs on after_plugin_row, show a subscription message on PooCommerce.com plugin rows that
 	 * Core renders no update notice for.
 	 *
 	 * Rows that do have an update are covered by the in_plugin_update_message-{file-name} handlers.
@@ -991,12 +991,12 @@ class WC_Helper_Updater {
 	 * Message for a product's subscription state, or an empty string when there is nothing to say.
 	 *
 	 * Resolves the product's subscriptions once and hands them to whichever message needs them,
-	 * so a screen full of WooCommerce.com plugins doesn't filter the whole list twice per row.
+	 * so a screen full of PooCommerce.com plugins doesn't filter the whole list twice per row.
 	 *
 	 * @since 11.2.0
 	 *
-	 * @param int    $product_id       WooCommerce.com product ID.
-	 * @param string $product_page_url WooCommerce.com product page URL, or an empty string.
+	 * @param int    $product_id       PooCommerce.com product ID.
+	 * @param string $product_page_url PooCommerce.com product page URL, or an empty string.
 	 * @param string $campaign_prefix  Prefix for the link's utm_campaign value.
 	 *
 	 * @return string
@@ -1025,7 +1025,7 @@ class WC_Helper_Updater {
 	 *
 	 * @since 11.2.0
 	 *
-	 * @param int $product_id WooCommerce.com product ID.
+	 * @param int $product_id PooCommerce.com product ID.
 	 *
 	 * @return array
 	 */
@@ -1034,7 +1034,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Active WooCommerce.com plugins that have no subscription on this store.
+	 * Active PooCommerce.com plugins that have no subscription on this store.
 	 *
 	 * A connected store uses the same check as the Plugins screen "Subscribe" notice. A store that
 	 * isn't connected has no subscription for any of them. Returns null when an active plugin needs
@@ -1043,7 +1043,7 @@ class WC_Helper_Updater {
 	 *
 	 * @since 11.3.0
 	 *
-	 * @param bool $fetch Whether to fetch the subscription list from WooCommerce.com when it isn't cached.
+	 * @param bool $fetch Whether to fetch the subscription list from PooCommerce.com when it isn't cached.
 	 *                    False keeps this call local; a page that can't afford to block passes it.
 	 * @return array|null Plugin data from WC_Helper::get_local_woo_plugins(), keyed by plugin file.
 	 */
@@ -1081,7 +1081,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * WooCommerce.com product page URL for a plugin, from the update data Core already holds.
+	 * PooCommerce.com product page URL for a plugin, from the update data Core already holds.
 	 *
 	 * @since 11.2.0
 	 *
@@ -1096,7 +1096,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * WooCommerce.com product page URL carried by an update response, or an empty string.
+	 * PooCommerce.com product page URL carried by an update response, or an empty string.
 	 *
 	 * @since 11.2.0
 	 *
@@ -1116,8 +1116,8 @@ class WC_Helper_Updater {
 	 *
 	 * @since 11.2.0
 	 *
-	 * @param int    $product_id       WooCommerce.com product ID.
-	 * @param string $product_page_url WooCommerce.com product page URL, or an empty string.
+	 * @param int    $product_id       PooCommerce.com product ID.
+	 * @param string $product_page_url PooCommerce.com product page URL, or an empty string.
 	 * @param string $campaign_prefix  Prefix for the link's utm_campaign value.
 	 *
 	 * @return string
@@ -1141,8 +1141,8 @@ class WC_Helper_Updater {
 			);
 
 		return sprintf(
-			/* translators: 1: URL of the WooCommerce.com product page */
-			__( 'You don\'t have an active subscription for this product. <a href="%1$s" class="woocommerce-purchase-subscription">Subscribe</a> now for security updates, product improvements, and support.', 'woocommerce' ),
+			/* translators: 1: URL of the PooCommerce.com product page */
+			__( 'You don\'t have an active subscription for this product. <a href="%1$s" class="poocommerce-purchase-subscription">Subscribe</a> now for security updates, product improvements, and support.', 'poocommerce' ),
 			esc_url( $purchase_link )
 		);
 	}
@@ -1164,8 +1164,8 @@ class WC_Helper_Updater {
 
 		if ( ! empty( $expired_subscription ) ) {
 			return sprintf(
-				/* translators: 1: URL of the WooCommerce.com cart set up to renew the subscription */
-				__( 'Your subscription for this extension has expired. <a href="%1$s" class="woocommerce-renew-subscription">Renew your subscription</a> for security updates, product improvements, and support.', 'woocommerce' ),
+				/* translators: 1: URL of the PooCommerce.com cart set up to renew the subscription */
+				__( 'Your subscription for this extension has expired. <a href="%1$s" class="poocommerce-renew-subscription">Renew your subscription</a> for security updates, product improvements, and support.', 'poocommerce' ),
 				esc_url( self::get_renew_link( $expired_subscription, $campaign_prefix . '_renew' ) )
 			);
 		}
@@ -1184,14 +1184,14 @@ class WC_Helper_Updater {
 			if ( ! is_numeric( $expiring_subscription['expires'] ?? null ) ) {
 				return sprintf(
 					/* translators: 1: URL of the My Subscriptions page */
-					__( 'Your subscription for this extension expires soon. <a href="%1$s" class="woocommerce-enable-autorenew">Enable auto-renew</a> to keep getting updates and support.', 'woocommerce' ),
+					__( 'Your subscription for this extension expires soon. <a href="%1$s" class="poocommerce-enable-autorenew">Enable auto-renew</a> to keep getting updates and support.', 'poocommerce' ),
 					esc_url( $autorenew_link )
 				);
 			}
 
 			return sprintf(
 				/* translators: 1: Expiry date, 2: URL of the My Subscriptions page */
-				__( 'Your subscription for this extension expires on %1$s. <a href="%2$s" class="woocommerce-enable-autorenew">Enable auto-renew</a> to keep getting updates and support.', 'woocommerce' ),
+				__( 'Your subscription for this extension expires on %1$s. <a href="%2$s" class="poocommerce-enable-autorenew">Enable auto-renew</a> to keep getting updates and support.', 'poocommerce' ),
 				wp_date( get_option( 'date_format' ), (int) $expiring_subscription['expires'] ),
 				esc_url( $autorenew_link )
 			);
@@ -1201,9 +1201,9 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Product ID carried by an update response WooCommerce wrote, or 0 for anything else.
+	 * Product ID carried by an update response PooCommerce wrote, or 0 for anything else.
 	 *
-	 * The updater sets the ID to "woocommerce-com-<product ID>". A filter can replace the
+	 * The updater sets the ID to "poocommerce-com-<product ID>". A filter can replace the
 	 * response, so anything that does not match exactly is treated as not ours rather than
 	 * having its digits scraped out.
 	 *
@@ -1218,7 +1218,7 @@ class WC_Helper_Updater {
 			return 0;
 		}
 
-		$prefix = 'woocommerce-com-';
+		$prefix = 'poocommerce-com-';
 		if ( 0 !== strpos( $response->id, $prefix ) ) {
 			return 0;
 		}
@@ -1237,7 +1237,7 @@ class WC_Helper_Updater {
 	 *
 	 * @since 11.2.0
 	 *
-	 * @param array  $subscription Subscription record from the WooCommerce.com API.
+	 * @param array  $subscription Subscription record from the PooCommerce.com API.
 	 * @param string $campaign     utm_campaign value for the link.
 	 *
 	 * @return string
@@ -1287,7 +1287,7 @@ class WC_Helper_Updater {
 			return;
 		}
 
-		// The Update Manager wouldn't make this update available, so only the WooCommerce requirement is shown.
+		// The Update Manager wouldn't make this update available, so only the PooCommerce requirement is shown.
 		if ( '' !== self::get_unmet_wc_requirement( $response ) ) {
 			return;
 		}
@@ -1295,11 +1295,11 @@ class WC_Helper_Updater {
 		if ( ! WC_Woo_Update_Manager_Plugin::is_plugin_installed() ) {
 			if ( WC_Woo_Update_Manager_Plugin::needs_manual_install() ) {
 				/* translators: 1: Woo Update Manager plugin download URL */
-				$message = __( ' <a href="%1$s">Download the WooCommerce.com Update Manager</a> and upload it to update.', 'woocommerce' );
+				$message = __( ' <a href="%1$s">Download the PooCommerce.com Update Manager</a> and upload it to update.', 'poocommerce' );
 				$url     = WC_Woo_Update_Manager_Plugin::WOO_UPDATE_MANAGER_DOWNLOAD_URL;
 			} else {
 				/* translators: 1: Woo Update Manager plugin install URL */
-				$message = __( ' <a href="%1$s">Install WooCommerce.com Update Manager</a> to update.', 'woocommerce' );
+				$message = __( ' <a href="%1$s">Install PooCommerce.com Update Manager</a> to update.', 'poocommerce' );
 				$url     = WC_Woo_Update_Manager_Plugin::generate_install_url();
 			}
 
@@ -1318,7 +1318,7 @@ class WC_Helper_Updater {
 		}
 
 		if ( ! WC_Woo_Update_Manager_Plugin::is_plugin_active() ) {
-			esc_html_e( ' Activate WooCommerce.com Update Manager to update.', 'woocommerce' );
+			esc_html_e( ' Activate PooCommerce.com Update Manager to update.', 'poocommerce' );
 		}
 	}
 
@@ -1439,7 +1439,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * The products to ask WooCommerce.com about, with the file ID and installed version of each.
+	 * The products to ask PooCommerce.com about, with the file ID and installed version of each.
 	 *
 	 * Covers every subscription plus every installed plugin and theme carrying a Woo header,
 	 * whether or not it has a subscription. Every caller has to send the same payload: the
@@ -1525,7 +1525,7 @@ class WC_Helper_Updater {
 				 *
 				 * @since 3.7.0
 				 */
-				return apply_filters( 'woocommerce_translations_updates_for_' . $plugins[ $plugin ]['slug'], false );
+				return apply_filters( 'poocommerce_translations_updates_for_' . $plugins[ $plugin ]['slug'], false );
 			}
 		);
 
@@ -1552,7 +1552,7 @@ class WC_Helper_Updater {
 		}
 
 		$raw_response = wp_remote_post(
-			'https://translate.wordpress.com/api/translations-updates/woocommerce',
+			'https://translate.wordpress.com/api/translations-updates/poocommerce',
 			array(
 				'body'    => wp_json_encode( $request_body ),
 				'headers' => array( 'Content-Type: application/json' ),
@@ -1644,7 +1644,7 @@ class WC_Helper_Updater {
 	 * Whether cached update data is recent enough to use without a new check. The cache is kept
 	 * for a week so a failed check has something to fall back on, but it's only fresh for 11 hours.
 	 *
-	 * The package URLs in the response are presigned links that WooCommerce.com sets to expire
+	 * The package URLs in the response are presigned links that PooCommerce.com sets to expire
 	 * 12 hours after the check, so the cache has to stop being fresh before they do. Otherwise
 	 * a twice-daily update run, which starts about 12 hours after the last check, could be handed
 	 * links that have just expired.
@@ -1719,11 +1719,11 @@ class WC_Helper_Updater {
 		}
 		ksort( $payload );
 
-		// The WooCommerce version is part of the key, so the first check after a WooCommerce update asks the server again:
-		// before 11.5, WooCommerce.com left out the updates that needed a newer WooCommerce than the store ran.
+		// The PooCommerce version is part of the key, so the first check after a PooCommerce update asks the server again:
+		// before 11.5, PooCommerce.com left out the updates that needed a newer PooCommerce than the store ran.
 		$hash = md5( wp_json_encode( array( $payload, WC()->version ) ) );
 
-		$cache_key = '_woocommerce_helper_updates';
+		$cache_key = '_poocommerce_helper_updates';
 		$data      = get_transient( $cache_key );
 
 		if ( self::should_use_cached_update_data( $data, $hash ) ) {
@@ -1794,7 +1794,7 @@ class WC_Helper_Updater {
 		}
 
 		set_transient( $cache_key, $data, WEEK_IN_SECONDS );
-		delete_transient( '_woocommerce_helper_updates_count' );
+		delete_transient( '_poocommerce_helper_updates_count' );
 		return $data['products'];
 	}
 
@@ -1804,19 +1804,19 @@ class WC_Helper_Updater {
 	 * @return int The number of products with updates.
 	 */
 	public static function get_updates_count() {
-		$cache_key = '_woocommerce_helper_updates_count';
+		$cache_key = '_poocommerce_helper_updates_count';
 		$count     = get_transient( $cache_key );
 		if ( false !== $count ) {
 			return $count;
 		}
 
 		// This runs on every admin page, so it counts from the cached update data, even when stale, and never runs an update check.
-		if ( ! get_transient( '_woocommerce_helper_subscriptions' ) ) {
+		if ( ! get_transient( '_poocommerce_helper_subscriptions' ) ) {
 			return 0;
 		}
 
 		$count       = 0;
-		$update_data = self::get_cached_products( get_transient( '_woocommerce_helper_updates' ), '' );
+		$update_data = self::get_cached_products( get_transient( '_poocommerce_helper_updates' ), '' );
 
 		if ( empty( $update_data ) ) {
 			set_transient( $cache_key, $count, 12 * HOUR_IN_SECONDS );
@@ -1878,7 +1878,7 @@ class WC_Helper_Updater {
 
 	/**
 	 * Get the type of woo connect notice to be shown in the WC Settings and Marketplace pages.
-	 * - If a store is connected to woocommerce.com or has no installed woo plugins, return 'none'.
+	 * - If a store is connected to poocommerce.com or has no installed woo plugins, return 'none'.
 	 * - If a store has installed woo plugins but no updates, return 'short'.
 	 * - If a store has an installed woo plugin with update, return 'long'.
 	 *
@@ -1931,7 +1931,7 @@ class WC_Helper_Updater {
 	 * Flushes cached update data.
 	 */
 	public static function flush_updates_cache() {
-		delete_transient( '_woocommerce_helper_updates' );
+		delete_transient( '_poocommerce_helper_updates' );
 		self::expire_updates_cache();
 	}
 
@@ -1941,13 +1941,13 @@ class WC_Helper_Updater {
 	 * @since 11.3.0
 	 */
 	public static function expire_updates_cache(): void {
-		$data = get_transient( '_woocommerce_helper_updates' );
+		$data = get_transient( '_poocommerce_helper_updates' );
 		if ( is_array( $data ) && isset( $data['hash'] ) ) {
 			$data['expired'] = true;
-			set_transient( '_woocommerce_helper_updates', $data, WEEK_IN_SECONDS );
+			set_transient( '_poocommerce_helper_updates', $data, WEEK_IN_SECONDS );
 		}
 
-		delete_transient( '_woocommerce_helper_updates_count' );
+		delete_transient( '_poocommerce_helper_updates_count' );
 		delete_site_transient( 'update_plugins' );
 		delete_site_transient( 'update_themes' );
 	}
@@ -1956,7 +1956,7 @@ class WC_Helper_Updater {
 	 * Fires when a user successfully updated a theme or a plugin.
 	 */
 	public static function upgrader_process_complete() {
-		delete_transient( '_woocommerce_helper_updates_count' );
+		delete_transient( '_poocommerce_helper_updates_count' );
 		WC_Helper::flush_local_woo_products_cache();
 	}
 
@@ -1977,22 +1977,22 @@ class WC_Helper_Updater {
 		}
 
 		// Only for packages with expired subscriptions.
-		if ( 0 !== strpos( $package, 'woocommerce-com-expired-' ) ) {
+		if ( 0 !== strpos( $package, 'poocommerce-com-expired-' ) ) {
 			return false;
 		}
 
 		return new WP_Error(
-			'woocommerce_subscription_expired',
+			'poocommerce_subscription_expired',
 			sprintf(
-				// translators: %s: URL of WooCommerce.com subscriptions tab.
-				__( 'Please visit the <a href="%s" target="_blank">subscriptions page</a> and renew to continue receiving updates.', 'woocommerce' ),
+				// translators: %s: URL of PooCommerce.com subscriptions tab.
+				__( 'Please visit the <a href="%s" target="_blank">subscriptions page</a> and renew to continue receiving updates.', 'poocommerce' ),
 				esc_url( admin_url( 'admin.php?page=wc-admin&tab=my-subscriptions&path=%2Fextensions' ) )
 			)
 		);
 	}
 
 	/**
-	 * Runs on upgrader_pre_download, stops an update to a WooCommerce.com extension version that needs a newer WordPress.
+	 * Runs on upgrader_pre_download, stops an update to a PooCommerce.com extension version that needs a newer WordPress.
 	 *
 	 * Core checks the requirement only in bulk updates. The single-item upgrade behind the "update now"
 	 * link's URL skips it, and would install a version WordPress then refuses to activate.
@@ -2016,15 +2016,15 @@ class WC_Helper_Updater {
 			return $reply;
 		}
 
-		return new WP_Error( 'woocommerce_update_needs_newer_wp', self::get_wp_requirement_notice( $requires, false ) );
+		return new WP_Error( 'poocommerce_update_needs_newer_wp', self::get_wp_requirement_notice( $requires, false ) );
 	}
 
 	/**
-	 * Gets the stored update offer for a WooCommerce.com plugin or theme.
+	 * Gets the stored update offer for a PooCommerce.com plugin or theme.
 	 *
 	 * @since 11.5.0
 	 * @param mixed $hook_extra The plugin or theme, named the way an upgrader's extra arguments do.
-	 * @return mixed The offer, an object for plugins and an array for themes, or null when there is none or it isn't for a WooCommerce.com extension.
+	 * @return mixed The offer, an object for plugins and an array for themes, or null when there is none or it isn't for a PooCommerce.com extension.
 	 */
 	private static function get_woo_update_offer( $hook_extra ) {
 		if ( ! is_array( $hook_extra ) ) {
@@ -2049,7 +2049,7 @@ class WC_Helper_Updater {
 	}
 
 	/**
-	 * Runs on upgrader_pre_download, stops an update to a WooCommerce.com extension version that needs a newer WooCommerce.
+	 * Runs on upgrader_pre_download, stops an update to a PooCommerce.com extension version that needs a newer PooCommerce.
 	 *
 	 * WordPress never checks `WC requires at least`. The package is withheld for these updates, but a
 	 * bulk update, the Updates screen or My Subscriptions can still start one, and would fail with a
@@ -2060,7 +2060,7 @@ class WC_Helper_Updater {
 	 * @param string        $package    The package file name or URL.
 	 * @param WP_Upgrader   $upgrader   The upgrader instance.
 	 * @param array         $hook_extra Extra arguments, naming the plugin or theme being updated.
-	 * @return bool|WP_Error An error when the update needs a newer WooCommerce, otherwise $reply unchanged.
+	 * @return bool|WP_Error An error when the update needs a newer PooCommerce, otherwise $reply unchanged.
 	 */
 	public static function block_update_needing_newer_wc( $reply, $package = '', $upgrader = null, $hook_extra = array() ) {
 		unset( $package, $upgrader ); // Avoid parameter not used PHPCS errors.

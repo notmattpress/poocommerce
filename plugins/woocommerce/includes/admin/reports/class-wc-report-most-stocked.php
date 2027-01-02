@@ -2,7 +2,7 @@
 /**
  * Most stocked report.
  *
- * @package WooCommerce\Admin\Reports
+ * @package PooCommerce\Admin\Reports
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,7 +16,7 @@ if ( ! class_exists( 'WC_Report_Stock' ) ) {
 /**
  * WC_Report_Most_Stocked
  *
- * @package WooCommerce\Admin\Reports
+ * @package PooCommerce\Admin\Reports
  */
 class WC_Report_Most_Stocked extends WC_Report_Stock {
 
@@ -32,11 +32,11 @@ class WC_Report_Most_Stocked extends WC_Report_Stock {
 		$this->max_items = 0;
 		$this->items     = array();
 
-		$low_stock_amount = max( 0, (int) get_option( 'woocommerce_notify_low_stock_amount', 0 ) );
+		$low_stock_amount = max( 0, (int) get_option( 'poocommerce_notify_low_stock_amount', 0 ) );
 
 		// Get products using criteria.
 		$query_from = apply_filters(
-			'woocommerce_report_most_stocked_query_from',
+			'poocommerce_report_most_stocked_query_from',
 			$wpdb->prepare(
 				" FROM {$wpdb->posts} as posts
 				INNER JOIN {$wpdb->wc_product_meta_lookup} AS lookup ON posts.ID = lookup.product_id

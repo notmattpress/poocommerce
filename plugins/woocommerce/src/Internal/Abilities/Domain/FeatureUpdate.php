@@ -5,11 +5,11 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\FeatureAbilityTrait;
-use Automattic\WooCommerce\Internal\Features\FeaturesController;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\FeatureAbilityTrait;
+use Automattic\PooCommerce\Internal\Features\FeaturesController;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,7 +28,7 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/feature-update';
+		return 'poocommerce/feature-update';
 	}
 
 	/**
@@ -40,23 +40,23 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Update feature', 'woocommerce' ),
+			'label'               => __( 'Update feature', 'poocommerce' ),
 			'description'         => __(
-				'Turn an optional WooCommerce feature on or off for the whole store, so confirm the change with the merchant first. Before turning one off, read its lost_while_off with woocommerce/features-query and tell them what it says. Changes only the features that woocommerce/features-query returns as updatable. Cannot switch the order storage.',
-				'woocommerce'
+				'Turn an optional PooCommerce feature on or off for the whole store, so confirm the change with the merchant first. Before turning one off, read its lost_while_off with poocommerce/features-query and tell them what it says. Changes only the features that poocommerce/features-query returns as updatable. Cannot switch the order storage.',
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'id'      => array(
 						'type'        => 'string',
-						'description' => __( 'Feature ID, such as order_attribution.', 'woocommerce' ),
+						'description' => __( 'Feature ID, such as order_attribution.', 'poocommerce' ),
 						'minLength'   => 1,
 					),
 					'enabled' => array(
 						'type'        => 'boolean',
-						'description' => __( 'True to turn the feature on, false to turn it off.', 'woocommerce' ),
+						'description' => __( 'True to turn the feature on, false to turn it off.', 'poocommerce' ),
 					),
 				),
 				'required'             => array( 'id', 'enabled' ),
@@ -96,9 +96,9 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 
 		if ( null === $feature ) {
 			return new \WP_Error(
-				'woocommerce_feature_not_found',
+				'poocommerce_feature_not_found',
 				/* translators: %s: feature ID. */
-				sprintf( __( 'There is no feature %s.', 'woocommerce' ), $id ),
+				sprintf( __( 'There is no feature %s.', 'poocommerce' ), $id ),
 				array( 'status' => 404 )
 			);
 		}
@@ -141,12 +141,12 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	 */
 	private static function refuse_not_allowed( string $id, array $feature ): \WP_Error {
 		/* translators: %s: feature ID. */
-		$message = sprintf( __( 'The feature %s cannot be changed with this ability. Nothing was changed.', 'woocommerce' ), $id );
+		$message = sprintf( __( 'The feature %s cannot be changed with this ability. Nothing was changed.', 'poocommerce' ), $id );
 		if ( empty( $feature['disable_ui'] ) ) {
 			$message .= ' ' . self::get_features_screen_hint();
 		}
 
-		return new \WP_Error( 'woocommerce_feature_not_allowed', $message, array( 'status' => 403 ) );
+		return new \WP_Error( 'poocommerce_feature_not_allowed', $message, array( 'status' => 403 ) );
 	}
 
 	/**
@@ -159,13 +159,13 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	private static function refuse_incompatible_plugins( string $id, array $plugins ): \WP_Error {
 		$message = sprintf(
 			/* translators: 1: feature ID, 2: comma-separated plugin names. */
-			__( 'The feature %1$s was not turned on, because these active plugins are incompatible with it: %2$s.', 'woocommerce' ),
+			__( 'The feature %1$s was not turned on, because these active plugins are incompatible with it: %2$s.', 'poocommerce' ),
 			$id,
 			implode( ', ', $plugins )
 		);
 
 		return new \WP_Error(
-			'woocommerce_feature_incompatible_plugins',
+			'poocommerce_feature_incompatible_plugins',
 			$message . ' ' . self::get_features_screen_hint(),
 			array( 'status' => 409 )
 		);
@@ -179,7 +179,7 @@ class FeatureUpdate extends AbstractDomainAbility implements AbilityDefinition {
 	private static function get_features_screen_hint(): string {
 		return sprintf(
 			/* translators: %s: URL of the Features screen. */
-			__( 'The merchant can review and change it at %s.', 'woocommerce' ),
+			__( 'The merchant can review and change it at %s.', 'poocommerce' ),
 			wc_get_container()->get( FeaturesController::class )->get_features_page_url()
 		);
 	}

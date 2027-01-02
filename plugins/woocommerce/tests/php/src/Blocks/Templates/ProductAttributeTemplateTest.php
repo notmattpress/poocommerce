@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\Templates;
+namespace Automattic\PooCommerce\Tests\Blocks\Templates;
 
-use Automattic\WooCommerce\Blocks\Templates\ProductAttributeTemplate;
-use Automattic\WooCommerce\Blocks\Templates\ProductCatalogTemplate;
+use Automattic\PooCommerce\Blocks\Templates\ProductAttributeTemplate;
+use Automattic\PooCommerce\Blocks\Templates\ProductCatalogTemplate;
 use WC_Unit_Test_Case;
 
 /**
@@ -51,7 +51,7 @@ class ProductAttributeTemplateTest extends WC_Unit_Test_Case {
 		// Drop templates an earlier test registered, then register only this one.
 		$this->clear_registered_templates();
 		register_block_template(
-			'woocommerce//' . ProductAttributeTemplate::SLUG,
+			'poocommerce//' . ProductAttributeTemplate::SLUG,
 			array(
 				'title'       => $this->sut->get_template_title(),
 				'description' => $this->sut->get_template_description(),
@@ -209,7 +209,7 @@ class ProductAttributeTemplateTest extends WC_Unit_Test_Case {
 			)
 		);
 		wp_set_post_terms( $post_id, array( (int) $term['term_id'] ), 'wp_theme' );
-		wp_cache_delete( 'wp_template-ids', 'woocommerce_blocks' );
+		wp_cache_delete( 'wp_template-ids', 'poocommerce_blocks' );
 	}
 
 	/**

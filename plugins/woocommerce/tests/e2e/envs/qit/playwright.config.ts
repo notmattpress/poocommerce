@@ -31,7 +31,7 @@ const reporter: ReporterDescription[] = [
 		{
 			outputDir: TESTS_RESULTS_PATH,
 			outputFile: 'ctrf-report.json',
-			appName: 'woocommerce-core',
+			appName: 'poocommerce-core',
 		},
 	],
 ];

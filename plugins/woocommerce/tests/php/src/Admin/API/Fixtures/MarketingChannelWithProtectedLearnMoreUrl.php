@@ -2,9 +2,9 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\API\Fixtures;
+namespace Automattic\PooCommerce\Tests\Admin\API\Fixtures;
 
-use Automattic\WooCommerce\Admin\Marketing\MarketingChannelInterface;
+use Automattic\PooCommerce\Admin\Marketing\MarketingChannelInterface;
 
 /**
  * Channel fixture with a learn more URL that is not publicly callable.

@@ -8,7 +8,7 @@ import {
 	enableTestPlugin,
 	guestFile,
 	overrideOptions,
-} from '@woocommerce/e2e-utils';
+} from '@poocommerce/e2e-utils';
 
 /**
  * Internal dependencies
@@ -240,7 +240,7 @@ test.describe( 'Shopper (logged-in) → Order Confirmation', () => {
 		downloads: [
 			{
 				name: 'Download',
-				file: 'https://woocommerce.com/wp-content/uploads/2018/12/hoodie.jpg',
+				file: 'https://poocommerce.com/wp-content/uploads/2018/12/hoodie.jpg',
 			},
 		],
 	};
@@ -291,7 +291,7 @@ test.describe( 'Shopper (logged-in) → Order Confirmation', () => {
 		await page.goto( orderReceivedURL );
 		await expect(
 			page.locator(
-				'[data-block-name="woocommerce/order-confirmation-downloads"]'
+				'[data-block-name="poocommerce/order-confirmation-downloads"]'
 			)
 		).toBeVisible();
 
@@ -316,12 +316,12 @@ test.describe( 'Shopper (logged-in) → Order Confirmation', () => {
 		).toBeVisible();
 		await checkoutPageObject.verifyOrderConfirmationDetails( false );
 
-		await test.step( 'Logout the user and revisit the order received page to verify that details are displayed when woocommerce_order_received_verify_known_shoppers is disabled', async () => {
+		await test.step( 'Logout the user and revisit the order received page to verify that details are displayed when poocommerce_order_received_verify_known_shoppers is disabled', async () => {
 			await enableTestPlugin( context, 'order-confirmation-filters' );
 			await page.goto( '/my-account' );
 			await page
 				.locator(
-					'li.woocommerce-MyAccount-navigation-link--customer-logout a'
+					'li.poocommerce-MyAccount-navigation-link--customer-logout a'
 				)
 				.click();
 			await expect(
@@ -475,7 +475,7 @@ test.describe( 'Shopper → Place Virtual Order', () => {
 		{
 			title: 'Does not see shipping options for digital orders when shipping is enabled',
 			options: {
-				woocommerce_ship_to_countries: 'all',
+				poocommerce_ship_to_countries: 'all',
 				...LOCAL_PICKUP_ENABLED,
 			},
 			product: { virtual: true },
@@ -483,7 +483,7 @@ test.describe( 'Shopper → Place Virtual Order', () => {
 		{
 			title: 'can place a digital order when shipping is disabled',
 			options: {
-				woocommerce_ship_to_countries: 'disabled',
+				poocommerce_ship_to_countries: 'disabled',
 				...LOCAL_PICKUP_DISABLED,
 			},
 			product: { virtual: false },
@@ -491,7 +491,7 @@ test.describe( 'Shopper → Place Virtual Order', () => {
 		{
 			title: 'can place a digital order when shipping is disabled, but Local Pickup is still enabled',
 			options: {
-				woocommerce_ship_to_countries: 'disabled',
+				poocommerce_ship_to_countries: 'disabled',
 				...LOCAL_PICKUP_ENABLED,
 			},
 			product: { virtual: true },
@@ -516,7 +516,7 @@ test.describe( 'Shopper → Place Virtual Order', () => {
 				await frontendUtils.goToCart();
 
 				await expect(
-					page.locator( '.wp-block-woocommerce-cart-totals-block' )
+					page.locator( '.wp-block-poocommerce-cart-totals-block' )
 				).toBeVisible();
 				await expect(
 					page.getByText( 'Delivery', { exact: true } )

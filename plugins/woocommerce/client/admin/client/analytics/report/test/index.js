@@ -3,7 +3,7 @@
  */
 import { render, waitFor } from '@testing-library/react';
 import apiFetch from '@wordpress/api-fetch';
-import { getQuery } from '@woocommerce/navigation';
+import { getQuery } from '@poocommerce/navigation';
 
 /**
  * Internal dependencies
@@ -12,8 +12,8 @@ import Report from '../index';
 
 jest.mock( '@wordpress/api-fetch', () => jest.fn() );
 
-jest.mock( '@woocommerce/navigation', () => ( {
-	...jest.requireActual( '@woocommerce/navigation' ),
+jest.mock( '@poocommerce/navigation', () => ( {
+	...jest.requireActual( '@poocommerce/navigation' ),
 	getQuery: jest.fn(),
 } ) );
 

@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\TaxClassAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\TaxClassAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ class TaxClassesQuery extends AbstractDomainAbility implements AbilityDefinition
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/tax-classes-query';
+		return 'poocommerce/tax-classes-query';
 	}
 
 	/**
@@ -39,15 +39,15 @@ class TaxClassesQuery extends AbstractDomainAbility implements AbilityDefinition
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Query tax classes', 'woocommerce' ),
-			'description'         => __( 'List tax classes, including standard. Use tax-rates-query for their rates.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Query tax classes', 'poocommerce' ),
+			'description'         => __( 'List tax classes, including standard. Use tax-rates-query for their rates.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'include' => array(
 						'type'        => 'array',
-						'description' => __( 'Up to 50 slugs.', 'woocommerce' ),
+						'description' => __( 'Up to 50 slugs.', 'poocommerce' ),
 						'minItems'    => 1,
 						'maxItems'    => 50,
 						'items'       => array(
@@ -68,7 +68,7 @@ class TaxClassesQuery extends AbstractDomainAbility implements AbilityDefinition
 					),
 					'total'   => array(
 						'type'        => 'integer',
-						'description' => __( 'Number of returned tax classes.', 'woocommerce' ),
+						'description' => __( 'Number of returned tax classes.', 'poocommerce' ),
 					),
 				),
 				'additionalProperties' => false,

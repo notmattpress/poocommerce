@@ -32,7 +32,7 @@ function TemplateAreaToolbar() {
 	return (
 		<>
 			<BlockControls group="other">
-				<span className="woocommerce-email-editor-template-area__label">
+				<span className="poocommerce-email-editor-template-area__label">
 					{ template?.title }
 				</span>
 				<ToolbarButton
@@ -130,17 +130,17 @@ export function preventInsertingIntoTemplateAreas(
 export function enableTemplateAreaTools(): void {
 	addFilterForEmail(
 		'editor.BlockEdit',
-		'woocommerce-email-editor/template-area-toolbar',
+		'poocommerce-email-editor/template-area-toolbar',
 		withTemplateAreaToolbar
 	);
 	addFilterForEmail(
 		'editor.BlockListBlock',
-		'woocommerce-email-editor/template-area-frame',
+		'poocommerce-email-editor/template-area-frame',
 		withTemplateAreaFrame
 	);
 	addFilterForEmail(
 		'blockEditor.__unstableCanInsertBlockType',
-		'woocommerce-email-editor/template-area-insert',
+		'poocommerce-email-editor/template-area-insert',
 		preventInsertingIntoTemplateAreas
 	);
 }

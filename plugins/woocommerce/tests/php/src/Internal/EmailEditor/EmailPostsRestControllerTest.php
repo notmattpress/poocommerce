@@ -2,13 +2,13 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\EmailEditor;
+namespace Automattic\PooCommerce\Tests\Internal\EmailEditor;
 
-use Automattic\WooCommerce\EmailEditor\Bootstrap;
-use Automattic\WooCommerce\EmailEditor\Email_Editor_Container;
-use Automattic\WooCommerce\Internal\EmailEditor\EmailPostsRestController;
-use Automattic\WooCommerce\Internal\EmailEditor\Integration;
-use Automattic\WooCommerce\Internal\EmailEditor\Package;
+use Automattic\PooCommerce\EmailEditor\Bootstrap;
+use Automattic\PooCommerce\EmailEditor\Email_Editor_Container;
+use Automattic\PooCommerce\Internal\EmailEditor\EmailPostsRestController;
+use Automattic\PooCommerce\Internal\EmailEditor\Integration;
+use Automattic\PooCommerce\Internal\EmailEditor\Package;
 use WP_REST_Request;
 
 /**
@@ -33,9 +33,9 @@ class EmailPostsRestControllerTest extends \WC_REST_Unit_Test_Case {
 		parent::setUp();
 
 		// Firing init again registers the block payment integrations a second time.
-		$this->setExpectedIncorrectUsage( 'Automattic\\WooCommerce\\Blocks\\Integrations\\IntegrationRegistry::register' );
+		$this->setExpectedIncorrectUsage( 'Automattic\\PooCommerce\\Blocks\\Integrations\\IntegrationRegistry::register' );
 
-		update_option( 'woocommerce_feature_block_email_editor_enabled', 'yes' );
+		update_option( 'poocommerce_feature_block_email_editor_enabled', 'yes' );
 		wc_get_container()->get( Package::class )->init();
 		wc_get_container()->get( Integration::class )->initialize();
 		Email_Editor_Container::container()->get( Bootstrap::class )->initialize();
@@ -65,14 +65,14 @@ class EmailPostsRestControllerTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should reject reading email posts for users without the manage_woocommerce capability.
+	 * @testdox Should reject reading email posts for users without the manage_poocommerce capability.
 	 * @testWith [""]
 	 *           ["customer"]
 	 *           ["editor"]
 	 *
 	 * @param string $role User role, or an empty string for a logged-out request.
 	 */
-	public function test_read_requires_manage_woocommerce( string $role ): void {
+	public function test_read_requires_manage_poocommerce( string $role ): void {
 		wp_set_current_user( '' === $role ? 0 : self::factory()->user->create( array( 'role' => $role ) ) );
 
 		$list_response = rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/' . Integration::EMAIL_POST_TYPE ) );
@@ -83,13 +83,13 @@ class EmailPostsRestControllerTest extends \WC_REST_Unit_Test_Case {
 	}
 
 	/**
-	 * @testdox Should allow reading email posts for users with the manage_woocommerce capability.
+	 * @testdox Should allow reading email posts for users with the manage_poocommerce capability.
 	 * @testWith ["administrator"]
 	 *           ["shop_manager"]
 	 *
 	 * @param string $role User role.
 	 */
-	public function test_read_allowed_with_manage_woocommerce( string $role ): void {
+	public function test_read_allowed_with_manage_poocommerce( string $role ): void {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => $role ) ) );
 
 		$list_response = rest_do_request( new WP_REST_Request( 'GET', '/wp/v2/' . Integration::EMAIL_POST_TYPE ) );
@@ -98,6 +98,6 @@ class EmailPostsRestControllerTest extends \WC_REST_Unit_Test_Case {
 		$this->assertSame( 200, $list_response->get_status() );
 		$this->assertContains( $this->post_id, wp_list_pluck( $list_response->get_data(), 'id' ) );
 		$this->assertSame( 200, $item_response->get_status() );
-		$this->assertArrayHasKey( 'woocommerce_data', $item_response->get_data() );
+		$this->assertArrayHasKey( 'poocommerce_data', $item_response->get_data() );
 	}
 }

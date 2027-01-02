@@ -1,12 +1,12 @@
 /**
  * External dependencies
  */
-import { recordEvent } from '@woocommerce/tracks';
+import { recordEvent } from '@poocommerce/tracks';
 
 /**
  * Record a Tracks event of the import wizard.
  *
- * Tracks runs the callbacks of the woocommerce_tracks_client_event_properties
+ * Tracks runs the callbacks of the poocommerce_tracks_client_event_properties
  * filter. One that throws must not break the wizard, so the event is dropped.
  */
 export function recordImporterEvent(

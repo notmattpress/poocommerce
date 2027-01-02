@@ -20,7 +20,7 @@ import type {
 } from './types';
 
 /*
- * A model of what the Store API cart routes do when only WooCommerce's own
+ * A model of what the Store API cart routes do when only PooCommerce's own
  * callbacks run on the cart's hooks. It follows one cart through the changes,
  * with each value known or unknown. The inputs don't show every fact the
  * server's checks on an add read, such as whether a product manages its stock

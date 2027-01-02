@@ -23,7 +23,7 @@ describe( 'getRequirementErrorNotice', () => {
 			'https://example.test/wp-admin/update-core.php';
 	} );
 
-	it( 'explains an update that needs a newer WooCommerce, naming the version, with a link to update it', () => {
+	it( 'explains an update that needs a newer PooCommerce, naming the version, with a link to update it', () => {
 		expect(
 			getRequirementErrorNotice(
 				'update',
@@ -33,17 +33,17 @@ describe( 'getRequirementErrorNotice', () => {
 			)
 		).toEqual( {
 			message:
-				'Product Bundles couldn’t be updated. This version requires WooCommerce 10.3 or later.',
+				'Product Bundles couldn’t be updated. This version requires PooCommerce 10.3 or later.',
 			actions: [
 				{
-					label: 'Update WooCommerce',
+					label: 'Update PooCommerce',
 					url: 'https://example.test/wp-admin/update-core.php',
 				},
 			],
 		} );
 	} );
 
-	it( 'explains an update that needs a newer WooCommerce without a version, and with no action for users who can’t update plugins', () => {
+	it( 'explains an update that needs a newer PooCommerce without a version, and with no action for users who can’t update plugins', () => {
 		mockSettings.updatePluginsUrl = '';
 
 		expect(
@@ -54,7 +54,7 @@ describe( 'getRequirementErrorNotice', () => {
 			)
 		).toEqual( {
 			message:
-				'Product Bundles couldn’t be updated. This version requires a newer version of WooCommerce.',
+				'Product Bundles couldn’t be updated. This version requires a newer version of PooCommerce.',
 			actions: [],
 		} );
 	} );

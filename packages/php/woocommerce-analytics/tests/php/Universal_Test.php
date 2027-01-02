@@ -2,7 +2,7 @@
 /**
  * Tests for the Universal class.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 namespace Automattic\Woocommerce_Analytics;
@@ -35,7 +35,7 @@ class Universal_Test extends BaseTestCase {
 	}
 
 	/**
-	 * @testdox Collects additional blocks outside the main WooCommerce block.
+	 * @testdox Collects additional blocks outside the main PooCommerce block.
 	 *
 	 * @param string   $page             Page to scan.
 	 * @param bool     $has_extra_blocks Whether the page has additional blocks.
@@ -48,7 +48,7 @@ class Universal_Test extends BaseTestCase {
 	 */
 	public function test_get_additional_blocks_on_page( string $page, bool $has_extra_blocks, array $expected ): void {
 		$content = sprintf(
-			'<!-- wp:woocommerce/%1$s --><!-- wp:core/buttons /--><!-- /wp:woocommerce/%1$s --><!-- wp:core/shortcode /--><!-- wp:woocommerce/classic-shortcode /-->',
+			'<!-- wp:poocommerce/%1$s --><!-- wp:core/buttons /--><!-- /wp:poocommerce/%1$s --><!-- wp:core/shortcode /--><!-- wp:poocommerce/classic-shortcode /-->',
 			$page
 		);
 
@@ -85,16 +85,16 @@ class Universal_Test extends BaseTestCase {
 	 * @param string   $block     Expected checkout_page_contains_checkout_block.
 	 * @param string   $shortcode Expected checkout_page_contains_checkout_shortcode.
 	 *
-	 * @testWith ["<!-- wp:woocommerce/checkout /-->", [], false, ["checkout_view"], "1", "0"]
-	 *           ["<!-- wp:shortcode -->[woocommerce_checkout]<!-- /wp:shortcode -->", [], false, ["checkout_view"], "0", "1"]
-	 *           ["<!-- wp:woocommerce/classic-shortcode {\"shortcode\":\"checkout\"} /-->", [], false, ["checkout_view"], "0", "1"]
-	 *           ["[woocommerce_checkout]", ["woocommerce_blocks_enqueue_checkout_block_scripts_after"], false, ["product_checkout", "checkout_view"], "1", "0"]
-	 *           ["<!-- wp:woocommerce/checkout /-->", ["woocommerce_before_checkout_form_cart_notices", "woocommerce_before_checkout_form", "woocommerce_after_checkout_form"], false, ["product_checkout", "checkout_view"], "0", "1"]
-	 *           ["<!-- wp:woocommerce/checkout /-->", ["woocommerce_before_checkout_form_cart_notices", "woocommerce_before_checkout_form"], false, ["checkout_view"], "0", "1"]
-	 *           ["<!-- wp:woocommerce/checkout /-->", ["woocommerce_before_checkout_form_cart_notices"], false, ["checkout_view"], "0", "1"]
-	 *           ["<!-- wp:woocommerce/checkout /-->", ["woocommerce_after_checkout_form"], false, ["product_checkout", "checkout_view"], "0", "1"]
-	 *           ["<!-- wp:woocommerce/checkout /-->", ["woocommerce_blocks_enqueue_checkout_block_scripts_after"], true, ["product_checkout", "checkout_view"], "0", "1"]
-	 *           ["<!-- wp:woocommerce/classic-shortcode {\"shortcode\":\"checkout\",\"align\":\"full\"} /-->", [], true, ["checkout_view"], "0", "1"]
+	 * @testWith ["<!-- wp:poocommerce/checkout /-->", [], false, ["checkout_view"], "1", "0"]
+	 *           ["<!-- wp:shortcode -->[poocommerce_checkout]<!-- /wp:shortcode -->", [], false, ["checkout_view"], "0", "1"]
+	 *           ["<!-- wp:poocommerce/classic-shortcode {\"shortcode\":\"checkout\"} /-->", [], false, ["checkout_view"], "0", "1"]
+	 *           ["[poocommerce_checkout]", ["poocommerce_blocks_enqueue_checkout_block_scripts_after"], false, ["product_checkout", "checkout_view"], "1", "0"]
+	 *           ["<!-- wp:poocommerce/checkout /-->", ["poocommerce_before_checkout_form_cart_notices", "poocommerce_before_checkout_form", "poocommerce_after_checkout_form"], false, ["product_checkout", "checkout_view"], "0", "1"]
+	 *           ["<!-- wp:poocommerce/checkout /-->", ["poocommerce_before_checkout_form_cart_notices", "poocommerce_before_checkout_form"], false, ["checkout_view"], "0", "1"]
+	 *           ["<!-- wp:poocommerce/checkout /-->", ["poocommerce_before_checkout_form_cart_notices"], false, ["checkout_view"], "0", "1"]
+	 *           ["<!-- wp:poocommerce/checkout /-->", ["poocommerce_after_checkout_form"], false, ["product_checkout", "checkout_view"], "0", "1"]
+	 *           ["<!-- wp:poocommerce/checkout /-->", ["poocommerce_blocks_enqueue_checkout_block_scripts_after"], true, ["product_checkout", "checkout_view"], "0", "1"]
+	 *           ["<!-- wp:poocommerce/classic-shortcode {\"shortcode\":\"checkout\",\"align\":\"full\"} /-->", [], true, ["checkout_view"], "0", "1"]
 	 */
 	public function test_checkout_events_report_the_checkout_type( string $content, array $rendered, bool $pay_page, array $events, string $block, string $shortcode ): void {
 		global $post, $wc_cart_mock, $wc_products_mock, $wc_is_checkout_pay_page;
@@ -108,7 +108,7 @@ class Universal_Test extends BaseTestCase {
 			),
 		);
 		$wc_products_mock = array( 5 => new \WC_Product( 5 ) );
-		add_filter( 'woocommerce_is_checkout', '__return_true' );
+		add_filter( 'poocommerce_is_checkout', '__return_true' );
 
 		$sut = new class( $content ) extends Universal {
 			/**
@@ -121,7 +121,7 @@ class Universal_Test extends BaseTestCase {
 			}
 
 			/**
-			 * Skip the payment gateway lookup, which the WooCommerce mocks do not provide.
+			 * Skip the payment gateway lookup, which the PooCommerce mocks do not provide.
 			 *
 			 * @return array
 			 */
@@ -140,8 +140,8 @@ class Universal_Test extends BaseTestCase {
 			}
 		};
 
-		add_action( 'woocommerce_after_checkout_form', array( $sut, 'checkout_process' ) );
-		add_action( 'woocommerce_blocks_enqueue_checkout_block_scripts_after', array( $sut, 'checkout_process' ) );
+		add_action( 'poocommerce_after_checkout_form', array( $sut, 'checkout_process' ) );
+		add_action( 'poocommerce_blocks_enqueue_checkout_block_scripts_after', array( $sut, 'checkout_process' ) );
 
 		try {
 			array_map( 'do_action', $rendered );
@@ -236,7 +236,7 @@ class Universal_Test extends BaseTestCase {
 	 * warning or queueing a pixel — when the cart key is not present in
 	 * removed_cart_contents. Reproduces the warnings reported on
 	 * line 141/142 of class-universal.php where third-party code fires the
-	 * woocommerce_cart_item_removed action with a key that was never copied
+	 * poocommerce_cart_item_removed action with a key that was never copied
 	 * into removed_cart_contents.
 	 */
 	public function test_capture_remove_from_cart_skips_when_item_missing(): void {
@@ -336,19 +336,19 @@ class Universal_Test extends BaseTestCase {
 		$this->reset_pixel_batch_queue();
 
 		set_transient(
-			'jetpack_woocommerce_analytics_cart_checkout_content_sources',
+			'jetpack_poocommerce_analytics_cart_checkout_content_sources',
 			array(
-				'cart_content_source'     => '<!-- wp:woocommerce/cart /-->',
-				'checkout_content_source' => '<!-- wp:woocommerce/checkout /-->',
+				'cart_content_source'     => '<!-- wp:poocommerce/cart /-->',
+				'checkout_content_source' => '<!-- wp:poocommerce/checkout /-->',
 			)
 		);
-		set_transient( 'jetpack_woocommerce_analytics_additional_blocks_on_cart_page', array() );
-		set_transient( 'jetpack_woocommerce_analytics_additional_blocks_on_checkout_page', array() );
+		set_transient( 'jetpack_poocommerce_analytics_additional_blocks_on_cart_page', array() );
+		set_transient( 'jetpack_poocommerce_analytics_additional_blocks_on_checkout_page', array() );
 
 		$universal = new Universal();
 		$universal->init_hooks();
 		$universal->capture_cart_quantity_update( 'key_a', 2, 1, $cart );
-		do_action( 'woocommerce_cart_emptied', true );
+		do_action( 'poocommerce_cart_emptied', true );
 		$this->add_to_cart( $universal, 'key_a', 10 );
 
 		$this->assertSame( array( '10', '10' ), $this->get_queued_add_to_cart_product_ids() );
@@ -380,7 +380,7 @@ class Universal_Test extends BaseTestCase {
 	}
 
 	/**
-	 * A woocommerce_add_to_cart callback that runs before ours and removes the re-added item, or
+	 * A poocommerce_add_to_cart callback that runs before ours and removes the re-added item, or
 	 * empties the cart, must not make that re-add count twice.
 	 *
 	 * @testWith ["remove"]
@@ -409,17 +409,17 @@ class Universal_Test extends BaseTestCase {
 				$universal->capture_remove_from_cart( 'key_a', $cart );
 			}
 		};
-		add_action( 'woocommerce_add_to_cart', array( $universal, 'claim_add_to_cart_skip' ), PHP_INT_MIN, 1 );
-		add_action( 'woocommerce_add_to_cart', $take_out, 5 );
-		add_action( 'woocommerce_add_to_cart', array( $universal, 'capture_add_to_cart' ), 10, 6 );
+		add_action( 'poocommerce_add_to_cart', array( $universal, 'claim_add_to_cart_skip' ), PHP_INT_MIN, 1 );
+		add_action( 'poocommerce_add_to_cart', $take_out, 5 );
+		add_action( 'poocommerce_add_to_cart', array( $universal, 'capture_add_to_cart' ), 10, 6 );
 
 		try {
 			$universal->capture_cart_quantity_update( 'key_a', 2, 1, $cart );
-			do_action( 'woocommerce_add_to_cart', 'key_a', 10, 1, 0, array(), array() );
+			do_action( 'poocommerce_add_to_cart', 'key_a', 10, 1, 0, array(), array() );
 		} finally {
-			remove_action( 'woocommerce_add_to_cart', array( $universal, 'claim_add_to_cart_skip' ), PHP_INT_MIN );
-			remove_action( 'woocommerce_add_to_cart', $take_out, 5 );
-			remove_action( 'woocommerce_add_to_cart', array( $universal, 'capture_add_to_cart' ), 10 );
+			remove_action( 'poocommerce_add_to_cart', array( $universal, 'claim_add_to_cart_skip' ), PHP_INT_MIN );
+			remove_action( 'poocommerce_add_to_cart', $take_out, 5 );
+			remove_action( 'poocommerce_add_to_cart', array( $universal, 'capture_add_to_cart' ), 10 );
 		}
 
 		$this->assertSame( array( '10' ), $this->get_queued_add_to_cart_product_ids() );
@@ -461,25 +461,25 @@ class Universal_Test extends BaseTestCase {
 				$universal->capture_remove_from_cart( 'key_b', $cart );
 			}
 		};
-		add_action( 'woocommerce_add_to_cart', array( $universal, 'claim_add_to_cart_skip' ), PHP_INT_MIN, 1 );
-		add_action( 'woocommerce_add_to_cart', $take_out, 5 );
-		add_action( 'woocommerce_add_to_cart', array( $universal, 'capture_add_to_cart' ), 10, 6 );
+		add_action( 'poocommerce_add_to_cart', array( $universal, 'claim_add_to_cart_skip' ), PHP_INT_MIN, 1 );
+		add_action( 'poocommerce_add_to_cart', $take_out, 5 );
+		add_action( 'poocommerce_add_to_cart', array( $universal, 'capture_add_to_cart' ), 10, 6 );
 
 		try {
 			$universal->capture_cart_quantity_update( 'key_b', 2, 1, $cart );
-			do_action( 'woocommerce_add_to_cart', 'key_a', 10, 1, 0, array(), array() );
-			do_action( 'woocommerce_add_to_cart', 'key_b', 20, 1, 0, array(), array() );
+			do_action( 'poocommerce_add_to_cart', 'key_a', 10, 1, 0, array(), array() );
+			do_action( 'poocommerce_add_to_cart', 'key_b', 20, 1, 0, array(), array() );
 		} finally {
-			remove_action( 'woocommerce_add_to_cart', array( $universal, 'claim_add_to_cart_skip' ), PHP_INT_MIN );
-			remove_action( 'woocommerce_add_to_cart', $take_out, 5 );
-			remove_action( 'woocommerce_add_to_cart', array( $universal, 'capture_add_to_cart' ), 10 );
+			remove_action( 'poocommerce_add_to_cart', array( $universal, 'claim_add_to_cart_skip' ), PHP_INT_MIN );
+			remove_action( 'poocommerce_add_to_cart', $take_out, 5 );
+			remove_action( 'poocommerce_add_to_cart', array( $universal, 'capture_add_to_cart' ), 10 );
 		}
 
 		$this->assertSame( array( '20', '10', '20' ), $this->get_queued_add_to_cart_product_ids() );
 	}
 
 	/**
-	 * Another plugin's woocommerce_add_to_cart callback that runs before ours and adds a product
+	 * Another plugin's poocommerce_add_to_cart callback that runs before ours and adds a product
 	 * (a gift, a bundled child) must not make the outer re-add count twice.
 	 *
 	 * @testWith ["new"]
@@ -510,7 +510,7 @@ class Universal_Test extends BaseTestCase {
 	}
 
 	/**
-	 * A plugin that re-adds the same product from its woocommerce_add_to_cart callback makes two
+	 * A plugin that re-adds the same product from its poocommerce_add_to_cart callback makes two
 	 * adds of one cart item, each recorded once by its quantity update.
 	 */
 	public function test_add_to_cart_nested_for_the_same_item_is_recorded_once_per_add(): void {
@@ -533,7 +533,7 @@ class Universal_Test extends BaseTestCase {
 	/**
 	 * Universal consumes Woo_Analytics_Trait, whose get_common_properties()
 	 * and get_page_common_properties() both fire
-	 * jetpack_woocommerce_analytics_event_props with three arguments. A
+	 * jetpack_poocommerce_analytics_event_props with three arguments. A
 	 * callback registered with accepted_args = 3 used to fatal with an
 	 * ArgumentCountError because both call sites passed only one argument;
 	 * this pins the fix and the exact values passed ('' for the event name,
@@ -546,14 +546,14 @@ class Universal_Test extends BaseTestCase {
 			$seen[] = array( $event_name, $is_client_supplied );
 			return $props;
 		};
-		add_filter( 'jetpack_woocommerce_analytics_event_props', $callback, 10, 3 );
+		add_filter( 'jetpack_poocommerce_analytics_event_props', $callback, 10, 3 );
 
 		try {
 			$universal = new Universal();
 			$universal->get_common_properties();
 			$universal->get_page_common_properties();
 		} finally {
-			remove_filter( 'jetpack_woocommerce_analytics_event_props', $callback, 10 );
+			remove_filter( 'jetpack_poocommerce_analytics_event_props', $callback, 10 );
 		}
 
 		$this->assertSame(
@@ -622,12 +622,12 @@ class Universal_Test extends BaseTestCase {
 	/**
 	 * A cart line quantity change sends the units added or removed, not the quantity left in the cart.
 	 *
-	 * @testWith [1, 2, "woocommerceanalytics_add_to_cart", "1"]
-	 *           [2, 5, "woocommerceanalytics_add_to_cart", "3"]
-	 *           [3, 1, "woocommerceanalytics_remove_from_cart", "2"]
-	 *           [5, 4, "woocommerceanalytics_remove_from_cart", "1"]
-	 *           [99.8, 99.9, "woocommerceanalytics_add_to_cart", "0.1"]
-	 *           [1000.01, 1000, "woocommerceanalytics_remove_from_cart", "0.01"]
+	 * @testWith [1, 2, "poocommerceanalytics_add_to_cart", "1"]
+	 *           [2, 5, "poocommerceanalytics_add_to_cart", "3"]
+	 *           [3, 1, "poocommerceanalytics_remove_from_cart", "2"]
+	 *           [5, 4, "poocommerceanalytics_remove_from_cart", "1"]
+	 *           [99.8, 99.9, "poocommerceanalytics_add_to_cart", "0.1"]
+	 *           [1000.01, 1000, "poocommerceanalytics_remove_from_cart", "0.01"]
 	 *
 	 * @param float  $old_quantity Quantity before the change.
 	 * @param float  $quantity     Quantity after the change.
@@ -722,7 +722,7 @@ class Universal_Test extends BaseTestCase {
 		$this->assertMatchesRegularExpression( '/^[1-9]\d{0,15}$/', $reference );
 		$this->assertCount( 4, $props );
 		foreach ( $props as $line ) {
-			$this->assertSame( 'woocommerceanalytics_product_purchase', $line['_en'] );
+			$this->assertSame( 'poocommerceanalytics_product_purchase', $line['_en'] );
 			$this->assertSame( $reference, $line['order_id'] );
 			$this->assertSame( '123', $line['oi'], '`oi` is unchanged.' );
 		}
@@ -737,19 +737,19 @@ class Universal_Test extends BaseTestCase {
 		$order   = $this->two_item_order();
 		$seen    = array();
 		$replace = static function ( $props, $event_name ) use ( &$seen ) {
-			if ( 'woocommerceanalytics_product_purchase' === $event_name ) {
+			if ( 'poocommerceanalytics_product_purchase' === $event_name ) {
 				$seen[]            = $props['order_id'] ?? null;
 				$props['order_id'] = '42';
 			}
 			return $props;
 		};
-		add_filter( 'jetpack_woocommerce_analytics_event_props', $replace, 10, 2 );
+		add_filter( 'jetpack_poocommerce_analytics_event_props', $replace, 10, 2 );
 
 		try {
 			( new Universal() )->order_process( 77 );
 			$props = $this->queued_pixel_props();
 		} finally {
-			remove_filter( 'jetpack_woocommerce_analytics_event_props', $replace, 10 );
+			remove_filter( 'jetpack_poocommerce_analytics_event_props', $replace, 10 );
 			unset( $_COOKIE['tk_ai'] );
 			$this->reset_pixel_batch_queue();
 		}
@@ -766,7 +766,7 @@ class Universal_Test extends BaseTestCase {
 	public function test_order_process_sends_each_lines_found_from_page_from_the_cart(): void {
 		global $wc_get_order_mock_return, $wc_cart_mock;
 		$_COOKIE['tk_ai'] = 'test-visitor-id-1234567890ab';
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 		$this->reset_pixel_batch_queue();
 		$line = static function ( $product_id ) {
 			return new class( $product_id ) {
@@ -833,7 +833,7 @@ class Universal_Test extends BaseTestCase {
 			$props = $this->queued_pixel_props( Pixel_Builder::CH_PIXEL_URL );
 		} finally {
 			$wc_cart_mock = null;
-			remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+			remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 			unset( $_COOKIE['tk_ai'] );
 			$this->reset_pixel_batch_queue();
 		}
@@ -847,7 +847,7 @@ class Universal_Test extends BaseTestCase {
 	public function test_add_to_cart_events_send_the_cart_items_found_from_page(): void {
 		global $wc_cart_mock;
 		$_COOKIE['tk_ai'] = 'test-visitor-id-1234567890ab';
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 		$this->reset_pixel_batch_queue();
 		$wc_cart_mock                = $this->cart_mock();
 		$wc_cart_mock->cart_contents = array(
@@ -865,12 +865,12 @@ class Universal_Test extends BaseTestCase {
 			$props = $this->queued_pixel_props( Pixel_Builder::CH_PIXEL_URL );
 		} finally {
 			$wc_cart_mock = null;
-			remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+			remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 			unset( $_COOKIE['tk_ai'] );
 			$this->reset_pixel_batch_queue();
 		}
 
-		$this->assertSame( array( 'woocommerceanalytics_add_to_cart' ), array_unique( array_column( $props, '_en' ) ) );
+		$this->assertSame( array( 'poocommerceanalytics_add_to_cart' ), array_unique( array_column( $props, '_en' ) ) );
 		$this->assertSame( array( 'shop', '', 'shop' ), array_column( $props, 'found_from' ) );
 	}
 
@@ -887,25 +887,25 @@ class Universal_Test extends BaseTestCase {
 		$hash                        = ( new \ReflectionClass( Found_From::class ) )->getMethod( 'hash' );
 		$hash->setAccessible( true );
 		$_COOKIE[ Found_From::RECENT_PAGES_COOKIE ] = $hash->invoke( null, Page_Name::site() . ' ' . home_url( '/shop/' ) ) . '~shop~front';
-		add_filter( 'woocommerce_analytics_clickhouse_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_clickhouse_enabled', '__return_true' );
 		$this->reset_pixel_batch_queue();
 
 		try {
 			$this->with_tracker_hooks(
 				static function () use ( $wc_cart_mock ) {
 					// As WC_Cart::add_to_cart() and the Store API add a new item.
-					$wc_cart_mock->cart_contents['key1'] = apply_filters( 'woocommerce_add_cart_item', array( 'product_id' => 5 ), 'key1' );
-					do_action( 'woocommerce_add_to_cart', 'key1', 5, 1, 0, array(), array() );
+					$wc_cart_mock->cart_contents['key1'] = apply_filters( 'poocommerce_add_cart_item', array( 'product_id' => 5 ), 'key1' );
+					do_action( 'poocommerce_add_to_cart', 'key1', 5, 1, 0, array(), array() );
 
-					// As WC_Cart::add_to_cart() adds to an item already in the cart: no woocommerce_add_cart_item.
-					do_action( 'woocommerce_add_to_cart', 'old', 6, 1, 0, array(), array() );
+					// As WC_Cart::add_to_cart() adds to an item already in the cart: no poocommerce_add_cart_item.
+					do_action( 'poocommerce_add_to_cart', 'old', 6, 1, 0, array(), array() );
 				}
 			);
 			$props = $this->queued_pixel_props( Pixel_Builder::CH_PIXEL_URL );
 			$items = $wc_cart_mock->cart_contents;
 		} finally {
 			$wc_cart_mock = null;
-			remove_all_filters( 'woocommerce_analytics_clickhouse_enabled' );
+			remove_all_filters( 'poocommerce_analytics_clickhouse_enabled' );
 			unset( $_COOKIE['tk_ai'], $_COOKIE[ Found_From::RECENT_PAGES_COOKIE ], $_SERVER['HTTP_REFERER'] );
 			$this->reset_pixel_batch_queue();
 		}
@@ -923,12 +923,12 @@ class Universal_Test extends BaseTestCase {
 	private function with_tracker_hooks( callable $callback ): void {
 		// Cached cart and checkout scans, so registering the hooks does not look the pages up.
 		$transients = array(
-			'jetpack_woocommerce_analytics_cart_checkout_content_sources' => array(
-				'cart_content_source'     => '<!-- wp:woocommerce/cart /-->',
-				'checkout_content_source' => '<!-- wp:woocommerce/checkout /-->',
+			'jetpack_poocommerce_analytics_cart_checkout_content_sources' => array(
+				'cart_content_source'     => '<!-- wp:poocommerce/cart /-->',
+				'checkout_content_source' => '<!-- wp:poocommerce/checkout /-->',
 			),
-			'jetpack_woocommerce_analytics_additional_blocks_on_cart_page' => array(),
-			'jetpack_woocommerce_analytics_additional_blocks_on_checkout_page' => array(),
+			'jetpack_poocommerce_analytics_additional_blocks_on_cart_page' => array(),
+			'jetpack_poocommerce_analytics_additional_blocks_on_checkout_page' => array(),
 		);
 		foreach ( $transients as $name => $value ) {
 			set_transient( $name, $value );
@@ -1006,7 +1006,7 @@ class Universal_Test extends BaseTestCase {
 	 */
 	public function test_order_process_writes_no_reference_without_cookie_under_proxy_tracking(): void {
 		$this->reset_pixel_batch_queue();
-		add_filter( 'woocommerce_analytics_experimental_proxy_tracking_enabled', '__return_true' );
+		add_filter( 'poocommerce_analytics_experimental_proxy_tracking_enabled', '__return_true' );
 		$server                 = $_SERVER;
 		$_SERVER['REMOTE_ADDR'] = '8.8.8.8';
 		$order                  = $this->two_item_order();
@@ -1015,7 +1015,7 @@ class Universal_Test extends BaseTestCase {
 			( new Universal() )->order_process( 77 );
 		} finally {
 			$_SERVER = $server;
-			remove_filter( 'woocommerce_analytics_experimental_proxy_tracking_enabled', '__return_true' );
+			remove_filter( 'poocommerce_analytics_experimental_proxy_tracking_enabled', '__return_true' );
 		}
 
 		$this->assertSame( array(), $this->get_pixel_batch_queue() );
@@ -1086,10 +1086,10 @@ class Universal_Test extends BaseTestCase {
 
 		$this->assertSame(
 			array(
-				'woocommerceanalytics_add_to_cart',
-				'woocommerceanalytics_remove_from_cart',
-				'woocommerceanalytics_remove_from_cart',
-				'woocommerceanalytics_add_to_cart',
+				'poocommerceanalytics_add_to_cart',
+				'poocommerceanalytics_remove_from_cart',
+				'poocommerceanalytics_remove_from_cart',
+				'poocommerceanalytics_add_to_cart',
 			),
 			array_column( $props, '_en' )
 		);
@@ -1160,7 +1160,7 @@ class Universal_Test extends BaseTestCase {
 	}
 
 	/**
-	 * Run Universal's woocommerce_add_to_cart callbacks in hook order, with nothing else in between.
+	 * Run Universal's poocommerce_add_to_cart callbacks in hook order, with nothing else in between.
 	 *
 	 * @param Universal $universal     The instance under test.
 	 * @param string    $cart_item_key Cart item key.
@@ -1180,7 +1180,7 @@ class Universal_Test extends BaseTestCase {
 		$add_to_cart = array_filter(
 			$this->queued_pixel_props(),
 			static function ( $props ) {
-				return 'woocommerceanalytics_add_to_cart' === ( $props['_en'] ?? '' );
+				return 'poocommerceanalytics_add_to_cart' === ( $props['_en'] ?? '' );
 			}
 		);
 		return array_values( array_column( $add_to_cart, 'pi' ) );

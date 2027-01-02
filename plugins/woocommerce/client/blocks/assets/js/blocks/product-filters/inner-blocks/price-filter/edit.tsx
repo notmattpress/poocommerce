@@ -6,13 +6,13 @@ import {
 	useBlockProps,
 	InnerBlocks,
 } from '@wordpress/block-editor';
-import { useCollectionData } from '@woocommerce/base-context/hooks';
+import { useCollectionData } from '@poocommerce/base-context/hooks';
 import { __ } from '@wordpress/i18n';
 import { useEffect, useMemo, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
-import { getCurrency } from '@woocommerce/price-format';
-import type { SelectableItemsContext } from '@woocommerce/types';
+import { getCurrency } from '@poocommerce/price-format';
+import type { SelectableItemsContext } from '@poocommerce/types';
 
 /**
  * Internal dependencies
@@ -47,7 +47,7 @@ const Edit = ( props: EditProps ) => {
 		// Only the List shows counts, so the other styles need no requests.
 		if (
 			! showCounts ||
-			displayStyle !== 'woocommerce/product-filter-checkbox-list'
+			displayStyle !== 'poocommerce/product-filter-checkbox-list'
 		) {
 			return;
 		}
@@ -122,14 +122,14 @@ const Edit = ( props: EditProps ) => {
 			<InitialDisabled>
 				<BlockContextProvider
 					value={ {
-						'woocommerce/rangeInput': {
+						'poocommerce/rangeInput': {
 							...priceData,
 							isLoading,
 						},
-						'woocommerce/selectableItems': {
+						'poocommerce/selectableItems': {
 							items,
 							selectionMode: 'single' as const,
-							storeNamespace: 'woocommerce/product-filters',
+							storeNamespace: 'poocommerce/product-filters',
 							isLoading,
 						} satisfies SelectableItemsContext< FilterItemFields >,
 					} }
@@ -141,7 +141,7 @@ const Edit = ( props: EditProps ) => {
 								'core/heading',
 								{
 									level: 3,
-									content: __( 'Price', 'woocommerce' ),
+									content: __( 'Price', 'poocommerce' ),
 									style: {
 										spacing: {
 											margin: {
@@ -152,7 +152,7 @@ const Edit = ( props: EditProps ) => {
 									},
 								},
 							],
-							[ 'woocommerce/product-filter-price-slider', {} ],
+							[ 'poocommerce/product-filter-price-slider', {} ],
 						] }
 					/>
 				</BlockContextProvider>

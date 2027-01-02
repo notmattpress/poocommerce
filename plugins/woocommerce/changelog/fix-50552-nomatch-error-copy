@@ -1,4 +1,4 @@
 Significance: patch
 Type: fix
 
-Show "Page not found" or "Access denied" in WooCommerce admin instead of a misleading "not allowed" error.
+Show "Page not found" or "Access denied" in PooCommerce admin instead of a misleading "not allowed" error.

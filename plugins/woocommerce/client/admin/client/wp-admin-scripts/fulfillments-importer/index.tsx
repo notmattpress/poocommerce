@@ -22,7 +22,7 @@ interface Props {
 function closeFulfillmentDrawer(): void {
 	if (
 		document.querySelector(
-			'.woocommerce-fulfillment-drawer__panel.is-open'
+			'.poocommerce-fulfillment-drawer__panel.is-open'
 		)
 	) {
 		document.dispatchEvent(
@@ -69,7 +69,7 @@ const FulfillmentsImporter: React.FC< Props > = ( {
 								);
 							} }
 						>
-							{ __( 'Import fulfillments', 'woocommerce' ) }
+							{ __( 'Import fulfillments', 'poocommerce' ) }
 						</button>,
 						buttonSlot
 					)

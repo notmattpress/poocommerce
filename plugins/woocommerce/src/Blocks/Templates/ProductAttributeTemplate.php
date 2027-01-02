@@ -1,10 +1,10 @@
 <?php
 declare( strict_types=1 );
-namespace Automattic\WooCommerce\Blocks\Templates;
+namespace Automattic\PooCommerce\Blocks\Templates;
 
-use Automattic\WooCommerce\Blocks\BlockTemplatesRegistry;
-use Automattic\WooCommerce\Blocks\Package;
-use Automattic\WooCommerce\Blocks\Utils\BlockTemplateUtils;
+use Automattic\PooCommerce\Blocks\BlockTemplatesRegistry;
+use Automattic\PooCommerce\Blocks\Package;
+use Automattic\PooCommerce\Blocks\Utils\BlockTemplateUtils;
 
 /**
  * ProductAttributeTemplate class.
@@ -45,7 +45,7 @@ class ProductAttributeTemplate extends AbstractTemplateWithFallback {
 	 * @return string
 	 */
 	public function get_template_title() {
-		return _x( 'Products by Attribute', 'Template name', 'woocommerce' );
+		return _x( 'Products by Attribute', 'Template name', 'poocommerce' );
 	}
 
 	/**
@@ -54,7 +54,7 @@ class ProductAttributeTemplate extends AbstractTemplateWithFallback {
 	 * @return string
 	 */
 	public function get_template_description() {
-		return __( 'Displays products filtered by an attribute.', 'woocommerce' );
+		return __( 'Displays products filtered by an attribute.', 'poocommerce' );
 	}
 
 	/**
@@ -176,7 +176,7 @@ class ProductAttributeTemplate extends AbstractTemplateWithFallback {
 	/**
 	 * Copy Product Catalog content and the fields the editor uses to name its author.
 	 *
-	 * A theme catalog then shows the theme name instead of WooCommerce.
+	 * A theme catalog then shows the theme name instead of PooCommerce.
 	 *
 	 * @param \WP_Block_Template $template Attribute template.
 	 * @param \WP_Block_Template $catalog  Product Catalog template.

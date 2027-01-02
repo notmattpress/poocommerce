@@ -76,7 +76,7 @@ const runAnalytics = ( {
 		window._wca = {
 			push: ( props: SentEvent ) => {
 				sent[
-					String( props._en ).replace( 'woocommerceanalytics_', '' )
+					String( props._en ).replace( 'poocommerceanalytics_', '' )
 				] = props;
 			},
 		};

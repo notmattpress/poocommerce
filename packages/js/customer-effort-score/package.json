@@ -1,23 +1,23 @@
 {
-	"name": "@woocommerce/customer-effort-score",
+	"name": "@poocommerce/customer-effort-score",
 	"version": "4.0.0",
-	"description": "WooCommerce utility to measure user effort.",
+	"description": "PooCommerce utility to measure user effort.",
 	"author": "Automattic",
 	"license": "GPL-2.0-or-later",
 	"keywords": [
 		"wordpress",
-		"woocommerce"
+		"poocommerce"
 	],
 	"engines": {
 		"node": "^24.15.0"
 	},
-	"homepage": "https://github.com/woocommerce/woocommerce/tree/trunk/packages/js/customer-effort-score/README.md",
+	"homepage": "https://github.com/poocommerce/poocommerce/tree/trunk/packages/js/customer-effort-score/README.md",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/woocommerce/woocommerce.git"
+		"url": "https://github.com/poocommerce/poocommerce.git"
 	},
 	"bugs": {
-		"url": "https://github.com/woocommerce/woocommerce/issues"
+		"url": "https://github.com/poocommerce/poocommerce/issues"
 	},
 	"exports": {
 		".": {
@@ -63,10 +63,10 @@
 		"watch:build:project:esm": "node build.mjs --watch"
 	},
 	"dependencies": {
-		"@woocommerce/data": "workspace:*",
-		"@woocommerce/experimental": "workspace:*",
-		"@woocommerce/navigation": "workspace:*",
-		"@woocommerce/tracks": "workspace:*",
+		"@poocommerce/data": "workspace:*",
+		"@poocommerce/experimental": "workspace:*",
+		"@poocommerce/navigation": "workspace:*",
+		"@poocommerce/tracks": "workspace:*",
 		"@wordpress/components": "catalog:wp-min",
 		"@wordpress/compose": "catalog:wp-min",
 		"@wordpress/element": "catalog:wp-min",
@@ -88,9 +88,9 @@
 		"@testing-library/dom": "^10.4.x",
 		"@testing-library/react": "^16.x.x",
 		"@types/jest": "catalog:types",
-		"@woocommerce/eslint-config": "workspace:*",
-		"@woocommerce/internal-build": "workspace:*",
-		"@woocommerce/internal-js-tests": "workspace:*",
+		"@poocommerce/eslint-config": "workspace:*",
+		"@poocommerce/internal-build": "workspace:*",
+		"@poocommerce/internal-js-tests": "workspace:*",
 		"@wordpress/api-fetch": "catalog:wp-min",
 		"@wordpress/data-controls": "catalog:wp-min",
 		"css-loader": "catalog:tooling",

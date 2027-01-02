@@ -5,9 +5,9 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Tests\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\AbilitiesLoader;
+use Automattic\PooCommerce\Internal\Abilities\AbilitiesLoader;
 
 /**
  * Tests for the tax-classes-query, tax-class-create and tax-class-delete abilities.
@@ -114,7 +114,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should list the standard class first, then the classes of the store.
 	 */
 	public function test_query_lists_standard_and_store_classes(): void {
-		$result = $this->run_ability( 'woocommerce/tax-classes-query' );
+		$result = $this->run_ability( 'poocommerce/tax-classes-query' );
 
 		$this->assertSame(
 			array(
@@ -145,7 +145,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @param string[] $expected Returned slugs.
 	 */
 	public function test_query_include( array $slugs, array $expected ): void {
-		$result = $this->run_ability( 'woocommerce/tax-classes-query', array( 'include' => $slugs ) );
+		$result = $this->run_ability( 'poocommerce/tax-classes-query', array( 'include' => $slugs ) );
 
 		$this->assertSame( $expected, wp_list_pluck( $result['classes'], 'slug' ) );
 		$this->assertSame( count( $expected ), $result['total'] );
@@ -166,7 +166,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		);
 
 		foreach ( $expected as $include => $slug ) {
-			$result = $this->run_ability( 'woocommerce/tax-classes-query', array( 'include' => array( $include ) ) );
+			$result = $this->run_ability( 'poocommerce/tax-classes-query', array( 'include' => array( $include ) ) );
 
 			$this->assertSame( array( $slug ), wp_list_pluck( $result['classes'], 'slug' ), "Include {$include}" );
 		}
@@ -176,7 +176,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should create a class that tax-rate-create accepts.
 	 */
 	public function test_create_class_then_rate(): void {
-		$result = $this->run_ability( 'woocommerce/tax-class-create', array( 'name' => ' Books & media ' ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-create', array( 'name' => ' Books & media ' ) );
 
 		$this->assertSame(
 			array(
@@ -189,7 +189,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		);
 
 		$rate = $this->run_ability(
-			'woocommerce/tax-rate-create',
+			'poocommerce/tax-rate-create',
 			array(
 				'rate'    => '7',
 				'country' => 'DE',
@@ -203,20 +203,20 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	/**
 	 * @testdox Should refuse a name the store cannot take and leave the classes unchanged.
 	 *
-	 * @testWith ["Reduced rate", "woocommerce_tax_class_exists"]
-	 *           ["reduced RATE", "woocommerce_tax_class_exists"]
-	 *           ["!!!", "woocommerce_tax_class_name_invalid"]
-	 *           ["<b></b>", "woocommerce_tax_class_name_invalid"]
-	 *           ["Standard", "woocommerce_tax_class_name_reserved"]
-	 *           ["STANDARD rate", "woocommerce_tax_class_name_reserved"]
-	 *           [" parent ", "woocommerce_tax_class_name_reserved"]
-	 *           ["Inherit", "woocommerce_tax_class_name_reserved"]
+	 * @testWith ["Reduced rate", "poocommerce_tax_class_exists"]
+	 *           ["reduced RATE", "poocommerce_tax_class_exists"]
+	 *           ["!!!", "poocommerce_tax_class_name_invalid"]
+	 *           ["<b></b>", "poocommerce_tax_class_name_invalid"]
+	 *           ["Standard", "poocommerce_tax_class_name_reserved"]
+	 *           ["STANDARD rate", "poocommerce_tax_class_name_reserved"]
+	 *           [" parent ", "poocommerce_tax_class_name_reserved"]
+	 *           ["Inherit", "poocommerce_tax_class_name_reserved"]
 	 *
 	 * @param string $name Class name.
 	 * @param string $code Expected error code.
 	 */
 	public function test_create_refuses_name( string $name, string $code ): void {
-		$result = $this->run_ability( 'woocommerce/tax-class-create', array( 'name' => $name ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-create', array( 'name' => $name ) );
 
 		$this->assertWPError( $result );
 		$this->assertSame( $code, $result->get_error_code() );
@@ -228,12 +228,12 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	 * @testdox Should refuse the name that the list gives the standard class in the language of the store.
 	 */
 	public function test_create_refuses_translated_standard_name(): void {
-		add_filter( 'gettext_woocommerce', static fn ( $translation, $text ) => 'Standard rate' === $text ? 'Standardsatz' : $translation, 10, 2 );
+		add_filter( 'gettext_poocommerce', static fn ( $translation, $text ) => 'Standard rate' === $text ? 'Standardsatz' : $translation, 10, 2 );
 
-		$result = $this->run_ability( 'woocommerce/tax-class-create', array( 'name' => 'standardsatz' ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-create', array( 'name' => 'standardsatz' ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_tax_class_name_reserved', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_tax_class_name_reserved', $result->get_error_code() );
 		$this->assertSame( array( 'reduced-rate' ), \WC_Tax::get_tax_class_slugs() );
 	}
 
@@ -242,7 +242,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_create_refuses_invalid_input(): void {
 		foreach ( array( '', '   ', str_repeat( 'a', 201 ) ) as $name ) {
-			$result = $this->run_ability( 'woocommerce/tax-class-create', array( 'name' => $name ) );
+			$result = $this->run_ability( 'poocommerce/tax-class-create', array( 'name' => $name ) );
 
 			$this->assertWPError( $result );
 			$this->assertSame( 'ability_invalid_input', $result->get_error_code() );
@@ -260,10 +260,10 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 			static fn ( $query ) => 0 === strpos( $query, "INSERT INTO `{$wpdb->wc_tax_rate_classes}`" ) ? '' : $query
 		);
 
-		$result = $this->run_ability( 'woocommerce/tax-class-create', array( 'name' => 'Books' ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-create', array( 'name' => 'Books' ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_tax_class_create_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_tax_class_create_failed', $result->get_error_code() );
 		$this->assertSame( array( 'status' => 500 ), $result->get_error_data() );
 	}
 
@@ -279,7 +279,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	public function test_create_tells_numeric_slugs_apart( string $existing, string $name ): void {
 		\WC_Tax::create_tax_class( $existing );
 
-		$result = $this->run_ability( 'woocommerce/tax-class-create', array( 'name' => $name ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-create', array( 'name' => $name ) );
 
 		$this->assertSame(
 			array(
@@ -304,10 +304,10 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 			static fn ( $query ) => 0 === strpos( $query, "INSERT INTO `{$wpdb->wc_tax_rate_classes}`" ) ? '' : $query
 		);
 
-		$result = $this->run_ability( 'woocommerce/tax-class-create', array( 'name' => '7' ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-create', array( 'name' => '7' ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_tax_class_create_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_tax_class_create_failed', $result->get_error_code() );
 	}
 
 	/**
@@ -336,7 +336,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	private function get_stored_rates( string $slug ): array {
 		global $wpdb;
 
-		return array_map( 'floatval', $wpdb->get_col( $wpdb->prepare( "SELECT tax_rate FROM {$wpdb->prefix}woocommerce_tax_rates WHERE tax_rate_class = %s", $slug ) ) );
+		return array_map( 'floatval', $wpdb->get_col( $wpdb->prepare( "SELECT tax_rate FROM {$wpdb->prefix}poocommerce_tax_rates WHERE tax_rate_class = %s", $slug ) ) );
 	}
 
 	/**
@@ -357,10 +357,10 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		$variation->set_tax_class( 'books' );
 		$variation->save();
 
-		$refused = $this->run_ability( 'woocommerce/tax-class-delete', array( 'slug' => 'books' ) );
+		$refused = $this->run_ability( 'poocommerce/tax-class-delete', array( 'slug' => 'books' ) );
 
 		$this->assertWPError( $refused );
-		$this->assertSame( 'woocommerce_tax_class_in_use', $refused->get_error_code() );
+		$this->assertSame( 'poocommerce_tax_class_in_use', $refused->get_error_code() );
 		$this->assertSame(
 			array(
 				'status'        => 409,
@@ -373,7 +373,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		$this->assertSame( array( 7.0, 8.0 ), $this->get_stored_rates( 'books' ) );
 
 		$result = $this->run_ability(
-			'woocommerce/tax-class-delete',
+			'poocommerce/tax-class-delete',
 			array(
 				'slug'           => 'books',
 				'confirm_in_use' => true,
@@ -407,7 +407,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		$this->add_rate( '07', '1' );
 		$this->add_rate( '7', '2' );
 
-		$result = $this->run_ability( 'woocommerce/tax-class-delete', array( 'slug' => '7' ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-delete', array( 'slug' => '7' ) );
 
 		$this->assertNotWPError( $result );
 		$this->assertSame( '7', $result['class']['slug'] );
@@ -419,20 +419,20 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	/**
 	 * @testdox Should refuse the standard class, an unknown class and the shipping tax class, and delete nothing.
 	 *
-	 * @testWith ["standard", "woocommerce_tax_class_standard", 409]
-	 *           ["missing", "woocommerce_tax_class_not_found", 404]
-	 *           ["reduced-rate", "woocommerce_tax_class_used_for_shipping", 409]
+	 * @testWith ["standard", "poocommerce_tax_class_standard", 409]
+	 *           ["missing", "poocommerce_tax_class_not_found", 404]
+	 *           ["reduced-rate", "poocommerce_tax_class_used_for_shipping", 409]
 	 *
 	 * @param string $slug   Class slug.
 	 * @param string $code   Expected error code.
 	 * @param int    $status Expected status.
 	 */
 	public function test_delete_refuses_class( string $slug, string $code, int $status ): void {
-		update_option( 'woocommerce_shipping_tax_class', 'reduced-rate' );
+		update_option( 'poocommerce_shipping_tax_class', 'reduced-rate' );
 		$this->add_rate( '', '19' );
 		$this->add_rate( 'reduced-rate', '5' );
 
-		$result = $this->run_ability( 'woocommerce/tax-class-delete', array( 'slug' => $slug ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-delete', array( 'slug' => $slug ) );
 
 		$this->assertWPError( $result );
 		$this->assertSame( $code, $result->get_error_code() );
@@ -458,15 +458,15 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 			$blocked,
 			array(
 				'{classes}' => $wpdb->wc_tax_rate_classes,
-				'{rates}'   => $wpdb->prefix . 'woocommerce_tax_rates',
+				'{rates}'   => $wpdb->prefix . 'poocommerce_tax_rates',
 			)
 		);
 		add_filter( 'query', static fn ( $query ) => 0 === strpos( $query, $blocked ) ? '' : $query );
 
-		$result = $this->run_ability( 'woocommerce/tax-class-delete', array( 'slug' => 'reduced-rate' ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-delete', array( 'slug' => 'reduced-rate' ) );
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_tax_class_delete_failed', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_tax_class_delete_failed', $result->get_error_code() );
 		$this->assertSame( array( 'reduced-rate' ), \WC_Tax::get_tax_class_slugs() );
 		$this->assertSame( array( 5.0 ), $this->get_stored_rates( 'reduced-rate' ) );
 	}
@@ -474,9 +474,9 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	/**
 	 * @testdox Should return a 500 and keep the class when a count fails, even with confirm_in_use.
 	 *
-	 * @testWith ["SELECT COUNT( DISTINCT posts.ID )", 1, "woocommerce_tax_class_usage_failed"]
-	 *           ["SELECT COUNT(*) FROM {rates}", 1, "woocommerce_tax_class_usage_failed"]
-	 *           ["SELECT COUNT(*) FROM {rates}", 2, "woocommerce_tax_class_delete_failed"]
+	 * @testWith ["SELECT COUNT( DISTINCT posts.ID )", 1, "poocommerce_tax_class_usage_failed"]
+	 *           ["SELECT COUNT(*) FROM {rates}", 1, "poocommerce_tax_class_usage_failed"]
+	 *           ["SELECT COUNT(*) FROM {rates}", 2, "poocommerce_tax_class_delete_failed"]
 	 *
 	 * @param string $failing Start of the query that fails.
 	 * @param int    $nth     Which run of the query fails. The second count of the rates follows the delete.
@@ -487,7 +487,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 
 		\WC_Helper_Product::create_simple_product( true, array( 'tax_class' => 'reduced-rate' ) );
 		$this->add_rate( 'reduced-rate', '5' );
-		$failing = str_replace( '{rates}', $wpdb->prefix . 'woocommerce_tax_rates', $failing );
+		$failing = str_replace( '{rates}', $wpdb->prefix . 'poocommerce_tax_rates', $failing );
 		$runs    = 0;
 		$fail    = static function ( $query ) use ( $failing, $nth, &$runs ) {
 			return 0 === strpos( $query, $failing ) && ++$runs === $nth ? 'SELECT missing_column' : $query;
@@ -496,7 +496,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		$suppress = $wpdb->suppress_errors();
 
 		$result = $this->run_ability(
-			'woocommerce/tax-class-delete',
+			'poocommerce/tax-class-delete',
 			array(
 				'slug'           => 'reduced-rate',
 				'confirm_in_use' => true,
@@ -519,7 +519,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		global $wpdb;
 
 		set_transient( 'shipping-transient-version', 'before' );
-		$delete_rates = "DELETE FROM {$wpdb->prefix}woocommerce_tax_rates ";
+		$delete_rates = "DELETE FROM {$wpdb->prefix}poocommerce_tax_rates ";
 		$lose_write   = static function ( $query ) use ( $wpdb, $delete_rates ) {
 			if ( 0 === strpos( $query, $delete_rates ) ) {
 				$wpdb->last_error = 'Lock wait timeout exceeded; try restarting transaction';
@@ -528,11 +528,11 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		};
 		add_filter( 'query', $lose_write );
 
-		$result = $this->run_ability( 'woocommerce/tax-class-delete', array( 'slug' => 'reduced-rate' ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-delete', array( 'slug' => 'reduced-rate' ) );
 
 		remove_filter( 'query', $lose_write );
 		$this->assertWPError( $result );
-		$this->assertSame( 'woocommerce_transaction_rolled_back', $result->get_error_code() );
+		$this->assertSame( 'poocommerce_transaction_rolled_back', $result->get_error_code() );
 		$this->assertNotSame( 'before', \WC_Cache_Helper::get_transient_version( 'shipping' ) );
 	}
 
@@ -550,7 +550,7 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 		};
 		add_filter( 'query', $recache );
 
-		$result = $this->run_ability( 'woocommerce/tax-class-delete', array( 'slug' => 'reduced-rate' ) );
+		$result = $this->run_ability( 'poocommerce/tax-class-delete', array( 'slug' => 'reduced-rate' ) );
 
 		remove_filter( 'query', $recache );
 		$this->assertNotWPError( $result );
@@ -563,15 +563,15 @@ class TaxClassAbilitiesTest extends \WC_Unit_Test_Case {
 	 */
 	public function test_permissions(): void {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'shop_manager' ) ) );
-		$this->assertNotWPError( $this->run_ability( 'woocommerce/tax-classes-query' ) );
-		$this->assertNotWPError( $this->run_ability( 'woocommerce/tax-class-create', array( 'name' => 'Books' ) ) );
-		$this->assertNotWPError( $this->run_ability( 'woocommerce/tax-class-delete', array( 'slug' => 'books' ) ) );
+		$this->assertNotWPError( $this->run_ability( 'poocommerce/tax-classes-query' ) );
+		$this->assertNotWPError( $this->run_ability( 'poocommerce/tax-class-create', array( 'name' => 'Books' ) ) );
+		$this->assertNotWPError( $this->run_ability( 'poocommerce/tax-class-delete', array( 'slug' => 'books' ) ) );
 
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'customer' ) ) );
 		$results = array(
-			$this->run_ability( 'woocommerce/tax-classes-query' ),
-			$this->run_ability( 'woocommerce/tax-class-create', array( 'name' => 'Food' ) ),
-			$this->run_ability( 'woocommerce/tax-class-delete', array( 'slug' => 'reduced-rate' ) ),
+			$this->run_ability( 'poocommerce/tax-classes-query' ),
+			$this->run_ability( 'poocommerce/tax-class-create', array( 'name' => 'Food' ) ),
+			$this->run_ability( 'poocommerce/tax-class-delete', array( 'slug' => 'reduced-rate' ) ),
 		);
 		foreach ( $results as $result ) {
 			$this->assertWPError( $result );

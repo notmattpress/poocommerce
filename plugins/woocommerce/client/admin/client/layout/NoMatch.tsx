@@ -8,18 +8,18 @@ import { useState, useEffect } from '@wordpress/element';
  */
 import { __ } from '@wordpress/i18n';
 import { Card } from '@wordpress/ui';
-import { Spinner } from '@woocommerce/components';
-import { Text } from '@woocommerce/experimental';
-import { WooHeaderPageTitle } from '@woocommerce/admin-layout';
+import { Spinner } from '@poocommerce/components';
+import { Text } from '@poocommerce/experimental';
+import { WooHeaderPageTitle } from '@poocommerce/admin-layout';
 
 type NoMatchReason = 'not-found' | 'access-denied';
 
 const Loading = () => (
 	<>
 		<WooHeaderPageTitle>
-			{ __( 'Loading…', 'woocommerce' ) }
+			{ __( 'Loading…', 'poocommerce' ) }
 		</WooHeaderPageTitle>
-		<div className="woocommerce-layout__loading">
+		<div className="poocommerce-layout__loading">
 			<Spinner />
 		</div>
 	</>
@@ -55,16 +55,16 @@ const NoMatch = ( { reason = 'not-found' }: { reason?: NoMatchReason } ) => {
 		reason === 'access-denied'
 			? __(
 					'You do not have permission to view this page. Ask a site administrator for help.',
-					'woocommerce'
+					'poocommerce'
 				)
 			: __(
 					'We couldn’t find that page. Check the address for a typo.',
-					'woocommerce'
+					'poocommerce'
 				);
 
 	return (
-		<div className="woocommerce-layout__no-match">
-			<Card.Root className="woocommerce-layout__no-match-card">
+		<div className="poocommerce-layout__no-match">
+			<Card.Root className="poocommerce-layout__no-match-card">
 				<Card.Content>
 					<Text>{ message }</Text>
 				</Card.Content>

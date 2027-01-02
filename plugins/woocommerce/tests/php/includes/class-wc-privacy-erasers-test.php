@@ -1,7 +1,7 @@
 <?php
 declare( strict_types = 1 );
 
-use Automattic\WooCommerce\Internal\Utilities\OrderAnonymizationUtil;
+use Automattic\PooCommerce\Internal\Utilities\OrderAnonymizationUtil;
 
 /**
  * Tests for WC_Privacy_Erasers.
@@ -59,9 +59,9 @@ class WC_Privacy_Erasers_Test extends WC_Unit_Test_Case {
 			return $props;
 		};
 
-		add_filter( 'woocommerce_privacy_remove_order_personal_data_props', $drop_customer_note );
+		add_filter( 'poocommerce_privacy_remove_order_personal_data_props', $drop_customer_note );
 		WC_Privacy_Erasers::remove_order_personal_data( $order );
-		remove_filter( 'woocommerce_privacy_remove_order_personal_data_props', $drop_customer_note );
+		remove_filter( 'poocommerce_privacy_remove_order_personal_data_props', $drop_customer_note );
 
 		$this->assertSame(
 			'Leave at the back door',

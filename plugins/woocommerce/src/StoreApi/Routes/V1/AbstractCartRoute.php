@@ -1,22 +1,22 @@
 <?php
 declare( strict_types=1 );
-namespace Automattic\WooCommerce\StoreApi\Routes\V1;
+namespace Automattic\PooCommerce\StoreApi\Routes\V1;
 
-use Automattic\WooCommerce\StoreApi\StoreApi;
-use Automattic\WooCommerce\StoreApi\StoreApiRequestContext;
-use Automattic\WooCommerce\Blocks\Package;
-use Automattic\WooCommerce\Blocks\Domain\Services\CheckoutFields;
-use Automattic\WooCommerce\StoreApi\Utilities\UnexpectedErrorResponse;
-use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
-use Automattic\WooCommerce\StoreApi\SchemaController;
-use Automattic\WooCommerce\StoreApi\Schemas\V1\AbstractSchema;
-use Automattic\WooCommerce\StoreApi\Schemas\V1\CartItemSchema;
-use Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema;
-use Automattic\WooCommerce\StoreApi\SessionHandler;
-use Automattic\WooCommerce\StoreApi\Utilities\CartController;
-use Automattic\WooCommerce\StoreApi\Utilities\DraftOrderTrait;
-use Automattic\WooCommerce\StoreApi\Utilities\OrderController;
-use Automattic\WooCommerce\StoreApi\Utilities\CartTokenUtils;
+use Automattic\PooCommerce\StoreApi\StoreApi;
+use Automattic\PooCommerce\StoreApi\StoreApiRequestContext;
+use Automattic\PooCommerce\Blocks\Package;
+use Automattic\PooCommerce\Blocks\Domain\Services\CheckoutFields;
+use Automattic\PooCommerce\StoreApi\Utilities\UnexpectedErrorResponse;
+use Automattic\PooCommerce\StoreApi\Exceptions\RouteException;
+use Automattic\PooCommerce\StoreApi\SchemaController;
+use Automattic\PooCommerce\StoreApi\Schemas\V1\AbstractSchema;
+use Automattic\PooCommerce\StoreApi\Schemas\V1\CartItemSchema;
+use Automattic\PooCommerce\StoreApi\Schemas\V1\CartSchema;
+use Automattic\PooCommerce\StoreApi\SessionHandler;
+use Automattic\PooCommerce\StoreApi\Utilities\CartController;
+use Automattic\PooCommerce\StoreApi\Utilities\DraftOrderTrait;
+use Automattic\PooCommerce\StoreApi\Utilities\OrderController;
+use Automattic\PooCommerce\StoreApi\Utilities\CartTokenUtils;
 
 /**
  * Abstract Cart Route
@@ -119,7 +119,7 @@ abstract class AbstractCartRoute extends AbstractRoute {
 			UnexpectedErrorResponse::create(
 				$error,
 				sprintf( '%s while loading the cart session', static::class ),
-				__( 'The cart could not be loaded. Please try again.', 'woocommerce' )
+				__( 'The cart could not be loaded. Please try again.', 'poocommerce' )
 			)
 		);
 	}
@@ -154,7 +154,7 @@ abstract class AbstractCartRoute extends AbstractRoute {
 					} catch ( RouteException $error ) {
 						return $this->get_route_error_response( $error->getErrorCode(), $error->getMessage(), $error->getCode(), $error->getAdditionalData() );
 					} catch ( \Exception $error ) {
-						return $this->get_route_error_response( 'woocommerce_rest_unknown_server_error', $error->getMessage(), 500 );
+						return $this->get_route_error_response( 'poocommerce_rest_unknown_server_error', $error->getMessage(), 500 );
 					} catch ( \Throwable $error ) {
 						return UnexpectedErrorResponse::create( $error, static::class );
 					}
@@ -213,7 +213,7 @@ abstract class AbstractCartRoute extends AbstractRoute {
 			if ( $this->has_cart_token( $request ) ) {
 				// Overrides the core session class.
 				add_filter(
-					'woocommerce_session_handler',
+					'poocommerce_session_handler',
 					function () {
 						return SessionHandler::class;
 					}
@@ -314,16 +314,16 @@ abstract class AbstractCartRoute extends AbstractRoute {
 		 *
 		 * @return boolean
 		 */
-		if ( apply_filters( 'woocommerce_store_api_disable_nonce_check', false ) ) {
+		if ( apply_filters( 'poocommerce_store_api_disable_nonce_check', false ) ) {
 			return true;
 		}
 
 		if ( null === $nonce ) {
-			return $this->get_route_error_response( 'woocommerce_rest_missing_nonce', __( 'Missing the Nonce header. This endpoint requires a valid nonce.', 'woocommerce' ), 401 );
+			return $this->get_route_error_response( 'poocommerce_rest_missing_nonce', __( 'Missing the Nonce header. This endpoint requires a valid nonce.', 'poocommerce' ), 401 );
 		}
 
 		if ( ! wp_verify_nonce( $nonce, 'wc_store_api' ) ) {
-			return $this->get_route_error_response( 'woocommerce_rest_invalid_nonce', __( 'Nonce is invalid.', 'woocommerce' ), 403 );
+			return $this->get_route_error_response( 'poocommerce_rest_invalid_nonce', __( 'Nonce is invalid.', 'poocommerce' ), 403 );
 		}
 
 		return true;

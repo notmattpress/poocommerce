@@ -5,9 +5,9 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\StockNotifications;
+namespace Automattic\PooCommerce\Internal\StockNotifications;
 
-use Automattic\WooCommerce\Internal\StockNotifications\Enums\NotificationStatus;
+use Automattic\PooCommerce\Internal\StockNotifications\Enums\NotificationStatus;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,12 +27,12 @@ class StockReportColumns {
 	 * Constructor.
 	 */
 	public function __construct() {
-		add_filter( 'woocommerce_analytics_orderby_enum_reports/stock', array( $this, 'add_orderby_options' ) );
-		add_filter( 'woocommerce_analytics_clauses_join_stock', array( $this, 'add_orderby_join' ), 10, 2 );
-		add_filter( 'woocommerce_analytics_clauses_order_by_stock', array( $this, 'add_orderby_clauses' ), 10, 2 );
-		add_action( 'woocommerce_analytics_stock_report_products_loaded', array( $this, 'load_counts' ), 10, 2 );
-		add_filter( 'woocommerce_report_stock_export_columns', array( $this, 'add_export_columns' ) );
-		add_filter( 'woocommerce_report_stock_prepare_export_item', array( $this, 'add_export_values' ), 10, 2 );
+		add_filter( 'poocommerce_analytics_orderby_enum_reports/stock', array( $this, 'add_orderby_options' ) );
+		add_filter( 'poocommerce_analytics_clauses_join_stock', array( $this, 'add_orderby_join' ), 10, 2 );
+		add_filter( 'poocommerce_analytics_clauses_order_by_stock', array( $this, 'add_orderby_clauses' ), 10, 2 );
+		add_action( 'poocommerce_analytics_stock_report_products_loaded', array( $this, 'load_counts' ), 10, 2 );
+		add_filter( 'poocommerce_report_stock_export_columns', array( $this, 'add_export_columns' ) );
+		add_filter( 'poocommerce_report_stock_prepare_export_item', array( $this, 'add_export_values' ), 10, 2 );
 
 		// Registered here, not on `rest_api_init`: the CSV export reads the report outside a REST request.
 		register_rest_field(
@@ -41,7 +41,7 @@ class StockReportColumns {
 			array(
 				'get_callback' => fn( $item ) => $this->counts[ $item['id'] ] ?? 0,
 				'schema'       => array(
-					'description' => __( 'Number of customers waiting for a back in stock notification.', 'woocommerce' ),
+					'description' => __( 'Number of customers waiting for a back in stock notification.', 'poocommerce' ),
 					'type'        => 'integer',
 					'context'     => array( 'view', 'edit' ),
 					'readonly'    => true,
@@ -156,7 +156,7 @@ class StockReportColumns {
 			return $columns;
 		}
 
-		$columns['active_signups'] = __( 'Waiting for stock', 'woocommerce' );
+		$columns['active_signups'] = __( 'Waiting for stock', 'poocommerce' );
 
 		return $columns;
 	}

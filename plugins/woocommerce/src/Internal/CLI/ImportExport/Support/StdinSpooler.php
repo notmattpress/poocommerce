@@ -2,9 +2,9 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\CLI\ImportExport\Support;
+namespace Automattic\PooCommerce\Internal\CLI\ImportExport\Support;
 
-use Automattic\WooCommerce\Internal\Admin\ImportExport\TempDirectoryGuard;
+use Automattic\PooCommerce\Internal\Admin\ImportExport\TempDirectoryGuard;
 use InvalidArgumentException;
 
 /**

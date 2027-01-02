@@ -1,8 +1,8 @@
 <?php
-namespace Automattic\WooCommerce\StoreApi\Routes\V1;
+namespace Automattic\PooCommerce\StoreApi\Routes\V1;
 
-use Automattic\WooCommerce\StoreApi\Exceptions\RouteException;
-use Automattic\WooCommerce\StoreApi\Utilities\AddItemToCartTrait;
+use Automattic\PooCommerce\StoreApi\Exceptions\RouteException;
+use Automattic\PooCommerce\StoreApi\Utilities\AddItemToCartTrait;
 
 /**
  * CartAddItem class.
@@ -48,13 +48,13 @@ class CartAddItem extends AbstractCartRoute {
 				'permission_callback' => '__return_true',
 				'args'                => [
 					'id'        => [
-						'description'       => __( 'The cart item product or variation ID.', 'woocommerce' ),
+						'description'       => __( 'The cart item product or variation ID.', 'poocommerce' ),
 						'type'              => 'integer',
 						'context'           => [ 'view', 'edit' ],
 						'sanitize_callback' => 'absint',
 					],
 					'quantity'  => [
-						'description' => __( 'Quantity of this item to add to the cart.', 'woocommerce' ),
+						'description' => __( 'Quantity of this item to add to the cart.', 'poocommerce' ),
 						'type'        => 'number',
 						'context'     => [ 'view', 'edit' ],
 						'arg_options' => [
@@ -62,19 +62,19 @@ class CartAddItem extends AbstractCartRoute {
 						],
 					],
 					'variation' => [
-						'description' => __( 'Chosen attributes (for variations).', 'woocommerce' ),
+						'description' => __( 'Chosen attributes (for variations).', 'poocommerce' ),
 						'type'        => 'array',
 						'context'     => [ 'view', 'edit' ],
 						'items'       => [
 							'type'       => 'object',
 							'properties' => [
 								'attribute' => [
-									'description' => __( 'Variation attribute name.', 'woocommerce' ),
+									'description' => __( 'Variation attribute name.', 'poocommerce' ),
 									'type'        => 'string',
 									'context'     => [ 'view', 'edit' ],
 								],
 								'value'     => [
-									'description' => __( 'Variation attribute value.', 'woocommerce' ),
+									'description' => __( 'Variation attribute value.', 'poocommerce' ),
 									'type'        => 'string',
 									'context'     => [ 'view', 'edit' ],
 								],

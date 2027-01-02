@@ -2,7 +2,7 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Admin\ImportExport;
+namespace Automattic\PooCommerce\Internal\Admin\ImportExport;
 
 use RuntimeException;
 

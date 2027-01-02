@@ -5,12 +5,12 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Enums\ExtensibleAbilitiesResource;
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\ShippingZoneAbilityTrait;
+use Automattic\PooCommerce\Enums\ExtensibleAbilitiesResource;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\ShippingZoneAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,7 +23,7 @@ class ShippingZoneCreate extends ActionableAbility {
 	use ShippingZoneAbilityTrait;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/shipping-zone-create';
+	public const ABILITY_NAME = 'poocommerce/shipping-zone-create';
 
 	/**
 	 * Get the ability registration arguments.
@@ -34,21 +34,21 @@ class ShippingZoneCreate extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Create shipping zone', 'woocommerce' ),
-			'description'         => __( 'Create a shipping zone for a set of regions. It has no methods yet; add them with shipping-zone-method-create. A customer gets the first zone in order that matches their address.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Create shipping zone', 'poocommerce' ),
+			'description'         => __( 'Create a shipping zone for a set of regions. It has no methods yet; add them with shipping-zone-method-create. A customer gets the first zone in order that matches their address.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'name'      => array(
 						'type'        => 'string',
-						'description' => __( 'Zone name, shown only to the store team. Up to 200 characters.', 'woocommerce' ),
+						'description' => __( 'Zone name, shown only to the store team. Up to 200 characters.', 'poocommerce' ),
 						'maxLength'   => 200,
 					),
-					'locations' => self::get_locations_input_schema( __( 'Regions the zone covers, up to 1000.', 'woocommerce' ) ),
+					'locations' => self::get_locations_input_schema( __( 'Regions the zone covers, up to 1000.', 'poocommerce' ) ),
 					'order'     => array(
 						'type'        => 'integer',
-						'description' => __( 'Position among the zones. Lower is matched first.', 'woocommerce' ),
+						'description' => __( 'Position among the zones. Lower is matched first.', 'poocommerce' ),
 						'minimum'     => 0,
 					),
 				),

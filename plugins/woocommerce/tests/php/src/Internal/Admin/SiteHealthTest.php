@@ -1,13 +1,13 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Internal\Admin;
+namespace Automattic\PooCommerce\Tests\Internal\Admin;
 
-use Automattic\WooCommerce\Internal\Admin\SiteHealth;
-use Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
-use Automattic\WooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
-use Automattic\WooCommerce\Internal\ProductDownloads\ApprovedDirectories\Register as Download_Directories;
-use Automattic\WooCommerce\Internal\Utilities\FilesystemUtil;
+use Automattic\PooCommerce\Internal\Admin\SiteHealth;
+use Automattic\PooCommerce\Internal\DataStores\Orders\CustomOrdersTableController;
+use Automattic\PooCommerce\Internal\DataStores\Orders\OrdersTableDataStore;
+use Automattic\PooCommerce\Internal\ProductDownloads\ApprovedDirectories\Register as Download_Directories;
+use Automattic\PooCommerce\Internal\Utilities\FilesystemUtil;
 use WC_Admin_Notices;
 use WC_Helper_Product;
 use WC_Unit_Test_Case;
@@ -59,7 +59,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		}
 
 		delete_option( 'wc_downloads_approved_directories_mode' );
-		delete_option( 'woocommerce_file_download_method' );
+		delete_option( 'poocommerce_file_download_method' );
 		WC_Admin_Notices::remove_notice( 'download_directories_sync_complete', true );
 		parent::tearDown();
 	}
@@ -70,20 +70,20 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 	public function test_approved_download_directories_check_is_good_when_rules_are_enforced(): void {
 		wc_get_container()->get( Download_Directories::class )->set_mode( Download_Directories::MODE_ENABLED );
 
-		$result = $this->sut->run_test( 'woocommerce_approved_download_directories_enforcement' );
+		$result = $this->sut->run_test( 'poocommerce_approved_download_directories_enforcement' );
 
 		$this->assertSame( 'good', $result['status'], 'Enabled approved directory rules should pass the Site Health check.' );
-		$this->assertSame( 'WooCommerce approved download directory rules are enforced', $result['label'], 'The result should report that approved directory rules are enforced.' );
+		$this->assertSame( 'PooCommerce approved download directory rules are enforced', $result['label'], 'The result should report that approved directory rules are enforced.' );
 	}
 
 	/**
 	 * @testdox Approved download directories check recommends enabling rules when they are not enforced.
 	 */
 	public function test_approved_download_directories_check_recommends_enabling_rules_when_not_enforced(): void {
-		$result = $this->sut->run_test( 'woocommerce_approved_download_directories_enforcement' );
+		$result = $this->sut->run_test( 'poocommerce_approved_download_directories_enforcement' );
 
 		$this->assertSame( 'recommended', $result['status'], 'Disabled approved directory rules should require attention in Site Health.' );
-		$this->assertSame( 'WooCommerce approved download directory rules are not enforced', $result['label'], 'The result should report that approved directory rules are not enforced.' );
+		$this->assertSame( 'PooCommerce approved download directory rules are not enforced', $result['label'], 'The result should report that approved directory rules are not enforced.' );
 		$this->assertSame( '<p>Enable approved download directory rules to control which local and remote locations can be used for downloadable product files. This reduces the risk of exposing unintended files or connecting to unapproved remote locations.</p>', $result['description'], 'The result should explain why approved directory rules should be enabled.' );
 		$this->assertStringContainsString( 'section=download_urls', $result['actions'], 'The result should link to the approved directory settings.' );
 	}
@@ -95,10 +95,10 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		wc_get_container()->get( Download_Directories::class )->set_mode( Download_Directories::MODE_ENABLED );
 		WC_Admin_Notices::add_notice( 'download_directories_sync_complete', true );
 
-		$result = $this->sut->run_test( 'woocommerce_approved_download_directories_sync' );
+		$result = $this->sut->run_test( 'poocommerce_approved_download_directories_sync' );
 
 		$this->assertSame( 'recommended', $result['status'], 'A completed synchronization should require review even when approved directory rules are enforced.' );
-		$this->assertSame( 'WooCommerce approved download directories need review', $result['label'], 'The result should prompt the merchant to review synchronized directories.' );
+		$this->assertSame( 'PooCommerce approved download directories need review', $result['label'], 'The result should prompt the merchant to review synchronized directories.' );
 		$this->assertSame( '<p>Approved product download directory synchronization has completed. Review the list to confirm downloadable product files remain protected.</p>', $result['description'], 'The result should describe synchronization completion without claiming that new directories were found.' );
 		$this->assertStringContainsString( 'section=download_urls', $result['actions'], 'The result should link to the approved directory settings.' );
 		$this->assertStringContainsString( 'wc-hide-notice=download_directories_sync_complete', $result['actions'], 'The result should let the merchant mark the synchronization as reviewed.' );
@@ -108,10 +108,10 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 	 * @testdox Approved download directories check is good when no synchronization is waiting for review.
 	 */
 	public function test_approved_download_directories_check_is_good_without_completed_synchronization(): void {
-		$result = $this->sut->run_test( 'woocommerce_approved_download_directories_sync' );
+		$result = $this->sut->run_test( 'poocommerce_approved_download_directories_sync' );
 
 		$this->assertSame( 'good', $result['status'], 'No completed synchronization should require review.' );
-		$this->assertSame( 'WooCommerce approved download directories do not require review', $result['label'], 'The result should confirm that synchronized directories do not require review.' );
+		$this->assertSame( 'PooCommerce approved download directories do not require review', $result['label'], 'The result should confirm that synchronized directories do not require review.' );
 		$this->assertSame( '<p>There is no completed approved download directory synchronization waiting for review.</p>', $result['description'], 'The result should confirm that no synchronization review is pending.' );
 	}
 
@@ -123,8 +123,8 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		$tests = $this->sut->handle_site_status_tests( array() );
 
-		$this->assertFalse( $tests['direct']['woocommerce_order_meta_table_size']['skip_cron'], 'The order metadata table size check should run during scheduled Site Health checks.' );
-		$this->assertTrue( $tests['direct']['woocommerce_template_overrides']['skip_cron'], 'Existing direct checks should remain excluded from scheduled Site Health checks.' );
+		$this->assertFalse( $tests['direct']['poocommerce_order_meta_table_size']['skip_cron'], 'The order metadata table size check should run during scheduled Site Health checks.' );
+		$this->assertTrue( $tests['direct']['poocommerce_template_overrides']['skip_cron'], 'Existing direct checks should remain excluded from scheduled Site Health checks.' );
 	}
 
 	/**
@@ -144,7 +144,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		update_option( CustomOrdersTableController::CUSTOM_ORDERS_TABLE_USAGE_ENABLED_OPTION, 'yes' );
 		$this->use_hpos_table_statistics( $order_rows, $meta_rows );
 
-		$result = $this->sut->run_test( 'woocommerce_order_meta_table_size' );
+		$result = $this->sut->run_test( 'poocommerce_order_meta_table_size' );
 
 		$this->assertSame( $expected_status, $result['status'], 'The estimated table row counts should determine the Site Health status.' );
 	}
@@ -156,9 +156,9 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		update_option( CustomOrdersTableController::CUSTOM_ORDERS_TABLE_USAGE_ENABLED_OPTION, 'yes' );
 		$this->use_hpos_table_statistics( 44, 49800000 );
 
-		$result = $this->sut->run_test( 'woocommerce_order_meta_table_size' );
+		$result = $this->sut->run_test( 'poocommerce_order_meta_table_size' );
 
-		$this->assertSame( 'WooCommerce order metadata table is unusually large', $result['label'], 'The result should describe the table size without claiming duplicate metadata.' );
+		$this->assertSame( 'PooCommerce order metadata table is unusually large', $result['label'], 'The result should describe the table size without claiming duplicate metadata.' );
 		$this->assertSame( 'Performance', $result['badge']['label'], 'The result should use the performance badge.' );
 		$this->assertSame( '<p>The row counts are 49,800,000 for the order metadata table and 44 for the orders table. These are estimates and may be out of date. Excess order metadata can slow down checkout and order management. Ask your hosting provider or support team to investigate before deleting data.</p>', $result['description'], 'The result should explain the risk and recommend investigation rather than deletion.' );
 		$this->assertSame( '', $result['actions'], 'The result should not link to an unsafe generic cleanup action.' );
@@ -181,12 +181,12 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		try {
 			$tests  = $this->sut->handle_site_status_tests( array() );
-			$result = $this->sut->run_test( 'woocommerce_order_meta_table_size' );
+			$result = $this->sut->run_test( 'poocommerce_order_meta_table_size' );
 		} finally {
 			remove_filter( 'query', $query_filter );
 		}
 
-		$this->assertArrayNotHasKey( 'woocommerce_order_meta_table_size', $tests['direct'], 'The HPOS-specific check should be omitted when HPOS is disabled.' );
+		$this->assertArrayNotHasKey( 'poocommerce_order_meta_table_size', $tests['direct'], 'The HPOS-specific check should be omitted when HPOS is disabled.' );
 		$this->assertSame( array(), $result, 'Running the HPOS-specific check should return no result when HPOS is disabled.' );
 		$this->assertSame( 0, $statistics_queries, 'The HPOS table statistics query should not run when HPOS is disabled.' );
 	}
@@ -204,11 +204,11 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		update_option( CustomOrdersTableController::CUSTOM_ORDERS_TABLE_USAGE_ENABLED_OPTION, 'yes' );
 		$this->use_hpos_table_statistics( $order_rows, $meta_rows );
 
-		$result = $this->sut->run_test( 'woocommerce_order_meta_table_size' );
+		$result = $this->sut->run_test( 'poocommerce_order_meta_table_size' );
 
 		$this->assertSame( 'recommended', $result['status'], 'Unavailable table statistics should be reported as inconclusive.' );
-		$this->assertSame( 'WooCommerce could not check the order metadata table size', $result['label'], 'The result should not claim that unavailable statistics were verified.' );
-		$this->assertSame( '<p>The database did not return row estimates for the order tables, so WooCommerce could not check the order metadata table size.</p>', $result['description'], 'The result should explain why the table size could not be checked.' );
+		$this->assertSame( 'PooCommerce could not check the order metadata table size', $result['label'], 'The result should not claim that unavailable statistics were verified.' );
+		$this->assertSame( '<p>The database did not return row estimates for the order tables, so PooCommerce could not check the order metadata table size.</p>', $result['description'], 'The result should explain why the table size could not be checked.' );
 	}
 
 	/**
@@ -221,10 +221,10 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 			static fn( $query ) => false === strpos( $query, 'SHOW TABLE STATUS' ) ? $query : 'SELECT 1 AS `Rows` FROM DUAL WHERE 1 = 0'
 		);
 
-		$result = $this->sut->run_test( 'woocommerce_order_meta_table_size' );
+		$result = $this->sut->run_test( 'poocommerce_order_meta_table_size' );
 
 		$this->assertSame( 'recommended', $result['status'], 'A missing status row should be reported as inconclusive.' );
-		$this->assertSame( 'WooCommerce could not check the order metadata table size', $result['label'], 'The result should not claim that a missing status row was verified.' );
+		$this->assertSame( 'PooCommerce could not check the order metadata table size', $result['label'], 'The result should not claim that a missing status row was verified.' );
 	}
 
 	/**
@@ -250,7 +250,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 			}
 		);
 
-		$result = $this->sut->run_test( 'woocommerce_order_meta_table_size' );
+		$result = $this->sut->run_test( 'poocommerce_order_meta_table_size' );
 
 		$this->assertSame( 'good', $result['status'], 'Only the row for the exact metadata table should be used.' );
 	}
@@ -263,7 +263,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		update_option( CustomOrdersTableController::CUSTOM_ORDERS_TABLE_USAGE_ENABLED_OPTION, 'yes' );
 
-		$result = $this->sut->run_test( 'woocommerce_order_meta_table_size' );
+		$result = $this->sut->run_test( 'poocommerce_order_meta_table_size' );
 
 		$this->assertSame( '', $wpdb->last_error, 'The table statistics query should be valid for the test database.' );
 		$this->assertSame( 'good', $result['status'], 'Real row estimates should be returned and stay under the limits; missing estimates would be reported as inconclusive.' );
@@ -284,14 +284,14 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		add_filter( 'pre_http_request', $filter_callback, 10, 3 );
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( 'recommended', $result['status'], 'Request failures should not be reported as a confirmed security failure.' );
-		$this->assertSame( 'WooCommerce could not verify uploads directory protection', $result['label'], 'Request failures should report that the result could not be verified.' );
+		$this->assertSame( 'PooCommerce could not verify uploads directory protection', $result['label'], 'Request failures should report that the result could not be verified.' );
 
 		$first_run_count = $request_count;
 		$this->assertGreaterThan( 0, $first_run_count, 'The check should make a request.' );
-		$this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( 2 * $first_run_count, $request_count, 'Each run should check again instead of reusing an earlier result.' );
 	}
@@ -317,10 +317,10 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		add_filter( 'pre_http_request', $filter_callback, 10, 3 );
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( 'recommended', $result['status'], 'Missing response codes should not be reported as a confirmed security failure.' );
-		$this->assertSame( 'WooCommerce could not verify uploads directory protection', $result['label'], 'Missing response codes should report that the result could not be verified.' );
+		$this->assertSame( 'PooCommerce could not verify uploads directory protection', $result['label'], 'Missing response codes should report that the result could not be verified.' );
 	}
 
 	/**
@@ -344,13 +344,13 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		add_filter( 'pre_http_request', $filter_callback );
 
 		try {
-			$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+			$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 		} finally {
 			$is_apache = $was_apache; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 			$is_nginx  = $was_nginx; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		}
 
-		$this->assertSame( 'WooCommerce could not verify uploads directory protection', $result['label'], 'A failed request should report that the result could not be verified.' );
+		$this->assertSame( 'PooCommerce could not verify uploads directory protection', $result['label'], 'A failed request should report that the result could not be verified.' );
 
 		if ( $is_nginx_server ) {
 			$this->assertStringContainsString( 'using_nginx_server_to_protect_your_uploads_directory/#check-your-configuration', $result['actions'], 'The result should link to the manual checks for NGINX.' );
@@ -371,21 +371,21 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		$directory = $this->use_temporary_uploads_directory();
 		$this->serve_uploads_directly();
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( 'critical', $result['status'], 'Directly downloadable files should be a confirmed security failure.' );
-		$this->assertSame( 'Files in the WooCommerce uploads directory can be accessed directly from the web', $result['label'], 'Directly downloadable files should report that files are exposed.' );
-		$this->assertStringStartsWith( $directory . '/woocommerce_uploads/', $this->requested_upload_paths[0], 'The check should request a file in the WooCommerce uploads directory.' );
+		$this->assertSame( 'Files in the PooCommerce uploads directory can be accessed directly from the web', $result['label'], 'Directly downloadable files should report that files are exposed.' );
+		$this->assertStringStartsWith( $directory . '/poocommerce_uploads/', $this->requested_upload_paths[0], 'The check should request a file in the PooCommerce uploads directory.' );
 		$this->assertFileDoesNotExist( $this->requested_upload_paths[0], 'The temporary file should be deleted after the request.' );
 	}
 
 	/**
-	 * @testdox Upload directory protection check is only critical without downloadable products when the directory holds a file WooCommerce did not add itself.
-	 * @testWith [["index.html", ".htaccess", "reports/index.html", "reports/.htaccess", "abc123-GeoLite2-Country.mmdb"], "recommended", "WooCommerce uploads directory is not protected"]
-	 *           [["index.html", "reports/wc-customers-report-export-17700000001234.csv"], "critical", "Files in the WooCommerce uploads directory can be accessed directly from the web"]
-	 *           [["index.html", "reports/abc123-GeoLite2-Country.mmdb"], "critical", "Files in the WooCommerce uploads directory can be accessed directly from the web"]
+	 * @testdox Upload directory protection check is only critical without downloadable products when the directory holds a file PooCommerce did not add itself.
+	 * @testWith [["index.html", ".htaccess", "reports/index.html", "reports/.htaccess", "abc123-GeoLite2-Country.mmdb"], "recommended", "PooCommerce uploads directory is not protected"]
+	 *           [["index.html", "reports/wc-customers-report-export-17700000001234.csv"], "critical", "Files in the PooCommerce uploads directory can be accessed directly from the web"]
+	 *           [["index.html", "reports/abc123-GeoLite2-Country.mmdb"], "critical", "Files in the PooCommerce uploads directory can be accessed directly from the web"]
 	 *
-	 * @param string[] $files           Files to put in the WooCommerce uploads directory.
+	 * @param string[] $files           Files to put in the PooCommerce uploads directory.
 	 * @param string   $expected_status Expected Site Health status.
 	 * @param string   $expected_label  Expected Site Health label.
 	 */
@@ -393,13 +393,13 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		$directory = $this->use_temporary_uploads_directory();
 
 		foreach ( $files as $file ) {
-			wp_mkdir_p( dirname( "{$directory}/woocommerce_uploads/{$file}" ) );
-			file_put_contents( "{$directory}/woocommerce_uploads/{$file}", 'contents' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			wp_mkdir_p( dirname( "{$directory}/poocommerce_uploads/{$file}" ) );
+			file_put_contents( "{$directory}/poocommerce_uploads/{$file}", 'contents' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		}
 
 		$this->serve_uploads_directly();
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( $expected_status, $result['status'], 'Severity should depend on whether anything in the directory is at risk.' );
 		$this->assertSame( $expected_label, $result['label'], 'The label should match the severity.' );
@@ -416,7 +416,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		$this->serve_uploads_directly();
 
 		try {
-			$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+			$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 		} finally {
 			$is_apache = $was_apache; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		}
@@ -429,30 +429,30 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 	 * @testdox Upload directory protection check asks to check again when it can't tell whether the store has downloadable products.
 	 */
 	public function test_uploads_directory_protection_asks_to_check_again_while_product_data_is_updated(): void {
-		update_option( 'woocommerce_product_lookup_table_is_generating', true );
+		update_option( 'poocommerce_product_lookup_table_is_generating', true );
 		$this->use_temporary_uploads_directory();
 		$this->serve_uploads_directly();
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( 'recommended', $result['status'], 'An empty directory should not be critical while product data is being updated.' );
 		$this->assertStringContainsString( 'Check again once the update finishes', $result['description'], 'The description should say why the result may change.' );
 	}
 
 	/**
-	 * @testdox Upload directory protection check is good when only files in the WooCommerce uploads directory are blocked.
+	 * @testdox Upload directory protection check is good when only files in the PooCommerce uploads directory are blocked.
 	 * @testWith [403, "Forbidden"]
 	 *           [200, "<html><body>Log in</body></html>"]
 	 *
-	 * @param int    $response_code Response code returned for the file in the WooCommerce uploads directory.
-	 * @param string $response_body Response body returned for the file in the WooCommerce uploads directory.
+	 * @param int    $response_code Response code returned for the file in the PooCommerce uploads directory.
+	 * @param string $response_body Response body returned for the file in the PooCommerce uploads directory.
 	 */
 	public function test_uploads_directory_protection_is_good_when_files_are_not_served( int $response_code, string $response_body ): void {
 		$uploads         = wp_get_upload_dir();
 		$filter_callback = static function ( $_preempt, $_parsed_args, $url ) use ( $uploads, $response_code, $response_body ) {
 			unset( $_preempt, $_parsed_args );
 
-			$is_blocked = false !== strpos( $url, '/woocommerce_uploads/' );
+			$is_blocked = false !== strpos( $url, '/poocommerce_uploads/' );
 
 			return array(
 				'headers'  => array(),
@@ -468,10 +468,10 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		add_filter( 'pre_http_request', $filter_callback, 10, 3 );
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( 'good', $result['status'], 'Files that are not served should be reported as protected.' );
-		$this->assertStringContainsString( 'Files in the WooCommerce uploads directory cannot be accessed directly from the web.', $result['description'], 'The protected description should refer to file access.' );
+		$this->assertStringContainsString( 'Files in the PooCommerce uploads directory cannot be accessed directly from the web.', $result['description'], 'The protected description should refer to file access.' );
 	}
 
 	/**
@@ -499,7 +499,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		add_filter( 'pre_http_request', $filter_callback, 10, 3 );
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( 'recommended', $result['status'], 'A site that blocks every upload should not be reported as protected.' );
 		foreach ( $requested_urls as $url ) {
@@ -525,7 +525,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 	 * @param string $rewritten_path  What a path with an extra segment before /wp- does: "served" returns the file, "wrapped" returns it inside other markup, "blocked" returns 404, "failed" fails the request, "unavailable" returns 503, "challenged" returns a 202 firewall challenge.
 	 * @param string $install_path    Path WordPress is installed in, or '' for the domain root.
 	 * @param string $rewrite_scope   Where the rewrite strips a segment: "install" after the install path, "root" at the start of the path.
-	 * @param int    $canonical_code  Response code for the file's own URL in the WooCommerce uploads directory.
+	 * @param int    $canonical_code  Response code for the file's own URL in the PooCommerce uploads directory.
 	 * @param string $expected_status Expected Site Health status.
 	 * @param string $site_path       Path of a network subsite below the install path, whose uploads are in the network's wp-content.
 	 */
@@ -582,7 +582,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 			if ( $is_rewritten ) {
 				list( $code, $body ) = $responses[ $rewritten_path ];
-			} elseif ( false !== strpos( $url, '/woocommerce_uploads/' ) ) {
+			} elseif ( false !== strpos( $url, '/poocommerce_uploads/' ) ) {
 				list( $code, $body ) = array( $canonical_code, 'Error' );
 			} else {
 				list( $code, $body ) = $responses['served'];
@@ -602,7 +602,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		add_filter( 'pre_http_request', $filter_callback, 10, 3 );
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( $expected_status, $result['status'], 'Files served through a rewritten path should be critical, and a failed or unavailable request for that path should mean the result could not be verified.' );
 		if ( 'critical' === $expected_status && 404 === $canonical_code ) {
@@ -642,13 +642,13 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 	 *
 	 * @param string $folder_body     Response body for a folder inside the directory: "listing" lists the folder's contents, "files-only listing" leaves out folders, "not-found-page" is a page naming the requested URL.
 	 * @param int    $folder_code     Response code for that folder, or 0 to fail the request.
-	 * @param bool   $uploads_served  Whether ordinary uploads, outside the WooCommerce uploads directory, are served.
+	 * @param bool   $uploads_served  Whether ordinary uploads, outside the PooCommerce uploads directory, are served.
 	 * @param int    $root_code       Response code for the directory itself, or 0 to fail the request.
 	 * @param string $expected_status Expected Site Health status.
 	 * @param string $root_body       Response body for the directory itself, as for a folder; a replaced index.html, for example.
 	 */
 	public function test_uploads_directory_protection_checks_folder_listing_with_redirect_method( string $folder_body, int $folder_code, bool $uploads_served, int $root_code, string $expected_status, string $root_body = '' ): void {
-		update_option( 'woocommerce_file_download_method', 'redirect' );
+		update_option( 'poocommerce_file_download_method', 'redirect' );
 		$directory       = $this->use_temporary_uploads_directory();
 		$uploads         = wp_get_upload_dir();
 		$folder_paths    = array();
@@ -656,9 +656,9 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 			unset( $_preempt, $_parsed_args );
 
 			$path    = str_replace( $uploads['baseurl'], $uploads['basedir'], strtok( $url, '?' ) );
-			$is_root = '/woocommerce_uploads/' === substr( $path, -strlen( '/woocommerce_uploads/' ) );
+			$is_root = '/poocommerce_uploads/' === substr( $path, -strlen( '/poocommerce_uploads/' ) );
 
-			if ( false === strpos( $url, '/woocommerce_uploads/' ) ) {
+			if ( false === strpos( $url, '/poocommerce_uploads/' ) ) {
 				return array(
 					'headers'  => array(),
 					'body'     => $uploads_served ? file_get_contents( $path ) : 'Forbidden', // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
@@ -695,15 +695,15 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 
 		add_filter( 'pre_http_request', $filter_callback, 10, 3 );
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( $expected_status, $result['status'], 'Only a directory or folder response that lists the temporary files should be reported as browsable, and protection should only be confirmed when ordinary uploads are served.' );
 		if ( 'critical' === $expected_status ) {
-			$this->assertSame( 'WooCommerce uploads directory is browsable from the web', $result['label'], 'A listing should report that the directory is browsable.' );
+			$this->assertSame( 'PooCommerce uploads directory is browsable from the web', $result['label'], 'A listing should report that the directory is browsable.' );
 		}
 		$this->assertNotEmpty( $folder_paths, 'The check should request a folder inside the directory.' );
-		$this->assertSame( array( 'woocommerce_uploads' ), array_values( array_diff( scandir( $directory ), array( '.', '..' ) ) ), 'The temporary files should be deleted after the requests.' );
-		$this->assertSame( array( '.', '..' ), scandir( $directory . '/woocommerce_uploads' ), 'The temporary folder and files should be deleted after the requests.' );
+		$this->assertSame( array( 'poocommerce_uploads' ), array_values( array_diff( scandir( $directory ), array( '.', '..' ) ) ), 'The temporary files should be deleted after the requests.' );
+		$this->assertSame( array( '.', '..' ), scandir( $directory . '/poocommerce_uploads' ), 'The temporary folder and files should be deleted after the requests.' );
 	}
 
 	/**
@@ -731,11 +731,11 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 	 */
 	public function test_uploads_directory_protection_is_registered_as_async_test(): void {
 		$tests = $this->sut->handle_site_status_tests( array() );
-		$test  = $tests['async']['woocommerce_uploads_directory_protection'] ?? array();
+		$test  = $tests['async']['poocommerce_uploads_directory_protection'] ?? array();
 
-		$this->assertArrayNotHasKey( 'woocommerce_uploads_directory_protection', $tests['direct'], 'The check should not run while the page renders.' );
+		$this->assertArrayNotHasKey( 'poocommerce_uploads_directory_protection', $tests['direct'], 'The check should not run while the page renders.' );
 		$this->assertTrue( $test['has_rest'] ?? false, 'Site Health should run the check through the REST API.' );
-		$this->assertSame( rest_url( 'wc-site-health/v1/tests/woocommerce-uploads-directory-protection' ), $test['test'] ?? null, 'The test should point to its REST API route.' );
+		$this->assertSame( rest_url( 'wc-site-health/v1/tests/poocommerce-uploads-directory-protection' ), $test['test'] ?? null, 'The test should point to its REST API route.' );
 		$this->assertTrue( $test['skip_cron'] ?? false, 'The scheduled Site Health check should not write test files.' );
 	}
 
@@ -750,7 +750,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		$this->create_rest_server_with_routes( array( array( $this->sut, 'register_async_test_routes' ) ) );
 
 		try {
-			$request = new WP_REST_Request( 'GET', '/wc-site-health/v1/tests/woocommerce-uploads-directory-protection' );
+			$request = new WP_REST_Request( 'GET', '/wc-site-health/v1/tests/poocommerce-uploads-directory-protection' );
 
 			wp_set_current_user( 0 );
 			$this->assertSame( 401, rest_do_request( $request )->get_status(), 'Visitors should not be able to run the check.' );
@@ -758,7 +758,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 			wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 			$response = rest_do_request( $request );
 			$this->assertSame( 200, $response->get_status(), 'Users who can view Site Health checks should get the result.' );
-			$this->assertSame( 'woocommerce_uploads_directory_protection', $response->get_data()['test'] ?? null, 'The response should be the Site Health result.' );
+			$this->assertSame( 'poocommerce_uploads_directory_protection', $response->get_data()['test'] ?? null, 'The response should be the Site Health result.' );
 
 			$result_filter = static function ( $result ) {
 				$result['label'] = 'Filtered label';
@@ -781,7 +781,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 	 * @param string $download_method File download method.
 	 */
 	public function test_uploads_directory_protection_is_inconclusive_when_file_cannot_be_written( string $download_method ): void {
-		update_option( 'woocommerce_file_download_method', $download_method );
+		update_option( 'poocommerce_file_download_method', $download_method );
 		$request_count       = 0;
 		$http_callback       = static function () use ( &$request_count ) {
 			++$request_count;
@@ -807,10 +807,10 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 		add_filter( 'pre_http_request', $http_callback );
 		add_filter( 'upload_dir', $upload_dir_callback );
 
-		$result = $this->sut->run_test( 'woocommerce_uploads_directory_protection' );
+		$result = $this->sut->run_test( 'poocommerce_uploads_directory_protection' );
 
 		$this->assertSame( 'recommended', $result['status'], 'A file that cannot be written should not be reported as a confirmed security failure.' );
-		$this->assertSame( 'WooCommerce could not verify uploads directory protection', $result['label'], 'A file that cannot be written should report that the result could not be verified.' );
+		$this->assertSame( 'PooCommerce could not verify uploads directory protection', $result['label'], 'A file that cannot be written should report that the result could not be verified.' );
 		$this->assertSame( 0, $request_count, 'No request should be made without a temporary file or folder.' );
 	}
 
@@ -850,7 +850,7 @@ class SiteHealthTest extends WC_Unit_Test_Case {
 	 */
 	private function use_temporary_uploads_directory( string $baseurl = 'http://example.org/temporary-uploads' ): string {
 		$directory = get_temp_dir() . 'wc-site-health-test-' . wp_generate_password( 8, false );
-		wp_mkdir_p( $directory . '/woocommerce_uploads' );
+		wp_mkdir_p( $directory . '/poocommerce_uploads' );
 		$this->temporary_uploads_directory = $directory;
 
 		add_filter(

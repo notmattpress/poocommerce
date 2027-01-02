@@ -2,7 +2,7 @@
 /**
  * Bootstrap.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 /**
@@ -10,17 +10,17 @@
  */
 require_once __DIR__ . '/../../vendor/autoload.php';
 
-// Include WooCommerce mocks before initializing test environment.
-require_once __DIR__ . '/mocks/woocommerce-functions.php';
+// Include PooCommerce mocks before initializing test environment.
+require_once __DIR__ . '/mocks/poocommerce-functions.php';
 require_once __DIR__ . '/mocks/class-wc-order.php';
 require_once __DIR__ . '/mocks/class-wc-product.php';
 require_once __DIR__ . '/mocks/class-wc-tracks.php';
 require_once __DIR__ . '/mocks/class-order-util.php';
 
-// Loaded on first use, so an isolated test can define an older WooCommerce's handler first.
+// Loaded on first use, so an isolated test can define an older PooCommerce's handler first.
 spl_autoload_register(
 	function ( $class_name ) {
-		if ( 'Automattic\\WooCommerce\\Internal\\ComingSoon\\ComingSoonRequestHandler' === $class_name ) {
+		if ( 'Automattic\\PooCommerce\\Internal\\ComingSoon\\ComingSoonRequestHandler' === $class_name ) {
 			require_once __DIR__ . '/mocks/class-coming-soon-request-handler.php';
 		}
 	}

@@ -5,11 +5,11 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\TaxClassAbilityTrait;
-use Automattic\WooCommerce\Internal\Utilities\DatabaseTransaction;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\TaxClassAbilityTrait;
+use Automattic\PooCommerce\Internal\Utilities\DatabaseTransaction;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,7 +28,7 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/tax-class-delete';
+		return 'poocommerce/tax-class-delete';
 	}
 
 	/**
@@ -40,20 +40,20 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Delete tax class', 'woocommerce' ),
-			'description'         => __( 'Permanently delete a tax class and all its tax rates. Products that use it are then taxed at the standard rates. They keep its slug, so they use a new class with the same slug. Get the rates from tax-rates-query first if they may be needed again.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Delete tax class', 'poocommerce' ),
+			'description'         => __( 'Permanently delete a tax class and all its tax rates. Products that use it are then taxed at the standard rates. They keep its slug, so they use a new class with the same slug. Get the rates from tax-rates-query first if they may be needed again.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'slug'           => array(
 						'type'        => 'string',
-						'description' => __( 'From tax-classes-query. The standard class cannot be deleted.', 'woocommerce' ),
+						'description' => __( 'From tax-classes-query. The standard class cannot be deleted.', 'poocommerce' ),
 						'minLength'   => 1,
 					),
 					'confirm_in_use' => array(
 						'type'        => 'boolean',
-						'description' => __( 'Set to true only after the merchant agreed to delete a class that products use.', 'woocommerce' ),
+						'description' => __( 'Set to true only after the merchant agreed to delete a class that products use.', 'poocommerce' ),
 						'default'     => false,
 					),
 				),
@@ -67,7 +67,7 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 					'deleted_rates' => array( 'type' => 'integer' ),
 					'product_count' => array(
 						'type'        => 'integer',
-						'description' => __( 'Products and variations that used the class, without trashed ones. Variations that take the class from their product are not counted.', 'woocommerce' ),
+						'description' => __( 'Products and variations that used the class, without trashed ones. Variations that take the class from their product are not counted.', 'poocommerce' ),
 					),
 				),
 				'additionalProperties' => false,
@@ -103,21 +103,21 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 		$tax_class = self::get_stored_class( $slug );
 		if ( ! $tax_class ) {
 			return 'standard' === $slug
-				? new \WP_Error( 'woocommerce_tax_class_standard', __( 'The standard tax class cannot be deleted.', 'woocommerce' ), array( 'status' => 409 ) )
+				? new \WP_Error( 'poocommerce_tax_class_standard', __( 'The standard tax class cannot be deleted.', 'poocommerce' ), array( 'status' => 409 ) )
 				: new \WP_Error(
-					'woocommerce_tax_class_not_found',
+					'poocommerce_tax_class_not_found',
 					/* translators: %s: tax class slug. */
-					sprintf( __( 'There is no tax class %s.', 'woocommerce' ), $input['slug'] ),
+					sprintf( __( 'There is no tax class %s.', 'poocommerce' ), $input['slug'] ),
 					array( 'status' => 404 )
 				);
 		}
 
 		// The setting would keep the slug, and shipping would then be charged no tax.
-		if ( get_option( 'woocommerce_shipping_tax_class' ) === $slug ) {
+		if ( get_option( 'poocommerce_shipping_tax_class' ) === $slug ) {
 			return new \WP_Error(
-				'woocommerce_tax_class_used_for_shipping',
+				'poocommerce_tax_class_used_for_shipping',
 				/* translators: %s: tax class name. */
-				sprintf( __( 'The tax class %s is set as the shipping tax class, so it cannot be deleted.', 'woocommerce' ), $tax_class->name ),
+				sprintf( __( 'The tax class %s is set as the shipping tax class, so it cannot be deleted.', 'poocommerce' ), $tax_class->name ),
 				array( 'status' => 409 )
 			);
 		}
@@ -125,21 +125,21 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 		$product_count = self::count_products( $slug );
 		$rate_count    = self::count_rates( $slug );
 		if ( null === $product_count || null === $rate_count ) {
-			return new \WP_Error( 'woocommerce_tax_class_usage_failed', __( 'The products and tax rates of the tax class could not be counted, so it was not deleted.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'poocommerce_tax_class_usage_failed', __( 'The products and tax rates of the tax class could not be counted, so it was not deleted.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 
 		if ( $product_count > 0 && ! ( $input['confirm_in_use'] ?? false ) ) {
 			return new \WP_Error(
-				'woocommerce_tax_class_in_use',
+				'poocommerce_tax_class_in_use',
 				sprintf(
 					/* translators: 1: tax class name, 2: number of products and variations, such as "3 products and variations", 3: number of tax rates, such as "2 tax rates". */
-					__( 'The tax class %1$s is used by %2$s and has %3$s. Deleting it removes its rates, and the products are then taxed at the standard rates, with the variations that take the class from their product.', 'woocommerce' ),
+					__( 'The tax class %1$s is used by %2$s and has %3$s. Deleting it removes its rates, and the products are then taxed at the standard rates, with the variations that take the class from their product.', 'poocommerce' ),
 					$tax_class->name,
 					/* translators: %d: number of products and variations. */
-					sprintf( _n( '%d product or variation', '%d products and variations', $product_count, 'woocommerce' ), $product_count ),
+					sprintf( _n( '%d product or variation', '%d products and variations', $product_count, 'poocommerce' ), $product_count ),
 					/* translators: %d: number of tax rates. */
-					sprintf( _n( '%d tax rate', '%d tax rates', $rate_count, 'woocommerce' ), $rate_count )
-				) . ' ' . __( 'Tell the merchant what it affects and ask them to agree, then send the call again with confirm_in_use set to true.', 'woocommerce' ),
+					sprintf( _n( '%d tax rate', '%d tax rates', $rate_count, 'poocommerce' ), $rate_count )
+				) . ' ' . __( 'Tell the merchant what it affects and ask them to agree, then send the call again with confirm_in_use set to true.', 'poocommerce' ),
 				array(
 					'status'        => 409,
 					'product_count' => $product_count,
@@ -176,7 +176,7 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 		// By ID, since WC_Tax compares slugs loosely and would delete the rates of the class 07 for 7.
 		$deleted = \WC_Tax::delete_tax_class_by( 'id', $tax_class->tax_rate_class_id );
 		if ( true !== $deleted || 0 !== self::count_rates( $tax_class->slug ) ) {
-			return new \WP_Error( 'woocommerce_tax_class_delete_failed', __( 'The tax class could not be deleted.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'poocommerce_tax_class_delete_failed', __( 'The tax class could not be deleted.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 
 		return null;
@@ -191,7 +191,7 @@ class TaxClassDelete extends AbstractDomainAbility implements AbilityDefinition 
 	private static function count_rates( string $slug ): ?int {
 		global $wpdb;
 
-		$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}woocommerce_tax_rates WHERE tax_rate_class = %s", $slug ) );
+		$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}poocommerce_tax_rates WHERE tax_rate_class = %s", $slug ) );
 
 		return null === $count ? null : (int) $count;
 	}

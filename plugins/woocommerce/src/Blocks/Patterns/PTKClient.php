@@ -1,5 +1,5 @@
 <?php
-namespace Automattic\WooCommerce\Blocks\Patterns;
+namespace Automattic\PooCommerce\Blocks\Patterns;
 
 /**
  * PatternsToolkit class.
@@ -20,7 +20,7 @@ class PTKClient {
 	}
 
 	/**
-	 * Fetch the WooCommerce patterns from the Patterns Toolkit (PTK) API.
+	 * Fetch the PooCommerce patterns from the Patterns Toolkit (PTK) API.
 	 *
 	 * @param array $options Options for fetching patterns.
 	 * @return array

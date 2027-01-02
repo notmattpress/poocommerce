@@ -1,13 +1,13 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\StoreApi\Routes;
+namespace Automattic\PooCommerce\Tests\Blocks\StoreApi\Routes;
 
-use Automattic\WooCommerce\Enums\OrderStatus;
-use Automattic\WooCommerce\StoreApi\Routes\V1\Checkout as CheckoutRoute;
-use Automattic\WooCommerce\StoreApi\SchemaController;
-use Automattic\WooCommerce\StoreApi\StoreApi;
-use Automattic\WooCommerce\Tests\Blocks\Helpers\FixtureData;
+use Automattic\PooCommerce\Enums\OrderStatus;
+use Automattic\PooCommerce\StoreApi\Routes\V1\Checkout as CheckoutRoute;
+use Automattic\PooCommerce\StoreApi\SchemaController;
+use Automattic\PooCommerce\StoreApi\StoreApi;
+use Automattic\PooCommerce\Tests\Blocks\Helpers\FixtureData;
 
 /**
  * Tests for coupon usage when a placed order is sent through the Store API checkout again.
@@ -44,16 +44,16 @@ class CheckoutRetryCouponUsage extends \WP_Test_REST_TestCase {
 	protected function setUp(): void {
 		parent::setUp();
 
-		add_filter( 'woocommerce_set_cookie_enabled', array( $this, 'filter_woocommerce_set_cookie_enabled' ), 10, 4 );
+		add_filter( 'poocommerce_set_cookie_enabled', array( $this, 'filter_poocommerce_set_cookie_enabled' ), 10, 4 );
 		add_filter( 'pre_http_request', array( $this, 'mock_incentives_request' ), 10, 3 );
-		update_option( 'woocommerce_enable_guest_checkout', 'yes' );
-		update_option( 'woocommerce_checkout_phone_field', 'optional' );
+		update_option( 'poocommerce_enable_guest_checkout', 'yes' );
+		update_option( 'poocommerce_checkout_phone_field', 'optional' );
 
 		$this->gateways_before = WC()->payment_gateways()->payment_gateways;
 		$this->paypal_before   = \WC_Gateway_Paypal::get_instance();
 
 		update_option(
-			'woocommerce_paypal_settings',
+			'poocommerce_paypal_settings',
 			array(
 				'enabled'  => 'yes',
 				'email'    => 'merchant@example.com',
@@ -84,7 +84,7 @@ class CheckoutRetryCouponUsage extends \WP_Test_REST_TestCase {
 	 */
 	protected function tearDown(): void {
 		try {
-			remove_filter( 'woocommerce_set_cookie_enabled', array( $this, 'filter_woocommerce_set_cookie_enabled' ) );
+			remove_filter( 'poocommerce_set_cookie_enabled', array( $this, 'filter_poocommerce_set_cookie_enabled' ) );
 			remove_filter( 'pre_http_request', array( $this, 'mock_incentives_request' ) );
 			WC()->cart->empty_cart();
 			WC()->session->destroy_session();
@@ -110,7 +110,7 @@ class CheckoutRetryCouponUsage extends \WP_Test_REST_TestCase {
 	 * @param int    $expire  Cookie expiry.
 	 * @return false
 	 */
-	public function filter_woocommerce_set_cookie_enabled( $enabled, $name, $value, $expire ) {
+	public function filter_poocommerce_set_cookie_enabled( $enabled, $name, $value, $expire ) {
 		if ( $expire < time() ) {
 			unset( $_COOKIE[ $name ] );
 		} else {
@@ -333,7 +333,7 @@ class CheckoutRetryCouponUsage extends \WP_Test_REST_TestCase {
 		$retry = $this->checkout( 'customer@example.com' );
 
 		$this->assertSame( 409, $retry->get_status(), print_r( $retry->get_data(), true ) );
-		$this->assertSame( 'woocommerce_rest_cart_coupon_errors', $retry->get_data()['code'] );
+		$this->assertSame( 'poocommerce_rest_cart_coupon_errors', $retry->get_data()['code'] );
 		$this->assertSame( array(), wc_get_order( $order_id )->get_coupon_codes() );
 		$this->assertSame(
 			array(
@@ -497,7 +497,7 @@ class CheckoutRetryCouponUsage extends \WP_Test_REST_TestCase {
 		$retry = $this->checkout( 'other@example.com' );
 
 		$this->assertSame( 409, $retry->get_status(), print_r( $retry->get_data(), true ) );
-		$this->assertSame( 'woocommerce_rest_cart_coupon_errors', $retry->get_data()['code'] );
+		$this->assertSame( 'poocommerce_rest_cart_coupon_errors', $retry->get_data()['code'] );
 		$this->assertSame( array(), wc_get_order( $order_id )->get_coupon_codes() );
 		$this->assertSame(
 			array(

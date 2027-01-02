@@ -2,7 +2,7 @@
 /**
  * Mock WC_Order class for testing.
  *
- * @package automattic/woocommerce-analytics
+ * @package automattic/poocommerce-analytics
  */
 
 if ( ! class_exists( 'WC_Order' ) ) {
@@ -86,7 +86,7 @@ if ( ! class_exists( 'WC_Order' ) ) {
 		public function get_meta( $key, $single = true, $context = 'view' ) { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable
 			$value = $this->meta[ $key ] ?? '';
 
-			return 'view' === $context ? apply_filters( 'woocommerce_order_get_' . $key, $value, $this ) : $value;
+			return 'view' === $context ? apply_filters( 'poocommerce_order_get_' . $key, $value, $this ) : $value;
 		}
 
 		/**
@@ -123,11 +123,11 @@ if ( ! class_exists( 'WC_Order' ) ) {
 		 */
 		public function save_meta_data() {
 			++$this->meta_saves;
-			$this->meta_saves_skipping_order_save[] = false === apply_filters( 'woocommerce_orders_table_datastore_should_save_after_meta_change', true );
+			$this->meta_saves_skipping_order_save[] = false === apply_filters( 'poocommerce_orders_table_datastore_should_save_after_meta_change', true );
 		}
 
 		/**
-		 * Whether set_date_modified() was called. Before WooCommerce 11.4, saving that change rewrites the whole post.
+		 * Whether set_date_modified() was called. Before PooCommerce 11.4, saving that change rewrites the whole post.
 		 *
 		 * @var bool
 		 */
@@ -147,7 +147,7 @@ if ( ! class_exists( 'WC_Order' ) ) {
 		 */
 		public function save() {
 			++$this->saves;
-			do_action( 'woocommerce_after_order_object_save', $this, null );
+			do_action( 'poocommerce_after_order_object_save', $this, null );
 		}
 
 		/**

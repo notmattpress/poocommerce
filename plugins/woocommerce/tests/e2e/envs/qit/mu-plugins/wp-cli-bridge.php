@@ -3,7 +3,7 @@
  * Plugin Name: WP-CLI Bridge
  * Description: Executes the small set of WP-CLI commands the Woo Core E2E specs issue, over REST, so the same specs run on QIT and on wp-env.
  *
- * WooCommerce Core's suite reaches WP-CLI through `wp-env run cli`. QIT has no
+ * PooCommerce Core's suite reaches WP-CLI through `wp-env run cli`. QIT has no
  * wp-env: WP-CLI is only available in `qit-test.json` `phases.globalSetup`, which
  * finishes before Playwright starts, and the Playwright process itself runs on the
  * host rather than inside the container. Rather than fork every spec that needs a
@@ -17,7 +17,7 @@
  * silent no-op — and so this stays a bounded surface rather than remote shell
  * execution.
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare(strict_types=1);
@@ -104,7 +104,7 @@ function qit_e2e_cli_tokenize( string $command ): array {
  * Rewrite a hardcoded `wp_` user-meta prefix to this install's real blog prefix.
  *
  * Per-screen preferences like `wp_metaboxhidden_<screen>` are blog-prefixed user
- * meta. WooCommerce Core's specs hardcode the `wp_` prefix because wp-env always
+ * meta. PooCommerce Core's specs hardcode the `wp_` prefix because wp-env always
  * uses it; QIT does not provision the environment, so the prefix is not
  * guaranteed. Resolving it here keeps the spec the same for both environments.
  *

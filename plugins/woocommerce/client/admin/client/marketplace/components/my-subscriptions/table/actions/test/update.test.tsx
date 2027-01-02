@@ -2,9 +2,9 @@
  * External dependencies
  */
 import { fireEvent, render, screen } from '@testing-library/react';
-import { recordEvent } from '@woocommerce/tracks';
+import { recordEvent } from '@poocommerce/tracks';
 
-jest.mock( '@woocommerce/tracks', () => ( { recordEvent: jest.fn() } ) );
+jest.mock( '@poocommerce/tracks', () => ( { recordEvent: jest.fn() } ) );
 
 jest.mock( '~/utils/admin-settings', () => ( {
 	getAdminSetting: () => ( {
@@ -31,14 +31,14 @@ const subscription = {
 	product_key: 'product-key',
 	product_name: 'Product Add-Ons',
 	product_id: 18618,
-	zip_slug: 'woocommerce-product-addons',
+	zip_slug: 'poocommerce-product-addons',
 	version: '8.0.0',
 	active: true,
 	update_requires_php_met: false,
 	local: {
 		installed: true,
-		slug: 'woocommerce-product-addons',
-		path: 'woocommerce-product-addons/woocommerce-product-addons.php',
+		slug: 'poocommerce-product-addons',
+		path: 'poocommerce-product-addons/poocommerce-product-addons.php',
 	},
 } as unknown as Subscription;
 
@@ -79,7 +79,7 @@ describe( 'Update', () => {
 		);
 	} );
 
-	it( 'explains the WooCommerce requirement instead of updating when the store’s WooCommerce is too old', () => {
+	it( 'explains the PooCommerce requirement instead of updating when the store’s PooCommerce is too old', () => {
 		render(
 			<Update
 				subscription={ {
@@ -98,12 +98,12 @@ describe( 'Update', () => {
 		expect( updateProduct ).not.toHaveBeenCalled();
 		expect( addNotice ).toHaveBeenCalledWith(
 			'product-key',
-			'Product Add-Ons couldn’t be updated. This version requires WooCommerce 10.3 or later.',
+			'Product Add-Ons couldn’t be updated. This version requires PooCommerce 10.3 or later.',
 			'error',
 			{
 				actions: [
 					{
-						label: 'Update WooCommerce',
+						label: 'Update PooCommerce',
 						url: 'https://example.test/wp-admin/update-core.php',
 					},
 				],
@@ -117,7 +117,7 @@ describe( 'Update', () => {
 		);
 	} );
 
-	it( 'explains the WooCommerce requirement when the Update Manager is inactive', () => {
+	it( 'explains the PooCommerce requirement when the Update Manager is inactive', () => {
 		render(
 			<Update
 				subscription={ {
@@ -137,7 +137,7 @@ describe( 'Update', () => {
 		expect( screen.queryByRole( 'dialog' ) ).not.toBeInTheDocument();
 		expect( addNotice ).toHaveBeenCalledWith(
 			'product-key',
-			'Product Add-Ons couldn’t be updated. This version requires WooCommerce 10.3 or later.',
+			'Product Add-Ons couldn’t be updated. This version requires PooCommerce 10.3 or later.',
 			'error',
 			expect.anything()
 		);
@@ -147,7 +147,7 @@ describe( 'Update', () => {
 		[ 'expired', { expired: true, order_id: 1 } ],
 		[ 'not connected', { active: false } ],
 	] )(
-		'opens a modal instead of the WooCommerce requirement when the subscription is %s',
+		'opens a modal instead of the PooCommerce requirement when the subscription is %s',
 		( _state, overrides ) => {
 			render(
 				<Update

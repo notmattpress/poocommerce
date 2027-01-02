@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\Tax;
+namespace Automattic\PooCommerce\Internal\Tax;
 
-use Automattic\WooCommerce\Enums\ProductTaxStatus;
-use Automattic\WooCommerce\Utilities\NumberUtil;
+use Automattic\PooCommerce\Enums\ProductTaxStatus;
+use Automattic\PooCommerce\Utilities\NumberUtil;
 use WC_Order;
 use WC_Order_Item_Product;
 use WC_Product;
@@ -67,7 +67,7 @@ class EnteredLinePrice {
 	 * @return bool
 	 */
 	private function rounds_per_line(): bool {
-		return 'yes' !== get_option( 'woocommerce_tax_round_at_subtotal' );
+		return 'yes' !== get_option( 'poocommerce_tax_round_at_subtotal' );
 	}
 
 	/**
@@ -82,7 +82,7 @@ class EnteredLinePrice {
 			return;
 		}
 
-		// A line object from woocommerce_checkout_create_order_line_item_object can change its total. Keep that line as before.
+		// A line object from poocommerce_checkout_create_order_line_item_object can change its total. Keep that line as before.
 		if ( abs( (float) $item->get_total() - (float) ( $values['line_total'] ?? 0 ) ) > 0.000001 ) {
 			return;
 		}
@@ -272,7 +272,7 @@ class EnteredLinePrice {
 	 */
 	private function split_entered_price( WC_Order_Item_Product $item, array $snapshot, array $rates, bool $is_exempt ): array {
 		$entered = (float) $snapshot['unit'] * (float) $item->get_quantity() * ( 10 ** wc_get_price_decimals() );
-		$adjust  = (bool) apply_filters( 'woocommerce_adjust_non_base_location_prices', true ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment -- Documented in WC_Cart_Totals.
+		$adjust  = (bool) apply_filters( 'poocommerce_adjust_non_base_location_prices', true ); // phpcs:ignore PooCommerce.Commenting.CommentHooks.MissingHookComment -- Documented in WC_Cart_Totals.
 
 		$base_rates = WC_Tax::get_base_tax_rates( (string) ( $snapshot['base_class'] ?? $item->get_tax_class() ) );
 

@@ -22,7 +22,7 @@ const removeDefaultMoveToTrashActionAddCustom = ( postType: string ) => {
 function modifyMoveToTrashAction() {
 	addActionForEmail(
 		'core.registerPostTypeSchema',
-		'woocommerce-email-editor/modify-move-to-trash-action',
+		'poocommerce-email-editor/modify-move-to-trash-action',
 		( postType ) => {
 			// Other post types, such as attachments in the media editor, keep core's action.
 			if ( postType !== select( storeName ).getEmailPostType() ) {

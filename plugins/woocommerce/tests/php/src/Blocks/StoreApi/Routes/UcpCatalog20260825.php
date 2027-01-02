@@ -5,7 +5,7 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Blocks\StoreApi\Routes;
+namespace Automattic\PooCommerce\Tests\Blocks\StoreApi\Routes;
 
 /**
  * Runs the catalog suite with every request naming version 2026-08-25.
@@ -21,7 +21,7 @@ class UcpCatalog20260825 extends UcpCatalog {
 	 */
 	protected function setUp(): void {
 		parent::setUp();
-		update_option( 'woocommerce_feature_ucp_multi_version_enabled', 'yes' );
+		update_option( 'poocommerce_feature_ucp_multi_version_enabled', 'yes' );
 	}
 
 	/**

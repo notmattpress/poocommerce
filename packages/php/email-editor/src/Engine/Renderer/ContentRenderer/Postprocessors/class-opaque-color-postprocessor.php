@@ -1,14 +1,14 @@
 <?php
 /**
- * This file is part of the WooCommerce Email Editor package
+ * This file is part of the PooCommerce Email Editor package
  *
- * @package Automattic\WooCommerce\EmailEditor
+ * @package Automattic\PooCommerce\EmailEditor
  */
 
 declare(strict_types = 1);
-namespace Automattic\WooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Postprocessors;
+namespace Automattic\PooCommerce\EmailEditor\Engine\Renderer\ContentRenderer\Postprocessors;
 
-use Automattic\WooCommerce\EmailEditor\Engine\Theme_Controller;
+use Automattic\PooCommerce\EmailEditor\Engine\Theme_Controller;
 
 /**
  * Turns colors Outlook on Windows can't read into plain hex.
@@ -17,7 +17,7 @@ use Automattic\WooCommerce\EmailEditor\Engine\Theme_Controller;
  * light text on a white page. A see-through color is blended onto the background behind it: the
  * nearest parent background, or the email background. A fully transparent background becomes
  * `transparent`. The result looks the same in every client, so no fallback copy is needed, which
- * WooCommerce's second CSS inlining pass would merge away.
+ * PooCommerce's second CSS inlining pass would merge away.
  */
 class Opaque_Color_Postprocessor implements Postprocessor {
 	/**

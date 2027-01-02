@@ -14,9 +14,9 @@ const Edit = () => {
 					/* translators: %s block name */
 					__(
 						'This version of the %s block is outdated. You can delete it and use the Product Collection block instead.',
-						'woocommerce'
+						'poocommerce'
 					),
-					__( 'All Products', 'woocommerce' )
+					__( 'All Products', 'poocommerce' )
 				) }
 			</Warning>
 		</div>

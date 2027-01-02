@@ -2,19 +2,19 @@
 /**
  * Unit tests for SnapshotView.
  *
- * @package Automattic\WooCommerce\SubscriptionsEngine
+ * @package Automattic\PooCommerce\SubscriptionsEngine
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\SubscriptionsEngine\Tests\Unit\Api\View;
+namespace Automattic\PooCommerce\SubscriptionsEngine\Tests\Unit\Api\View;
 
 use PHPUnit\Framework\TestCase;
-use Automattic\WooCommerce\SubscriptionsEngine\Api\View\SnapshotView;
-use Automattic\WooCommerce\SubscriptionsEngine\Core\Entity\Snapshot;
+use Automattic\PooCommerce\SubscriptionsEngine\Api\View\SnapshotView;
+use Automattic\PooCommerce\SubscriptionsEngine\Core\Entity\Snapshot;
 
 /**
- * @covers \Automattic\WooCommerce\SubscriptionsEngine\Api\View\SnapshotView
+ * @covers \Automattic\PooCommerce\SubscriptionsEngine\Api\View\SnapshotView
  */
 class SnapshotViewTest extends TestCase {
 

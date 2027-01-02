@@ -2,16 +2,16 @@
 /**
  * Settings section registry tests.
  *
- * @package WooCommerce\Tests\Admin\Settings
+ * @package PooCommerce\Tests\Admin\Settings
  */
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\Settings;
+namespace Automattic\PooCommerce\Tests\Admin\Settings;
 
-use Automattic\WooCommerce\Admin\Settings\SettingsSection;
-use Automattic\WooCommerce\Admin\Settings\SettingsSectionInterface;
-use Automattic\WooCommerce\Admin\Settings\SettingsSectionRegistry;
+use Automattic\PooCommerce\Admin\Settings\SettingsSection;
+use Automattic\PooCommerce\Admin\Settings\SettingsSectionInterface;
+use Automattic\PooCommerce\Admin\Settings\SettingsSectionRegistry;
 use WC_Unit_Test_Case;
 
 /**
@@ -40,7 +40,7 @@ class SettingsSectionRegistryTest extends WC_Unit_Test_Case {
 	 * @testdox Sections registered through the deprecated action still appear on their parent page.
 	 */
 	public function test_registers_sections_through_registration_action(): void {
-		$this->setExpectedDeprecated( 'woocommerce_settings_sections_registration' );
+		$this->setExpectedDeprecated( 'poocommerce_settings_sections_registration' );
 		$this->setExpectedDeprecated( SettingsSectionRegistry::class . '::register' );
 
 		$page    = $this->get_parent_page();
@@ -49,12 +49,12 @@ class SettingsSectionRegistryTest extends WC_Unit_Test_Case {
 			$registry->register( $section );
 		};
 
-		add_action( 'woocommerce_settings_sections_registration', $action );
+		add_action( 'poocommerce_settings_sections_registration', $action );
 
 		try {
 			$sections = $page->get_sections();
 		} finally {
-			remove_action( 'woocommerce_settings_sections_registration', $action );
+			remove_action( 'poocommerce_settings_sections_registration', $action );
 		}
 
 		$this->assertArrayHasKey( 'acme_payments', $sections, 'Registered section should be exposed by its parent page.' );
@@ -79,20 +79,20 @@ class SettingsSectionRegistryTest extends WC_Unit_Test_Case {
 	 * @testdox Should contain registration action failures.
 	 */
 	public function test_registration_action_failures_are_contained(): void {
-		$this->setExpectedDeprecated( 'woocommerce_settings_sections_registration' );
+		$this->setExpectedDeprecated( 'poocommerce_settings_sections_registration' );
 
 		$calls  = 0;
 		$action = static function () use ( &$calls ): void {
 			++$calls;
 			throw new \Error( 'Broken settings section registration.' );
 		};
-		add_action( 'woocommerce_settings_sections_registration', $action );
+		add_action( 'poocommerce_settings_sections_registration', $action );
 
 		try {
 			$sections      = SettingsSectionRegistry::get_instance()->get_sections_for_page( 'checkout' );
 			$second_lookup = SettingsSectionRegistry::get_instance()->get_sections_for_page( 'checkout' );
 		} finally {
-			remove_action( 'woocommerce_settings_sections_registration', $action );
+			remove_action( 'poocommerce_settings_sections_registration', $action );
 		}
 
 		$this->assertSame( array(), $sections );
@@ -120,7 +120,7 @@ class SettingsSectionRegistryTest extends WC_Unit_Test_Case {
 		$this->setExpectedDeprecated( SettingsSectionRegistry::class . '::register' );
 		$this->setExpectedIncorrectUsage( SettingsSectionRegistry::class . '::register' );
 		$gettext_filter = static function ( $translation, $text, $domain ) {
-			return 'woocommerce' === $domain ? 'Übersetzt: ' . $text : $translation;
+			return 'poocommerce' === $domain ? 'Übersetzt: ' . $text : $translation;
 		};
 		$messages       = array();
 		$notice_action  = static function ( $function_name, $message ) use ( &$messages ): void {

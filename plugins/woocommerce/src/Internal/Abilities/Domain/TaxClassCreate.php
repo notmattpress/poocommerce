@@ -5,10 +5,10 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Abilities\AbilityDefinition;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\TaxClassAbilityTrait;
+use Automattic\PooCommerce\Abilities\AbilityDefinition;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\TaxClassAbilityTrait;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,7 +33,7 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 	 * @since 11.5.0
 	 */
 	public static function get_name(): string {
-		return 'woocommerce/tax-class-create';
+		return 'poocommerce/tax-class-create';
 	}
 
 	/**
@@ -45,15 +45,15 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Create tax class', 'woocommerce' ),
-			'description'         => __( 'Add a tax class. It has no rates until you add them with tax-rate-create. Products that still have its slug from a deleted class use it right away, and are charged no tax until then.', 'woocommerce' ),
-			'category'            => 'woocommerce',
+			'label'               => __( 'Create tax class', 'poocommerce' ),
+			'description'         => __( 'Add a tax class. It has no rates until you add them with tax-rate-create. Products that still have its slug from a deleted class use it right away, and are charged no tax until then.', 'poocommerce' ),
+			'category'            => 'poocommerce',
 			'input_schema'        => array(
 				'type'                 => 'object',
 				'properties'           => array(
 					'name' => array(
 						'type'        => 'string',
-						'description' => __( 'Up to 200 characters.', 'woocommerce' ),
+						'description' => __( 'Up to 200 characters.', 'poocommerce' ),
 						'pattern'     => '\S',
 						'maxLength'   => 200,
 					),
@@ -80,7 +80,7 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 	}
 
 	/**
-	 * Add the class, unless WooCommerce uses its slug itself.
+	 * Add the class, unless PooCommerce uses its slug itself.
 	 *
 	 * @param array $input Ability input.
 	 * @return array|\WP_Error
@@ -91,12 +91,12 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 		$name = sanitize_text_field( $input['name'] );
 
 		// Products and imports can set a class by name, so a class named like the built-in one would take its products.
-		$reserved = array_merge( self::RESERVED_SLUGS, array( sanitize_title( __( 'Standard rate', 'woocommerce' ) ) ) );
+		$reserved = array_merge( self::RESERVED_SLUGS, array( sanitize_title( __( 'Standard rate', 'poocommerce' ) ) ) );
 		if ( in_array( sanitize_title( $name ), $reserved, true ) ) {
 			return new \WP_Error(
-				'woocommerce_tax_class_name_reserved',
+				'poocommerce_tax_class_name_reserved',
 				/* translators: %s: tax class name. */
-				sprintf( __( 'WooCommerce uses the name %s itself, so a tax class cannot have it.', 'woocommerce' ), $name ),
+				sprintf( __( 'PooCommerce uses the name %s itself, so a tax class cannot have it.', 'poocommerce' ), $name ),
 				array( 'status' => 400 )
 			);
 		}
@@ -109,7 +109,7 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 		// WC_Tax also reports success when the insert failed, so only a stored class counts.
 		$stored = self::get_stored_class( $created['slug'] );
 		if ( ! $stored ) {
-			return new \WP_Error( 'woocommerce_tax_class_create_failed', __( 'The tax class could not be saved.', 'woocommerce' ), array( 'status' => 500 ) );
+			return new \WP_Error( 'poocommerce_tax_class_create_failed', __( 'The tax class could not be saved.', 'poocommerce' ), array( 'status' => 500 ) );
 		}
 
 		return array( 'class' => self::format_class( $stored ) );
@@ -125,12 +125,12 @@ class TaxClassCreate extends AbstractDomainAbility implements AbilityDefinition 
 		switch ( $error->get_error_code() ) {
 			case 'tax_class_exists':
 			case 'tax_class_slug_exists':
-				return new \WP_Error( 'woocommerce_tax_class_exists', $error->get_error_message(), array( 'status' => 400 ) );
+				return new \WP_Error( 'poocommerce_tax_class_exists', $error->get_error_message(), array( 'status' => 400 ) );
 			case 'tax_class_invalid_name':
 			case 'tax_class_slug_invalid':
-				return new \WP_Error( 'woocommerce_tax_class_name_invalid', $error->get_error_message(), array( 'status' => 400 ) );
+				return new \WP_Error( 'poocommerce_tax_class_name_invalid', $error->get_error_message(), array( 'status' => 400 ) );
 			default:
-				return new \WP_Error( 'woocommerce_tax_class_create_failed', $error->get_error_message(), array( 'status' => 500 ) );
+				return new \WP_Error( 'poocommerce_tax_class_create_failed', $error->get_error_message(), array( 'status' => 500 ) );
 		}
 	}
 

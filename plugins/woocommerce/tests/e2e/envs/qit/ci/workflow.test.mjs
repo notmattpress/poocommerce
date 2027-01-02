@@ -25,8 +25,8 @@ const { jobs } = load(
 	)
 );
 
-const REPOSITORY = 'woocommerce/woocommerce';
-const FORK = 'someone/woocommerce';
+const REPOSITORY = 'poocommerce/poocommerce';
+const FORK = 'someone/poocommerce';
 
 // Fails to parse a condition with text around its `${{ }}`, which GitHub would always take as true.
 const isMet = ( condition, github ) => {
@@ -105,7 +105,7 @@ test( "doesn't build after a nightly of a fork, of another branch or that didn't
 	}
 } );
 
-const SCRIPTS_FOLDER = 'plugins/woocommerce/tests/e2e/envs/qit/ci';
+const SCRIPTS_FOLDER = 'plugins/poocommerce/tests/e2e/envs/qit/ci';
 
 // Pins each checkout whole: any other path, condition, repository or order can put the built commit's scripts in
 // `nightly-commit/`, and the build being checked could then change the check.
@@ -136,7 +136,7 @@ test( "checks that a nightly is still the newest with the workflow's commit, and
 			},
 			{
 				condition: undefined,
-				repository: 'woocommerce/qit-cli',
+				repository: 'poocommerce/qit-cli',
 				ref: '${{ env.QIT_CLI_REF }}',
 				path: 'qit-cli',
 				'persist-credentials': false,

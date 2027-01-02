@@ -5,11 +5,11 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain;
 
-use Automattic\WooCommerce\Internal\Abilities\ActionableAbility;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\CouponAbilityTrait;
-use Automattic\WooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
+use Automattic\PooCommerce\Internal\Abilities\ActionableAbility;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\CouponAbilityTrait;
+use Automattic\PooCommerce\Internal\Abilities\Domain\Traits\DomainAbilityHelpers;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,7 +22,7 @@ class CouponDelete extends ActionableAbility {
 	use DomainAbilityHelpers;
 
 	/** Ability name. */
-	public const ABILITY_NAME = 'woocommerce/coupon-delete';
+	public const ABILITY_NAME = 'poocommerce/coupon-delete';
 
 	/**
 	 * The result status of a forced delete, which leaves nothing to restore.
@@ -59,12 +59,12 @@ class CouponDelete extends ActionableAbility {
 	 */
 	public static function get_registration_args(): array {
 		return array(
-			'label'               => __( 'Delete coupon', 'woocommerce' ),
+			'label'               => __( 'Delete coupon', 'poocommerce' ),
 			'description'         => __(
 				'Move a coupon to the trash, or delete it permanently. Orders that already used the coupon keep their discount.',
-				'woocommerce'
+				'poocommerce'
 			),
-			'category'            => 'woocommerce',
+			'category'            => 'poocommerce',
 			'input_schema'        => self::build_input_schema(),
 			'output_schema'       => self::build_output_schema(),
 			'permission_callback' => array( __CLASS__, 'can_delete_coupon' ),
@@ -120,14 +120,14 @@ class CouponDelete extends ActionableAbility {
 		// The permission check may have passed for a missing ID that has since become a coupon.
 		if ( ! wc_rest_check_post_permissions( 'shop_coupon', 'delete', $coupon->get_id() ) ) {
 			return new \WP_Error(
-				'woocommerce_coupon_forbidden',
-				__( 'You are not allowed to delete this coupon.', 'woocommerce' ),
+				'poocommerce_coupon_forbidden',
+				__( 'You are not allowed to delete this coupon.', 'poocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}
 
 		/**
-		 * Filter whether a coupon supports trashing in WooCommerce domain abilities.
+		 * Filter whether a coupon supports trashing in PooCommerce domain abilities.
 		 * Runs only when the site keeps a trash, since WordPress deletes a trashed post outright otherwise.
 		 *
 		 * @param bool       $supports_trash Whether the coupon supports trashing.
@@ -135,21 +135,21 @@ class CouponDelete extends ActionableAbility {
 		 *
 		 * @since 11.5.0
 		 */
-		$supports_trash = EMPTY_TRASH_DAYS > 0 && true === apply_filters( 'woocommerce_coupon_object_trashable', true, $coupon );
+		$supports_trash = EMPTY_TRASH_DAYS > 0 && true === apply_filters( 'poocommerce_coupon_object_trashable', true, $coupon );
 
 		if ( ! $this->force && ! $supports_trash ) {
 			return new \WP_Error(
-				'woocommerce_coupon_trash_not_supported',
-				__( 'Trash is disabled on this site. Pass force: true to permanently delete.', 'woocommerce' ),
+				'poocommerce_coupon_trash_not_supported',
+				__( 'Trash is disabled on this site. Pass force: true to permanently delete.', 'poocommerce' ),
 				array( 'status' => 501 )
 			);
 		}
 
 		if ( ! $this->force && 'trash' === $coupon->get_status( 'edit' ) ) {
 			return new \WP_Error(
-				'woocommerce_coupon_already_trashed',
+				'poocommerce_coupon_already_trashed',
 				/* translators: %d: coupon ID. */
-				sprintf( __( 'Coupon %d is already in the trash. Pass force: true to delete it permanently.', 'woocommerce' ), $coupon->get_id() ),
+				sprintf( __( 'Coupon %d is already in the trash. Pass force: true to delete it permanently.', 'poocommerce' ), $coupon->get_id() ),
 				array( 'status' => 409 )
 			);
 		}
@@ -190,8 +190,8 @@ class CouponDelete extends ActionableAbility {
 			|| ( ! $this->force && 'trash' !== get_post_status( $coupon_id ) )
 		) {
 			return new \WP_Error(
-				'woocommerce_coupon_delete_failed',
-				__( 'Failed to delete coupon.', 'woocommerce' ),
+				'poocommerce_coupon_delete_failed',
+				__( 'Failed to delete coupon.', 'poocommerce' ),
 				array( 'status' => 500 )
 			);
 		}
@@ -275,7 +275,7 @@ class CouponDelete extends ActionableAbility {
 		 * @param int    $object_id  Object ID, 0 for no object.
 		 * @param string $post_type  Post type.
 		 */
-		return (bool) apply_filters( 'woocommerce_rest_check_permissions', $permission, 'delete', 0, 'shop_coupon' );
+		return (bool) apply_filters( 'poocommerce_rest_check_permissions', $permission, 'delete', 0, 'shop_coupon' );
 	}
 
 	/**
@@ -290,13 +290,13 @@ class CouponDelete extends ActionableAbility {
 				'id'    => array(
 					'type'        => 'integer',
 					'minimum'     => 1,
-					'description' => __( 'ID of the coupon.', 'woocommerce' ),
+					'description' => __( 'ID of the coupon.', 'poocommerce' ),
 				),
 				'force' => array(
 					'type'        => 'boolean',
 					'description' => __(
 						'Permanently delete the coupon. Defaults to false, which moves the coupon to trash.',
-						'woocommerce'
+						'poocommerce'
 					),
 					'default'     => false,
 				),
@@ -317,12 +317,12 @@ class CouponDelete extends ActionableAbility {
 			'properties'           => array(
 				'id'     => array(
 					'type'        => 'integer',
-					'description' => __( 'ID of the coupon.', 'woocommerce' ),
+					'description' => __( 'ID of the coupon.', 'poocommerce' ),
 				),
 				'status' => array(
 					'type'        => 'string',
 					'enum'        => array( 'trash', self::STATUS_DELETED ),
-					'description' => __( 'What happened to the coupon. "trash": the coupon was moved to the trash, and can be restored. "deleted": the coupon was permanently deleted, and cannot be restored.', 'woocommerce' ),
+					'description' => __( 'What happened to the coupon. "trash": the coupon was moved to the trash, and can be restored. "deleted": the coupon was permanently deleted, and cannot be restored.', 'poocommerce' ),
 				),
 			),
 			'additionalProperties' => false,

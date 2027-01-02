@@ -11,7 +11,7 @@ class WC_Email_Section_Divider_Test extends \WC_Unit_Test_Case {
 	 */
 	public function setUp(): void {
 		parent::setUp();
-		update_option( 'woocommerce_feature_email_improvements_enabled', 'yes' );
+		update_option( 'poocommerce_feature_email_improvements_enabled', 'yes' );
 	}
 
 	/**
@@ -74,7 +74,7 @@ class WC_Email_Section_Divider_Test extends \WC_Unit_Test_Case {
 	 * @testdox No dividers or wrapper class are printed when the divider filter is off.
 	 */
 	public function test_no_dividers_when_filter_is_off(): void {
-		add_filter( 'woocommerce_email_body_display_section_divider', '__return_false' );
+		add_filter( 'poocommerce_email_body_display_section_divider', '__return_false' );
 		$order = $this->create_order( 'Leave at the door.' );
 
 		$content = $this->render_template( 'emails/email-order-details.php', $order ) . $this->render_template( 'emails/email-addresses.php', $order );
@@ -92,7 +92,7 @@ class WC_Email_Section_Divider_Test extends \WC_Unit_Test_Case {
 	 * @param bool $expect_borders   Whether the table bottom borders should show.
 	 */
 	public function test_table_borders_depend_on_dividers( bool $display_dividers, bool $expect_borders ): void {
-		add_filter( 'woocommerce_email_body_display_section_divider', $display_dividers ? '__return_true' : '__return_false' );
+		add_filter( 'poocommerce_email_body_display_section_divider', $display_dividers ? '__return_true' : '__return_false' );
 		$content = $this->render_template( 'emails/email-order-details.php', $this->create_order( 'Leave at the door.' ) );
 
 		$html = ( new WC_Email() )->style_inline( '<div id="body_content">' . $content . '</div>' );
@@ -105,7 +105,7 @@ class WC_Email_Section_Divider_Test extends \WC_Unit_Test_Case {
 	 * @testdox Dividers use the colour that matches the email body.
 	 */
 	public function test_divider_colour_follows_body_colour(): void {
-		update_option( 'woocommerce_email_body_background_color', '#1e1e1e' );
+		update_option( 'poocommerce_email_body_background_color', '#1e1e1e' );
 		$content = $this->render_template( 'emails/email-addresses.php', $this->create_order() );
 
 		$html = ( new WC_Email() )->style_inline( '<div id="body_content">' . $content . '</div>' );

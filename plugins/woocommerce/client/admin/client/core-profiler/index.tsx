@@ -23,7 +23,7 @@ import {
 	updateQueryString,
 	getQuery,
 	getNewPath,
-} from '@woocommerce/navigation';
+} from '@poocommerce/navigation';
 import {
 	ExtensionList,
 	COUNTRIES_STORE_NAME,
@@ -38,11 +38,11 @@ import {
 	CoreProfilerStep,
 	CoreProfilerCompletedSteps,
 	experimentalSettingOptionsStore as settingOptionsStore,
-} from '@woocommerce/data';
-import { initializeExPlat } from '@woocommerce/explat';
-import { CountryStateOption } from '@woocommerce/onboarding';
-import { getAdminLink, getSetting } from '@woocommerce/settings';
-import { recordEvent } from '@woocommerce/tracks';
+} from '@poocommerce/data';
+import { initializeExPlat } from '@poocommerce/explat';
+import { CountryStateOption } from '@poocommerce/onboarding';
+import { getAdminLink, getSetting } from '@poocommerce/settings';
+import { recordEvent } from '@poocommerce/tracks';
 
 /**
  * Internal dependencies
@@ -140,7 +140,7 @@ export type CoreProfilerStateMachineContext = {
 const getAllowTrackingOption = fromPromise( async () =>
 	resolveSelect( settingOptionsStore ).getSettingValue(
 		'advanced',
-		'woocommerce_allow_tracking'
+		'poocommerce_allow_tracking'
 	)
 );
 
@@ -179,7 +179,7 @@ const handleStoreNameOption = assign( {
 const getStoreCountryOption = fromPromise( async () =>
 	resolveSelect( settingOptionsStore ).getSettingValue(
 		'general',
-		'woocommerce_default_country'
+		'poocommerce_default_country'
 	)
 );
 
@@ -331,7 +331,7 @@ const redirectToWooHome = raise( { type: 'REDIRECT_TO_WOO_HOME' } );
 // Errors the profiler recovers from still go to the console, so support has something to look at.
 const logProfilerError = ( error: unknown ) => {
 	// eslint-disable-next-line no-console
-	console.error( 'WooCommerce Core Profiler:', error );
+	console.error( 'PooCommerce Core Profiler:', error );
 };
 
 const logActorError = ( { event }: { event: ErrorActorEvent } ) => {
@@ -363,7 +363,7 @@ const exitToWooHome = fromPromise(
 // still registering. Two registrations at once would share one secret, and WordPress.com accepts only the first.
 const getJetpackAuthUrlQuery = () => ( {
 	redirectUrl: getAdminLink( 'admin.php?page=wc-admin' ),
-	from: 'woocommerce-core-profiler',
+	from: 'poocommerce-core-profiler',
 } );
 
 const exitToJetpackAuth = fromPromise( async () => {
@@ -409,7 +409,7 @@ class SkippedFlagNotSavedError extends Error {
 
 /**
  * Saves the skip through a non-REST admin-post request when the REST write fails,
- * so WooCommerce Home stops redirecting back to the profiler.
+ * so PooCommerce Home stops redirecting back to the profiler.
  */
 const redirectToSkipOnboardingFallback = ( {
 	event,
@@ -476,7 +476,7 @@ const recordUpdateTrackingOption = (
 	newValue: 'yes' | 'no'
 ) => {
 	if ( prevValue !== newValue ) {
-		recordEvent( 'woocommerce_allow_tracking_toggled', {
+		recordEvent( 'poocommerce_allow_tracking_toggled', {
 			previous_value: prevValue,
 			new_value: newValue,
 			context: 'core-profiler',
@@ -489,7 +489,7 @@ const updateTrackingOption = fromPromise(
 		const prevValue =
 			( await resolveSelect( settingOptionsStore ).getSettingValue(
 				'advanced',
-				'woocommerce_allow_tracking'
+				'poocommerce_allow_tracking'
 			) ) === 'yes'
 				? 'yes'
 				: 'no';
@@ -518,7 +518,7 @@ const updateTrackingOption = fromPromise(
 		const trackingValue = input.optInDataSharing ? 'yes' : 'no';
 		void dispatch( settingOptionsStore ).saveSetting(
 			'advanced',
-			'woocommerce_allow_tracking',
+			'poocommerce_allow_tracking',
 			trackingValue
 		);
 	}
@@ -541,7 +541,7 @@ const updateOnboardingProfileOption = fromPromise(
 const updateBusinessLocation = ( countryAndState: string ) => {
 	return dispatch( settingOptionsStore ).saveSetting(
 		'general',
-		'woocommerce_default_country',
+		'poocommerce_default_country',
 		countryAndState
 	);
 };
@@ -606,7 +606,7 @@ const updateBusinessInfo = fromPromise(
 			} ),
 			dispatch( settingOptionsStore ).saveSetting(
 				'general',
-				'woocommerce_default_country',
+				'poocommerce_default_country',
 				input.payload.storeLocation
 			),
 		] );
@@ -2006,7 +2006,7 @@ export const CoreProfilerController = ( {
 			? Object.keys( state.value )[ 0 ]
 			: state.value;
 
-	useFullScreen( [ 'woocommerce-profile-wizard__body' ] );
+	useFullScreen( [ 'poocommerce-profile-wizard__body' ] );
 
 	const [ CurrentComponent ] =
 		useComponentFromXStateService< CoreProfilerPageComponent >( service );
@@ -2014,7 +2014,7 @@ export const CoreProfilerController = ( {
 	return (
 		<>
 			<div
-				className={ `woocommerce-profile-wizard__container woocommerce-profile-wizard__step-${ currentNodeCssLabel }` }
+				className={ `poocommerce-profile-wizard__container poocommerce-profile-wizard__step-${ currentNodeCssLabel }` }
 			>
 				{ CurrentComponent ? (
 					<CurrentComponent

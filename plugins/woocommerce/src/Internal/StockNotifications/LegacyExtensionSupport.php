@@ -2,15 +2,15 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\StockNotifications;
+namespace Automattic\PooCommerce\Internal\StockNotifications;
 
 use Automattic\Jetpack\Constants;
-use Automattic\WooCommerce\Internal\DataStores\StockNotifications\StockNotificationsDataStore;
-use Automattic\WooCommerce\Internal\RegisterHooksInterface;
-use Automattic\WooCommerce\Internal\StockNotifications\Emails\EmailActionController;
-use Automattic\WooCommerce\Internal\StockNotifications\Enums\NotificationCancellationSource;
-use Automattic\WooCommerce\Internal\StockNotifications\Enums\NotificationStatus;
-use Automattic\WooCommerce\Internal\StockNotifications\Frontend\MyAccountEndpoint;
+use Automattic\PooCommerce\Internal\DataStores\StockNotifications\StockNotificationsDataStore;
+use Automattic\PooCommerce\Internal\RegisterHooksInterface;
+use Automattic\PooCommerce\Internal\StockNotifications\Emails\EmailActionController;
+use Automattic\PooCommerce\Internal\StockNotifications\Enums\NotificationCancellationSource;
+use Automattic\PooCommerce\Internal\StockNotifications\Enums\NotificationStatus;
+use Automattic\PooCommerce\Internal\StockNotifications\Frontend\MyAccountEndpoint;
 
 /**
  * Transitional support for the Back In Stock Notifications extension.
@@ -26,7 +26,7 @@ use Automattic\WooCommerce\Internal\StockNotifications\Frontend\MyAccountEndpoin
 final class LegacyExtensionSupport implements RegisterHooksInterface {
 
 	/**
-	 * The first extension version that moves its sign-ups to WooCommerce.
+	 * The first extension version that moves its sign-ups to PooCommerce.
 	 */
 	private const MIN_EXTENSION_VERSION = '3.4.0';
 
@@ -43,7 +43,7 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 	public function register(): void {
 		add_filter( 'sanitize_option_' . StockNotifications::ENABLE_OPTION_NAME, array( $this, 'handle_sanitize_option_feature' ) );
 		add_action( 'admin_notices', array( $this, 'handle_admin_notices' ) );
-		add_filter( 'woocommerce_admin_shared_settings', array( $this, 'handle_admin_shared_settings' ), 20 );
+		add_filter( 'poocommerce_admin_shared_settings', array( $this, 'handle_admin_shared_settings' ), 20 );
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Email links carry a key, not a nonce.
 		if ( isset( $_GET['bis_ver'] ) || isset( $_GET['bis_unsub'] ) ) {
@@ -81,13 +81,13 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 			return $value;
 		}
 
-		if ( Constants::is_true( 'WOOCOMMERCE_BIS_ALPHA_ENABLED' ) && version_compare( (string) get_option( 'woocommerce_db_version', '0' ), '11.2.0', '<' ) ) {
+		if ( Constants::is_true( 'WOOCOMMERCE_BIS_ALPHA_ENABLED' ) && version_compare( (string) get_option( 'poocommerce_db_version', '0' ), '11.2.0', '<' ) ) {
 			return $value;
 		}
 
 		$message = sprintf(
 			/* translators: %s: Back In Stock Notifications extension version, e.g. 3.4.0 */
-			__( 'To turn on WooCommerce\'s stock notifications, first update Back In Stock Notifications to version %s or later. The update moves your sign-ups to WooCommerce.', 'woocommerce' ),
+			__( 'To turn on PooCommerce\'s stock notifications, first update Back In Stock Notifications to version %s or later. The update moves your sign-ups to PooCommerce.', 'poocommerce' ),
 			self::MIN_EXTENSION_VERSION
 		);
 
@@ -118,7 +118,7 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 	 * @internal
 	 */
 	public function handle_admin_notices(): void {
-		if ( 'yes' !== get_option( StockNotifications::ENABLE_OPTION_NAME, 'no' ) || ! self::is_older_extension_active() || ! current_user_can( 'manage_woocommerce' ) ) {
+		if ( 'yes' !== get_option( StockNotifications::ENABLE_OPTION_NAME, 'no' ) || ! self::is_older_extension_active() || ! current_user_can( 'manage_poocommerce' ) ) {
 			return;
 		}
 
@@ -127,7 +127,7 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 			esc_html(
 				sprintf(
 					/* translators: %s: Back In Stock Notifications extension version, e.g. 3.4.0 */
-					__( 'WooCommerce\'s stock notifications are paused so shoppers don\'t get emailed twice. Update Back In Stock Notifications to version %s or later to move your sign-ups to WooCommerce, or deactivate it. Restocks during the pause don\'t send notifications, and sign-ups stay active until the product\'s next restock.', 'woocommerce' ),
+					__( 'PooCommerce\'s stock notifications are paused so shoppers don\'t get emailed twice. Update Back In Stock Notifications to version %s or later to move your sign-ups to PooCommerce, or deactivate it. Restocks during the pause don\'t send notifications, and sign-ups stay active until the product\'s next restock.', 'poocommerce' ),
 					self::MIN_EXTENSION_VERSION
 				)
 			)
@@ -135,7 +135,7 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 	}
 
 	/**
-	 * Handle links in the extension's emails, for sign-ups it moved to WooCommerce.
+	 * Handle links in the extension's emails, for sign-ups it moved to PooCommerce.
 	 *
 	 * Runs before the extension's own handlers. Links of sign-ups that weren't moved are left to the extension.
 	 *
@@ -184,10 +184,10 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 	}
 
 	/**
-	 * Use WooCommerce's sign-up form when the theme still has the extension's copy of the template.
+	 * Use PooCommerce's sign-up form when the theme still has the extension's copy of the template.
 	 *
 	 * Both use the same override path, and the extension's copy can't run without the extension.
-	 * A file without WooCommerce's wc_bis_register field is replaced only if the extension was ever installed, or the file uses the extension's names.
+	 * A file without PooCommerce's wc_bis_register field is replaced only if the extension was ever installed, or the file uses the extension's names.
 	 * A caller with its own default path, such as the extension or the system status report, is left alone.
 	 *
 	 * @internal
@@ -218,7 +218,7 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 		// The extension saves this option when it's installed, and it stays after the extension is removed.
 		$was_installed = false !== get_option( 'wc_bis_version' );
 
-		return $was_installed || preg_match( '/wc_bis_(product|send)_form|woocommerce_bis_/', $contents ) ? $default : $template;
+		return $was_installed || preg_match( '/wc_bis_(product|send)_form|poocommerce_bis_/', $contents ) ? $default : $template;
 	}
 
 	/**
@@ -227,7 +227,7 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 	 * Guests are unsubscribed from everything, and customers with an account are sent to manage their sign-ups.
 	 * Returns when the key doesn't match or the sign-up has no email, to leave it to the regular handler.
 	 *
-	 * @param int    $notification_id The WooCommerce notification id.
+	 * @param int    $notification_id The PooCommerce notification id.
 	 * @param string $action_key      The key from the link.
 	 */
 	private function maybe_unsubscribe_from_all( int $notification_id, string $action_key ): void {
@@ -265,16 +265,16 @@ final class LegacyExtensionSupport implements RegisterHooksInterface {
 		}
 
 		/* translators: %s: email address */
-		wc_add_notice( sprintf( esc_html__( 'Successfully unsubscribed %s from all stock notifications.', 'woocommerce' ), esc_html( $email ) ) );
+		wc_add_notice( sprintf( esc_html__( 'Successfully unsubscribed %s from all stock notifications.', 'poocommerce' ), esc_html( $email ) ) );
 		wp_safe_redirect( wc_get_page_permalink( 'shop' ) );
 		exit;
 	}
 
 	/**
-	 * Find the WooCommerce sign-up the extension moved from one of its own.
+	 * Find the PooCommerce sign-up the extension moved from one of its own.
 	 *
 	 * @param int $legacy_id The extension's sign-up id.
-	 * @return int The WooCommerce notification id, or 0 when that sign-up wasn't moved.
+	 * @return int The PooCommerce notification id, or 0 when that sign-up wasn't moved.
 	 */
 	private function find_moved_notification_id( int $legacy_id ): int {
 		global $wpdb;

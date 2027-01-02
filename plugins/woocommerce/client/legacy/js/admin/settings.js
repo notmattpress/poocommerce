@@ -1,8 +1,8 @@
-/* global woocommerce_settings_params, wp */
+/* global poocommerce_settings_params, wp */
 ( function ( $, params, wp ) {
 	$( function () {
 		// Sell Countries
-		$( 'select#woocommerce_allowed_countries' )
+		$( 'select#poocommerce_allowed_countries' )
 			.on( 'change', function () {
 				if ( 'specific' === $( this ).val() ) {
 					$( this ).closest( 'tr' ).next( 'tr' ).hide();
@@ -18,7 +18,7 @@
 			.trigger( 'change' );
 
 		// Ship Countries
-		$( 'select#woocommerce_ship_to_countries' )
+		$( 'select#poocommerce_ship_to_countries' )
 			.on( 'change', function () {
 				if ( 'specific' === $( this ).val() ) {
 					$( this ).closest( 'tr' ).next( 'tr' ).show();
@@ -29,7 +29,7 @@
 			.trigger( 'change' );
 
 		// Stock management
-		$( 'input#woocommerce_manage_stock' )
+		$( 'input#poocommerce_manage_stock' )
 			.on( 'change', function () {
 				if ( $( this ).is( ':checked' ) ) {
 					$( this )
@@ -49,10 +49,10 @@
 
 		// Back in stock notifications: sub-options show only while the feature is on.
 		const $bisEnabled = $(
-			'input#woocommerce_feature_customer_stock_notifications_enabled'
+			'input#poocommerce_feature_customer_stock_notifications_enabled'
 		);
 		const $bisDoubleOptIn = $(
-			'input#woocommerce_customer_stock_notifications_require_double_opt_in'
+			'input#poocommerce_customer_stock_notifications_require_double_opt_in'
 		);
 
 		$bisEnabled.add( $bisDoubleOptIn ).on( 'change', function () {
@@ -62,7 +62,7 @@
 
 			// The unverified sign-up cleanup only applies with double opt-in.
 			$(
-				'input#woocommerce_customer_stock_notifications_unverified_deletions_days_threshold'
+				'input#poocommerce_customer_stock_notifications_unverified_deletions_days_threshold'
 			)
 				.closest( 'tr' )
 				.toggle( enabled && $bisDoubleOptIn.is( ':checked' ) );
@@ -147,14 +147,14 @@
 						return params.i18n_nav_warning;
 					};
 					changed = true;
-					$( '.woocommerce-save-button' ).removeAttr( 'disabled' );
+					$( '.poocommerce-save-button' ).removeAttr( 'disabled' );
 				}
 			} );
 
 			$( '.iris-picker' ).on( 'click', function () {
 				if ( ! changed ) {
 					changed = true;
-					$( '.woocommerce-save-button' ).removeAttr( 'disabled' );
+					$( '.poocommerce-save-button' ).removeAttr( 'disabled' );
 				}
 			} );
 
@@ -183,9 +183,9 @@
 				if ( mutation.type === 'childList' ) {
 					if ( nodeListContainsFormElements( mutation.addedNodes ) ) {
 						editPrompt();
-						$( '.woocommerce-save-button' ).removeAttr( 'disabled' );
+						$( '.poocommerce-save-button' ).removeAttr( 'disabled' );
 					} else if ( nodeListContainsFormElements( mutation.removedNodes ) ) {
-						$( '.woocommerce-save-button' ).removeAttr( 'disabled' );
+						$( '.poocommerce-save-button' ).removeAttr( 'disabled' );
 					}
 				}
 			}
@@ -217,7 +217,7 @@
 		} );
 
 		// Select all/none
-		$( '.woocommerce' ).on( 'click', '.select_all', function () {
+		$( '.poocommerce' ).on( 'click', '.select_all', function () {
 			$( this )
 				.closest( 'td' )
 				.find( 'select option' )
@@ -226,7 +226,7 @@
 			return false;
 		} );
 
-		$( '.woocommerce' ).on( 'click', '.select_none', function () {
+		$( '.poocommerce' ).on( 'click', '.select_none', function () {
 			$( this )
 				.closest( 'td' )
 				.find( 'select option' )
@@ -287,7 +287,7 @@
 					.addClass( 'wc-move-disabled' )
 					.attr( { tabindex: '-1', 'aria-hidden': 'true' } );
 				if ( ! data.isInitialLoad ) {
-					$( '.woocommerce-save-button' ).removeAttr( 'disabled' );
+					$( '.poocommerce-save-button' ).removeAttr( 'disabled' );
 				}
 			} );
 
@@ -297,13 +297,13 @@
 
 		$( '.submit button' ).on( 'click', function () {
 			if (
-				$( 'select#woocommerce_allowed_countries' ).val() ===
+				$( 'select#poocommerce_allowed_countries' ).val() ===
 					'specific' &&
-				! $( '[name="woocommerce_specific_allowed_countries[]"]' ).val()
+				! $( '[name="poocommerce_specific_allowed_countries[]"]' ).val()
 			) {
 				if (
 					window.confirm(
-						woocommerce_settings_params.i18n_no_specific_countries_selected
+						poocommerce_settings_params.i18n_no_specific_countries_selected
 					)
 				) {
 					return true;
@@ -337,7 +337,7 @@
 			} );
 		} );
 
-		$( '.woocommerce-save-button.components-button' ).on( 'click', function ( e ) {
+		$( '.poocommerce-save-button.components-button' ).on( 'click', function ( e ) {
 			if ( ! $( this ).attr( 'disabled' ) ) {
 				$( this ).addClass( 'is-busy' );
 			}
@@ -351,7 +351,7 @@
 		 * Note that we can't avoid jQuery here, because of our current dependence on Select2
 		 * for various controls.
 		 */
-		document.querySelectorAll( 'body.woocommerce_page_wc-settings #mainform .conditional.description' ).forEach( description => {
+		document.querySelectorAll( 'body.poocommerce_page_wc-settings #mainform .conditional.description' ).forEach( description => {
 			const $underObservation = $( description.dataset.dependsOn );
 			const showIfEquals      = description.dataset.showIfEquals;
 
@@ -377,7 +377,7 @@
 			const body = document.body;
 			if (
 				! body.classList.contains('mobile') ||
-				! body.classList.contains('woocommerce_page_wc-settings')
+				! body.classList.contains('poocommerce_page_wc-settings')
 			) {
 				return;
 			}
@@ -422,7 +422,7 @@
 			const body = document.body;
 			if (
 				! body.classList.contains('mobile') ||
-				! body.classList.contains('woocommerce_page_wc-settings')
+				! body.classList.contains('poocommerce_page_wc-settings')
 			) {
 				return;
 			}
@@ -441,4 +441,4 @@
 		settings_fix_nav_width();
 
 	} );
-} )( jQuery, woocommerce_settings_params, wp );
+} )( jQuery, poocommerce_settings_params, wp );

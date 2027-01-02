@@ -4,7 +4,7 @@
  * Description: Prevents external API calls to WordPress.org for plugin/theme updates.
  *              Avoids SSL errors and warnings in environments without outbound HTTPS.
  *
- * @package Automattic\WooCommerce\E2EPlaywright
+ * @package Automattic\PooCommerce\E2EPlaywright
  */
 
 declare(strict_types=1);

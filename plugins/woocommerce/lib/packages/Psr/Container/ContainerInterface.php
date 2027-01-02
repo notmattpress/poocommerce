@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Automattic\WooCommerce\Vendor\Psr\Container;
+namespace Automattic\PooCommerce\Vendor\Psr\Container;
 
 /**
  * Describes the interface of a container that exposes methods to read its entries.
  *
- * @deprecated 11.6.0 WooCommerce does not use this interface and will remove it in a future release.
+ * @deprecated 11.6.0 PooCommerce does not use this interface and will remove it in a future release.
  *                    Use \Psr\Container\ContainerInterface from your own copy of psr/container instead.
  */
 interface ContainerInterface

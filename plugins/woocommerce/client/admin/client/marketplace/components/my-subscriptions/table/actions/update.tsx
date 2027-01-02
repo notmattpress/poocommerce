@@ -4,7 +4,7 @@
 import { Button } from '@wordpress/components';
 import { useContext, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { recordEvent } from '@woocommerce/tracks';
+import { recordEvent } from '@poocommerce/tracks';
 
 /**
  * Internal dependencies
@@ -43,8 +43,8 @@ export default function Update( props: UpdateProps ) {
 		props.subscription.local.path &&
 		props.wooUpdateManagerActive;
 
-	// Installing the Update Manager can't lift a WooCommerce requirement, so its modal is skipped for these.
-	const needsNewerWooCommerce =
+	// Installing the Update Manager can't lift a PooCommerce requirement, so its modal is skipped for these.
+	const needsNewerPooCommerce =
 		Boolean( props.subscription.update_requires_wc ) &&
 		props.subscription.active &&
 		! props.subscription.expired &&
@@ -88,7 +88,7 @@ export default function Update( props: UpdateProps ) {
 			product_current_version: props.subscription.version,
 		} );
 
-		if ( ! canUpdate && ! needsNewerWooCommerce ) {
+		if ( ! canUpdate && ! needsNewerPooCommerce ) {
 			setShowModal( true );
 			return;
 		}
@@ -104,7 +104,7 @@ export default function Update( props: UpdateProps ) {
 			);
 			return;
 		}
-		// WooCommerce stops this update before downloading it, so say why without trying.
+		// PooCommerce stops this update before downloading it, so say why without trying.
 		if ( props.subscription.update_requires_wc ) {
 			showUpdateError(
 				{
@@ -121,7 +121,7 @@ export default function Update( props: UpdateProps ) {
 				props.subscription.product_key,
 				sprintf(
 					// translators: %s is the product name.
-					__( '%s couldn’t be updated.', 'woocommerce' ),
+					__( '%s couldn’t be updated.', 'poocommerce' ),
 					props.subscription.product_name
 				),
 				NoticeStatus.Error,
@@ -130,7 +130,7 @@ export default function Update( props: UpdateProps ) {
 						{
 							label: __(
 								'Reload page and try again',
-								'woocommerce'
+								'poocommerce'
 							),
 							onClick: () => {
 								window.location.reload();
@@ -151,7 +151,7 @@ export default function Update( props: UpdateProps ) {
 						props.subscription.product_key,
 						sprintf(
 							// translators: %s is the product name.
-							__( '%s updated successfully.', 'woocommerce' ),
+							__( '%s updated successfully.', 'poocommerce' ),
 							props.subscription.product_name
 						),
 						NoticeStatus.Success
@@ -212,21 +212,21 @@ export default function Update( props: UpdateProps ) {
 			{ modal() }
 			<Button
 				variant="link"
-				className="woocommerce-marketplace__my-subscriptions-update"
+				className="poocommerce-marketplace__my-subscriptions-update"
 				onClick={ update }
 				isBusy={ isUpdating }
 				disabled={ isUpdating }
 				label={ sprintf(
 					// translators: %s is the product version.
-					__( 'Update to %s', 'woocommerce' ),
+					__( 'Update to %s', 'poocommerce' ),
 					props.subscription.version
 				) }
 				showTooltip={ true }
 				tooltipPosition="top center"
 			>
 				{ isUpdating
-					? __( 'Updating', 'woocommerce' )
-					: __( 'Update', 'woocommerce' ) }
+					? __( 'Updating', 'poocommerce' )
+					: __( 'Update', 'poocommerce' ) }
 			</Button>
 		</>
 	);

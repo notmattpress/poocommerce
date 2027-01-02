@@ -1,26 +1,26 @@
 {
-	"package": "woocommerce/core-e2e-tests",
+	"package": "poocommerce/core-e2e-tests",
 	"test_type": "e2e",
-	"description": "WooCommerce Core E2E critical flow tests covering shop, cart, checkout, my-account, orders, products, coupons, settings, and shipping.",
+	"description": "PooCommerce Core E2E critical flow tests covering shop, cart, checkout, my-account, orders, products, coupons, settings, and shipping.",
 	"requires": {
 		"plugins": [
-			"woocommerce"
+			"poocommerce"
 		]
 	},
 	"test": {
 		"phases": {
 			"globalSetup": [
-				"wp plugin activate woocommerce",
+				"wp plugin activate poocommerce",
 				"wp theme install twentytwentythree --activate",
 				"wp rewrite structure '/%postname%/' --hard",
-				"wp user create customer customer@woocommercecoree2etestsuite.com --user_pass=password --role=customer --first_name=Jane --last_name=Smith",
-				"wp option update woocommerce_onboarding_profile_completed yes",
-				"wp option update woocommerce_redirect_to_setup no",
-				"wp option update woocommerce_onboarding_profile '{\"completed\":true,\"skipped\":true}' --format=json",
-				"wp option update woocommerce_coming_soon no",
-				"wp option update woocommerce_store_pages_only no",
-				"wp option update blogname 'WooCommerce Core E2E Test Suite'",
-				"wp option update woocommerce_enable_ajax_add_to_cart yes"
+				"wp user create customer customer@poocommercecoree2etestsuite.com --user_pass=password --role=customer --first_name=Jane --last_name=Smith",
+				"wp option update poocommerce_onboarding_profile_completed yes",
+				"wp option update poocommerce_redirect_to_setup no",
+				"wp option update poocommerce_onboarding_profile '{\"completed\":true,\"skipped\":true}' --format=json",
+				"wp option update poocommerce_coming_soon no",
+				"wp option update poocommerce_store_pages_only no",
+				"wp option update blogname 'PooCommerce Core E2E Test Suite'",
+				"wp option update poocommerce_enable_ajax_add_to_cart yes"
 			],
 			"run": [
 				{

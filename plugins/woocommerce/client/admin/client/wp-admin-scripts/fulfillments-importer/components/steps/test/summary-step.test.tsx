@@ -9,7 +9,7 @@ import {
 	screen,
 	waitFor,
 } from '@testing-library/react';
-import { recordEvent } from '@woocommerce/tracks';
+import { recordEvent } from '@poocommerce/tracks';
 
 jest.mock( '../../importer-summary', () => () => (
 	<div>SUMMARY_PANEL_STUB</div>
@@ -24,7 +24,7 @@ jest.mock( '../../../data/api', () => ( {
 	prepare: jest.fn(),
 } ) );
 
-jest.mock( '@woocommerce/tracks', () => ( {
+jest.mock( '@poocommerce/tracks', () => ( {
 	recordEvent: jest.fn(),
 } ) );
 

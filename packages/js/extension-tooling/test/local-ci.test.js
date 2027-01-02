@@ -185,7 +185,7 @@ for ( const { plugin: slug, file, php, frontend } of routingCases ) {
 					fs.readFileSync(
 						path.join(
 							swwRepos,
-							`woocommerce-${ slug }`,
+							`poocommerce-${ slug }`,
 							'.github',
 							name
 						),
@@ -273,7 +273,7 @@ test( 'gates private stubs and disabled suites while keeping ordinary PHP matche
 			repositories: [
 				{
 					type: 'vcs',
-					url: 'https://github.com/woocommerce/all-plugins',
+					url: 'https://github.com/poocommerce/all-plugins',
 				},
 			],
 		} )
@@ -731,18 +731,18 @@ test( 'runs the QIT package checker from the pinned shared PR workflow', ( conte
 			}
 		);
 	const caller = ( workflow, sha ) =>
-		`jobs:\n  ci:\n    uses: woocommerce/.github/.github/workflows/${ workflow }@${ sha }\n`;
+		`jobs:\n  ci:\n    uses: poocommerce/.github/.github/workflows/${ workflow }@${ sha }\n`;
 	const pinned = 'a'.repeat( 40 );
 
 	let result = run();
 	assert.notEqual( result.status, 0 );
-	assert.match( result.stderr, /Expected one pinned woocommerce\/\.github/ );
+	assert.match( result.stderr, /Expected one pinned poocommerce\/\.github/ );
 	assert.ok( ! fs.existsSync( curlLog ) );
 
 	write(
 		directory,
 		'.github/workflows/ci.yml',
-		`# was: woocommerce/.github/.github/workflows/plugin-pr-ci.yml@${ 'd'.repeat(
+		`# was: poocommerce/.github/.github/workflows/plugin-pr-ci.yml@${ 'd'.repeat(
 			40
 		) }\n` + caller( 'plugin-pr-ci-private-deps.yml', pinned )
 	);
@@ -757,7 +757,7 @@ test( 'runs the QIT package checker from the pinned shared PR workflow', ( conte
 	assert.match( result.stdout, /checker check example-plugin/ );
 	assert.equal(
 		fs.readFileSync( curlLog, 'utf8' ),
-		`https://raw.githubusercontent.com/woocommerce/.github/${ pinned }/actions/plugin-release-tools/qit-prepare.sh\n`
+		`https://raw.githubusercontent.com/poocommerce/.github/${ pinned }/actions/plugin-release-tools/qit-prepare.sh\n`
 	);
 
 	write(
@@ -769,7 +769,7 @@ test( 'runs the QIT package checker from the pinned shared PR workflow', ( conte
 	fs.unlinkSync( curlLog );
 	result = run();
 	assert.notEqual( result.status, 0 );
-	assert.match( result.stderr, /Expected one pinned woocommerce\/\.github/ );
+	assert.match( result.stderr, /Expected one pinned poocommerce\/\.github/ );
 	assert.ok( ! fs.existsSync( curlLog ) );
 
 	fs.unlinkSync( path.join( directory, '.github/workflows/manual.yml' ) );
@@ -780,7 +780,7 @@ test( 'runs the QIT package checker from the pinned shared PR workflow', ( conte
 	);
 	result = run();
 	assert.notEqual( result.status, 0 );
-	assert.match( result.stderr, /Expected one pinned woocommerce\/\.github/ );
+	assert.match( result.stderr, /Expected one pinned poocommerce\/\.github/ );
 } );
 
 test( 'reports a missing QIT package tool before the job starts', ( context ) => {

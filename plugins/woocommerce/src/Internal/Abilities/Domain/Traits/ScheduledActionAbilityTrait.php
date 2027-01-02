@@ -5,11 +5,11 @@
 
 declare( strict_types=1 );
 
-namespace Automattic\WooCommerce\Internal\Abilities\Domain\Traits;
+namespace Automattic\PooCommerce\Internal\Abilities\Domain\Traits;
 
-use Automattic\WooCommerce\Internal\Abilities\Domain\ScheduledActionCancel;
-use Automattic\WooCommerce\Internal\Abilities\Domain\ScheduledActionRun;
-use Automattic\WooCommerce\Internal\Utilities\ActionSchedulerUtil;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ScheduledActionCancel;
+use Automattic\PooCommerce\Internal\Abilities\Domain\ScheduledActionRun;
+use Automattic\PooCommerce\Internal\Utilities\ActionSchedulerUtil;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -52,8 +52,8 @@ trait ScheduledActionAbilityTrait {
 		}
 
 		return new \WP_Error(
-			'woocommerce_ability_action_scheduler_unavailable',
-			__( 'Scheduled actions are not available right now.', 'woocommerce' ),
+			'poocommerce_ability_action_scheduler_unavailable',
+			__( 'Scheduled actions are not available right now.', 'poocommerce' ),
 			array( 'status' => 503 )
 		);
 	}
@@ -109,8 +109,8 @@ trait ScheduledActionAbilityTrait {
 		}
 
 		return self::load_scheduled_action( $id ) ?? new \WP_Error(
-			'woocommerce_scheduled_action_not_found',
-			__( 'Scheduled action not found. Finished actions are deleted after a while.', 'woocommerce' ),
+			'poocommerce_scheduled_action_not_found',
+			__( 'Scheduled action not found. Finished actions are deleted after a while.', 'poocommerce' ),
 			array( 'status' => 404 )
 		);
 	}
@@ -144,8 +144,8 @@ trait ScheduledActionAbilityTrait {
 		}
 
 		return new \WP_Error(
-			'woocommerce_scheduled_action_invalid_status',
-			__( 'The queue already picked up this scheduled action and is about to run it.', 'woocommerce' ),
+			'poocommerce_scheduled_action_invalid_status',
+			__( 'The queue already picked up this scheduled action and is about to run it.', 'poocommerce' ),
 			array( 'status' => 409 )
 		);
 	}
@@ -159,14 +159,14 @@ trait ScheduledActionAbilityTrait {
 	 */
 	private static function get_confirmation_error( \ActionScheduler_Action $action, string $effect ): \WP_Error {
 		return new \WP_Error(
-			'woocommerce_ability_unconfirmed',
+			'poocommerce_ability_unconfirmed',
 			sprintf(
 				/* translators: 1: action hook, 2: action group, 3: a sentence that says what the call does. */
-				__( 'Scheduled action %1$s (group: %2$s). %3$s', 'woocommerce' ),
+				__( 'Scheduled action %1$s (group: %2$s). %3$s', 'poocommerce' ),
 				$action->get_hook(),
-				'' === (string) $action->get_group() ? __( 'none', 'woocommerce' ) : $action->get_group(),
+				'' === (string) $action->get_group() ? __( 'none', 'poocommerce' ) : $action->get_group(),
 				$effect
-			) . ' ' . __( 'Tell the merchant this and ask them to agree, then send the call again with confirm set to true.', 'woocommerce' ),
+			) . ' ' . __( 'Tell the merchant this and ask them to agree, then send the call again with confirm set to true.', 'poocommerce' ),
 			array( 'status' => 409 )
 		);
 	}
@@ -256,27 +256,27 @@ trait ScheduledActionAbilityTrait {
 				'status'            => array( 'type' => 'string' ),
 				'hook'              => array(
 					'type'        => 'string',
-					'description' => __( 'Name of the job. Missing when the stored action is corrupt.', 'woocommerce' ),
+					'description' => __( 'Name of the job. Missing when the stored action is corrupt.', 'poocommerce' ),
 				),
 				'group'             => array( 'type' => 'string' ),
 				'scheduled_date'    => array(
 					'type'        => 'string',
 					'format'      => 'date-time',
-					'description' => __( 'When the action was due. Missing when it was queued to run as soon as possible.', 'woocommerce' ),
+					'description' => __( 'When the action was due. Missing when it was queued to run as soon as possible.', 'poocommerce' ),
 				),
 				'last_attempt_date' => array(
 					'type'        => 'string',
 					'format'      => 'date-time',
-					'description' => __( 'When the action last ran. Missing when it never ran.', 'woocommerce' ),
+					'description' => __( 'When the action last ran. Missing when it never ran.', 'poocommerce' ),
 				),
 				'recurring'         => array( 'type' => 'boolean' ),
 				'can_run'           => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether woocommerce/scheduled-action-run can run or retry the action. It still refuses one that the queue is about to run or that another active job blocks.', 'woocommerce' ),
+					'description' => __( 'Whether poocommerce/scheduled-action-run can run or retry the action. It still refuses one that the queue is about to run or that another active job blocks.', 'poocommerce' ),
 				),
 				'can_cancel'        => array(
 					'type'        => 'boolean',
-					'description' => __( 'Whether woocommerce/scheduled-action-cancel can cancel the action. It still refuses one that the queue is about to run.', 'woocommerce' ),
+					'description' => __( 'Whether poocommerce/scheduled-action-cancel can cancel the action. It still refuses one that the queue is about to run.', 'poocommerce' ),
 				),
 			),
 			'additionalProperties' => false,
@@ -294,12 +294,12 @@ trait ScheduledActionAbilityTrait {
 			'properties'           => array(
 				'id'      => array(
 					'type'        => 'integer',
-					'description' => __( 'Action ID from woocommerce/scheduled-actions-query.', 'woocommerce' ),
+					'description' => __( 'Action ID from poocommerce/scheduled-actions-query.', 'poocommerce' ),
 					'minimum'     => 1,
 				),
 				'confirm' => array(
 					'type'        => 'boolean',
-					'description' => __( 'Set to true only after the merchant agreed. Without it, the call changes nothing and returns what it would do.', 'woocommerce' ),
+					'description' => __( 'Set to true only after the merchant agreed. Without it, the call changes nothing and returns what it would do.', 'poocommerce' ),
 				),
 			),
 			'required'             => array( 'id' ),

@@ -110,7 +110,7 @@ async function fetchJsonWithCache(
 	} );
 }
 
-// Fetch search results for a given set of URLSearchParams from the WooCommerce.com API
+// Fetch search results for a given set of URLSearchParams from the PooCommerce.com API
 async function fetchSearchResults(
 	params: URLSearchParams,
 	abortSignal?: AbortSignal
@@ -192,7 +192,7 @@ async function fetchSearchResults(
 	} );
 }
 
-// Fetch data for the discover page from the WooCommerce.com API
+// Fetch data for the discover page from the PooCommerce.com API
 async function fetchDiscoverPageData(): Promise< ProductGroup[] > {
 	let url = '/wc/v3/marketplace/featured';
 
@@ -337,7 +337,7 @@ function setProductAutoUpdate(
 }
 
 /**
- * Ask the store for the WooCommerce.com link where the admin can review a subscribed product.
+ * Ask the store for the PooCommerce.com link where the admin can review a subscribed product.
  */
 function getReviewUrl( subscription: Subscription ): Promise< string > {
 	const data = new URLSearchParams();
@@ -400,7 +400,7 @@ const getWpAjaxErrorData = ( error: unknown ): WpAjaxError[ 'data' ] => {
 /** Core's error code for a package that needs a newer PHP than the site runs. */
 const PHP_REQUIREMENT_ERROR_CODE = 'incompatible_php_required_version';
 
-/** WooCommerce's error code for an update that needs a newer WooCommerce than the store runs. */
+/** PooCommerce's error code for an update that needs a newer PooCommerce than the store runs. */
 const WC_REQUIREMENT_ERROR_CODE = 'incompatible_wc_required_version';
 
 function wpAjax(
@@ -414,7 +414,7 @@ function wpAjax(
 ): Promise< WpAjaxResponse > {
 	return new Promise( ( resolve, reject ) => {
 		if ( ! window.wp.updates ) {
-			reject( __( 'Please reload and try again', 'woocommerce' ) );
+			reject( __( 'Please reload and try again', 'poocommerce' ) );
 			return;
 		}
 
@@ -464,7 +464,7 @@ function activateProduct( subscription: Subscription ): Promise< void > {
 						// translators: %s is the product name.
 						__(
 							'%s could not be activated. Please activate it manually.',
-							'woocommerce'
+							'poocommerce'
 						),
 						subscription.product_name
 					),
@@ -569,11 +569,11 @@ const getRefreshErrorMessage = ( error: unknown ): string => {
 		( value ): value is string => typeof value === 'string' && value !== ''
 	);
 
-	return message ?? __( 'Unexpected error.', 'woocommerce' );
+	return message ?? __( 'Unexpected error.', 'poocommerce' );
 };
 
 /**
- * Build the notice for an install or update that failed because the extension needs a newer WordPress, PHP or WooCommerce.
+ * Build the notice for an install or update that failed because the extension needs a newer WordPress, PHP or PooCommerce.
  *
  * @param operation       Whether an install or an update failed.
  * @param productName     The extension's name.
@@ -599,7 +599,7 @@ const getRequirementErrorNotice = (
 						// translators: %s is the product name.
 						__(
 							'%s couldn’t be installed. It requires a newer version of WordPress.',
-							'woocommerce'
+							'poocommerce'
 						),
 						productName
 					)
@@ -607,7 +607,7 @@ const getRequirementErrorNotice = (
 						// translators: %s is the product name.
 						__(
 							'%s couldn’t be updated. This version requires a newer version of WordPress.',
-							'woocommerce'
+							'poocommerce'
 						),
 						productName
 					);
@@ -617,7 +617,7 @@ const getRequirementErrorNotice = (
 				actions: wccomSettings.updateCoreUrl
 					? [
 							{
-								label: __( 'Update WordPress', 'woocommerce' ),
+								label: __( 'Update WordPress', 'poocommerce' ),
 								url: wccomSettings.updateCoreUrl,
 							},
 						]
@@ -630,7 +630,7 @@ const getRequirementErrorNotice = (
 						// translators: %s is the product name.
 						__(
 							'%s couldn’t be installed. It requires a newer version of PHP.',
-							'woocommerce'
+							'poocommerce'
 						),
 						productName
 					)
@@ -638,7 +638,7 @@ const getRequirementErrorNotice = (
 						// translators: %s is the product name.
 						__(
 							'%s couldn’t be updated. This version requires a newer version of PHP.',
-							'woocommerce'
+							'poocommerce'
 						),
 						productName
 					);
@@ -648,7 +648,7 @@ const getRequirementErrorNotice = (
 				actions: wccomSettings.updatePhpUrl
 					? [
 							{
-								label: __( 'Learn more', 'woocommerce' ),
+								label: __( 'Learn more', 'poocommerce' ),
 								url: wccomSettings.updatePhpUrl,
 								openInNewTab: true,
 							},
@@ -660,10 +660,10 @@ const getRequirementErrorNotice = (
 		case WC_REQUIREMENT_ERROR_CODE: {
 			const message = requiredVersion
 				? sprintf(
-						// translators: %1$s is the product name, %2$s is the WooCommerce version it needs.
+						// translators: %1$s is the product name, %2$s is the PooCommerce version it needs.
 						__(
-							'%1$s couldn’t be updated. This version requires WooCommerce %2$s or later.',
-							'woocommerce'
+							'%1$s couldn’t be updated. This version requires PooCommerce %2$s or later.',
+							'poocommerce'
 						),
 						productName,
 						requiredVersion
@@ -671,8 +671,8 @@ const getRequirementErrorNotice = (
 				: sprintf(
 						// translators: %s is the product name.
 						__(
-							'%s couldn’t be updated. This version requires a newer version of WooCommerce.',
-							'woocommerce'
+							'%s couldn’t be updated. This version requires a newer version of PooCommerce.',
+							'poocommerce'
 						),
 						productName
 					);
@@ -683,8 +683,8 @@ const getRequirementErrorNotice = (
 					? [
 							{
 								label: __(
-									'Update WooCommerce',
-									'woocommerce'
+									'Update PooCommerce',
+									'poocommerce'
 								),
 								url: wccomSettings.updatePluginsUrl,
 							},
@@ -698,7 +698,7 @@ const getRequirementErrorNotice = (
 };
 
 /**
- * Build the notice for a failed My Subscriptions update, explaining WordPress, PHP and WooCommerce requirement failures by error code.
+ * Build the notice for a failed My Subscriptions update, explaining WordPress, PHP and PooCommerce requirement failures by error code.
  */
 const getUpdateErrorNotice = (
 	productName: string,
@@ -720,7 +720,7 @@ const getUpdateErrorNotice = (
 
 	let message = sprintf(
 		// translators: %s is the product name.
-		__( '%s couldn’t be updated.', 'woocommerce' ),
+		__( '%s couldn’t be updated.', 'poocommerce' ),
 		productName
 	);
 	if ( wpMessage ) {
@@ -731,7 +731,7 @@ const getUpdateErrorNotice = (
 		message,
 		actions: [
 			{
-				label: __( 'Try again', 'woocommerce' ),
+				label: __( 'Try again', 'poocommerce' ),
 				onClick: onRetry,
 			},
 		],

@@ -8,7 +8,7 @@ import {
 	getByLabelText,
 	getByRole,
 } from '@testing-library/react';
-import { registerCheckoutFilters } from '@woocommerce/blocks-checkout';
+import { registerCheckoutFilters } from '@poocommerce/blocks-checkout';
 import { type BlockAttributes } from '@wordpress/blocks';
 import { userEvent } from '@testing-library/user-event';
 import { select } from '@wordpress/data';
@@ -16,7 +16,7 @@ import { store as blockEditorStore } from '@wordpress/block-editor';
 
 jest.mock( '@wordpress/data', () =>
 	// eslint-disable-next-line @typescript-eslint/no-require-imports -- Must use require due to Jest mock hoisting
-	require( '@woocommerce/blocks-test-utils/mock-editor-store' ).mockWordPressDataWithEditorStore()
+	require( '@poocommerce/blocks-test-utils/mock-editor-store' ).mockWordPressDataWithEditorStore()
 );
 
 /**
@@ -33,14 +33,14 @@ async function setup(
 	attributes: BlockAttributes,
 	options: { useSubRegistry?: boolean } = {}
 ) {
-	const testBlock = [ { name: 'woocommerce/checkout', attributes } ];
+	const testBlock = [ { name: 'poocommerce/checkout', attributes } ];
 	return initializeEditor( testBlock, {}, options );
 }
 
 describe( 'Checkout block editor integration', () => {
 	beforeAll( async () => {
 		// Register a checkout filter to allow `core/table` block in all Checkout inner blocks,
-		// add `core/audio` into the woocommerce/checkout-totals-block specifically
+		// add `core/audio` into the poocommerce/checkout-totals-block specifically
 		registerCheckoutFilters( 'woo-test-namespace', {
 			// @ts-expect-error - The types for the checkout filters are not defined.
 			additionalCartCheckoutInnerBlockTypes: (
@@ -49,7 +49,7 @@ describe( 'Checkout block editor integration', () => {
 				{ block }: { block: string }
 			) => {
 				value.push( 'core/table' );
-				if ( block === 'woocommerce/checkout-totals-block' ) {
+				if ( block === 'poocommerce/checkout-totals-block' ) {
 					value.push( 'core/audio' );
 				}
 				return value;
@@ -147,15 +147,15 @@ describe( 'Checkout block editor integration', () => {
 		const editor = select( blockEditorStore );
 		await waitFor( () => {
 			expect(
-				editor.getBlocksByName( 'woocommerce/checkout-fields-block' )
+				editor.getBlocksByName( 'poocommerce/checkout-fields-block' )
 			).toHaveLength( 1 );
 		} );
 
 		const [ checkoutClientId ] = editor.getBlocksByName(
-			'woocommerce/checkout'
+			'poocommerce/checkout'
 		);
 		const [ fieldsClientId ] = editor.getBlocksByName(
-			'woocommerce/checkout-fields-block'
+			'poocommerce/checkout-fields-block'
 		);
 
 		expect( editor.canRemoveBlock( checkoutClientId ) ).toBe( true );

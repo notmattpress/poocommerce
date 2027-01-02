@@ -2,7 +2,7 @@
 /**
  * WC Data Store.
  *
- * @package WooCommerce\Classes
+ * @package PooCommerce\Classes
  * @since   3.0.0
  * @version 3.0.0
  */
@@ -40,26 +40,26 @@ defined( 'ABSPATH' ) || exit;
  *     'product-variation': WC_Product_Variation_Data_Store_CPT,
  *     'shipping-zone': WC_Shipping_Zone_Data_Store,
  *     webhook: WC_Webhook_Data_Store,
- *     'admin-note': \Automattic\WooCommerce\Admin\Notes\DataStore,
- *     'order-fulfillment': \Automattic\WooCommerce\Admin\Features\Fulfillments\DataStore\FulfillmentsDataStore,
- *     stock_notification: \Automattic\WooCommerce\Internal\DataStores\StockNotifications\StockNotificationsDataStore,
- *     'report-revenue-stats': \Automattic\WooCommerce\Admin\API\Reports\Orders\Stats\DataStore,
- *     'report-orders': \Automattic\WooCommerce\Admin\API\Reports\Orders\DataStore,
- *     'report-orders-stats': \Automattic\WooCommerce\Admin\API\Reports\Orders\Stats\DataStore,
- *     'report-products': \Automattic\WooCommerce\Admin\API\Reports\Products\DataStore,
- *     'report-variations': \Automattic\WooCommerce\Admin\API\Reports\Variations\DataStore,
- *     'report-products-stats': \Automattic\WooCommerce\Admin\API\Reports\Products\Stats\DataStore,
- *     'report-variations-stats': \Automattic\WooCommerce\Admin\API\Reports\Variations\Stats\DataStore,
- *     'report-categories': \Automattic\WooCommerce\Admin\API\Reports\Categories\DataStore,
- *     'report-taxes': \Automattic\WooCommerce\Admin\API\Reports\Taxes\DataStore,
- *     'report-taxes-stats': \Automattic\WooCommerce\Admin\API\Reports\Taxes\Stats\DataStore,
- *     'report-coupons': \Automattic\WooCommerce\Admin\API\Reports\Coupons\DataStore,
- *     'report-coupons-stats': \Automattic\WooCommerce\Admin\API\Reports\Coupons\Stats\DataStore,
- *     'report-downloads': \Automattic\WooCommerce\Admin\API\Reports\Downloads\DataStore,
- *     'report-downloads-stats': \Automattic\WooCommerce\Admin\API\Reports\Downloads\Stats\DataStore,
- *     'report-customers': \Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore,
- *     'report-customers-stats': \Automattic\WooCommerce\Admin\API\Reports\Customers\Stats\DataStore,
- *     'report-stock-stats': \Automattic\WooCommerce\Admin\API\Reports\Stock\Stats\DataStore,
+ *     'admin-note': \Automattic\PooCommerce\Admin\Notes\DataStore,
+ *     'order-fulfillment': \Automattic\PooCommerce\Admin\Features\Fulfillments\DataStore\FulfillmentsDataStore,
+ *     stock_notification: \Automattic\PooCommerce\Internal\DataStores\StockNotifications\StockNotificationsDataStore,
+ *     'report-revenue-stats': \Automattic\PooCommerce\Admin\API\Reports\Orders\Stats\DataStore,
+ *     'report-orders': \Automattic\PooCommerce\Admin\API\Reports\Orders\DataStore,
+ *     'report-orders-stats': \Automattic\PooCommerce\Admin\API\Reports\Orders\Stats\DataStore,
+ *     'report-products': \Automattic\PooCommerce\Admin\API\Reports\Products\DataStore,
+ *     'report-variations': \Automattic\PooCommerce\Admin\API\Reports\Variations\DataStore,
+ *     'report-products-stats': \Automattic\PooCommerce\Admin\API\Reports\Products\Stats\DataStore,
+ *     'report-variations-stats': \Automattic\PooCommerce\Admin\API\Reports\Variations\Stats\DataStore,
+ *     'report-categories': \Automattic\PooCommerce\Admin\API\Reports\Categories\DataStore,
+ *     'report-taxes': \Automattic\PooCommerce\Admin\API\Reports\Taxes\DataStore,
+ *     'report-taxes-stats': \Automattic\PooCommerce\Admin\API\Reports\Taxes\Stats\DataStore,
+ *     'report-coupons': \Automattic\PooCommerce\Admin\API\Reports\Coupons\DataStore,
+ *     'report-coupons-stats': \Automattic\PooCommerce\Admin\API\Reports\Coupons\Stats\DataStore,
+ *     'report-downloads': \Automattic\PooCommerce\Admin\API\Reports\Downloads\DataStore,
+ *     'report-downloads-stats': \Automattic\PooCommerce\Admin\API\Reports\Downloads\Stats\DataStore,
+ *     'report-customers': \Automattic\PooCommerce\Admin\API\Reports\Customers\DataStore,
+ *     'report-customers-stats': \Automattic\PooCommerce\Admin\API\Reports\Customers\Stats\DataStore,
+ *     'report-stock-stats': \Automattic\PooCommerce\Admin\API\Reports\Stock\Stats\DataStore,
  * }
  */
 class WC_Data_Store {
@@ -78,7 +78,7 @@ class WC_Data_Store {
 	 * You can also pass something like product_<type> for product stores and
 	 * that type will be used first when available, if a store is requested like
 	 * this and doesn't exist, then the store would fall back to 'product'.
-	 * Ran through `woocommerce_data_stores`.
+	 * Ran through `poocommerce_data_stores`.
 	 *
 	 * @var array
 	 */
@@ -129,7 +129,7 @@ class WC_Data_Store {
 	 */
 	public function __construct( $object_type ) {
 		$this->object_type = $object_type;
-		$this->stores      = apply_filters( 'woocommerce_data_stores', $this->stores );
+		$this->stores      = apply_filters( 'poocommerce_data_stores', $this->stores );
 
 		// If this object type can't be found, check to see if we can load one
 		// level up (so if product-type isn't found, we try product).
@@ -139,22 +139,22 @@ class WC_Data_Store {
 		}
 
 		if ( array_key_exists( $object_type, $this->stores ) ) {
-			$store = apply_filters( 'woocommerce_' . $object_type . '_data_store', $this->stores[ $object_type ] );
+			$store = apply_filters( 'poocommerce_' . $object_type . '_data_store', $this->stores[ $object_type ] );
 			if ( is_object( $store ) ) {
 				if ( ! $store instanceof WC_Object_Data_Store_Interface ) {
-					throw new Exception( __( 'Invalid data store.', 'woocommerce' ) );
+					throw new Exception( __( 'Invalid data store.', 'poocommerce' ) );
 				}
 				$this->current_class_name = get_class( $store );
 				$this->instance           = $store;
 			} else {
 				if ( ! class_exists( $store ) ) {
-					throw new Exception( __( 'Invalid data store.', 'woocommerce' ) );
+					throw new Exception( __( 'Invalid data store.', 'poocommerce' ) );
 				}
 				$this->current_class_name = $store;
 				$this->instance           = new $store();
 			}
 		} else {
-			throw new Exception( __( 'Invalid data store.', 'woocommerce' ) );
+			throw new Exception( __( 'Invalid data store.', 'poocommerce' ) );
 		}
 	}
 
@@ -207,7 +207,7 @@ class WC_Data_Store {
 	 * Reads an object from the data store.
 	 *
 	 * @since 3.0.0
-	 * @param WC_Data $data WooCommerce data instance.
+	 * @param WC_Data $data PooCommerce data instance.
 	 */
 	public function read( &$data ) {
 		$this->instance->read( $data );
@@ -234,7 +234,7 @@ class WC_Data_Store {
 	 * Create an object in the data store.
 	 *
 	 * @since 3.0.0
-	 * @param WC_Data $data WooCommerce data instance.
+	 * @param WC_Data $data PooCommerce data instance.
 	 * @return void
 	 */
 	public function create( &$data ) {
@@ -245,7 +245,7 @@ class WC_Data_Store {
 	 * Update an object in the data store.
 	 *
 	 * @since 3.0.0
-	 * @param WC_Data $data WooCommerce data instance.
+	 * @param WC_Data $data PooCommerce data instance.
 	 * @return void
 	 */
 	public function update( &$data ) {
@@ -257,7 +257,7 @@ class WC_Data_Store {
 	 *
 	 * @since 3.0.0
 	 * @since 11.3.1 Returns what the data store returns.
-	 * @param WC_Data $data WooCommerce data instance.
+	 * @param WC_Data $data PooCommerce data instance.
 	 * @param array   $args Array of args to pass to the delete method.
 	 * @return mixed What the data store returns, if anything.
 	 */

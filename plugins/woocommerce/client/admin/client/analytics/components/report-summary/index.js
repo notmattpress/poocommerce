@@ -5,17 +5,17 @@ import { Component } from '@wordpress/element';
 import { compose } from '@wordpress/compose';
 import { withSelect } from '@wordpress/data';
 import PropTypes from 'prop-types';
-import { getNewPath } from '@woocommerce/navigation';
+import { getNewPath } from '@poocommerce/navigation';
 import {
 	AnalyticsError,
 	SummaryList,
 	SummaryListPlaceholder,
 	SummaryNumber,
-} from '@woocommerce/components';
-import { calculateDelta, formatValue } from '@woocommerce/number';
-import { getSummaryNumbers, settingsStore } from '@woocommerce/data';
-import { recordEvent } from '@woocommerce/tracks';
-import { CurrencyContext } from '@woocommerce/currency';
+} from '@poocommerce/components';
+import { calculateDelta, formatValue } from '@poocommerce/number';
+import { getSummaryNumbers, settingsStore } from '@poocommerce/data';
+import { recordEvent } from '@poocommerce/tracks';
+import { CurrencyContext } from '@poocommerce/currency';
 
 /**
  * Internal dependencies
@@ -203,7 +203,7 @@ export default compose(
 			advancedFilters,
 		} = props;
 		const limitBy = limitProperties || [ endpoint ];
-		const { woocommerce_default_date_range: defaultDateRange } = select(
+		const { poocommerce_default_date_range: defaultDateRange } = select(
 			settingsStore
 		).getSetting( 'wc_admin', 'wcAdminSettings' );
 

@@ -1,7 +1,7 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Tests\Admin\API;
+namespace Automattic\PooCommerce\Tests\Admin\API;
 
 use WC_REST_Unit_Test_Case;
 use WP_REST_Request;
@@ -166,7 +166,7 @@ class ExperimentsTest extends WC_REST_Unit_Test_Case {
 
 		$this->assertSame( array( 'my_experiment' => 'treatment' ), $response->get_data()['variations'] );
 		$this->assertSame( $is_connected, str_contains( $this->captured_url, 'signature=' ), 'Only a connected user sends a signed request' );
-		$this->assertStringStartsWith( 'https://public-api.wordpress.com/wpcom/v2/experiments/0.1.0/assignments/woocommerce?', $this->captured_url );
+		$this->assertStringStartsWith( 'https://public-api.wordpress.com/wpcom/v2/experiments/0.1.0/assignments/poocommerce?', $this->captured_url );
 
 		parse_str( (string) wp_parse_url( $this->captured_url, PHP_URL_QUERY ), $sent_params );
 		$this->assertSame( 'my_experiment,other_experiment', $sent_params['experiment_name'] ?? null );

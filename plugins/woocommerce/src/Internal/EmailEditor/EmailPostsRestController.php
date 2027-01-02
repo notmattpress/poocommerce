@@ -2,7 +2,7 @@
 
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\EmailEditor;
+namespace Automattic\PooCommerce\Internal\EmailEditor;
 
 use WP_Error;
 use WP_Post;
@@ -36,7 +36,7 @@ class EmailPostsRestController extends WP_REST_Posts_Controller {
 		if ( ! $post_type || ! current_user_can( $post_type->cap->edit_posts ) ) {
 			return new WP_Error(
 				'rest_forbidden',
-				__( 'Sorry, you are not allowed to view emails.', 'woocommerce' ),
+				__( 'Sorry, you are not allowed to view emails.', 'poocommerce' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}

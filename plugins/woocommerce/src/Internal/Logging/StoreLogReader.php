@@ -1,10 +1,10 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\Logging;
+namespace Automattic\PooCommerce\Internal\Logging;
 
-use Automattic\WooCommerce\Internal\Admin\Logging\FileV2\File;
-use Automattic\WooCommerce\Internal\Admin\Logging\FileV2\FileController;
+use Automattic\PooCommerce\Internal\Admin\Logging\FileV2\File;
+use Automattic\PooCommerce\Internal\Admin\Logging\FileV2\FileController;
 use WC_Admin_Log_Table_List;
 use WC_Log_Levels;
 
@@ -122,7 +122,7 @@ class StoreLogReader {
 
 	/**
 	 * A line that starts with a timestamp and a level starts an entry; any other line continues it.
-	 * Lines that do not parse, such as ones reformatted by woocommerce_format_log_entry, are skipped.
+	 * Lines that do not parse, such as ones reformatted by poocommerce_format_log_entry, are skipped.
 	 *
 	 * @param File   $file   Log file.
 	 * @param string $source Source of the file.
@@ -248,7 +248,7 @@ class StoreLogReader {
 
 		// The column compares without case, so DISTINCT would fold FATAL-ERRORS into fatal-errors.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Same cache as the Logs screen.
-		$sources = $wpdb->get_col( "SELECT CAST(source AS BINARY) AS source_name FROM {$wpdb->prefix}woocommerce_log WHERE source != '' GROUP BY source_name ORDER BY MIN(source) ASC, source_name ASC" );
+		$sources = $wpdb->get_col( "SELECT CAST(source AS BINARY) AS source_name FROM {$wpdb->prefix}poocommerce_log WHERE source != '' GROUP BY source_name ORDER BY MIN(source) ASC, source_name ASC" );
 		if ( self::last_query_failed() ) {
 			return null;
 		}
@@ -280,7 +280,7 @@ class StoreLogReader {
 			return;
 		}
 
-		$table        = "{$wpdb->prefix}woocommerce_log";
+		$table        = "{$wpdb->prefix}poocommerce_log";
 		$placeholders = implode( ',', array_fill( 0, count( $sources ), '%s' ) );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The log has no read API.
 		$bounds = $wpdb->get_row( "SELECT MIN(log_id) AS min_id, MAX(log_id) AS max_id FROM {$table}", ARRAY_A );

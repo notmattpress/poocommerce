@@ -1,11 +1,11 @@
 <?php
 declare( strict_types = 1 );
 
-namespace Automattic\WooCommerce\Internal\AgentReadiness;
+namespace Automattic\PooCommerce\Internal\AgentReadiness;
 
-use Automattic\WooCommerce\Internal\Features\FeaturesController;
-use Automattic\WooCommerce\Internal\Ucp\UcpDiscovery;
-use Automattic\WooCommerce\StoreApi\Utilities\Ucp\Utils as UcpUtils;
+use Automattic\PooCommerce\Internal\Features\FeaturesController;
+use Automattic\PooCommerce\Internal\Ucp\UcpDiscovery;
+use Automattic\PooCommerce\StoreApi\Utilities\Ucp\Utils as UcpUtils;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -69,7 +69,7 @@ class UcpSwitch {
 	}
 
 	/**
-	 * Follow up on UCP being turned on or off, whichever way: this switch, woocommerce/feature-update or the option itself.
+	 * Follow up on UCP being turned on or off, whichever way: this switch, poocommerce/feature-update or the option itself.
 	 *
 	 * @internal
 	 *
@@ -101,7 +101,7 @@ class UcpSwitch {
 			if ( $enable ) {
 				$failing = $this->store_conditions->failing_required();
 			}
-			// Only this switch sends the event; every other change has woocommerce_feature_enabled_changed.
+			// Only this switch sends the event; every other change has poocommerce_feature_enabled_changed.
 			if ( UcpUtils::is_enabled() === $enable ) {
 				\WC_Tracks::record_event( 'agentic_commerce_ucp_toggled', array( 'enabled' => $enable ? 'yes' : 'no' ) );
 			}
